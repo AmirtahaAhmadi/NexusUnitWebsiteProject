@@ -1,0 +1,38 @@
+.asatid-wrapper {
+  position: relative;
+  max-width: 1450px;
+  margin: 0 auto;
+}
+
+/* Position buttons outside the Swiper slider */
+.custom-prev,
+.custom-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  cursor: pointer;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2563eb;
+  font-weight: bold;
+}
+
+.custom-prev {
+  left: -60px;
+}
+.custom-next {
+  right: -60px;
+}
+
+/* Hide default swiper arrows */
+.swiper-button-next,
+.swiper-button-prev {
+  display: none !important;
+}
