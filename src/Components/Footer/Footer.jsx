@@ -1,15 +1,14 @@
 import React, { useState } from "react";
 
-
 const Footer = () => {
   const [value, setValue] = useState("");
 
   return (
     <>
       <div className="w-screen  bg-[#252641] text-[#FFFFFF]">
-        <div className="my-8">
+        <div className="my-6">
           <div className="flex justify-center items-center  text-center gap-2 mb-4">
-            <div className=" text-[24px] font-[900] ">هگزا اسکواد</div>
+            <div className=" text-[24px] font-[900] my-10">هگزا اسکواد</div>
             <div className="w-[50px]">
               <img className="w-[100%]" src="#" />
             </div>
@@ -20,7 +19,7 @@ const Footer = () => {
             تعرفه و بدون نیاز مراجعه حضوری در کل فرایند ثبت
           </div>
         </div>
-        <div className="max-w-[300px] justify-center items-center flex w-[90%] mx-auto my-7">
+        <div className="max-w-[300px] justify-center items-center flex w-[90%] mx-auto my-6">
           <div>برای دریافت اخبار از طریق ایمیل ثبت نام کنید</div>
         </div>
 
@@ -36,11 +35,11 @@ const Footer = () => {
             placeholder="Example@gmail.com "
           />
 
-          <button
+          <div
             type="submit"
             className="shrink-0 text-[14px]  text-center flex items-center justify-center text-white bg-[#2196F3] w-[77px] h-[40px] cursor-pointer rounded-[80px]">
             خبرم کن
-          </button>
+          </div>
         </form>
         <div className="md:flex text-white/60 mx-auto gap-5 w-fit my-6 text-center ">
           <div className="transition-all duration-300 hover:text-white cursor-pointer my-2 md:my-0">
@@ -64,7 +63,9 @@ const Footer = () => {
             <div className="md:py-0 py-4">ASDASD</div>
           </div>
         </div>
+              <div className="user-none opacity-0">sad</div>
       </div>
+
     </>
   );
 };
