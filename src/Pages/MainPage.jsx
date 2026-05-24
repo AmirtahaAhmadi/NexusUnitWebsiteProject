@@ -3,7 +3,7 @@ import Footer from '../Components/Footer/Footer'
 import NewsAndjournal from '../Components/NewsAndjournal'
 const MainPage = () => {
   return (
-    <div>
+    <div className='text-BigText overflow-x-hidden'>
 
           <NewsAndjournal/>
 
