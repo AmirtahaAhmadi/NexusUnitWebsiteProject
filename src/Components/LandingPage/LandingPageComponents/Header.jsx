@@ -5,7 +5,7 @@ import Navbar from '../../Navbar';
 const Header = () => {
   return (
     <>
-    <div className={`w-full h-225 flex flex-col justify-between items-center border rounded-b-[45%] ${styles.mainBox}`}>
+    <div className={`w-full h-225 px-10 py-2 flex flex-col justify-between items-center bg-[#E3F2FD] rounded-b-[45%] ${styles.mainBox}`}>
       <Navbar />
     </div>
     </>

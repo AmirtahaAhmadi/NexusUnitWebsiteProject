@@ -1,11 +1,19 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: Iransans;
+  src: url('..//FontsFree-Net-ir_sans.ttf');
+}
+
+* {
+  box-sizing: border-box;
+  font-family: Iransans;
+}
+
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-
-  --color-white-100: #ffffff;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -71,4 +79,10 @@ button:focus-visible {
   button {
     background-color: #f9f9f9;
   }
+}
+
+/* custom color */
+@theme {
+  --color-white-100: #ffffff;
+  --color-custom-blue-1: #2196F3;
 }
