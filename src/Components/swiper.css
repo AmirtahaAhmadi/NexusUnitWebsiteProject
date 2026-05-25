@@ -1,20 +1,18 @@
 .asatid-wrapper {
   position: relative;
-  max-width: 1450px;
-  margin: 0 auto;
 }
 
-/* Position buttons outside the Swiper slider */
+/* Base styles for navigation buttons */
 .custom-prev,
 .custom-next {
   position: absolute;
-  top: 50%;
+  top: 40%;
   transform: translateY(-50%);
   z-index: 10;
   cursor: pointer;
-  background: white;
+
   border-radius: 50%;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
   width: 45px;
   height: 45px;
   display: flex;
@@ -22,16 +20,35 @@
   justify-content: center;
   color: #2563eb;
   font-weight: bold;
+  transition: all 0.3s ease;
 }
 
-.custom-prev {
-  left: -60px;
-}
-.custom-next {
-  right: -60px;
+/* Desktop: Push buttons outside the slider */
+@media (min-width: 1024px) {
+  .custom-prev {
+    left: 5px;
+  }
+  .custom-next {
+    right: 5px;
+  }
 }
 
-/* Hide default swiper arrows */
+/* Mobile/Tablet: Keep buttons inside to prevent overflow */
+@media (max-width: 1023px) {
+  .custom-prev {
+    left: 10px;
+  }
+  .custom-next {
+    right: 10px;
+  }
+}
+
+.custom-prev:hover,
+.custom-next:hover {
+  background: #5e5e5e;
+}
+
+/* Hide default Swiper navigation arrows */
 .swiper-button-next,
 .swiper-button-prev {
   display: none !important;

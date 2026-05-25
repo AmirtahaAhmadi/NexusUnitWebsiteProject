@@ -65,6 +65,13 @@ button:focus-visible {
 
 /* custom color */
 @theme {
+  /* 
+     Default is 0.25rem (4px). 
+     To make w-2 = 2px, w-1 must be 1px.
+     1px / 16px = 0.0625rem
+  */
+  --spacing: 4.2px;
+
   --color-BigText: #263238;
   --color-Text: #455a64;
 

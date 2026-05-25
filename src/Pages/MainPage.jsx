@@ -8,7 +8,7 @@ const MainPage = () => {
           <Asatid/>
           <NewsAndjournal/>
 
-            <Footer/>        سس
+            <Footer/>        
     </div>
   )
 }

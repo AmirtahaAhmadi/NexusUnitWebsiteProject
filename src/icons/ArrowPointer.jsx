@@ -1,9 +1,9 @@
 import React from 'react'
-import { ArrowUpRightIcon } from '@heroicons/react/24/solid'
-const ArrowPointer = () => {
+import Arro from './svg/arrow-left.svg'
+const ArrowPointer = ({state}) => {
   return (
-    <div>
-      <ArrowUpRightIcon className="size-4 text-BlueForSomeicons" />
+    <div className='w-[30px]'>
+    {state ? <img className='w-full' src={Arro}/> : <img className='w-full rotate-180' src={Arro}/>} 
  
     </div>
   )

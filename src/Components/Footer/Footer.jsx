@@ -1,5 +1,10 @@
 import React, { useState } from "react";
+import tel from '../../pictures/Group 33 (1).png'
 
+import Facebook from "../../icons/SocialMediaIcons/Facebook";
+import INSDd from "../../icons/SocialMediaIcons/in";
+import Whats from "../../icons/SocialMediaIcons/WhatApp";
+import TWiiter from "../../icons/SocialMediaIcons/Twiiter";
 const Footer = () => {
   const [value, setValue] = useState("");
 
@@ -10,7 +15,7 @@ const Footer = () => {
           <div className="flex justify-center items-center  text-center gap-2 mb-4">
             <div className=" text-[24px] font-[900] my-10">هگزا اسکواد</div>
             <div className="w-[50px]">
-              <img className="w-[100%]" src="#" />
+              <img className="w-[100%]" src={tel} />
             </div>
           </div>
 
@@ -60,7 +65,12 @@ const Footer = () => {
             <div className="md:py-0  py-4">
               تمام حقوق مادی و معنوی این مجموعه متعلق به HexaSquad.ir میباشد
             </div>
-            <div className="md:py-0 py-4">ASDASD</div>
+            <div className="md:py-0 py-4 flex gap-2 mx-auto w-fit md:mx-0">
+             <div className="cursor-pointer"><Facebook/></div> 
+          <div className="cursor-pointer"><INSDd/></div>    
+           <div className="cursor-pointer"><Whats/></div>   
+          <div className="cursor-pointer"><TWiiter/></div>    
+            </div>
           </div>
         </div>
               <div className="user-none opacity-0">sad</div>
