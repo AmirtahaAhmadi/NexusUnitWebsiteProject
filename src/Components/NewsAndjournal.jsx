@@ -1,17 +1,47 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import example from "../ExamplePics/images.jpg";
 import Eye from "../icons/Eye";
 import Calendar from "../icons/Calendar";
 import teacher from "../pictures/photo.png";
-
+import GetNews from "../apiCore/GetNews";
+import { toLocalDate } from "../assets/TolocalDate/TolocalDate";
 const NewsAndjournal = () => {
+  const [news, setnews] = useState([]);
+  const [PageNumber, setPageNumber] = useState(1);
+  const [RowsOfPage, setRowsOfPage] = useState(4);
+  const [totalCount, setTotalCount] = useState(0);
+  const [isLoading, setisLoading] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    GetNews(PageNumber, RowsOfPage)
+      .then((respond) => {
+        if (respond?.data) {
+          setnews(respond.data.news);
+          setTotalCount(respond.data.totalCount);
+        }
+      })
+      .catch((err) => {
+        console.log(err.message);
+      })
+      .finally(() => {
+        setisLoading(false);
+        setLoaded(true);
+      });
+  }, []);
+  useEffect(() => {
+    console.log("new:", news);
+    console.log("totalCount", totalCount);
+  }, [news, totalCount]);
   return (
     <div className="max-w-[1800px] mx-auto overflow-x-hidden">
       <div className="text-[#263238] font-[900] text-[40px]  flex justify-center items-center mx-auto w-fit p-4  relative">
         اخبار و مقالات
         <div class="absolute bottom-3 left-0 w-full h-[4px] bg-gradient-to-r from-BlueForSomeicons/10 via-BlueForSomeicons to-BlueForSomeicons/10"></div>
       </div>
-      <div className="xl:flex mx-auto justify-between flex-row-reverse gap-0">
+
+      <div className="xl:flex mx-auto justify-between flex-row-reverse gap-0 border border-red-800">
+     
+
         <div className="xl:w-fit  mx-auto   flex flex-col ">
           <div className="w-[90%] mx-auto  my-4 gap-4   ">
             <div className="w-[100%] mx-auto  rounded-[24px] overflow-hidden  ">
@@ -20,36 +50,46 @@ const NewsAndjournal = () => {
 
             <div className="flex  flex-row-reverse gap-2 items-center   my-4 ">
               <div className="flex items-center gap-1  bg-[#DAEEFF] px-4 py-2 rounded-[80px]">
-                <div className="text-[14px] text-BlueForSomeicons ">
-                  22بازدید
+                <div className="text-[14px] text-BlueForSomeicons flex ">
+                <div>بازدید</div><div> {loaded && (<div>{news[0].currentView}</div>)}</div>
                 </div>
                 <Eye />
               </div>
 
               <div className="flex items-center gap-1 bg-[#DAEEFF] px-4 py-2 rounded-[80px]">
                 <div className="text-[14px] text-BlueForSomeicons  ">
-                  18/8/8
+                  {loaded && (<div>{toLocalDate(news[0].insertDate)}</div>)}
                 </div>
                 <Calendar />
               </div>
+                <div className="flex items-center gap-1 bg-[#DAEEFF] px-4 py-2 rounded-[80px]">
+                <div className="text-[14px] text-BlueForSomeicons  ">
+        {loaded && (<div>{news[0].keyword}</div>)}
+                </div>
+                <Calendar />
+              </div>
+
+
             </div>
 
             <div className="     w-[100%]   text-end mx-auto">
               <div className="text-[20px] font-bold text-BigText ">
-                چگونه مطالعه موثر را برای شما آسانتر کنیم.
+            {loaded && (<div>{news[0].title}</div>)}  
               </div>
               <div className="text-[14px] my-4">
-                لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با
-                استفاده از طراحان گرافیک است چاپگرها و متون بلکه روزنامه و مجله
-                در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد.
-              </div>
+                          {loaded && (<div>{news[0].describe}</div>)}   </div>
             </div>
           </div>
         </div>
-        <div className="w-[100%] xl:w-[50%] xl:flex xl:flex-col xl:items-center shrink-0   mx-auto  -r-pink-900 ">
-         
 
-          <div className="w-[90%] mx-auto  md:flex  shrink-0 flex-row-reverse xl:mx-0   my-4 gap-4  ">
+
+   <div className="w-[100%] xl:w-[50%] xl:flex xl:flex-col xl:items-center shrink-0   mx-auto  -r-pink-900  border">
+
+   {loaded ? (
+          news?.map((el, index) => (
+           <div className="w-[90%] mx-auto  md:flex  shrink-0 flex-row-reverse xl:mx-0   my-4 gap-4  ">
+              {index > 0 && (
+                <div className="w-[90%] mx-auto  md:flex  shrink-0 flex-row-reverse xl:mx-0   my-4 gap-4  ">
             <div className="md:w-[300px]  w-[100%] h-fit shrink-0  rounded-[24px] overflow-hidden  ">
               <img className="w-[100%]" src={example} />
             </div>
@@ -57,38 +97,36 @@ const NewsAndjournal = () => {
             <div className="flex  flex-row-reverse gap-2 items-center my-4 ">
               <div className="flex items-center gap-1  px-4 py-2 md:px-0 md:hidden md:py-0 bg-[#DAEEFF] md:bg-transparent rounded-[80px]">
                 <div className="text-[14px] text-BlueForSomeicons  ">
-                  22بازدید
+                    <div>بازدید</div><div> <div>{el.currentView}</div></div>
                 </div>
                 <Eye />
               </div>
 
               <div className="flex items-center gap-1 px-4 py-2 md:px-0 md:hidden  md:py-0 bg-[#DAEEFF] md:bg-transparent rounded-[80px]">
-                <div className="text-[14px] text-BlueForSomeicons ">18/8/8</div>
+                <div className="text-[14px] text-BlueForSomeicons ">{toLocalDate(el.insertDate)}</div>
                 <Calendar />
               </div>
             </div>
 
             <div className="flex flex-col  overflow-hidden text-end justify-center">
               <div className="text-[20px] font-bold text-BigText max-w-[500] ">
-                چگونه مطالعه موثر را برای شما آسانتر کنیم.
+               {el.title}
               </div>
               <div className="text-[14px] my-4 max-w-[500]">
-                لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با
-                استفاده از طراحان گرافیک است چاپگرها و متون بلکه روزنامه و مجله
-                در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد.
+             {el.describe}
               </div>
 
               <div className="flex  flex-row-reverse gap-2 items-center ">
                 <div className="md:flex items-center gap-1 hidden ">
                   <div className="text-[14px] text-BlueForSomeicons  ">
-                    22بازدید
+                   {el.currentView}
                   </div>
                   <Eye />
                 </div>
                 <div className="w-[8px] h-[8px] rounded-full bg-BlueForSomeicons hidden md:flex"></div>
                 <div className="md:flex items-center gap-1 hidden">
                   <div className="text-[14px] text-BlueForSomeicons ">
-                    18/8/8
+                   {toLocalDate(el.insertDate)}
                   </div>
                   <Calendar />
                 </div>
@@ -96,100 +134,18 @@ const NewsAndjournal = () => {
             </div>
           </div>
 
-          <div className="w-[90%] mx-auto  md:flex  shrink-0 flex-row-reverse xl:mx-0   my-4 gap-4  ">
-            <div className="md:w-[300px]  w-[100%] h-fit shrink-0  rounded-[24px] overflow-hidden  ">
-              <img className="w-[100%]" src={example} />
+
+
+              )}
             </div>
+          ))
+        ) : (
+          <div>loading...</div>
+        )}
 
-            <div className="flex  flex-row-reverse gap-4 items-center my-4 ">
-              <div className="flex items-center gap-1  px-4 py-2 md:px-0 md:hidden md:py-0 bg-[#DAEEFF] md:bg-transparent rounded-[80px]">
-                <div className="text-[14px] text-BlueForSomeicons  ">
-                  22بازدید
-                </div>
-                <Eye />
-              </div>
+</div>
 
-              <div className="flex items-center gap-1 px-4 py-2 md:px-0 md:hidden  md:py-0 bg-[#DAEEFF] md:bg-transparent rounded-[80px]">
-                <div className="text-[14px] text-BlueForSomeicons ">18/8/8</div>
-                <Calendar />
-              </div>
-            </div>
 
-            <div className="flex flex-col  overflow-hidden text-end justify-center">
-              <div className="text-[20px] font-bold text-BigText max-w-[500] ">
-                چگونه مطالعه موثر را برای شما آسانتر کنیم.
-              </div>
-              <div className="text-[14px] my-4 max-w-[500]">
-                لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با
-                استفاده از طراحان گرافیک است چاپگرها و متون بلکه روزنامه و مجله
-                در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد.
-              </div>
-
-              <div className="flex  flex-row-reverse gap-2 items-center ">
-                <div className="md:flex items-center gap-1 hidden ">
-                  <div className="text-[14px] text-BlueForSomeicons  ">
-                    22بازدید
-                  </div>
-                  <Eye />
-                </div>
-                <div className="w-[8px] h-[8px] rounded-full bg-BlueForSomeicons hidden md:flex"></div>
-                <div className="md:flex items-center gap-1 hidden">
-                  <div className="text-[14px] text-BlueForSomeicons ">
-                    18/8/8
-                  </div>
-                  <Calendar />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="w-[90%] mx-auto  md:flex  shrink-0 flex-row-reverse xl:mx-0   my-4 gap-4  ">
-            <div className="md:w-[300px]  w-[100%] h-fit shrink-0  rounded-[24px] overflow-hidden  ">
-              <img className="w-[100%]" src={example} />
-            </div>
-
-            <div className="flex  flex-row-reverse gap-4 items-center my-4 ">
-              <div className="flex items-center gap-1  px-4 py-2 md:px-0 md:hidden md:py-0 bg-[#DAEEFF] md:bg-transparent rounded-[80px]">
-                <div className="text-[14px] text-BlueForSomeicons  ">
-                  22بازدید
-                </div>
-                <Eye />
-              </div>
-
-              <div className="flex items-center gap-1 px-4 py-2 md:px-0 md:hidden  md:py-0 bg-[#DAEEFF] md:bg-transparent rounded-[80px]">
-                <div className="text-[14px] text-BlueForSomeicons ">18/8/8</div>
-                <Calendar />
-              </div>
-            </div>
-
-            <div className="flex flex-col  overflow-hidden text-end justify-center">
-              <div className="text-[20px] font-bold text-BigText max-w-[500] ">
-                چگونه مطالعه موثر را برای شما آسانتر کنیم.
-              </div>
-              <div className="text-[14px] my-4 max-w-[500]">
-                لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با
-                استفاده از طراحان گرافیک است چاپگرها و متون بلکه روزنامه و مجله
-                در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد.
-              </div>
-
-              <div className="flex  flex-row-reverse gap-4 items-center ">
-                <div className="md:flex items-center gap-1 hidden ">
-                  <div className="text-[14px] text-BlueForSomeicons  ">
-                    22بازدید
-                  </div>
-                  <Eye />
-                </div>
-                <div className="w-[8px] h-[8px] rounded-full bg-BlueForSomeicons hidden md:flex"></div>
-                <div className="md:flex items-center gap-1 hidden">
-                  <div className="text-[14px] text-BlueForSomeicons ">
-                    18/8/8
-                  </div>
-                  <Calendar />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
 
       <div className=" flex justify-center items-center w-[131px] h-[48px] rounded-[80px] text-white mx-auto bg-BlueForSomeicons">
