@@ -30,19 +30,23 @@ const Footer = () => {
 
         <form
           onSubmit="#"
-          className="flex gap-2 bg-white h-[56px]  transition-all duration-300  focus-within:ring-2 focus-within:ring-[#2196F3] justify-between items-center rounded-[50px] p-2 mx-auto max-w-[500px] w-[90%]">
+          className="flex flex-row-reverse gap-2 bg-white h-[56px]  transition-all duration-300 
+           focus-within:ring-2 focus-within:ring-[#2196F3] justify-between
+            items-center rounded-[50px] p-2 mx-auto max-w-[500px] w-[90%]">
           <input
             className=""
             type="text"
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            className=" rounded px-4 text-black outline-none focus:outline-none w-[100%] "
+            className=" rounded px-4 text-black outline-none text-end  focus:outline-none w-[100%] "
             placeholder="Example@gmail.com "
           />
 
           <div
             type="submit"
-            className="shrink-0 text-[14px]  text-center flex items-center justify-center text-white bg-[#2196F3] w-[77px] h-[40px] cursor-pointer rounded-[80px]">
+            className="shrink-0 text-[14px]  text-center 
+            flex items-center justify-center text-white bg-[#2196F3] w-[77px] h-[40px]
+             cursor-pointer rounded-[80px]">
             خبرم کن
           </div>
         </form>
@@ -61,7 +65,7 @@ const Footer = () => {
           </div>
         </div>
         <div className=" h-fit flex justify-between items-center bg-black/40 max-w-[1400px] w-[90%] mx-auto p-4 rounded-[16px] mb-4">
-          <div className="block text-center md:flex justify-between w-[100%] items-center mx-auto  flex-row-reverse ">
+          <div className="block text-center md:flex justify-between w-[100%] items-center mx-auto  ">
             <div className="md:py-0  py-4">
               تمام حقوق مادی و معنوی این مجموعه متعلق به HexaSquad.ir میباشد
             </div>

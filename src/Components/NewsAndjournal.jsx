@@ -13,11 +13,14 @@ const NewsAndjournal = () => {
   const [isLoading, setisLoading] = useState(false);
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
+    setisLoading(true);
+    setLoaded(false);
     GetNews(PageNumber, RowsOfPage)
       .then((respond) => {
         if (respond?.data) {
           setnews(respond.data.news);
           setTotalCount(respond.data.totalCount);
+            setLoaded(true);
         }
       })
       .catch((err) => {
@@ -25,7 +28,7 @@ const NewsAndjournal = () => {
       })
       .finally(() => {
         setisLoading(false);
-        setLoaded(true);
+      
       });
   }, []);
   useEffect(() => {
@@ -33,119 +36,118 @@ const NewsAndjournal = () => {
     console.log("totalCount", totalCount);
   }, [news, totalCount]);
   return (
-    <div className="max-w-[1800px] mx-auto overflow-x-hidden">
-      <div className="text-[#263238] font-[900] text-[40px]  flex justify-center items-center mx-auto w-fit p-4  relative">
+    <div className="max-w-[1800px] mx-auto overflow-x-hidden ">
+      <div className="text-[#263238] font-[900] text-[40px] mt-4 flex justify-center items-center mx-auto w-fit p-4  relative">
         اخبار و مقالات
         <div class="absolute bottom-3 left-0 w-full h-[4px] bg-gradient-to-r from-BlueForSomeicons/10 via-BlueForSomeicons to-BlueForSomeicons/10"></div>
       </div>
 
-      <div className="xl:flex mx-auto justify-between flex-row-reverse gap-0 border border-red-800">
-     
-
-        <div className="xl:w-fit  mx-auto   flex flex-col ">
+      <div className="xl:flex mx-auto justify-between  gap-0 my-10">
+        {isLoading ? (<div>Loading...</div>) : loaded ? (<div className="xl:w-fit  mx-auto   flex flex-col ">
           <div className="w-[90%] mx-auto  my-4 gap-4   ">
             <div className="w-[100%] mx-auto  rounded-[24px] overflow-hidden  ">
               <img className="w-[100%]" src={teacher} />
             </div>
 
-            <div className="flex  flex-row-reverse gap-2 items-center   my-4 ">
+            <div className="flex   gap-2 items-center   my-4 ">
               <div className="flex items-center gap-1  bg-[#DAEEFF] px-4 py-2 rounded-[80px]">
                 <div className="text-[14px] text-BlueForSomeicons flex ">
-                <div>بازدید</div><div> {loaded && (<div>{news[0].currentView}</div>)}</div>
+                  <div>بازدید</div>
+                  <div> {loaded && <div>{news[0].currentView}</div>}</div>
                 </div>
                 <Eye />
               </div>
 
               <div className="flex items-center gap-1 bg-[#DAEEFF] px-4 py-2 rounded-[80px]">
                 <div className="text-[14px] text-BlueForSomeicons  ">
-                  {loaded && (<div>{toLocalDate(news[0].insertDate)}</div>)}
+                  {loaded && <div>{toLocalDate(news[0].insertDate)}</div>}
                 </div>
                 <Calendar />
               </div>
-                <div className="flex items-center gap-1 bg-[#DAEEFF] px-4 py-2 rounded-[80px]">
+              {/* <div className="flex items-center gap-1 bg-[#DAEEFF] px-4 py-2 rounded-[80px]">
                 <div className="text-[14px] text-BlueForSomeicons  ">
-        {loaded && (<div>{news[0].keyword}</div>)}
+            {loaded && (<div>{news[0].keyword}</div>)}
                 </div>
                 <Calendar />
-              </div>
-
-
+              </div> */}
             </div>
 
-            <div className="     w-[100%]   text-end mx-auto">
+            <div className="     w-[100%]    mx-auto">
               <div className="text-[20px] font-bold text-BigText ">
-            {loaded && (<div>{news[0].title}</div>)}  
+                {loaded && <div>{news[0].title}</div>}
               </div>
               <div className="text-[14px] my-4">
-                          {loaded && (<div>{news[0].describe}</div>)}   </div>
+                {loaded && <div>{news[0].describe}</div>}{" "}
+              </div>
             </div>
           </div>
+        </div>) : (<div className="text-red text-center mx-auto">failed to load the Data</div>)}
+        
+
+        <div className="w-[100%] xl:w-[50%] xl:flex xl:flex-col xl:items-center shrink-0   mx-auto  -r-pink-900  ">
+          {isLoading ? (
+            <div className="text-center ">loading...</div>
+          ) : loaded ? (
+            news?.map((el, index) => (
+              <div className="w-[90%] mx-auto  md:flex  shrink-0  xl:mx-0    gap-4  ">
+                {index > 0 && (
+                  <div className="w-[90%] mx-auto  md:flex  shrink-0  xl:mx-0   my-4 gap-4  ">
+                    <div className="md:w-[300px]  w-[100%] h-fit shrink-0  rounded-[24px] overflow-hidden  ">
+                      <img className="w-[100%]" src={example} />
+                    </div>
+
+                    <div className="flex   gap-2 items-center my-4 ">
+                      <div className="flex items-center gap-1  px-4 py-2 md:px-0 md:hidden md:py-0 bg-[#DAEEFF] md:bg-transparent rounded-[80px]">
+                        <div className="text-[14px] text-BlueForSomeicons flex gap-1  ">
+                          <div>بازدید</div>
+                          <div>
+                            {" "}
+                            <div>{el.currentView}</div>
+                          </div>
+                        </div>
+                        <Eye />
+                      </div>
+
+                      <div className="flex items-center gap-1 px-4 py-2 md:px-0 md:hidden  md:py-0 bg-[#DAEEFF] md:bg-transparent rounded-[80px]">
+                        <div className="text-[14px] text-BlueForSomeicons ">
+                          {toLocalDate(el.insertDate)}
+                        </div>
+                        <Calendar />
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col  overflow-hidden  justify-center">
+                      <div className="text-[20px] font-bold text-BigText max-w-[500] ">
+                        {el.title}
+                      </div>
+                      <div className="text-[14px] my-4 max-w-[500]">
+                        {el.describe}
+                      </div>
+
+                      <div className="flex   gap-2 items-center ">
+                        <div className="md:flex items-center gap-1 hidden ">
+                          <div className="text-[14px] text-BlueForSomeicons  ">
+                            {el.currentView}
+                          </div>
+                          <Eye />
+                        </div>
+                        <div className="w-[8px] h-[8px] rounded-full bg-BlueForSomeicons hidden md:flex"></div>
+                        <div className="md:flex items-center gap-1 hidden">
+                          <div className="text-[14px] text-BlueForSomeicons ">
+                            {toLocalDate(el.insertDate)}
+                          </div>
+                          <Calendar />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))
+          ) : (<div className="text-red-600 text-center">
+            failed to load 
+          </div>)}
         </div>
-
-
-   <div className="w-[100%] xl:w-[50%] xl:flex xl:flex-col xl:items-center shrink-0   mx-auto  -r-pink-900  border">
-
-   {loaded ? (
-          news?.map((el, index) => (
-           <div className="w-[90%] mx-auto  md:flex  shrink-0 flex-row-reverse xl:mx-0   my-4 gap-4  ">
-              {index > 0 && (
-                <div className="w-[90%] mx-auto  md:flex  shrink-0 flex-row-reverse xl:mx-0   my-4 gap-4  ">
-            <div className="md:w-[300px]  w-[100%] h-fit shrink-0  rounded-[24px] overflow-hidden  ">
-              <img className="w-[100%]" src={example} />
-            </div>
-
-            <div className="flex  flex-row-reverse gap-2 items-center my-4 ">
-              <div className="flex items-center gap-1  px-4 py-2 md:px-0 md:hidden md:py-0 bg-[#DAEEFF] md:bg-transparent rounded-[80px]">
-                <div className="text-[14px] text-BlueForSomeicons  ">
-                    <div>بازدید</div><div> <div>{el.currentView}</div></div>
-                </div>
-                <Eye />
-              </div>
-
-              <div className="flex items-center gap-1 px-4 py-2 md:px-0 md:hidden  md:py-0 bg-[#DAEEFF] md:bg-transparent rounded-[80px]">
-                <div className="text-[14px] text-BlueForSomeicons ">{toLocalDate(el.insertDate)}</div>
-                <Calendar />
-              </div>
-            </div>
-
-            <div className="flex flex-col  overflow-hidden text-end justify-center">
-              <div className="text-[20px] font-bold text-BigText max-w-[500] ">
-               {el.title}
-              </div>
-              <div className="text-[14px] my-4 max-w-[500]">
-             {el.describe}
-              </div>
-
-              <div className="flex  flex-row-reverse gap-2 items-center ">
-                <div className="md:flex items-center gap-1 hidden ">
-                  <div className="text-[14px] text-BlueForSomeicons  ">
-                   {el.currentView}
-                  </div>
-                  <Eye />
-                </div>
-                <div className="w-[8px] h-[8px] rounded-full bg-BlueForSomeicons hidden md:flex"></div>
-                <div className="md:flex items-center gap-1 hidden">
-                  <div className="text-[14px] text-BlueForSomeicons ">
-                   {toLocalDate(el.insertDate)}
-                  </div>
-                  <Calendar />
-                </div>
-              </div>
-            </div>
-          </div>
-
-
-
-              )}
-            </div>
-          ))
-        ) : (
-          <div>loading...</div>
-        )}
-
-</div>
-
-
       </div>
 
       <div className=" flex justify-center items-center w-[131px] h-[48px] rounded-[80px] text-white mx-auto bg-BlueForSomeicons">

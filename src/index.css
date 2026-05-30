@@ -30,11 +30,20 @@ a:hover {
 }
 
 body {
+  direction: rtl;
   margin: 0;
   display: flex;
   place-items: center;
   min-width: 320px;
   min-height: 100vh;
+  color: #263238;
+}
+.DirectionRightToLeft {
+  direction: rtl;
+}
+
+.DirectionLeftToRight {
+  direction: ltr;
 }
 
 h1 {
@@ -55,23 +64,10 @@ button:focus-visible {
     color: #213547;
     background-color: #ffffff;
   }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
 }
 
 /* custom color */
 @theme {
-  /* 
-     Default is 0.25rem (4px). 
-     To make w-2 = 2px, w-1 must be 1px.
-     1px / 16px = 0.0625rem
-  */
-  --spacing: 4.2px;
-
   --color-BigText: #263238;
   --color-Text: #455a64;
 
@@ -80,4 +76,6 @@ button:focus-visible {
   --color-AsatidBartar: #e3f2fd;
 
   --color-SmalText: #263238;
+
+  --color-khoshRed: #f44336;
 }

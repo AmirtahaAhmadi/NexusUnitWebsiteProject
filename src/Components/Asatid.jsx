@@ -20,7 +20,8 @@ const Asatid = () => {
     ];
 
     return (
-        <section className="w-full bg-[#E3F2FD] py-20 flex flex-col items-center">
+        <section className="w-full bg-[#E3F2FD] py-20 flex flex-col items-center DirectionLeftToRight {
+">
             {/* Title */}
             <div className="text-[#263238] font-[900] text-[40px] mb-10 relative">
                 اساتید برتر
@@ -34,11 +35,11 @@ const Asatid = () => {
 
                 <Swiper
                     modules={[Navigation, Pagination, Autoplay]}
-                    spaceBetween={30}
+                    spaceBetween={5}
                     loop={true}
                     navigation={{ prevEl: ".custom-prev", nextEl: ".custom-next" }}
                     pagination={{ clickable: true }}
-                    autoplay={{ delay: 3000, disableOnInteraction: false }}
+                    autoplay={{ delay: 5000, disableOnInteraction: false }}
                     breakpoints={{
                         0: { slidesPerView: 1 },
                         640: { slidesPerView: 2 },
@@ -51,7 +52,7 @@ const Asatid = () => {
                             <div className="p-4 text-center">
                                 <div className={`${index % 2 === 0 ? "pt-10" : "pb-10"}`}>
                           
-                                    <div className="max-w-[300px] rounded-[24px] mx-auto overflow-hidden shadow-lg">
+                                    <div className="max-w-[450x] rounded-[24px] mx-auto overflow-hidden shadow-lg">
                                         <img className="w-full h-auto object-cover" src={el.img} alt={el.name} />
                                     </div>
                                     <div className="text-[24px] font-bold text-[#263238] mt-4">مسعود هشمتی</div>
