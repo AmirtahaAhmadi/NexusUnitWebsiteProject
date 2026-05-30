@@ -26,6 +26,13 @@ body {
   min-height: 100vh;
 }
 
+.DirectionRightToLeft {
+  direction: rtl;
+}
+
+.DirectionLeftToRight {
+  direction: ltr;
+}
 /* custom colors */
 @theme {
   --color-white-100: #ffffff;
@@ -48,4 +55,10 @@ body {
   --color-custom-red-4: #e54034;
   --color-custom-yellow-1: #FFF5DB;
   --color-custom-pink-1: #FF007A;
+  --color-BigText: #263238;
+  --color-Text: #455a64;
+  --color-BlueForSomeicons: #2196f3;
+  --color-AsatidBartar: #e3f2fd;
+  --color-SmalText: #263238;
+  --color-khoshRed: #f44336;
 }

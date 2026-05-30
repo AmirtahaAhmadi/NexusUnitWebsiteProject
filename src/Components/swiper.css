@@ -1,0 +1,55 @@
+.asatid-wrapper {
+  position: relative;
+}
+
+/* Base styles for navigation buttons */
+.custom-prev,
+.custom-next {
+  position: absolute;
+  top: 40%;
+  transform: translateY(-50%);
+  z-index: 10;
+  cursor: pointer;
+
+  border-radius: 50%;
+
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2563eb;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+/* Desktop: Push buttons outside the slider */
+@media (min-width: 1024px) {
+  .custom-prev {
+    left: 5px;
+  }
+  .custom-next {
+    right: 5px;
+  }
+}
+
+/* Mobile/Tablet: Keep buttons inside to prevent overflow */
+@media (max-width: 1023px) {
+  .custom-prev {
+    left: 10px;
+  }
+  .custom-next {
+    right: 10px;
+  }
+}
+
+.custom-prev:hover,
+.custom-next:hover {
+  background: #5e5e5e;
+}
+
+/* Hide default Swiper navigation arrows */
+.swiper-button-next,
+.swiper-button-prev {
+  display: none !important;
+}
