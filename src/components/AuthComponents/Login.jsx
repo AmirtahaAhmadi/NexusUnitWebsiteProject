@@ -42,7 +42,7 @@ const Login = ({ setStatus, Step, setStep }) => {
             />
           </div>
         ) : (
-            <div className="flex flex-wrap justify-between  md:max-w-[390px] max-md:max-w-[300px]">
+          <div className="flex flex-wrap justify-between  md:max-w-[390px] max-md:max-w-[300px]">
             <h2 className="text-[40px] max-md:text-2xl text-[#161439] font-semibold mt-[64px] mr-[50px]">
               دریافت کد{" "}
             </h2>
@@ -60,7 +60,7 @@ const Login = ({ setStatus, Step, setStep }) => {
         )}
 
         <Formik
-        onSubmit={
+          onSubmit={
             Step === 1
               ? async (values) => {
                   try {
@@ -120,7 +120,6 @@ const Login = ({ setStatus, Step, setStep }) => {
                   verifyCode: "",
                 }
           }
-        
           validationSchema={Step === 1 ? validationSchema1 : validationSchema2}
         >
           {({ values, setFieldValue, handleSubmit }) => (
@@ -184,9 +183,8 @@ const Login = ({ setStatus, Step, setStep }) => {
                   </div>
                   <div className="flex justify-center">
                     <button
-                      className="w-[208px] h-[56px] rounded-2xl  text-center  bg-[#1BCBE3] text-white cursor-pointer "
+                      className="w-[208px] h-[56px] rounded-[80px]   text-center  bg-[#1BCBE3] text-white cursor-pointer "
                       type="submit"
-                     
                     >
                       {" "}
                       دریافت کد تایید{" "}
@@ -208,7 +206,7 @@ const Login = ({ setStatus, Step, setStep }) => {
               ) : (
                 <>
                   {" "}
-                  <div className="flex flex-col justify-center mt-7">
+                  <div className="flex flex-col justify-center mt-7 pr-7">
                     <OtpInput
                       className="border-2 border-gray-600 bg-amber-300 flex justify-center"
                       value={values.verifyCode}
@@ -238,7 +236,7 @@ const Login = ({ setStatus, Step, setStep }) => {
                   <div className="flex justify-center">
                     <button
                       type="submit"
-                      className="w-[208px] h-[56px] rounded-2xl  text-center  bg-[#1BCBE3] text-white cursor-pointer "
+                      className="w-[208px] h-[56px] rounded-[80px]   text-center  bg-[#1BCBE3] text-white cursor-pointer "
                     >
                       {" "}
                       تایید کد یکبار مصرف

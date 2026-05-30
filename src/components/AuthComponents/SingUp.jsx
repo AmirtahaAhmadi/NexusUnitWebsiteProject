@@ -29,23 +29,23 @@ const SingUp = ({ setStatus, Step, setStep }) => {
 
   return (
     <>
-      <div className="flex flex-col">
+      <div className="flex flex-col justify-center w-[296px] h-[433px] mr-[-13px] mt-5   max-md:w-[410px] max-sm:w-[310px]  md:w-[400px]">
         {Step == 1 ? (
           <>
-            <div className="flex flex-wrap justify-between  md:max-w-[390px] max-md:max-w-[300px]">
-              <h2 className="text-[30px] text-[#161439] font-semibold mt-[44px] mr-[20px]">
+            <div className="flex flex-wrap justify-between w-[490px]  md:max-w-[390px] max-md:max-w-[300px]">
+              <h2 className="text-[30px] text-[#161439] font-semibold  mr-[20px]">
                 ساخت حساب کاربری{" "}
               </h2>
               <img
                 src={cancele}
                 alt=""
-                className=" mt-[60px]"
+                className=" "
                 onClick={handelNavigate}
               />
             </div>
           </>
         ) : Step == 2 ? (
-          <div className="flex flex-wrap justify-between max-md:max-w-[300px]">
+          <div className="flex flex-wrap justify-between  gap-1.5">
             <h2 className="text-[35px] text-[#161439] font-semibold mt-[44px] mr-[20px] max-md:text-3xl ">
               {" "}
               کد تایید{" "}
@@ -57,14 +57,14 @@ const SingUp = ({ setStatus, Step, setStep }) => {
               onClick={handelNavigate}
             />
 
-            <h3 className="text-[20px] text-[#6d6c80] mr-12 mt-5 ">
+            <h3 className="text-[20px] text-[#6d6c80] mr-4  ">
               {" "}
               کد به شماره ی 092134499449 ارسال شده درصورت اشتباه بودن{" "}
             </h3>
           </div>
         ) : (
-          <div className="justify-between flex flex-wrap max-md:max-w-[300px]  ">
-            <h3 className="text-[20px] text-[#6d6c80] mr-12 mt-5">
+          <div className="justify-between flex flex-wrap max-md:max-w-[400px]  w-[400px] max-2xl:w-[300px]  ">
+            <h3 className="text-[20px] text-[#6d6c80] mr-9 mt-5">
               {" "}
               ایمیل و پسورد خود را وارد کنید{" "}
             </h3>
@@ -77,7 +77,7 @@ const SingUp = ({ setStatus, Step, setStep }) => {
           </div>
         )}
         <Formik
-             onSubmit={
+          onSubmit={
             Step === 1
               ? async (values) => {
                   try {
@@ -207,54 +207,52 @@ const SingUp = ({ setStatus, Step, setStep }) => {
             <Form
               className={
                 Step === 1
-                  ? "flex flex-col justify-center gap-5 mt-10"
+                  ? "flex flex-col justify-center gap-6 mt-10 max-md:mt-5 w-[400px]  "
                   : Step === 2
-                    ? "flex flex-col justify-center gap-5 mt-10"
-                    : "flex  flex-col justify-center gap-5 mt-10"
+                    ? "flex flex-col justify-center gap-6 mt-10 max-md:mt-5 w-[400px]  "
+                    : "flex flex-col justify-center gap-5 mt-10 max-md:mt-5"
               }
             >
               {Step === 1 ? (
                 <>
-                  <div className="flex flex-col justify-center  mt-10 sm:max-w-105">
+                  <div className="flex flex-col justify-center  mt-10 sm:max-w-105  ">
                     <Field
                       type="text"
                       name="gmail"
                       id="gmail"
                       placeholder="ایمیل     "
-                      className="w-[365px]  h-[56px] rounded-[50px] max-w-[330px] max-md:max-w-[260px] max-xl:ml-[135px] text-gray-400 border-2 border-[#cfd8dc] flex justify-center mr-3.5 pr-2"
+                      className="w-[365px]  h-[56px] rounded-[50px] max-w-[330px] max-md:max-w-[260px]  text-gray-400 border-2 border-[#cfd8dc] flex justify-center mr-3.5 pr-2"
                     />
                     <ErrorMessage
                       name="gmail"
                       component={"span"}
                       className="text-red-700 mr-10"
                     />
-                    <div className="flex justify-center sm:max-w-105 max-md:max-w-[250px]">
+                    <div className="flex justify-center mt-8  md:w-[408px] max-xl:h-[60px] max-2xl:w-[300px] max-xl:flex max-xl:justify-center">
                       <button
-                        className="w-[208px] h-[56px]  rounded-2xl  text-center  bg-[#1BCBE3] text-white cursor-pointer  max-md:max-w-[250px]"
+                        className="w-[208px] h-[56px]  rounded-[80px]   text-center  bg-[#1BCBE3] text-white cursor-pointer  max-md:max-w-[250px] "
                         type="submit"
-                     
                       >
                         {" "}
                         دریافت کد یکبار مصرف{" "}
                       </button>
                     </div>
-                    <div className="text-black flex justify-center max-w-[400px] sm:max-w-105  max-md:max-w-[300px]">
-                      حساب کاربری دارید؟{" "}
-                      <span
-                        onClick={() => {
-                          setStatus("login");
-                          setStep(1);
-                        }}
-                        className="text-[20px] text-[#1BCBE3]"
-                      >
-                        وارد شوید{" "}
-                      </span>
-                    </div>
+                  </div>{" "}
+                  <div className="text-black flex justify-center max-w-[400px] sm:max-w-105  max-md:max-w-[300px] mt-5">
+                    حساب کاربری دارید؟{" "}
+                    <span
+                      onClick={() => {
+                        setStatus("login");
+                        setStep(1);
+                      }}
+                      className="text-[20px] text-[#1BCBE3] "
+                    >
+                      وارد شوید{" "}
+                    </span>
                   </div>
-                  <div className="w-[435px] h-[102px]"></div>
                 </>
               ) : Step === 2 ? (
-                <div className="flex flex-col justify-center gap-8 ">
+                <div className="flex flex-col justify-center gap-8  ">
                   <OtpInput
                     className="border-2 border-gray-600 bg-amber-300 flex justify-center "
                     value={values.verifyCode}
@@ -263,7 +261,7 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                     renderInput={(props) => (
                       <input
                         {...props}
-                        className="border-2 border-gray-400 text-black rounded-[16px] max-md:w-10 "
+                        className="border-2 border-gray-400 text-black rounded-[16px]  max-md:ml-2.5 "
                       />
                     )}
                     inputStyle={{
@@ -282,9 +280,8 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                   <OtpTimer />
                   <div className="flex justify-center">
                     <button
-                      className="w-[208px] h-[56px] rounded-2xl  text-center  bg-[#1BCBE3] text-white cursor-pointer "
+                      className="w-[208px] h-[56px] rounded-[80px]   text-center  bg-[#1BCBE3] text-white cursor-pointer "
                       type="submit"
-                    
                     >
                       ساخت حساب کاربری{" "}
                     </button>
@@ -303,13 +300,13 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                   </div>
                 </div>
               ) : (
-                <div className="flex flex-col justify-center  mt-10">
+                <div className="flex flex-col justify-center gap-7  mt-10">
                   <Field
                     type="text"
                     name="phoneNumber"
                     id="phoneNumber"
                     placeholder=" ایمیل    "
-                      className="w-[365px]  h-[56px] rounded-[50px] max-w-[330px] max-md:max-w-[270px] text-gray-400 border-2 border-[#cfd8dc]   flex justify-center mr-3.5 pr-2"
+                    className="w-[365px]  h-[56px] rounded-[50px] max-w-[330px] md:w-[370px] max-md: text-gray-400 border-2 border-[#cfd8dc]   flex justify-center mr-3.5 pr-2 max-2xl:w-[280px] "
                   />
                   <ErrorMessage
                     name="phoneNumber"
@@ -321,22 +318,22 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                     name="password"
                     id="password"
                     placeholder=" رمز عبور    "
-                      className="w-[365px]  h-[56px] rounded-[50px] max-w-[330px] max-md:max-w-[270px] text-gray-400 border-2 border-[#cfd8dc]   flex justify-center mr-3.5 pr-2"
+                    className="w-[365px]  h-[56px] rounded-[50px] max-w-[330px] md:w-[370px] max-md: text-gray-400 border-2 border-[#cfd8dc]   flex justify-center mr-3.5 pr-2 max-2xl:w-[280px] "
                   />
                   <ErrorMessage
                     name="password"
                     component={"span"}
                     className="text-red-700 mr-10"
                   />
-   
-                  <button
-                    className="w-[208px] h-[56px] rounded-2xl  text-center  bg-[#1BCBE3] text-white cursor-pointer mr-[100px] max-md:mr-16"
-                    type="submit"
-                  >
-                    {" "}
-                    تکمیل ثبت نام{" "}
-                  </button>
-                  <div className="w-[435px] h-[102px]"></div>
+                  <div className="flex justify-center mt-8  md:max-w-[400px] max-xl:h-[60px] max-xl:flex max-xl:justify-center">
+                    <button
+                      className="w-[208px] h-[56px] rounded-[80px]   bg-[#1BCBE3] text-white cursor-pointer  flex justify-center items-center"
+                      type="submit"
+                    >
+                      {" "}
+                      تکمیل ثبت نام{" "}
+                    </button>{" "}
+                  </div>
                 </div>
               )}
             </Form>
