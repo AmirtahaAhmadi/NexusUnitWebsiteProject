@@ -33,6 +33,7 @@ body {
 .DirectionLeftToRight {
   direction: ltr;
 }
+
 /* custom colors */
 @theme {
   --color-white-100: #ffffff;
