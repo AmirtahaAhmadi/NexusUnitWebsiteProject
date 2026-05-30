@@ -17,8 +17,8 @@ const Header = () => {
   return (
     <>
       {/* <div className='w-full h-100 absolute top-125 bg-[rgb(210,241,233)] rounded-b-[100%] -z-10'></div> */}
-      <div className='w-full max-w-450 lg:h-225 sm:h-170 max-sm:h-220 relative py-5 pb-30 max-sm:pb-10 flex flex-col justify-between items-center bg-custom-green-1 text-custom-gray-1 overflow-hidden rounded-b-[35%] max-lg:rounded-b-[25%]'>
-        <div className='w-full h-full absolute bg-[url("/Images/LandingPageMainImg.png")] bg-size-[100%_160%] bg-no-repeat opacity-40'></div>
+      <div className='w-full max-w-450 lg:h-225 sm:h-170 max-sm:h-220 relative py-5 pt-8 pb-30 max-sm:pb-10 flex flex-col justify-between items-center bg-custom-green-1 text-custom-gray-1 overflow-hidden max-lg:rounded-b-[25%]'>
+        <div className='w-full h-full absolute bg-[url("/Images/LandingPageMainImg.png")] bg-size-[100%_160%] bg-no-repeat opacity-40' />
         <Navbar />
         <div className='xl:w-190.25 xl:h-53.5 lg:h-40 md:h-25 sm:h-20 max-sm:h-18 flex flex-col justify-between items-center z-50'>
           <p className='xl:text-[18px] lg:text-[14px] md:text-[10px] sm:text-[8px] max-sm:text-[7px]'>پلتفرم اموزش طراحی وب</p>
