@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+font-face{
+  font-family: Iransans;
+  src: ("..//FontsFree-Net-ir_sans.ttf");
+}
+*{
+  box-sizing: border-box;
+  font-family:Iransans ;
+}
+
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
@@ -15,9 +24,21 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+
 #root {
   width: 100%;
   min-height: 100vh;
+}
+@theme{
+  --color-white-100:#ffffff;
+  --color-white-100:#f7f7f7;
+  --color-custom-green-1:#e3f2fd;
+  --color-custom-blue-1:#2196f3;
+  --color-custom-blue-2:#1f8be4;
+  --color-custom-gray-1:#263238;
+  --color-custom-gray-2:#526a80;
+
+
 }
 
 a {
@@ -35,41 +56,11 @@ body {
   place-items: center;
   min-width: 320px;
   min-height: 100vh;
+  background: white;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
+@media (max-width: 400px) {
   :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
   }
 }
