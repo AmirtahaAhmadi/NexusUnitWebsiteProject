@@ -1,13 +1,11 @@
-import React from 'react'
-import Footer from '../Components/Footer/Footer'
-import NewsAndjournal from '../Components/NewsAndjournal'
-import Asatid from '../Components/Asatid'
-import Khadamat from '../Components/khadamat'
-import DOrehayeAmozeshi from '../Components/DOrehayeAmozeshi'
-import Header from '../Components/LandingPage/LandingPageComponents/Header'
-import OurServicesSection from '../Components/LandingPage/LandingPageComponents/OurServicesSection'
-import CoursesSection from '../Components/LandingPage/LandingPageComponents/CoursesSection'
-import CategoriesSection from '../Components/LandingPage/LandingPageComponents/CategoriesSection'
+import React from 'react';
+import Footer from '../Components/Footer/Footer';
+import NewsAndjournal from '../Components/NewsAndjournal';
+import Asatid from '../Components/Asatid';
+import Header from '../Components/LandingPage/LandingPageComponents/Header';
+import OurServicesSection from '../Components/LandingPage/LandingPageComponents/OurServicesSection';
+import CoursesSection from '../Components/LandingPage/LandingPageComponents/CoursesSection';
+import CategoriesSection from '../Components/LandingPage/LandingPageComponents/CategoriesSection';
 const MainPage = () => {
   return (
     <>
@@ -15,9 +13,7 @@ const MainPage = () => {
       <OurServicesSection />
       <CoursesSection />
       <CategoriesSection />
-      <div className='text-BigText overflow-hidden'>
-        {/* <Khadamat/>
-      <DOrehayeAmozeshi/> */}
+      <div className='text-custom-gray-1 overflow-hidden'>
         <Asatid />
         <NewsAndjournal />
         <Footer />

@@ -14,23 +14,23 @@ const Navbar = () => {
     navigate2('/courses')
   }
   return (
-    <div className='w-full h-12.5 lg:px-20 sm:px-8 max-sm:px-3 flex justify-between items-center z-150'>
+    <div className='w-7xl max-2xl:w-full h-12.5 lg:px-20 sm:px-8 max-sm:px-3 flex justify-between items-center z-150'>
       <div onClick={() => { handleNavigation1() }} className='h-7.75 flex items-center gap-3 max-sm:gap-1'>
         <div className='w-[43.83px] max-lg:w-9 max-sm:w-7 h-[30.68px] max-lg:h-7 max-sm:h-5'><img src={siteIcon} alt="siteIcon" className='w-full h-full' /></div>
-        <p className='text-[18px] max-lg:text-[16px] max-sm:text-[12px] font-bold'>هگزا اسکواد</p>
+        <p className='text-[20px] max-lg:text-[18px] max-sm:text-[14px] font-bold'>هگزا اسکواد</p>
       </div>
       <div className='w-87.5 h-7.25 flex justify-between items-center max-lg:hidden'>
-        <button type='button' onClick={() => { handleNavigation2() }} className='h-8 xl:text-[14px] lg:text-[13px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>دوره ها</button>
-        <button type='button' className='h-8 xl:text-[14px] lg:text-[13px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>اساتید</button>
-        <button type='button' className='h-8 xl:text-[14px] lg:text-[13px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>ارتباط با ما</button>
-        <button type='button' className='h-8 xl:text-[14px] lg:text-[13px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>اخبار و مقالات</button>
+        <button type='button' onClick={() => { handleNavigation2() }} className='h-8 xl:text-[16px] lg:text-[15px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>دوره ها</button>
+        <button type='button' className='h-8 xl:text-[16px] lg:text-[15px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>اساتید</button>
+        <button type='button' className='h-8 xl:text-[16px] lg:text-[15px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>ارتباط با ما</button>
+        <button type='button' className='h-8 xl:text-[16px] lg:text-[15px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>اخبار و مقالات</button>
       </div>
       <div className='lg:w-49.75 h-12.5 flex justify-between items-center max-lg:gap-2'>
         <div className='w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 pr-3 max-lg:pr-2.5 max-sm:pr-2 relative flex justify-between items-center bg-white-100 transition-all duration-100 cursor-pointer rounded-[100%] hover:bg-white-200'>
           <img src={shoppingBagIcon} alt="shoppingBagIcon" className='w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4' />
-          <div className='w-4.5 max-sm:w-3.5 h-4.5 max-sm:h-3.5 pt-0.5 max-sm:pt-px max-sm:pb-[0.5px] absolute -top-1 -right-px flex justify-center items-center bg-custom-blue-1 border-3 max-sm:border-2 border-custom-green-1 text-white-100 text-[10px] max-sm:text-[8px] rounded-[100%]'>0</div>
+          <div className='w-4.5 max-sm:w-3.5 h-4.5 max-sm:h-3.5 pt-0.5 max-sm:pt-px max-sm:pb-[0.5px] pl-px absolute -top-1 -right-px flex justify-center items-center bg-custom-blue-1 border-3 max-sm:border-2 border-custom-green-1 text-white-100 text-[8px] max-sm:text-[6px] rounded-[100%]'>0</div>
         </div>
-        <div className='w-33.25 max-lg:w-28 max-sm:w-22 h-12 max-lg:h-10 max-sm:h-8 pb-0.75 max-lg:pb-0.5 flex justify-center items-center bg-custom-blue-1 text-[14px] max-lg:text-[12px] max-sm:text-[10px] text-white-100 transition-all duration-100 cursor-pointer rounded-[80px] hover:bg-custom-blue-2 hover:text-white-200'>ورود به حساب</div>
+        <div className='w-33.25 max-lg:w-28 max-sm:w-22 h-12 max-lg:h-10 max-sm:h-8 pb-0.75 max-lg:pb-0.5 flex justify-center items-center bg-custom-blue-1 text-[16px] max-lg:text-[14px] max-sm:text-[12px] text-white-100 transition-all duration-100 cursor-pointer rounded-[80px] hover:bg-custom-blue-2 hover:text-white-200'>ورود به حساب</div>
         <div onClick={() => {
           setMenuBarStatus((prev) => (!prev))
         }} className='w-7.5 max-sm:w-6 h-6 max-sm:h-4.5 relative hidden max-lg:flex flex-col justify-between items-center transition-all duration-150 cursor-pointer'>
@@ -40,10 +40,10 @@ const Navbar = () => {
           {menuBarStatus ? (
             <>
               <div className='w-25 absolute top-10 left-0 flex flex-col items-center gap-3 bg-white-100 z-100 rounded-2xl rounded-tl-none'>
-                <button type='button' onClick={() => { handleNavigation2() }} className='h-8 text-[12px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>دوره ها</button>
-                <button type='button' className='h-8 text-[12px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>اساتید</button>
-                <button type='button' className='h-8 text-[12px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>ارتباط با ما</button>
-                <button type='button' className='h-8 text-[12px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>اخبار و مقالات</button>
+                <button type='button' onClick={() => { handleNavigation2() }} className='h-8 text-[14px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>دوره ها</button>
+                <button type='button' className='h-8 text-[14px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>اساتید</button>
+                <button type='button' className='h-8 text-[14px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>ارتباط با ما</button>
+                <button type='button' className='h-8 text-[14px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>اخبار و مقالات</button>
               </div>
             </>
           ) : (<></>)}

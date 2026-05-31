@@ -10,7 +10,7 @@ const Footer = () => {
 
   return (
     <>
-      <div className="w-screen  bg-[#252641] text-[#FFFFFF]">
+      <div className="w-screen bg-[#252641] text-[#FFFFFF] mt-20">
         <div className="my-6">
           <div className="flex justify-center items-center  text-center gap-2 mb-4">
             <div className=" text-[24px] font-[900] my-10">هگزا اسکواد</div>

@@ -5,7 +5,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "./swiper.css"; 
-import image from '../ExamplePics/images.jpg';
+import image from '/Images/TeacherImg.png';
 import ArrowPointer from "../icons/ArrowPointer";
 
 
@@ -20,7 +20,7 @@ const Asatid = () => {
     ];
 
     return (
-        <section className="w-full bg-[#E3F2FD] py-20 flex flex-col items-center DirectionLeftToRight {
+        <section className="w-full bg-[#E3F2FD] py-20 flex flex-col items-center mt-10 DirectionLeftToRight {
 ">
             {/* Title */}
             <div className="text-[#263238] font-[900] text-[40px] mb-10 relative">
@@ -56,7 +56,7 @@ const Asatid = () => {
                                         <img className="w-full h-auto object-cover" src={el.img} alt={el.name} />
                                     </div>
                                     <div className="text-[24px] font-bold text-[#263238] mt-4">مسعود هشمتی</div>
-                                    <div className="text-gray-600 mb-8">حوزه علمیه</div>
+                                    <div className="text-gray-600 mb-8">ریکت و انگولار</div>
                                 </div>
                             </div>
                         </SwiperSlide>

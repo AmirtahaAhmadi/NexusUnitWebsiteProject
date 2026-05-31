@@ -17,42 +17,42 @@ const Header = () => {
   return (
     <>
       {/* <div className='w-full h-100 absolute top-125 bg-[rgb(210,241,233)] rounded-b-[100%] -z-10'></div> */}
-      <div className='w-full max-w-450 lg:h-225 sm:h-170 max-sm:h-220 relative py-5 pt-8 pb-30 max-sm:pb-10 flex flex-col justify-between items-center bg-custom-green-1 text-custom-gray-1 overflow-hidden max-lg:rounded-b-[25%]'>
+      <div className='w-full lg:h-225 sm:h-170 max-sm:h-220 relative py-5 pt-8 pb-30 max-sm:pb-10 flex flex-col justify-between items-center bg-custom-green-1 text-custom-gray-1 overflow-hidden rounded-b-[35%] max-lg:rounded-b-[25%] m-auto'>
         <div className='w-full h-full absolute bg-[url("/Images/LandingPageMainImg.png")] bg-size-[100%_160%] bg-no-repeat opacity-40' />
         <Navbar />
         <div className='xl:w-190.25 xl:h-53.5 lg:h-40 md:h-25 sm:h-20 max-sm:h-18 flex flex-col justify-between items-center z-50'>
-          <p className='xl:text-[18px] lg:text-[14px] md:text-[10px] sm:text-[8px] max-sm:text-[7px]'>پلتفرم اموزش طراحی وب</p>
-          <p className='xl:text-[61px] lg:text-[40px] md:text-[30px] sm:text-[27px] max-sm:text-[22px] font-bold'>مرجع اموزش برنامه نویسی</p>
-          <p className='xl:text-[18px] lg:text-[14px] md:text-[10px] sm:text-[8px] max-sm:text-[7px]'>مرجع اموزش زنده و تعاملی دسترسی به بیش از هفت هزار ویدیوی اموزشی به زبان فارسی .</p>
+          <p className='xl:text-[24px] lg:text-[20px] md:text-[16px] sm:text-[14px] max-sm:text-[13px]'>پلتفرم اموزش طراحی وب</p>
+          <p className='xl:text-[80px] lg:text-[60px] md:text-[50px] sm:text-[47px] max-sm:text-[42px] font-bold'>مرجع اموزش برنامه نویسی</p>
+          <p className='xl:text-[24px] lg:text-[20px] md:text-[16px] sm:text-[14px] max-sm:text-[13px]'>مرجع اموزش زنده و تعاملی دسترسی به بیش از هفت هزار ویدیوی اموزشی به زبان فارسی .</p>
         </div>
         <form className='lg:w-181 md:w-160 sm:w-130 max-sm:w-[90%] lg:h-14 md:h-13 sm:h-12 max-sm:h-10 flex justify-between items-center bg-white-100 rounded-2xl z-50'>
-          <input type="text" name="mainSearch" id="mainSearch" placeholder='چی می خوای یاد بگیری؟' className='lg:w-170 md:w-149 sm:w-119 max-sm:w-[90%] h-full pb-0.75 pr-3 lg:text-[14px] sm:text-[12px] max-sm:text-[11px] outline-0 rounded-r-2xl' />
+          <input type="text" name="mainSearch" id="mainSearch" placeholder='چی می خوای یاد بگیری؟' className='lg:w-170 md:w-149 sm:w-119 max-sm:w-[90%] h-full pb-0.75 pr-3 lg:text-[16px] sm:text-[14px] max-sm:text-[13px] outline-0 rounded-r-2xl' />
           <label htmlFor="mainSearch" className='w-11 max-sm:w-[10%] h-full pl-1 flex justify-center items-center rounded-l-2xl'><img src={searchIcon} alt="searchIcon" className='w-6 max-sm:w-5 h-6 max-sm:h-5' /></label>
         </form>
         <div className='w-181 max-lg:w-160 max-md:w-130 max-sm:w-45 h-52.75 max-lg:h-45 max-md:h-37 max-sm:h-140 flex max-sm:flex-col justify-between items-center z-50'>
           <div className='w-55 max-lg:w-48 max-md:w-40 max-sm:w-full h-52.75 max-lg:h-full max-sm:h-42 flex flex-col justify-around items-center bg-custom-green-2 border-3 backdrop-blur-sm border-white-100 rounded-2xl'>
             <div className='w-16 max-lg:w-12 max-md:w-11 h-16 max-lg:h-12 max-md:h-11 flex justify-center items-center bg-custom-blue-1 rounded-2xl'><img src={teacherIcon} alt="teacherIcon" className='w-10 max-lg:w-8 max-md:w-7 h-10 max-lg:h-8 max-md:h-7' /></div>
             <div className='h-20.75 max-lg:h-17 flex flex-col justify-between items-center'>
-              <p className='text-[27px] max-lg:text-[24px] max-md:text-[20px] text-custom-gray-1 font-bold'>167</p>
-              <p className='text-[16px] max-lg:text-[14px] max-md:text-[12px] text-custom-gray-4'>مدرس مجرب</p>
+              <p className='text-[36px] max-lg:text-[33px] max-md:text-[29px] text-custom-gray-1 font-bold'>167</p>
+              <p className='text-[20px] max-lg:text-[18px] max-md:text-[16px] text-custom-gray-4'>مدرس مجرب</p>
             </div>
           </div>
           <div className='w-55 max-lg:w-48 max-md:w-40 max-sm:w-full h-52.75 max-lg:h-full max-sm:h-42 flex flex-col justify-around items-center bg-custom-green-2 border-3 backdrop-blur-sm border-white-100 rounded-2xl'>
             <div className='w-16 max-lg:w-12 max-md:w-11 h-16 max-lg:h-12 max-md:h-11 flex justify-center items-center bg-custom-blue-1 rounded-2xl'><img src={clockIcon} alt="clockIcon" className='w-10 max-lg:w-8 max-md:w-7 h-10 max-lg:h-8 max-md:h-7' /></div>
             <div className='h-20.75 max-lg:h-17 flex flex-col justify-between items-center'>
-              <p className='text-[27px] max-lg:text-[24px] max-md:text-[20px] text-custom-gray-1 font-bold'>408,228</p>
-              <p className='text-[16px] max-lg:text-[14px] max-md:text-[12px] text-custom-gray-4'>دقیقه اموزش</p>
+              <p className='text-[36px] max-lg:text-[33px] max-md:text-[29px] text-custom-gray-1 font-bold'>408,228</p>
+              <p className='text-[20px] max-lg:text-[18px] max-md:text-[16px] text-custom-gray-4'>دقیقه اموزش</p>
             </div>
           </div>
           <div className='w-55 max-lg:w-48 max-md:w-40 max-sm:w-full h-52.75 max-lg:h-full max-sm:h-42 flex flex-col justify-around items-center bg-custom-green-2 border-3 backdrop-blur-sm border-white-100 rounded-2xl'>
             <div className='w-16 max-lg:w-12 max-md:w-11 h-16 max-lg:h-12 max-md:h-11 flex justify-center items-center bg-custom-blue-1 rounded-2xl'><img src={peopleIcon} alt="peopleIcon" className='w-10 max-lg:w-8 max-md:w-7 h-10 max-lg:h-8 max-md:h-7' /></div>
             <div className='h-20.75 max-lg:h-17 flex flex-col justify-between items-center'>
-              <p className='text-[27px] max-lg:text-[24px] max-md:text-[20px] text-custom-gray-1 font-bold'>460,789</p>
-              <p className='text-[16px] max-lg:text-[14px] max-md:text-[12px] text-custom-gray-4'>نفر دانشجو</p>
+              <p className='text-[36px] max-lg:text-[33px] max-md:text-[29px] text-custom-gray-1 font-bold'>460,789</p>
+              <p className='text-[20px] max-lg:text-[18px] max-md:text-[16px] text-custom-gray-4'>نفر دانشجو</p>
             </div>
           </div>
         </div>
-        <div className='2xl:w-322.25 xl:w-300 lg:w-250 h-112 absolute top-45 flex justify-between max-lg:hidden'>
+        <div className='w-322.25 xl:w-300 lg:w-250 h-112 absolute top-45 flex justify-between max-lg:hidden'>
           <div className='w-38 h-full relative'>
             <div className='xl:w-16 lg:w-12 xl:h-16 lg:h-12 absolute top-0 right-0'><img src={reactImg} alt="reactImg"  className='w-full h-full'/></div>
             <div className='xl:w-16 lg:w-12 xl:h-16 lg:h-12 absolute top-32 right-17'><img src={angularImg} alt="angularImg" className='w-full h-full' /></div>

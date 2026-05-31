@@ -20,7 +20,7 @@ const NewsAndjournal = () => {
         if (respond?.data) {
           setnews(respond.data.news);
           setTotalCount(respond.data.totalCount);
-            setLoaded(true);
+          setLoaded(true);
         }
       })
       .catch((err) => {
@@ -28,7 +28,7 @@ const NewsAndjournal = () => {
       })
       .finally(() => {
         setisLoading(false);
-      
+
       });
   }, []);
   useEffect(() => {
@@ -36,7 +36,7 @@ const NewsAndjournal = () => {
     console.log("totalCount", totalCount);
   }, [news, totalCount]);
   return (
-    <div className="max-w-[1800px] mx-auto overflow-x-hidden ">
+    <div className="max-w-[1800px] mx-auto overflow-x-hidden mt-10">
       <div className="text-[#263238] font-[900] text-[40px] mt-4 flex justify-center items-center mx-auto w-fit p-4  relative">
         اخبار و مقالات
         <div class="absolute bottom-3 left-0 w-full h-[4px] bg-gradient-to-r from-BlueForSomeicons/10 via-BlueForSomeicons to-BlueForSomeicons/10"></div>
@@ -82,7 +82,7 @@ const NewsAndjournal = () => {
             </div>
           </div>
         </div>) : (<div className="text-red text-center mx-auto">failed to load the Data</div>)}
-        
+
 
         <div className="w-[100%] xl:w-[50%] xl:flex xl:flex-col xl:items-center shrink-0   mx-auto  -r-pink-900  ">
           {isLoading ? (
@@ -145,7 +145,7 @@ const NewsAndjournal = () => {
               </div>
             ))
           ) : (<div className="text-red-600 text-center">
-            failed to load 
+            failed to load
           </div>)}
         </div>
       </div>
