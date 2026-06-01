@@ -31,7 +31,7 @@ const Login = ({ setStatus, Step, setStep }) => {
         {Step === 1 ? (
           <div className="flex flex-wrap justify-between">
             {" "}
-            <h2 className="text-[30px] max-md:text-2xl text-[#161439] font-semibold mt-5 mr-4.5 md:text-[28px]">
+            <h2 className="text-[32px] max-md:text-2xl text-[#161439] font-semibold mt-5 mr-4.5 md:text-[28px]">
               ورود به حساب{" "}
             </h2>
             <img
@@ -43,7 +43,7 @@ const Login = ({ setStatus, Step, setStep }) => {
           </div>
         ) : (
           <div className="flex flex-wrap justify-between  md:max-w-[390px] max-md:max-w-[300px]">
-            <h2 className="text-[40px] max-md:text-2xl text-[#161439] font-semibold mt-[64px] mr-[50px]">
+            <h2 className="text-[32px] max-md:text-2xl text-[#161439] font-semibold mt-[64px] mr-[50px]">
               دریافت کد{" "}
             </h2>
             <img
@@ -53,7 +53,7 @@ const Login = ({ setStatus, Step, setStep }) => {
               onClick={handelNavigate2}
             />
 
-            <h3 className="text-[20px] max-md:text-[16px] text-[#6d6c80] mr-12 mt-5">
+            <h3 className="text-[14px] max-md:text-[16px] text-[#6d6c80] mr-12 mt-5">
               کدی که برای شما ارسال شده را اینجا قرار دهید{" "}
             </h3>
           </div>
@@ -138,7 +138,7 @@ const Login = ({ setStatus, Step, setStep }) => {
                       name="phoneOrGmail"
                       id="phoneOrGmail"
                       placeholder="    ایمیل یا شماره موبایل"
-                      className="w-[365px]  h-[56px] rounded-[50px] max-w-[330px] border-2 border-[#cfd8dc]  max-md:max-w-[270px]  text-gray-400  flex justify-center mr-3.5 pr-2"
+                      className="w-[365px] text-[16px]  h-[56px] rounded-[50px] max-w-[330px] border-2 border-[#cfd8dc]  max-md:max-w-[270px]  text-gray-400  flex justify-center mr-3.5 pr-2"
                     />
                     <ErrorMessage
                       name="phoneOrGmail"
@@ -152,7 +152,7 @@ const Login = ({ setStatus, Step, setStep }) => {
                       name="password"
                       id="password"
                       placeholder="رمز عبور"
-                      className="w-[365px]  h-[56px] rounded-[50px] max-w-[330px] max-md:max-w-[270px] border-2 border-[#cfd8dc]  text-gray-400  flex justify-center mr-3.5 pr-2"
+                      className="w-[365px] text-[16px] h-[56px] rounded-[50px] max-w-[330px] max-md:max-w-[270px] border-2 border-[#cfd8dc]  text-gray-400  flex justify-center mr-3.5 pr-2"
                     />
                     <ErrorMessage
                       name="password"
@@ -165,7 +165,7 @@ const Login = ({ setStatus, Step, setStep }) => {
                       <input type="checkbox" name="rememberMe" />
                       <label
                         htmlFor="rememberMe"
-                        className="text-gray-500 text-[15px] "
+                        className="text-gray-500 text-[14px] "
                       >
                         مرا به خاطر بسپار
                       </label>
@@ -175,7 +175,7 @@ const Login = ({ setStatus, Step, setStep }) => {
                         setStatus("ForgetPassWord");
                         setStep(1);
                       }}
-                      className=" ml-[21px] outline-0 text-[#1BCBE3]"
+                      className=" ml-[21px] outline-0 text-[14px] text-[#1BCBE3]"
                     >
                       {" "}
                       رمز عبور را فراموش کردم{" "}
@@ -183,21 +183,21 @@ const Login = ({ setStatus, Step, setStep }) => {
                   </div>
                   <div className="flex justify-center">
                     <button
-                      className="w-[208px] h-[56px] rounded-[80px]   text-center  bg-[#1BCBE3] text-white cursor-pointer "
+                      className="w-[208px] h-[56px] rounded-[80px]   text-[16px]  bg-[#1BCBE3] text-white cursor-pointer "
                       type="submit"
                     >
                       {" "}
                       دریافت کد تایید{" "}
                     </button>
                   </div>
-                  <div className="text-black  max-md:gap-2 flex justify-center gap-1">
+                  <div className="text-black text-[14px] max-md:gap-2 flex justify-center gap-1">
                     حساب کاربری دارید؟{" "}
                     <span
                       onClick={() => {
                         setStatus("SingUp");
                         setStep(1);
                       }}
-                      className="text-[20px] max-md:text-[16px] text-[#1BCBE3]"
+                      className="text-[20px] text-[14px]  max-md:text-[14px] text-[#1BCBE3]"
                     >
                       ثبت نام
                     </span>
@@ -242,14 +242,14 @@ const Login = ({ setStatus, Step, setStep }) => {
                       تایید کد یکبار مصرف
                     </button>
                   </div>
-                  <div className="text-black flex justify-center gap-1">
+                  <div className="text-black text-[16px] flex justify-center gap-1">
                     کد ارسال نشد؟{" "}
                     <span
                       onClick={() => {
                         setStatus("login");
                         setStep(1);
                       }}
-                      className="text-[20px] text-[#1BCBE3]"
+                      className="text-[14px] text-[#1BCBE3]"
                     >
                       ارسال دوباره{" "}
                     </span>

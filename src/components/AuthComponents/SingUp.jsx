@@ -33,7 +33,7 @@ const SingUp = ({ setStatus, Step, setStep }) => {
         {Step == 1 ? (
           <>
             <div className="flex flex-wrap justify-between w-[490px]  md:max-w-[390px] max-md:max-w-[300px]">
-              <h2 className="text-[30px] text-[#161439] font-semibold  mr-[20px]">
+              <h2 className="text-[32px] text-[#161439] font-semibold  mr-[20px]">
                 ساخت حساب کاربری{" "}
               </h2>
               <img
@@ -46,7 +46,7 @@ const SingUp = ({ setStatus, Step, setStep }) => {
           </>
         ) : Step == 2 ? (
           <div className="flex flex-wrap justify-between  gap-1.5">
-            <h2 className="text-[35px] text-[#161439] font-semibold mt-[44px] mr-[20px] max-md:text-3xl ">
+            <h2 className="text-[32px] text-[#161439] font-semibold mt-[44px] mr-[20px] max-md:text-3xl ">
               {" "}
               کد تایید{" "}
             </h2>
@@ -57,17 +57,16 @@ const SingUp = ({ setStatus, Step, setStep }) => {
               onClick={handelNavigate}
             />
 
-            <h3 className="text-[20px] text-[#6d6c80] mr-4  ">
+            <h3 className="text-[16px] text-[#6d6c80] mr-4  ">
               {" "}
               کد به شماره ی 092134499449 ارسال شده درصورت اشتباه بودن{" "}
             </h3>
           </div>
         ) : (
           <div className="justify-between flex flex-wrap max-md:max-w-[400px]  w-[400px] max-2xl:w-[300px]  ">
-            <h3 className="text-[20px] text-[#6d6c80] mr-9 mt-5">
+            <h3 className="text-[32px] text-custom-gray-1 mr-9 mt-5">
               {" "}
-              ایمیل و پسورد خود را وارد کنید{" "}
-            </h3>
+ورود به حساب            </h3>
             <img
               src={cancele}
               alt=""

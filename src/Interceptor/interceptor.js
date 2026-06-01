@@ -1,6 +1,7 @@
 import axios from "axios";
 
-const API_BASE_URL = "http://react.genzuni.website";
+// const API_BASE_URL = "http://react.genzuni.website";
+const API_BASE_URL = "http://188.121.111.8:3001";
 
 const itApiClient = axios.create({
   baseURL: API_BASE_URL,
