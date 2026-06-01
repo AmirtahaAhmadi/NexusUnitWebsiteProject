@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { getNewsWidthPagination } from "../../Interceptor/Services/get";
 import photo from "../../assets/photo.png";
 import view from "../../assets/eye.png";
 import calende from "../../assets/calendar-2.png";
+import { getNewsWidthPagination } from "../../core/Interceptor/Services/BlogsPageServices/get";
 const BlogCourse = () => {
   const [overViewStatus, setoverViewStatus] = useState("score");
   const showALL = () => {

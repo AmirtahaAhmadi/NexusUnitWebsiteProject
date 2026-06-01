@@ -2,10 +2,10 @@ import { Field, Form, Formik, ErrorMessage } from "formik";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import * as Yup from "yup";
-import { postLogin } from "../../Interceptor/Services/post";
 import cancele from "../../assets/close-circle.svg";
 import OtpInput from "react-otp-input";
 import OtpTimer from "./Timer";
+import { postLogin } from "../../core/Interceptor/Services/AuthPageServices/post";
 
 const Login = ({ setStatus, Step, setStep }) => {
   const navigate2 = useNavigate();

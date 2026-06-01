@@ -1,14 +1,11 @@
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import * as Yup from "yup";
 import cancele from "../../assets/close-circle.svg";
-import {
-  postRegister,
-  postSendVerifyMessage,
-  postVerifyMessage,
-} from "../../Interceptor/Services/post";
+
 import { useNavigate } from "react-router-dom";
 import OtpInput from "react-otp-input";
 import OtpTimer from "./Timer";
+import { postRegister, postSendVerifyMessage, postVerifyMessage } from "../../core/Interceptor/Services/AuthPageServices/post";
 
 const SingUp = ({ setStatus, Step, setStep }) => {
   const navigate1 = useNavigate();

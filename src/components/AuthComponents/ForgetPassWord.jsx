@@ -5,10 +5,7 @@ import cancele from "../../assets/close-circle.svg";
 import { useNavigate } from "react-router-dom";
 import OtpInput from "react-otp-input";
 import OtpTimer from "./Timer";
-import {
-  postForgetPassword,
-  postResetPassword,
-} from "../../Interceptor/Services/post";
+import { postForgetPassword, postResetPassword } from "../../core/Interceptor/Services/AuthPageServices/post";
 
 const ForgetPassWord = ({ setStatus, Step, setStep }) => {
   const navigate1 = useNavigate();
