@@ -9,15 +9,7 @@ const BlogsLayout = () => {
       <div className="w-full h-[3223px] flex flex-col flex-wrap">
         <div className="w-full  flex flex-col mt-20">
           <div className="w-full h-112.25 flex flex-wrap justify-between">
-            <div className="w-130 h-112.25 flex z-40">
-              <img src={images1} alt="" />
-            </div>
-            <div className=" flex flex-col gap-10">
-              {" "}
-              <img src={images3} alt="" className="mt-5" />
-              <img src={images2} alt="" className="ml-[-310px] mt-20" />
-            </div>
-            <div className="">
+             <div >
               {" "}
               <div className=" w-[320px] h-[320px] rounded-tl-[150px] bg-[#e3f2fd] ml-42  z-40">
                 <div className="flex flex-col gap-2">
@@ -32,11 +24,20 @@ const BlogsLayout = () => {
                   </h3>
                 </div>{" "}
               </div>
-              <div className="relative w-32 h-32 top-[-64px] left-[103px] ">
+              <div className="relative w-32 h-32 top-[-64px] left-[-257px] ">
                 <div className="w-full h-full rounded-full border-8 border-[#ff007a]"></div>
 
                 <div className="absolute top-0 right-0 w-16 h-16 bg-[#e3f2fd] "></div>
               </div>{" "}
+            </div> 
+            <div className=" flex flex-col gap-10">
+              {" "}
+              <img src={images3} alt="" className="mt-5" />
+              <img src={images2} alt="" className="ml-[-310px] mt-20" />
+            </div>
+        
+              <div className="w-130 h-112.25 flex z-40">
+              <img src={images1} alt="" />
             </div>
           </div>
         </div>

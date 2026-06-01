@@ -1,4 +1,3 @@
-import itApiClient from "../../../../Interceptor/interceptor";
 import apiClient from "../../interceptor";
 
 
@@ -22,7 +21,7 @@ export const postSendVerifyMessage = (gmail) => {
 };
 
 export const postVerifyMessage = (gmail, verifyCode) => {
-  return itApiClient.post("/Sign/VerifyMessage", {
+  return apiClient.post("/Sign/VerifyMessage", {
     gmail: gmail,
     verifyCode: verifyCode,
   });

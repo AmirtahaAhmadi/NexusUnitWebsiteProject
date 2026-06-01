@@ -26,7 +26,7 @@ const SingUp = ({ setStatus, Step, setStep }) => {
 
   return (
     <>
-      <div className="flex flex-col justify-center w-[296px] h-[433px] mr-[-13px] mt-5   max-md:w-[410px] max-sm:w-[310px]  md:w-[400px]">
+      <div className="flex flex-col justify-center w-74 h-[433px] mr-[-13px] mt-5   max-md:w-[410px] max-sm:w-[310px]  md:w-[400px]">
         {Step == 1 ? (
           <>
             <div className="flex flex-wrap justify-between w-[490px]  md:max-w-[390px] max-md:max-w-[300px]">

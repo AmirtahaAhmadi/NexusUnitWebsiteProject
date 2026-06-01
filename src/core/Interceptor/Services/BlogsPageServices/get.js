@@ -1,8 +1,8 @@
-import itApiClient from "../../../../Interceptor/interceptor";
+import apiClient from "../../interceptor";
 
 
 export const getNewsWidthPagination = ({ RowsOfPage, pageNumber,Query,SortingCol,SortType }) => {
-  return itApiClient.get("/News", {
+  return apiClient.get("/News", {
     params: {
       RowsOfPage: RowsOfPage,
       pageNumber: pageNumber,

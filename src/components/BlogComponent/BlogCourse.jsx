@@ -13,7 +13,7 @@ const BlogCourse = () => {
       ? { background: "#2196f3", color: "#ffffff" }
       : { background: "#ffffff", color: "#526a80" };
 
-  const showFavorite = ({ thisProductData }) => {
+  const showFavorite = () => {
     setoverViewStatus("Favorite");
   };
   const FavoriteBtnStyle =
@@ -29,7 +29,7 @@ const BlogCourse = () => {
       ? { background: "#2196f3", color: "#ffffff" }
       : { background: "#ffffff", color: "#526a80" };
 
-  const showTrending = ({ thisProductData }) => {
+  const showTrending = () => {
     setoverViewStatus("Trending");
   };
   const TrendingBtnStyle =
@@ -52,21 +52,20 @@ const BlogCourse = () => {
   const [searchQValue, setSearchQValue] = useState("");
   const [sortOption, setSortOption] = useState("score");
 
-  const fetchNews = async (page, rowsOfPage,sortOption, searchQValue) => {
+  const fetchNews = async (page, rowsOfPage, sortOption, searchQValue) => {
     setIsLoading(true);
 
     try {
       const response = await getNewsWidthPagination({
         RowsOfPage: rowsOfPage,
         Query: searchQValue,
-        SortingCol:sortOption ,
-        SortType:sortOption ,
+        SortingCol: sortOption,
+        SortType: sortOption,
         pageNumber: page,
       });
       console.log("Page:", page);
       console.log(response.data);
-      console.log("data:",sortOption);
-      
+      console.log("data:", sortOption);
 
       setNews(response.data.news);
 
@@ -80,14 +79,11 @@ const BlogCourse = () => {
   };
 
   useEffect(() => {
-    fetchNews(currentPage, rowsOfPage,sortOption, searchQValue,sortOption);
-  }, [currentPage, rowsOfPage, searchQValue,sortOption]);
+    fetchNews(currentPage, rowsOfPage, sortOption, searchQValue, sortOption);
+  }, [currentPage, rowsOfPage, searchQValue, sortOption]);
   return (
     <>
-      <div
-        className="w-full flex  flex-wrap mb-10    justify-center mt-10"
-        dir="rtl"
-      >
+      <div className="w-full flex  flex-wrap mb-10    justify-center mt-10">
         <div className="  w-[1280px] h-[56px] flex gap-8">
           <div className="flex w-180.5 h-14">
             <input
@@ -107,7 +103,7 @@ const BlogCourse = () => {
 "
           >
             <div
-              className="w-[88px] h-[40px]  font-bold text-[16px]  flex justify-center items-center  rounded-[14px]  mt-2
+              className="w-26 h-[40px]  font-bold text-[16px]  flex justify-center items-center  rounded-[14px]  mt-2
 
  "
               onClick={showALL}
@@ -121,7 +117,7 @@ const BlogCourse = () => {
               </span>
             </div>
             <div
-              className="w-[90px] h-[40px]  font-bold text-[16px] flex justify-center items-center  rounded-[14px]  mt-2 "
+              className="w-30 h-[40px]  font-bold text-[16px] flex justify-center items-center  rounded-[14px]  mt-2 "
               onClick={showFavorite}
               style={FavoriteBtnStyle}
             >
@@ -134,7 +130,7 @@ const BlogCourse = () => {
               </span>
             </div>
             <div
-              className="w-[110px] h-[40px]  font-bold text-[16px] flex justify-center items-center  rounded-[14px]  mt-2 "
+              className="w-[130px] h-[40px]  font-bold text-[16px] flex justify-center items-center  rounded-[14px]  mt-2 "
               onClick={showTopViewed}
               style={TopViewedBtnStyle}
             >
@@ -146,7 +142,7 @@ const BlogCourse = () => {
               </span>
             </div>
             <div
-              className="w-[90px] h-[40px]  font-bold text-[16px]  flex justify-center items-center rounded-[14px]  mt-2 "
+              className="w-26 h-[40px]  font-bold text-[16px]  flex justify-center items-center rounded-[14px]  mt-2 "
               onClick={showTrending}
               style={TrendingBtnStyle}
             >
@@ -162,7 +158,7 @@ const BlogCourse = () => {
         </div>
       </div>
 
-      <div className="flex w-full justify-center" dir="rtl">
+      <div className="flex w-full justify-center">
         {isLoading ? (
           <div className="bg-red-600 w-[1125px] h-[97px] flex justify-center items-center">
             <p className="text-white flex justify-center items-center ">
@@ -178,15 +174,15 @@ const BlogCourse = () => {
                   <div className="w-[405px] h-[280px]">
                     <img src={photo} alt="" className="w-[405px] h-[280px]" />
                   </div>
-                  <div className="flex  w-[405px] h-[105px] flex-col ">
-                    <h2 className="text-custom-gray-1  ml-30 pt-2 text-[20px] font-bold ">
+                  <div className="flex  w-[405px] h-[105px] flex-col  ">
+                    <h2 className="text-custom-gray-1   pt-2 text-[20px] font-bold ">
                       {News.title}
                     </h2>
                     <h2 className="text-custom-gray-2   pt-2 text-[14px] font-medium ml-0 ">
                       {News.describe}
                     </h2>
                   </div>
-                  <div className="flex flex-wrap gap-4">
+                  <div className="flex flex-wrap gap-4 mt-6">
                     <img src={view} alt="" />
                     <h2 className="text-custom-blue-2 mr-[-12px]">
                       {News.currentView}بازدید
