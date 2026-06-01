@@ -9,6 +9,8 @@ import ProductDetail from './Pages/ProductDetail';
 const router = createBrowserRouter([
   {
     path: "/", element: <MainLayout />, children: [
+
+        {path:"/",element:<MainPage/>},
         {path:"/Auth",element:<AuthLayout/>},
       {path:"/Blog",element:<BlogsLayout/>},
         { path: "/courses", element: <CoursesPageMain /> },
