@@ -1,24 +1,23 @@
 @import "tailwindcss";
 @font-face {
-  font-family: Iransans;
-  src: url('..//FontsFree-Net-ir_sans.ttf');
+  font-family: YekanBakh;
+  src: url('../src/assets/Fonts/Yekan Bakh Variable/YekanBakh-VF.ttf');
 }
 
 * {
   box-sizing: border-box;
-  font-family: Iransans;
+  font-family: YekanBakh;
+}
+
+body {
+  background: #f7f7f7;
 }
 
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
 }
 
 
@@ -26,23 +25,44 @@
   width: 100%;
   min-height: 100vh;
 }
-@theme{
-  --color-white-100:#ffffff;
-  --color-white-100:#f7f7f7;
-  --color-custom-green-1:#e3f2fd;
-  --color-custom-blue-1:#2196f3;
-  --color-custom-blue-2:#1f8be4;
-  --color-custom-gray-1:#263238;
-  --color-custom-gray-2:#526a80;
 
-
+.DirectionRightToLeft {
+  direction: rtl;
 }
 
+.DirectionLeftToRight {
+  direction: ltr;
+}
 
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+/* custom colors */
+@theme {
+  --color-white-100: #ffffff;
+  --color-white-200: #f7f7f7;
+  --color-white-300: #e1e1e1;
+  --color-white-400: #ECEFF1;
+  --color-white-500: #dfe4e6;
+  --color-white-600: #f5f5f5;
+  --color-white-700: #CFD8DC;
+  --color-custom-green-1: #E3F2FD;
+  --color-custom-green-2: #e3f2fd70;
+  --color-custom-green-3: #E7F0FC;
+  --color-custom-green-4: #60B764;
+  --color-custom-blue-1: #2196F3;
+  --color-custom-blue-2: #1f8be4;
+  --color-custom-gray-1: #263238;
+  --color-custom-gray-2: #526a80;
+  --color-custom-gray-3: #607D8B;
+  --color-custom-gray-4: #455A64;
+  --color-custom-red-1: #F44336;
+  --color-custom-red-2: #f4433653;
+  --color-custom-red-3: #f4433667;
+  --color-custom-red-4: #e54034;
+  --color-custom-yellow-1: #FFF5DB;
+  --color-custom-pink-1: #FF007A;
+  --color-BigText: #263238;
+  --color-Text: #455A64;
+  --color-BlueForSomeicons: #2196f3;
+  --color-AsatidBartar: #e3f2fd;
+  --color-SmalText: #263238;
+  --color-khoshRed: #f44336;
 }
