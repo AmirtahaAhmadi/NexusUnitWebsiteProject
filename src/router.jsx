@@ -1,7 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom';
 import MainLayout from './layout/MainLayout';
 import LandingPageMain from './Components/LandingPage/LandingPageMain';
-import CoursesPageMain from './Components/CoursesPage/CoursesPageMain';
+import CoursesPageMain from './Pages/CoursesPageMain';
 import MainPage from './Pages/MainPage';
 import ProductDetail from './Pages/ProductDetail';
 const router = createBrowserRouter([

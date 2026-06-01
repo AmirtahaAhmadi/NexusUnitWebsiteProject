@@ -6,7 +6,7 @@ import dotsImg2 from '/Images/Dots-2.png';
 const CoursesPageHeader = () => {
   return (
     <>
-      <div className='w-330.75 h-121.25 relative pr-17 flex justify-between items-center mt-8'>
+      <div className='w-330.75 h-121.25 max-w-400 relative pr-17 flex justify-between items-center mt-8'>
         <div className='w-26 h-26 absolute top-25 right-10 bg-custom-green-3 rounded-bl-[100px] -z-10'></div>
         <div className='w-38.5 h-49 absolute top-10 right-125 -z-10'><img src={dotsImg} alt="dotsImg" className='w-full h-full' /></div>
         <div className='w-117 h-38.5 absolute top-63 right-0 -z-10'><img src={dotsImg2} alt="dotsImg2" className='w-full h-full' /></div>

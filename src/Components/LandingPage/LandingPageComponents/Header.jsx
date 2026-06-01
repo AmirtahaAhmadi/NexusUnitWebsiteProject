@@ -22,10 +22,10 @@ const Header = () => {
         <Navbar />
         <div className='xl:w-190.25 xl:h-53.5 lg:h-40 md:h-25 sm:h-20 max-sm:h-18 flex flex-col justify-between items-center z-50'>
           <p className='xl:text-[24px] lg:text-[20px] md:text-[16px] sm:text-[14px] max-sm:text-[13px]'>پلتفرم اموزش طراحی وب</p>
-          <p className='xl:text-[80px] lg:text-[60px] md:text-[50px] sm:text-[47px] max-sm:text-[42px] font-bold'>مرجع اموزش برنامه نویسی</p>
+          <p className='xl:text-[80px] lg:text-[60px] md:text-[50px] sm:text-[47px] max-sm:text-[42px] font-black'>مرجع اموزش برنامه نویسی</p>
           <p className='xl:text-[24px] lg:text-[20px] md:text-[16px] sm:text-[14px] max-sm:text-[13px]'>مرجع اموزش زنده و تعاملی دسترسی به بیش از هفت هزار ویدیوی اموزشی به زبان فارسی .</p>
         </div>
-        <form className='lg:w-181 md:w-160 sm:w-130 max-sm:w-[90%] lg:h-14 md:h-13 sm:h-12 max-sm:h-10 flex justify-between items-center bg-white-100 rounded-2xl z-50'>
+        <form className='lg:w-181 md:w-160 sm:w-130 max-sm:w-[90%] lg:h-14 md:h-13 sm:h-12 max-sm:h-10 pt-px flex justify-between items-center bg-white-100 rounded-2xl z-50'>
           <input type="text" name="mainSearch" id="mainSearch" placeholder='چی می خوای یاد بگیری؟' className='lg:w-170 md:w-149 sm:w-119 max-sm:w-[90%] h-full pb-0.75 pr-3 lg:text-[16px] sm:text-[14px] max-sm:text-[13px] outline-0 rounded-r-2xl' />
           <label htmlFor="mainSearch" className='w-11 max-sm:w-[10%] h-full pl-1 flex justify-center items-center rounded-l-2xl'><img src={searchIcon} alt="searchIcon" className='w-6 max-sm:w-5 h-6 max-sm:h-5' /></label>
         </form>

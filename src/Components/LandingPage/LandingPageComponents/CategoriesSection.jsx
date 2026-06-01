@@ -25,7 +25,7 @@ const CategoriesSection = () => {
   }, [])
   return (
     <>
-      <div className='w-360 max-w-360 max-[1440px]:w-7xl max-xl:w-full xl:h-188 relative px-20 max-sm:px-5 flex max-xl:flex-col justify-between items-center max-2xl:gap-5 max-xl:gap-10 m-auto mt-15'>
+      <div className='w-360 max-w-400 max-[1440px]:w-7xl max-xl:w-full xl:h-188 relative px-20 max-sm:px-5 flex max-xl:flex-col justify-between items-center max-2xl:gap-5 max-xl:gap-10 m-auto mt-15'>
         <div className='w-115 max-sm:w-full lg:h-42.25 flex flex-col justify-between max-lg:gap-3'>
           <p className='text-custom-gray-1 text-[30px] max-lg:text-[27px] max-md:text-[25px] max-sm:text-[21px] font-bold'>دسته بندی‌ دوره‌ها</p>
           <p className='w-full text-custom-gray-4 text-[13px] max-lg:text-[12px] max-md:text-[11px] max-sm:text-[9px] leading-7'>

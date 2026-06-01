@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import shoppingBagIcon from '../core/Icons/shopping-bag.svg';
-import siteIcon from '../../public/SiteIcon.svg';
+import siteIcon from '/SiteIcon.svg';
 
 const Navbar = () => {
   const [menuBarStatus, setMenuBarStatus] = useState(false);
@@ -26,11 +26,11 @@ const Navbar = () => {
         <button type='button' className='h-8 xl:text-[16px] lg:text-[15px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>اخبار و مقالات</button>
       </div>
       <div className='lg:w-49.75 h-12.5 flex justify-between items-center max-lg:gap-2'>
-        <div className='w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 pr-3 max-lg:pr-2.5 max-sm:pr-2 relative flex justify-between items-center bg-white-100 transition-all duration-100 cursor-pointer rounded-[100%] hover:bg-white-200'>
+        <div className='w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 pr-3 max-lg:pr-2.5 max-sm:pr-2 relative flex justify-between items-center bg-white-100 transition-all duration-100 cursor-pointer rounded-[100%] hover:bg-white-600'>
           <img src={shoppingBagIcon} alt="shoppingBagIcon" className='w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4' />
           <div className='w-4.5 max-sm:w-3.5 h-4.5 max-sm:h-3.5 pt-0.5 max-sm:pt-px max-sm:pb-[0.5px] pl-px absolute -top-1 -right-px flex justify-center items-center bg-custom-blue-1 border-3 max-sm:border-2 border-custom-green-1 text-white-100 text-[8px] max-sm:text-[6px] rounded-[100%]'>0</div>
         </div>
-        <div className='w-33.25 max-lg:w-28 max-sm:w-22 h-12 max-lg:h-10 max-sm:h-8 pb-0.75 max-lg:pb-0.5 flex justify-center items-center bg-custom-blue-1 text-[16px] max-lg:text-[14px] max-sm:text-[12px] text-white-100 transition-all duration-100 cursor-pointer rounded-[80px] hover:bg-custom-blue-2 hover:text-white-200'>ورود به حساب</div>
+        <div className='w-33.25 max-lg:w-28 max-sm:w-22 h-12 max-lg:h-10 max-sm:h-8 pt-px pb-0.75 max-lg:pb-0.5 flex justify-center items-center bg-custom-blue-1 text-[16px] max-lg:text-[14px] max-sm:text-[12px] text-white-100 transition-all duration-100 cursor-pointer rounded-[80px] hover:bg-custom-blue-2 hover:text-white-200'>ورود به حساب</div>
         <div onClick={() => {
           setMenuBarStatus((prev) => (!prev))
         }} className='w-7.5 max-sm:w-6 h-6 max-sm:h-4.5 relative hidden max-lg:flex flex-col justify-between items-center transition-all duration-150 cursor-pointer'>
