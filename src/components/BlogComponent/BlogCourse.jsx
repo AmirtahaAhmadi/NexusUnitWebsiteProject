@@ -83,27 +83,28 @@ const BlogCourse = () => {
   }, [currentPage, rowsOfPage, searchQValue, sortOption]);
   return (
     <>
-      <div className="w-full flex  flex-wrap mb-10    justify-center mt-10">
-        <div className="  w-[1280px] h-[56px] flex gap-8">
-          <div className="flex w-180.5 h-14">
-            <input
+      <div className="w-full flex  flex-wrap mb-20    justify-center mt-10">
+        <div className="  w-7xl h-14 flex gap-8 max-2xl:gap-0">
+          <div className="flex w-180.5 h-14 max-lg:flex max-lg:justify-center   lg:w-[500px] md:w-[400px] sm:w-[300px] max-2xl:w-[300px]">
+            <input 
               type="text"
               name="blogSearch"
               id="blogSearch"
               value={searchQValue}
               placeholder="دنبال چی میگردی "
-              className="text-custom-gray-2 w-180.5 h-14 rounded-2xl  shadow-[0px_0px_20px_0px_#0000000D]  pt-[15px] pr-5 pl-5 pb-[15px] "
+              className="text-custom-gray-2 w-180.5 h-14 rounded-2xl  shadow-[0px_0px_20px_0px_#0000000D]  pt-[15px] pr-5 pl-5 pb-[15px] lg:w-[500px] md:w-[300px] sm:w-[300px] max-2xl:w-[200px]"
               onChange={(e) => {
                 setSearchQValue(e.target.value);
               }}
             />
           </div>
           <div
-            className="w-[526px] h-[56px] flex flex-wrap justify-around bg-[#FFFFFF] gap-2 shadow-[0px_0px_20px_0px_#0000000D] rounded-2xl
-"
+            className="w-[526px] h-[56px] flex flex-wrap justify-around bg-[#FFFFFF] gap-2 shadow-[0px_0px_20px_0px_#0000000D] rounded-2xl   lg:w-[500px] md:w-[300px] md:h-fit sm:h-fit  sm:w-[300px] max-2xl:w-[300px] max-2xl:h-fit max-lg:hidden
+" 
           >
+            
             <div
-              className="w-26 h-[40px]  font-bold text-[16px]  flex justify-center items-center  rounded-[14px]  mt-2
+              className="w-26 h-[40px]   font-bold text-[16px]  flex justify-center items-center  rounded-[14px]  mt-2
 
  "
               onClick={showALL}
@@ -168,17 +169,17 @@ const BlogCourse = () => {
           </div>
         ) : (
           <>
-            <div className="flex gap-8 flex-wrap  justify-center w-[1280px] h-[1421px]  ">
+            <div className="flex gap-8 flex-wrap  justify-center w-[1280px] h-[1421px] max-xl:h-fit  ">
               {News.map((News) => (
-                <div key={News.id} className=" w-[405px] h-[447px]">
+                <div key={News.id} className=" w-[405px] h-[447px] max-xl:w-[290px] max-xl:h-[420px] ">
                   <div className="w-[405px] h-[280px]">
-                    <img src={photo} alt="" className="w-[405px] h-[280px]" />
+                    <img src={photo} alt="" className="w-[405px] h-[280px] max-xl:w-[290px] max-xl:h-fit" />
                   </div>
                   <div className="flex  w-[405px] h-[105px] flex-col  ">
-                    <h2 className="text-custom-gray-1   pt-2 text-[20px] font-bold ">
+                    <h2 className="text-custom-gray-1   pt-2 text-[20px] font-bold max-md:text-[18px] ">
                       {News.title}
                     </h2>
-                    <h2 className="text-custom-gray-2   pt-2 text-[14px] font-medium ml-0 ">
+                    <h2 className="text-custom-gray-2 max-md:w-[225px]  pt-2 text-[14px] font-medium ml-0 ">
                       {News.describe}
                     </h2>
                   </div>
@@ -200,7 +201,7 @@ const BlogCourse = () => {
           </>
         )}
       </div>
-      <div className="flex flex-wrap w-full justify-center h-[32px] gap-4 ">
+      <div className="flex flex-wrap w-full justify-center h-[32px] gap-4 max-xl:mt-9 ">
         {Array.from({ length: totalPages }, (_, index) => (
           <button
             key={index + 1}

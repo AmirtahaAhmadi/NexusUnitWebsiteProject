@@ -13,6 +13,10 @@ const Navbar = () => {
   const handleNavigation2 = () => {
     navigate2('/courses')
   }
+  const navigate3 = useNavigate();
+  const handleNavigation3 = () => {
+    navigate3('/Blog')
+  }
   return (
     <div className='w-7xl max-2xl:w-full h-12.5 lg:px-20 sm:px-8 max-sm:px-3 flex justify-between items-center z-150'>
       <div onClick={() => { handleNavigation1() }} className='h-7.75 flex items-center gap-3 max-sm:gap-1'>
@@ -23,7 +27,7 @@ const Navbar = () => {
         <button type='button' onClick={() => { handleNavigation2() }} className='h-8 xl:text-[16px] lg:text-[15px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>دوره ها</button>
         <button type='button' className='h-8 xl:text-[16px] lg:text-[15px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>اساتید</button>
         <button type='button' className='h-8 xl:text-[16px] lg:text-[15px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>ارتباط با ما</button>
-        <button type='button' className='h-8 xl:text-[16px] lg:text-[15px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>اخبار و مقالات</button>
+        <button type='button' onClick={() => { handleNavigation3() }} className='h-8 xl:text-[16px] lg:text-[15px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>اخبار و مقالات</button>
       </div>
       <div className='lg:w-49.75 h-12.5 flex justify-between items-center max-lg:gap-2'>
         <div className='w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 pr-3 max-lg:pr-2.5 max-sm:pr-2 relative flex justify-between items-center bg-white-100 transition-all duration-100 cursor-pointer rounded-[100%] hover:bg-white-600'>

@@ -5,13 +5,18 @@ import cancele from "../../assets/close-circle.svg";
 import { useNavigate } from "react-router-dom";
 import OtpInput from "react-otp-input";
 import OtpTimer from "./Timer";
-import { postForgetPassword, postResetPassword } from "../../core/Interceptor/Services/AuthPageServices/post";
+import {
+  postForgetPassword,
+  postResetPassword,
+} from "../../core/Interceptor/Services/AuthPageServices/post";
 
 const ForgetPassWord = ({ setStatus, Step, setStep }) => {
   const navigate1 = useNavigate();
   const handelNavigate = () => {
     navigate1("/");
   };
+  const isMobile = window.innerWidth < 640;
+
   const ValidationSchema1 = Yup.object({
     email: Yup.string().required("ایمیل را نمیتوانید خالی بزارید"),
   });
@@ -24,7 +29,7 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
 
   return (
     <>
-      <div className="flex flex-col justify-center w-[696px] h-[433px] mr-[-13px] mt-5   max-xl:w-[410px]  ">
+      <div className="flex flex-col justify-center h-fit mr-[-13px]   max-xl:w-[410px]  ">
         {Step == 1 ? (
           <div className="flex flex-wrap justify-between  md:max-w-[390px] max-md:max-w-[300px]">
             <h2 className="text-[30px] text-[#161439] font-semibold  mr-[20px]">
@@ -51,17 +56,17 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
           </div>
         ) : (
           <div className="justify-between flex flex-wrap w-[400px]  md:w-[370px]  max-md:w-[300px] ">
-            <h2 className="text-[20px]  text-[#161439] mr-9 mt-17 text-[32px]">
+            <h2 className="text-[20px]  text-[#161439] mr-9  text-[32px]">
               {" "}
               رمز عبور جدید{" "}
             </h2>
             <img
               src={cancele}
               alt=""
-              className="mt-17 ml-3"
+              className=" ml-3"
               onClick={handelNavigate}
             />
-            <h3 className="text-[20px] text-[#6d6c80] mr-12 mt-5">
+            <h3 className="text-[20px] text-[#6d6c80] mr-5 mt-5">
               {" "}
               رمز عبور جدید خود را وارد کنید{" "}
             </h3>
@@ -173,10 +178,10 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
             <Form
               className={
                 Step === 1
-                  ? "flex flex-col justify-center gap-5 mt-10 "
+                  ? "flex flex-col justify-center gap-5 mt-20 "
                   : Step === 2
-                    ? "flex flex-col justify-center gap-5 mt-10 w-[400px]  max-md:w-[315px] md:w-[400px]"
-                    : "flex flex-col justify-center gap-5 mt-10 w-[400px]  max-md:w-[315px] md:w-[400px]"
+                    ? "flex flex-col justify-center gap-5 mt-10  w-[400px]  max-md:w-[315px] md:w-[400px]"
+                    : "flex flex-col justify-center gap-5  w-[400px]  max-md:w-[315px] md:w-[400px]"
               }
             >
               {Step === 1 ? (
@@ -207,30 +212,32 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                 </>
               ) : Step === 2 ? (
                 <div className="flex flex-col justify-center gap-8  ">
-                  <OtpInput
-                    className="border-2 border-gray-600 bg-amber-300 flex justify-center"
-                    value={values.verifyCode}
-                    onChange={(val) => setFieldValue("verifyCode", val)}
-                    numInputs={6}
-                    renderInput={(props) => (
-                      <input
-                        {...props}
-                        className="border-2 border-gray-400 text-black rounded-[16px]"
-                      />
-                    )}
-                    inputStyle={{
-                      width: "40px",
-                      height: "50px",
-                      marginRight: "15px",
-                      margin: "5px",
-                      fontSize: "20px",
-                    }}
-                  />
+                  <div className="flex justify-center ">
+                    <OtpInput
+                      className="border-2 border-gray-600 bg-amber-300 flex justify-center"
+                      value={values.verifyCode}
+                      onChange={(val) => setFieldValue("verifyCode", val)}
+                      numInputs={6}
+                      renderInput={(props) => (
+                        <input
+                          {...props}
+                          className="border-2 border-gray-400 text-black rounded-[16px]"
+                        />
+                      )}
+                      inputStyle={{
+                        width: isMobile ? "35px" : "45px",
+                        height: isMobile ? "40px" : "50px",
+                        margin: "5px",
+                        fontSize: isMobile ? "16px" : "20px",
+                      }}
+                    />
+                  </div>
                   <ErrorMessage
                     name="verifyCode"
                     component={"span"}
                     className="text-red-700 mr-10"
                   />
+
                   <OtpTimer />
                   <div className="flex justify-center">
                     <button

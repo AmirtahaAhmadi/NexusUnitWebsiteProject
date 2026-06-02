@@ -12,6 +12,8 @@ const SingUp = ({ setStatus, Step, setStep }) => {
   const handelNavigate = () => {
     navigate1("/");
   };
+  const isMobile = window.innerWidth < 640;
+
   const ValidationSchema1 = Yup.object({
     gmail: Yup.string().required("جیمیل را نمیتوانید خالی بزارید"),
   });
@@ -26,11 +28,11 @@ const SingUp = ({ setStatus, Step, setStep }) => {
 
   return (
     <>
-      <div className="flex flex-col justify-center w-74 h-[433px] mr-[-13px] mt-5   max-md:w-[410px] max-sm:w-[310px]  md:w-[400px]">
+      <div className="flex flex-col justify-center w-74 h-[433px] mr-[-13px] mt-5    max-md:w-[410px] max-sm:w-[310px]  md:w-[400px]">
         {Step == 1 ? (
           <>
             <div className="flex flex-wrap justify-between w-[490px]  md:max-w-[390px] max-md:max-w-[300px]">
-              <h2 className="text-[32px] text-[#161439] font-semibold  mr-[20px]">
+              <h2 className="text-[32px] text-[#161439] font-semibold  mr-5 max-2xl:text-2xl">
                 ساخت حساب کاربری{" "}
               </h2>
               <img
@@ -43,14 +45,14 @@ const SingUp = ({ setStatus, Step, setStep }) => {
           </>
         ) : Step == 2 ? (
           <div className="flex flex-wrap justify-between  gap-1.5">
-            <h2 className="text-[32px] text-[#161439] font-semibold mt-[44px] mr-[20px] max-md:text-3xl ">
+            <h2 className="text-[32px] text-[#161439] font-semibold mr-[20px] max-md:text-3xl ">
               {" "}
               کد تایید{" "}
             </h2>
             <img
               src={cancele}
               alt=""
-              className="ml-[24px] mt-[60px]  max-md:mt-[23px]"
+              className="ml-[24px]   max-md:mt-[23px]"
               onClick={handelNavigate}
             />
 
@@ -60,14 +62,14 @@ const SingUp = ({ setStatus, Step, setStep }) => {
             </h3>
           </div>
         ) : (
-          <div className="justify-between flex flex-wrap max-md:max-w-[400px]  w-[400px] max-2xl:w-[300px]  ">
-            <h3 className="text-[32px] text-custom-gray-1 mr-9 mt-5">
+          <div className="justify-between flex flex-wrap max-md:max-w-[400px] max-md:flex max-md:justify-around  w-[400px] max-2xl:w-[300px]  ">
+            <h3 className="text-[32px] text-custom-gray-1 ">
               {" "}
 ورود به حساب            </h3>
             <img
               src={cancele}
               alt=""
-              className="mt-5"
+              className=""
               onClick={handelNavigate}
             />
           </div>
@@ -203,9 +205,9 @@ const SingUp = ({ setStatus, Step, setStep }) => {
             <Form
               className={
                 Step === 1
-                  ? "flex flex-col justify-center gap-6 mt-10 max-md:mt-5 w-[400px]  "
+                  ? "flex flex-col justify-center  mt-10 max-md:mt-5 w-[400px]  "
                   : Step === 2
-                    ? "flex flex-col justify-center gap-6 mt-10 max-md:mt-5 w-[400px]  "
+                    ? "flex flex-col justify-center gap-6 mt-10 max-md:mt-5 w-100  max-md:max-w-80 "
                     : "flex flex-col justify-center gap-5 mt-10 max-md:mt-5"
               }
             >
@@ -249,25 +251,27 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                 </>
               ) : Step === 2 ? (
                 <div className="flex flex-col justify-center gap-8  ">
-                  <OtpInput
-                    className="border-2 border-gray-600 bg-amber-300 flex justify-center "
-                    value={values.verifyCode}
-                    onChange={(val) => setFieldValue("verifyCode", val)}
-                    numInputs={6}
-                    renderInput={(props) => (
-                      <input
-                        {...props}
-                        className="border-2 border-gray-400 text-black rounded-[16px]  max-md:ml-2.5 "
+                     <div className="flex justify-center ">
+                      <OtpInput
+                        className="border-2 border-gray-600 bg-amber-300 flex justify-center"
+                        value={values.verifyCode}
+                        onChange={(val) => setFieldValue("verifyCode", val)}
+                        numInputs={6}
+                        renderInput={(props) => (
+                          <input
+                            {...props}
+                            className="border-2 border-gray-400 text-black rounded-[16px]"
+                          />
+                        )}
+                        inputStyle={{
+                          width: isMobile ? "35px" : "45px",
+                          height: isMobile ? "40px" : "50px",
+                          margin: "5px",
+                          fontSize: isMobile ? "16px" : "20px",
+
+                        }}
                       />
-                    )}
-                    inputStyle={{
-                      width: "40px",
-                      height: "50px",
-                      marginRight: "15px",
-                      margin: "5px",
-                      fontSize: "20px",
-                    }}
-                  />
+                    </div>
                   <ErrorMessage
                     name="receivedCode"
                     component={"span"}
