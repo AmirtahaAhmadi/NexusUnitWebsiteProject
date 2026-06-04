@@ -29,16 +29,16 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
 
   return (
     <>
-      <div className="flex flex-col justify-center h-fit mr-[-13px]   max-xl:w-[410px]  ">
+      <div className="flex flex-col justify-center h-fit -mr-3.25   max-xl:w-102.5  ">
         {Step == 1 ? (
-          <div className="flex flex-wrap justify-between  md:max-w-[390px] max-md:max-w-[300px]">
-            <h2 className="text-[30px] text-[#161439] font-semibold  mr-[20px]">
+          <div className="flex flex-wrap justify-between  md:max-w-97.5 max-md:max-w-75">
+            <h2 className="text-[30px] text-[#161439] font-semibold  mr-5">
               تغییر رمز عبور
             </h2>
             <img src={cancele} alt="" className="" onClick={handelNavigate} />
           </div>
         ) : Step == 2 ? (
-          <div className="flex flex-wrap justify-between  md:max-w-[390px] max-md:max-w-[300px]">
+          <div className="flex flex-wrap justify-between  md:max-w-97.5 max-md:max-w-75">
             <h2 className="text-[30px] max-md:text-2xl text-[#161439] font-semibold mt-5 mr-4.5 md:text-[28px]">
               {" "}
               دریافت کد
@@ -55,8 +55,8 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
             </h3>
           </div>
         ) : (
-          <div className="justify-between flex flex-wrap w-[400px]  md:w-[370px]  max-md:w-[300px] ">
-            <h2 className="text-[20px]  text-[#161439] mr-9  text-[32px]">
+          <div className="justify-between flex flex-wrap w-100  md:w-92.5  max-md:w-75 ">
+            <h2 className="  text-[#161439] mr-9  text-[32px]">
               {" "}
               رمز عبور جدید{" "}
             </h2>
@@ -180,8 +180,8 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                 Step === 1
                   ? "flex flex-col justify-center gap-5 mt-20 "
                   : Step === 2
-                    ? "flex flex-col justify-center gap-5 mt-10  w-[400px]  max-md:w-[315px] md:w-[400px]"
-                    : "flex flex-col justify-center gap-5  w-[400px]  max-md:w-[315px] md:w-[400px]"
+                    ? "flex flex-col justify-center gap-5 mt-10  w-100  max-md:w-78.75 md:w-100"
+                    : "flex flex-col justify-center gap-5  w-100  max-md:w-78.75 md:w-100"
               }
             >
               {Step === 1 ? (
@@ -192,16 +192,16 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                       name="email"
                       id="email"
                       placeholder="ایمیل خود را وارد کنید"
-                      className="w-[365px]  h-[56px] rounded-[50px] max-w-[330px] max-md:max-w-[260px]  text-gray-400 border-2 border-[#cfd8dc] flex justify-center mr-3.5 pr-2"
+                      className="w-91.25  h-14 rounded-[50px] max-w-82.5 max-md:max-w-65  text-gray-400 border-2 border-[#cfd8dc] flex justify-center mr-3.5 pr-2"
                     />
                     <ErrorMessage
                       name="email"
                       component={"span"}
                       className="text-red-700 mr-10"
                     />
-                    <div className="flex justify-center mt-8 w-[390px] h-[110px] max-xl:w-[310px] md:w-[406px]  max-xl:h-[110px]  max-xl:flex max-xl:justify-center">
+                    <div className="flex justify-center mt-8 w-97.5 h-27.5 max-xl:w-77.5 md:w-101.5  max-xl:h-27.5  max-xl:flex max-xl:justify-center">
                       <button
-                        className="w-[208px] h-[56px]  rounded-[80px]   text-center  bg-[#1BCBE3] text-white cursor-pointer  max-md:max-w-[250px] mt-9"
+                        className="w-52 h-14  rounded-[80px]   text-center  bg-[#1BCBE3] text-white cursor-pointer  max-md:max-w-62.5 mt-9"
                         type="submit"
                       >
                         {" "}
@@ -221,7 +221,7 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                       renderInput={(props) => (
                         <input
                           {...props}
-                          className="border-2 border-gray-400 text-black rounded-[16px]"
+                          className="border-2 border-gray-400 text-black rounded-2xl"
                         />
                       )}
                       inputStyle={{
@@ -241,7 +241,7 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                   <OtpTimer />
                   <div className="flex justify-center">
                     <button
-                      className="w-[208px] h-[56px] rounded-[80px]   text-center  bg-[#1BCBE3] text-white cursor-pointer"
+                      className="w-52 h-14 rounded-[80px]   text-center  bg-[#1BCBE3] text-white cursor-pointer"
                       type="submit"
                     >
                       تایید کد یکبار مصرف
@@ -261,7 +261,7 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                     name="newPassword"
                     id="newPassword"
                     placeholder=" رمز عبور جدید را وارد کنید"
-                    className="w-[365px]  h-[56px] rounded-[50px] max-w-[330px] max-md:max-w-[260px]  text-gray-400 border-2 border-[#cfd8dc] flex justify-center mr-3.5 pr-2"
+                    className="w-91.25  h-14 rounded-[50px] max-w-82.5 max-md:max-w-65  text-gray-400 border-2 border-[#cfd8dc] flex justify-center mr-3.5 pr-2"
                   />
                   <ErrorMessage
                     name="newPassword"
@@ -271,7 +271,7 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                   <div className="flex justify-center">
                     <button
                       type="submit"
-                      className="w-[208px] h-[56px] rounded-[80px]   text-center  bg-[#1BCBE3] text-white cursor-pointer "
+                      className="w-52 h-14 rounded-[80px]   text-center  bg-[#1BCBE3] text-white cursor-pointer "
                     >
                       {" "}
                       تایید کد یکبار مصرف
