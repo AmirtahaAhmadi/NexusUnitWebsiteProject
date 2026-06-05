@@ -17,13 +17,13 @@ const Header = () => {
   return (
     <>
       {/* <div className='w-full h-100 absolute top-125 bg-[rgb(210,241,233)] rounded-b-[100%] -z-10'></div> */}
-      <div className='w-full lg:h-225 sm:h-170 max-sm:h-220 relative py-5 pt-8 pb-30 max-sm:pb-10 flex flex-col justify-between items-center bg-custom-green-1 text-custom-gray-1 overflow-hidden rounded-b-[35%] max-lg:rounded-b-[25%] m-auto'>
+      <div className='w-full max-w-450 lg:h-225 sm:h-170 max-sm:h-220 relative py-5 pt-8 pb-30 max-sm:pb-10 flex flex-col justify-between items-center bg-custom-green-1 text-custom-gray-1 overflow-hidden rounded-b-[35%] max-lg:rounded-b-[25%] m-auto'>
         <div className='w-full h-full absolute bg-[url("/Images/LandingPageMainImg.png")] bg-size-[100%_160%] bg-no-repeat opacity-40' />
         <Navbar />
         <div className='xl:w-190.25 xl:h-53.5 lg:h-40 md:h-25 sm:h-20 max-sm:h-18 flex flex-col justify-between items-center z-50'>
-          <p className='xl:text-[24px] lg:text-[20px] md:text-[16px] sm:text-[14px] max-sm:text-[13px]'>پلتفرم اموزش طراحی وب</p>
-          <p className='xl:text-[80px] lg:text-[60px] md:text-[50px] sm:text-[47px] max-sm:text-[42px] font-black'>مرجع اموزش برنامه نویسی</p>
-          <p className='xl:text-[24px] lg:text-[20px] md:text-[16px] sm:text-[14px] max-sm:text-[13px]'>مرجع اموزش زنده و تعاملی دسترسی به بیش از هفت هزار ویدیوی اموزشی به زبان فارسی .</p>
+          <p className='xl:text-[22px] lg:text-[18px] md:text-[14px] sm:text-[12px] max-sm:text-[10px]'>پلتفرم اموزش طراحی وب</p>
+          <p className='xl:text-[72px] lg:text-[54px] md:text-[42px] sm:text-[39px] max-sm:text-[28px] font-black'>مرجع اموزش برنامه نویسی</p>
+          <p className='xl:text-[20px] lg:text-[16px] md:text-[12px] sm:text-[10px] max-sm:text-[8px]'>مرجع اموزش زنده و تعاملی دسترسی به بیش از هفت هزار ویدیوی اموزشی به زبان فارسی .</p>
         </div>
         <form className='lg:w-181 md:w-160 sm:w-130 max-sm:w-[90%] lg:h-14 md:h-13 sm:h-12 max-sm:h-10 pt-px flex justify-between items-center bg-white-100 rounded-2xl z-50'>
           <input type="text" name="mainSearch" id="mainSearch" placeholder='چی می خوای یاد بگیری؟' className='lg:w-170 md:w-149 sm:w-119 max-sm:w-[90%] h-full pb-0.75 pr-3 lg:text-[16px] sm:text-[14px] max-sm:text-[13px] outline-0 rounded-r-2xl' />

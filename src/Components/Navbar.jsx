@@ -14,7 +14,7 @@ const Navbar = () => {
     navigate2('/courses')
   }
   return (
-    <div className='w-7xl max-2xl:w-full h-12.5 lg:px-20 sm:px-8 max-sm:px-3 flex justify-between items-center z-150'>
+    <div className='w-7xl max-xl:w-full h-12.5 lg:px-20 sm:px-8 max-sm:px-3 flex justify-between items-center z-150'>
       <div onClick={() => { handleNavigation1() }} className='h-7.75 flex items-center gap-3 max-sm:gap-1'>
         <div className='w-[43.83px] max-lg:w-9 max-sm:w-7 h-[30.68px] max-lg:h-7 max-sm:h-5'><img src={siteIcon} alt="siteIcon" className='w-full h-full' /></div>
         <p className='text-[20px] max-lg:text-[18px] max-sm:text-[14px] font-bold'>هگزا اسکواد</p>
@@ -39,7 +39,7 @@ const Navbar = () => {
           <div className={menuBarStatus ? 'w-full h-1 absolute top-2.5 max-sm:top-1.5 bg-custom-gray-1 transition-all duration-200 rounded-3xl -rotate-45' : 'w-full h-1 bg-custom-gray-1 transition-all duration-200 rounded-3xl'}></div>
           {menuBarStatus ? (
             <>
-              <div className='w-25 absolute top-10 left-0 flex flex-col items-center gap-3 bg-white-100 z-100 rounded-2xl rounded-tl-none'>
+              <div className='w-25 absolute top-10 left-0 py-3 flex flex-col items-center gap-3 bg-white-100 z-100 rounded-2xl rounded-tl-none'>
                 <button type='button' onClick={() => { handleNavigation2() }} className='h-8 text-[14px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>دوره ها</button>
                 <button type='button' className='h-8 text-[14px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>اساتید</button>
                 <button type='button' className='h-8 text-[14px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>ارتباط با ما</button>
