@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import CoursesList from '../../CoursesList';
+import CoursesList from '../../CoursesList/CoursesList';
 
 const CoursesSection = () => {
   const navigate1 = useNavigate();
@@ -22,11 +22,11 @@ const CoursesSection = () => {
   return (
     <>
       <div className='w-7xl max-2xl:w-[86%] max-w-400 2xl:h-146.75 flex flex-col justify-between items-center m-auto mt-15 max-2xl:gap-10'>
-        <div className='w-70 max-sm:w-[98%] h-17.5 max-lg:h-14 pt-2 flex flex-col justify-between items-center'>
-          <p className='text-[24px] max-lg:text-[22px] max-md:text-[20px] max-sm:text-[19px] text-custom-gray-1'>دوره های آموزشی</p>
+        <div className='w-70 max-sm:w-[98%] pt-2 flex flex-col items-center gap-3'>
+          <p className='text-[36px] max-lg:text-[34px] max-md:text-[32px] max-sm:text-[31px] text-custom-gray-1 font-black'>دوره های آموزشی</p>
           <div className='w-[90%] max-lg:w-[86%] max-md:w-[80%] h-0.75 bg-linear-to-r from-white-200 via-custom-blue-1 via-50% to-white-200 to-100%'></div>
         </div>
-        <CoursesList filters={filters} />
+        <CoursesList filters={filters} viewNumber={1} />
         <div onClick={() => { handleNavigation1() }} className='w-32.75 max-lg:w-28 h-12 max-lg:h-10 flex justify-center items-center bg-custom-blue-1 text-white-100 text-[14px] max-lg:text-[12px] transition-all duration-100 cursor-pointer rounded-[80px] hover:bg-custom-blue-2 hover:text-white-200'>مشاهده همه</div>
       </div>
     </>
