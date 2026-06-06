@@ -1,10 +1,10 @@
 import { createBrowserRouter } from 'react-router-dom';
 import MainLayout from './layout/MainLayout';
-import AuthLayout from './layout/AuthLayout';
 import CoursesPageMain from './Pages/CoursesPageMain';
+import AuthLayout from './pages/AuthLayout'
+import BlogsLayout  from './pages/BlogsLayout'
 import MainPage from './Pages/MainPage';
 import ProductDetail from './Pages/ProductDetail';
-import BlogsLayout from './layout/BlogsLayout';
 import BlogDetails from "./components/BlogComponent/BlogDetailComponent/BlogDetails";
 const router = createBrowserRouter([
   {
