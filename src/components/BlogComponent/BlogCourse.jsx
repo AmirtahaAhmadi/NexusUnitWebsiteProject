@@ -4,7 +4,7 @@ import photo from "../../assets/photo.png";
 import view from "../../assets/eye.png";
 import calende from "../../assets/calendar-2.png";
 import { getNewsWidthPagination } from "../../core/Interceptor/Services/BlogsPageServices/get";
-import { Link } from "react-router-dom";
+import { Link, Outlet } from "react-router-dom";
 const BlogCourse = () => {
   const [overViewStatus, setoverViewStatus] = useState("score");
   const showALL = () => {
@@ -88,7 +88,7 @@ const BlogCourse = () => {
       <div className="w-full flex  flex-wrap mb-20    justify-center mt-10">
         <div className="  w-7xl h-14 flex gap-8 max-2xl:gap-0">
           <div className="flex w-180.5 h-14 max-lg:flex max-lg:justify-center   lg:w-125 md:w-100 sm:w-75 max-2xl:w-75">
-            <input 
+            <input
               type="text"
               name="blogSearch"
               id="blogSearch"
@@ -100,11 +100,11 @@ const BlogCourse = () => {
               }}
             />
           </div>
+          <Outlet />
           <div
             className="w-131.5 h-14 flex flex-wrap justify-around bg-[#FFFFFF] gap-2 shadow-[0px_0px_20px_0px_#0000000D] rounded-2xl   lg:w-125 md:w-75 md:h-fit sm:h-fit  sm:w-75 max-2xl:w-75 max-2xl:h-fit max-lg:hidden
-" 
+"
           >
-            
             <div
               className="w-26 h-10   font-bold text-[16px]  flex justify-center items-center  rounded-[14px]  mt-2
 
@@ -163,18 +163,25 @@ const BlogCourse = () => {
 
       <div className="flex w-full justify-center">
         {isLoading ? (
-            <p className="text-green-500 flex justify-center items-center ">
-              {" "}
-              درحال فراخانی دیتا
-            </p>
-     
+          <p className="text-green-500 flex justify-center items-center ">
+            {" "}
+            درحال فراخانی دیتا
+          </p>
         ) : (
           <>
             <div className="flex gap-8 flex-wrap  justify-center w-7xl h-355.25 max-xl:h-fit  ">
               {News.map((News, id) => (
-                <Link key={News.id} className=" w-101.25 h-111.75 max-xl:w-72.5 max-xl:h-105 " to={"/BlogDetails/" + id}>
+                <Link
+                  key={News.id}
+                  className=" w-101.25 h-111.75 max-xl:w-72.5 max-xl:h-105 "
+                  to={"/BlogDetail/" + id}
+                >
                   <div className="w-101.25 h-70">
-                    <img src={photo} alt="" className="w-101.25 h-70 max-xl:w-72.5 max-xl:h-fit" />
+                    <img
+                      src={photo}
+                      alt=""
+                      className="w-101.25 h-70 max-xl:w-72.5 max-xl:h-fit"
+                    />
                   </div>
                   <div className="flex  w-101.25 h-26.25 flex-col  ">
                     <h2 className="text-custom-gray-1   pt-2 text-[20px] font-bold max-md:text-[18px] ">

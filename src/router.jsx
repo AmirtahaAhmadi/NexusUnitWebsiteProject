@@ -14,9 +14,9 @@ const router = createBrowserRouter([
     children: [
       { path: "/", element: <MainPage /> },
       { path: "/Auth", element: <AuthLayout /> },
-      { path: "/Blog", element: <BlogsLayout />, children: [
-        {path:'/BlogDetails/:id' , element:<BlogDetails/>}
-      ] },
+      { path: "/Blog", element: <BlogsLayout /> },
+      { path: "/BlogDetail/:id", element:<BlogDetails/>},
+
       { path: "/courses", element: <CoursesPageMain /> },
       { path: "courseDetails", element: <ProductDetail />, children: [{}] },
     ],
