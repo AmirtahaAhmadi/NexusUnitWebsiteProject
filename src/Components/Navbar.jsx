@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import isAuthenticated from '../StatusChecking/AuthenticationStatus';
 import shoppingBagIcon from '../core/Icons/shopping-bag.svg';
 import siteIcon from '/SiteIcon.svg';
+import userIcon from '../core/Icons/User.svg';
 
 const Navbar = () => {
+  const isLoggedIn = isAuthenticated();
   const [menuBarStatus, setMenuBarStatus] = useState(false);
   const navigate1 = useNavigate();
   const handleNavigation1 = () => {
@@ -12,6 +15,14 @@ const Navbar = () => {
   const navigate2 = useNavigate();
   const handleNavigation2 = () => {
     navigate2('/courses')
+  }
+  const navigate3 = useNavigate();
+  const handleNavigation3 = () => {
+    navigate3('/auth')
+  }
+  const navigate4 = useNavigate();
+  const handleNavigation4 = () => {
+    navigate4('/dashboard')
   }
   return (
     <div className='w-7xl max-xl:w-full h-12.5 lg:px-20 sm:px-8 max-sm:px-3 flex justify-between items-center z-150'>
@@ -25,12 +36,22 @@ const Navbar = () => {
         <button type='button' className='h-8 xl:text-[16px] lg:text-[15px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>ارتباط با ما</button>
         <button type='button' className='h-8 xl:text-[16px] lg:text-[15px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>اخبار و مقالات</button>
       </div>
-      <div className='lg:w-49.75 h-12.5 flex justify-between items-center max-lg:gap-2'>
-        <div className='w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 pr-3 max-lg:pr-2.5 max-sm:pr-2 relative flex justify-between items-center bg-white-100 transition-all duration-100 cursor-pointer rounded-[100%] hover:bg-white-600'>
-          <img src={shoppingBagIcon} alt="shoppingBagIcon" className='w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4' />
-          <div className='w-4.5 max-sm:w-3.5 h-4.5 max-sm:h-3.5 pt-0.5 max-sm:pt-px max-sm:pb-[0.5px] pl-px absolute -top-1 -right-px flex justify-center items-center bg-custom-blue-1 border-3 max-sm:border-2 border-custom-green-1 text-white-100 text-[8px] max-sm:text-[6px] rounded-[100%]'>0</div>
+      <div className='lg:w-49.75 h-12.5 flex justify-between items-center max-lg:gap-3 max-sm:gap-2'>
+        <div className='flex items-center gap-3 max-sm:gap-2'>
+          <div className='w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 pr-3 max-lg:pr-2.5 max-sm:pr-2 relative flex justify-between items-center bg-white-100 transition-all duration-100 cursor-pointer rounded-[100%] hover:bg-white-600'>
+            <img src={shoppingBagIcon} alt="shoppingBagIcon" className='w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4' />
+            <div className='w-4.5 max-sm:w-3.5 h-4.5 max-sm:h-3.5 pt-0.5 max-sm:pt-px max-sm:pb-[0.5px] pl-px absolute -top-1 -right-px flex justify-center items-center bg-custom-blue-1 border-3 max-sm:border-2 border-custom-green-1 text-white-100 text-[8px] max-sm:text-[6px] rounded-[100%]'>0</div>
+          </div>
+          {isLoggedIn ? (
+            <>
+              <button onClick={() => { handleNavigation4() }} className='w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 p-2 bg-custom-blue-1 cursor-pointer transition-all duration-100 rounded-[100%] hover:bg-custom-blue-2'><img src={userIcon} alt="userIcon" className='w-full h-full cursor-pointer rounded-[100%]' /></button>
+            </>
+          ) : (
+            <>
+              <button onClick={() => { handleNavigation3() }} className='w-33.25 max-lg:w-28 max-sm:w-22 h-12 max-lg:h-10 max-sm:h-8 pt-px pb-0.75 max-lg:pb-0.5 flex justify-center items-center bg-custom-blue-1 text-[16px] max-lg:text-[14px] max-sm:text-[12px] text-white-100 transition-all duration-100 cursor-pointer rounded-[80px] hover:bg-custom-blue-2 hover:text-white-200'>ورود به حساب</button>
+            </>
+          )}
         </div>
-        <div className='w-33.25 max-lg:w-28 max-sm:w-22 h-12 max-lg:h-10 max-sm:h-8 pt-px pb-0.75 max-lg:pb-0.5 flex justify-center items-center bg-custom-blue-1 text-[16px] max-lg:text-[14px] max-sm:text-[12px] text-white-100 transition-all duration-100 cursor-pointer rounded-[80px] hover:bg-custom-blue-2 hover:text-white-200'>ورود به حساب</div>
         <div onClick={() => {
           setMenuBarStatus((prev) => (!prev))
         }} className='w-7.5 max-sm:w-6 h-6 max-sm:h-4.5 relative hidden max-lg:flex flex-col justify-between items-center transition-all duration-150 cursor-pointer'>
