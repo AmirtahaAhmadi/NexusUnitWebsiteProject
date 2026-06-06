@@ -2,10 +2,10 @@ import { Field, Form, Formik, ErrorMessage } from "formik";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import * as Yup from "yup";
-import { postLogin } from "../../Interceptor/Services/post";
 import cancele from "../../assets/close-circle.svg";
 import OtpInput from "react-otp-input";
 import OtpTimer from "./Timer";
+import { postLogin } from "../../core/Interceptor/Services/AuthPageServices/post";
 
 const Login = ({ setStatus, Step, setStep }) => {
   const navigate2 = useNavigate();
@@ -22,6 +22,7 @@ const Login = ({ setStatus, Step, setStep }) => {
   const validationSchema2 = Yup.object({
     verifyCode: Yup.string().required("کد نمی تواند خالی باشد"),
   });
+  const isMobile = window.innerWidth < 640;
 
   const navigate1 = useNavigate();
 
@@ -29,9 +30,9 @@ const Login = ({ setStatus, Step, setStep }) => {
     <>
       <div className="flex flex-col">
         {Step === 1 ? (
-          <div className="flex flex-wrap justify-between">
+          <div className="flex flex-wrap justify-between mb-12 gap">
             {" "}
-            <h2 className="text-[30px] max-md:text-2xl text-[#161439] font-semibold mt-5 mr-4.5 md:text-[28px]">
+            <h2 className="text-[32px] max-md:text-2xl text-[#161439] font-semibold mt-5  md:text-[28px] ">
               ورود به حساب{" "}
             </h2>
             <img
@@ -42,25 +43,25 @@ const Login = ({ setStatus, Step, setStep }) => {
             />
           </div>
         ) : (
-            <div className="flex flex-wrap justify-between  md:max-w-[390px] max-md:max-w-[300px]">
-            <h2 className="text-[40px] max-md:text-2xl text-[#161439] font-semibold mt-[64px] mr-[50px]">
+          <div className="flex flex-wrap justify-between  md:max-w-97.5 max-md:max-w-75">
+            <h2 className="text-[32px] max-md:text-2xl text-[#161439] font-semibold mt-8 mr-5   ">
               دریافت کد{" "}
             </h2>
             <img
               src={cancele}
               alt=""
-              className=" ml-3 mt-13"
+              className=" ml-3  mt-3.5"
               onClick={handelNavigate2}
             />
 
-            <h3 className="text-[20px] max-md:text-[16px] text-[#6d6c80] mr-12 mt-5">
+            <h3 className="text-[14px] max-md:text-[16px] text-[#6d6c80]  mt-5 mr-5">
               کدی که برای شما ارسال شده را اینجا قرار دهید{" "}
             </h3>
           </div>
         )}
 
         <Formik
-        onSubmit={
+          onSubmit={
             Step === 1
               ? async (values) => {
                   try {
@@ -120,7 +121,6 @@ const Login = ({ setStatus, Step, setStep }) => {
                   verifyCode: "",
                 }
           }
-        
           validationSchema={Step === 1 ? validationSchema1 : validationSchema2}
         >
           {({ values, setFieldValue, handleSubmit }) => (
@@ -139,7 +139,7 @@ const Login = ({ setStatus, Step, setStep }) => {
                       name="phoneOrGmail"
                       id="phoneOrGmail"
                       placeholder="    ایمیل یا شماره موبایل"
-                      className="w-[365px]  h-[56px] rounded-[50px] max-w-[330px] border-2 border-[#cfd8dc]  max-md:max-w-[270px]  text-gray-400  flex justify-center mr-3.5 pr-2"
+                      className="w-91.25 text-[16px]  h-14 rounded-[50px] max-w-82.5 border-2 border-[#cfd8dc]  max-md:max-w-67.5  text-gray-400  flex justify-center mr-3.5 pr-2"
                     />
                     <ErrorMessage
                       name="phoneOrGmail"
@@ -153,7 +153,7 @@ const Login = ({ setStatus, Step, setStep }) => {
                       name="password"
                       id="password"
                       placeholder="رمز عبور"
-                      className="w-[365px]  h-[56px] rounded-[50px] max-w-[330px] max-md:max-w-[270px] border-2 border-[#cfd8dc]  text-gray-400  flex justify-center mr-3.5 pr-2"
+                      className="w-91.25  text-[16px] h-14 rounded-[50px] max-w-82.5 max-md:max-w-67.5 border-2 border-[#cfd8dc]  text-gray-400  flex justify-center mr-3.5 pr-2"
                     />
                     <ErrorMessage
                       name="password"
@@ -166,7 +166,7 @@ const Login = ({ setStatus, Step, setStep }) => {
                       <input type="checkbox" name="rememberMe" />
                       <label
                         htmlFor="rememberMe"
-                        className="text-gray-500 text-[15px] "
+                        className="text-gray-500 text-[14px] "
                       >
                         مرا به خاطر بسپار
                       </label>
@@ -176,7 +176,7 @@ const Login = ({ setStatus, Step, setStep }) => {
                         setStatus("ForgetPassWord");
                         setStep(1);
                       }}
-                      className=" ml-[21px] outline-0 text-[#1BCBE3]"
+                      className=" ml-5.25 outline-0 text-[14px] text-[#1BCBE3]"
                     >
                       {" "}
                       رمز عبور را فراموش کردم{" "}
@@ -184,22 +184,22 @@ const Login = ({ setStatus, Step, setStep }) => {
                   </div>
                   <div className="flex justify-center">
                     <button
-                      className="w-[208px] h-[56px] rounded-2xl  text-center  bg-[#1BCBE3] text-white cursor-pointer "
+                      className="w-52 h-14 rounded-[80px]   text-[16px]  bg-[#1BCBE3] text-white cursor-pointer "
                       type="submit"
-                     
+                    
                     >
                       {" "}
                       دریافت کد تایید{" "}
                     </button>
                   </div>
-                  <div className="text-black  max-md:gap-2 flex justify-center gap-1">
+                  <div className="text-black text-[14px] max-md:gap-2 flex justify-center gap-1">
                     حساب کاربری دارید؟{" "}
                     <span
                       onClick={() => {
                         setStatus("SingUp");
                         setStep(1);
                       }}
-                      className="text-[20px] max-md:text-[16px] text-[#1BCBE3]"
+                      className=" text-[14px]  max-md:text-[14px] text-[#1BCBE3]"
                     >
                       ثبت نام
                     </span>
@@ -208,26 +208,27 @@ const Login = ({ setStatus, Step, setStep }) => {
               ) : (
                 <>
                   {" "}
-                  <div className="flex flex-col justify-center mt-7">
-                    <OtpInput
-                      className="border-2 border-gray-600 bg-amber-300 flex justify-center"
-                      value={values.verifyCode}
-                      onChange={(val) => setFieldValue("verifyCode", val)}
-                      numInputs={6}
-                      renderInput={(props) => (
-                        <input
-                          {...props}
-                          className="border-2 border-gray-400 text-black rounded-[16px]"
-                        />
-                      )}
-                      inputStyle={{
-                        width: "40px",
-                        height: "50px",
-                        marginRight: "15px",
-                        margin: "5px",
-                        fontSize: "20px",
-                      }}
-                    />
+                  <div className="flex flex-col justify-center mt-7 pr-7">
+                    <div className="flex justify-center   ">
+                      <OtpInput
+                        className="border-2 border-gray-600 bg-amber-300 flex justify-center"
+                        value={values.verifyCode}
+                        onChange={(val) => setFieldValue("verifyCode", val)}
+                        numInputs={6}
+                        renderInput={(props) => (
+                          <input
+                            {...props}
+                            className="border-2 border-gray-400 text-black rounded-2xl"
+                          />
+                        )}
+                        inputStyle={{
+                          width: isMobile ? "35px" : "45px",
+                          height: isMobile ? "40px" : "50px",
+                          margin: "5px",
+                          fontSize: isMobile ? "16px" : "20px",
+                        }}
+                      />
+                    </div>
                     <ErrorMessage
                       name="verifyCode"
                       component={"span"}
@@ -238,20 +239,20 @@ const Login = ({ setStatus, Step, setStep }) => {
                   <div className="flex justify-center">
                     <button
                       type="submit"
-                      className="w-[208px] h-[56px] rounded-2xl  text-center  bg-[#1BCBE3] text-white cursor-pointer "
+                      className="w-52 h-14 rounded-[80px]   text-center  bg-[#1BCBE3] text-white cursor-pointer "
                     >
                       {" "}
                       تایید کد یکبار مصرف
                     </button>
                   </div>
-                  <div className="text-black flex justify-center gap-1">
+                  <div className="text-black text-[16px] flex justify-center gap-1">
                     کد ارسال نشد؟{" "}
                     <span
                       onClick={() => {
                         setStatus("login");
                         setStep(1);
                       }}
-                      className="text-[20px] text-[#1BCBE3]"
+                      className="text-[14px] text-[#1BCBE3]"
                     >
                       ارسال دوباره{" "}
                     </span>

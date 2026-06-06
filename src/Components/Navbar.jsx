@@ -24,6 +24,10 @@ const Navbar = () => {
   const handleNavigation4 = () => {
     navigate4('/dashboard')
   }
+  const navigate5 = useNavigate();
+  const handleNavigation5 = () => {
+    navigate5('/blog')
+  }
   return (
     <div className='w-7xl max-xl:w-full h-12.5 lg:px-20 sm:px-8 max-sm:px-3 flex justify-between items-center z-150'>
       <div onClick={() => { handleNavigation1() }} className='h-7.75 flex items-center gap-3 max-sm:gap-1'>
@@ -34,7 +38,7 @@ const Navbar = () => {
         <button type='button' onClick={() => { handleNavigation2() }} className='h-8 xl:text-[16px] lg:text-[15px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>دوره ها</button>
         <button type='button' className='h-8 xl:text-[16px] lg:text-[15px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>اساتید</button>
         <button type='button' className='h-8 xl:text-[16px] lg:text-[15px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>ارتباط با ما</button>
-        <button type='button' className='h-8 xl:text-[16px] lg:text-[15px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>اخبار و مقالات</button>
+        <button type='button' onClick={() => { handleNavigation5() }} className='h-8 xl:text-[16px] lg:text-[15px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>اخبار و مقالات</button>
       </div>
       <div className='lg:w-49.75 h-12.5 flex justify-between items-center max-lg:gap-3 max-sm:gap-2'>
         <div className='flex items-center gap-3 max-sm:gap-2'>
@@ -64,7 +68,7 @@ const Navbar = () => {
                 <button type='button' onClick={() => { handleNavigation2() }} className='h-8 text-[14px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>دوره ها</button>
                 <button type='button' className='h-8 text-[14px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>اساتید</button>
                 <button type='button' className='h-8 text-[14px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>ارتباط با ما</button>
-                <button type='button' className='h-8 text-[14px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>اخبار و مقالات</button>
+                <button type='button' onClick={() => { handleNavigation5() }} className='h-8 text-[14px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>اخبار و مقالات</button>
               </div>
             </>
           ) : (<></>)}
