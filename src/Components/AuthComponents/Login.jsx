@@ -166,7 +166,7 @@ const Login = ({ setStatus, Step, setStep }) => {
                       <input type="checkbox" name="rememberMe" />
                       <label
                         htmlFor="rememberMe"
-                        className="text-gray-500 text-[14px] "
+                        className="text-gray-500 text-[14px]  cursor-pointer"
                       >
                         مرا به خاطر بسپار
                       </label>
@@ -176,7 +176,7 @@ const Login = ({ setStatus, Step, setStep }) => {
                         setStatus("ForgetPassWord");
                         setStep(1);
                       }}
-                      className=" ml-5.25 outline-0 text-[14px] text-[#1BCBE3]"
+                      className=" ml-5.25 outline-0 text-[14px] text-[#1BCBE3]  cursor-pointer"
                     >
                       {" "}
                       رمز عبور را فراموش کردم{" "}
@@ -192,14 +192,14 @@ const Login = ({ setStatus, Step, setStep }) => {
                       دریافت کد تایید{" "}
                     </button>
                   </div>
-                  <div className="text-black text-[14px] max-md:gap-2 flex justify-center gap-1">
+                  <div className="text-black text-[14px] pb-7 cursor-pointer max-md:gap-2 flex justify-center gap-1">
                     حساب کاربری دارید؟{" "}
                     <span
                       onClick={() => {
                         setStatus("SingUp");
                         setStep(1);
                       }}
-                      className=" text-[14px]  max-md:text-[14px] text-[#1BCBE3]"
+                      className=" text-[14px]  max-md:text-[14px]  cursor-pointer text-[#1BCBE3]"
                     >
                       ثبت نام
                     </span>
@@ -252,7 +252,7 @@ const Login = ({ setStatus, Step, setStep }) => {
                         setStatus("login");
                         setStep(1);
                       }}
-                      className="text-[14px] text-[#1BCBE3]"
+                      className="text-[14px]  cursor-pointer text-[#1BCBE3]"
                     >
                       ارسال دوباره{" "}
                     </span>

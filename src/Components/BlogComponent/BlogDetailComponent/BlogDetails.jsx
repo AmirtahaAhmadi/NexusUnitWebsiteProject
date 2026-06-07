@@ -79,6 +79,8 @@ const CoursesPage = () => {
       <div className="flex justify-center">
         <Navbar />
       </div>
+            <div className="w-full max-w-400 pt-8 flex justify-center items-center m-auto">
+
       <div className="w-full h-fit flex justify-center mt-8 ">
         <Outlet />
 
@@ -389,6 +391,7 @@ const CoursesPage = () => {
             <p>دیتایی برای نمایش وجود ندارد.</p>
           )}
         </div>
+      </div>
       </div>
       <Footer />
     </>

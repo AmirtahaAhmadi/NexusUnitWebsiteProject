@@ -247,7 +247,7 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                       تایید کد یکبار مصرف
                     </button>
                   </div>
-                  <div className="text-black flex justify-center">
+                  <div className="text-black flex justify-center pb-6">
                     کد ارسال نشد؟{" "}
                     <span className="text-[20px] text-[#1BCBE3]">
                       ارسال دوباره{" "}
