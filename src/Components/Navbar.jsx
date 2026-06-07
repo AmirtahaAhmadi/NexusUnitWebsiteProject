@@ -29,7 +29,7 @@ const Navbar = () => {
     navigate5('/blog')
   }
   return (
-    <div className='w-7xl max-xl:w-full h-12.5 lg:px-20 sm:px-8 max-sm:px-3 flex justify-between items-center z-150'>
+    <div className='w-360 max-xl:w-full h-12.5 lg:px-20 sm:px-8 max-sm:px-3 flex justify-between items-center z-150'>
       <div onClick={() => { handleNavigation1() }} className='h-7.75 flex items-center gap-3 max-sm:gap-1'>
         <div className='w-[43.83px] max-lg:w-9 max-sm:w-7 h-[30.68px] max-lg:h-7 max-sm:h-5'><img src={siteIcon} alt="siteIcon" className='w-full h-full' /></div>
         <p className='text-[20px] max-lg:text-[18px] max-sm:text-[14px] font-bold'>هگزا اسکواد</p>
