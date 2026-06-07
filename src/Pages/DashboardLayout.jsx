@@ -35,7 +35,7 @@ const DashboardLayout = () => {
   return (
     <>
       {isLoggedIn ? (
-        <div className='w-full xl:h-225 flex justify-between items-center'>
+        <div className='w-full xl:h-225 flex justify-center items-center'>
           <div className='w-360 max-w-400 max-[1440px]:w-full xl:h-225 relative p-5 max-[1440px]:p-0 flex justify-between max-xl:bg-white-100'>
             <SideBar userInfo={userInfo} currentTab={currentTab} setCurrentTab={setCurrentTab} />
             {isLoading ? (
