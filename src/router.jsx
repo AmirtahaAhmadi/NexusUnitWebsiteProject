@@ -1,9 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom';
 import MainLayout from './layout/MainLayout';
-import AuthLayout from './Pages/AuthLayout';
 import CoursesPageMain from './Pages/CoursesPageMain';
 import AuthLayout from './pages/AuthLayout'
-import BlogsLayout  from './pages/BlogsLayout'
 import MainPage from './Pages/MainPage';
 import ProductDetail from './Pages/ProductDetail';
 import BlogsLayout from './Pages/BlogsLayout';
