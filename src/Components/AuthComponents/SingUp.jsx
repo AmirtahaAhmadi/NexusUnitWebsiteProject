@@ -66,7 +66,7 @@ const SingUp = ({ setStatus, Step, setStep }) => {
             </h3>
           </div>
         ) : (
-          <div className="justify-between flex flex-wrap max-md:max-w-100 max-md:flex max-md:justify-around  w-100 max-2xl:w-75  ">
+          <div className="justify-between flex flex-wrap max-md:max-w-100 max-md:flex max-md:justify-around  w-100 max-2xl:w-75  pb-2.5 ">
             <h3 className="text-[32px] text-custom-gray-1 "> ورود به حساب </h3>
             <img src={cancele} alt="" className="" onClick={handelNavigate} />
           </div>
@@ -79,17 +79,18 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                 }
               : Step === 2
                 ? {
+                    gmail: "",
                     verifyCode: "",
                   }
                 : {
-                  
+                    gmail: "",
                     phoneNumber: "",
                     password: "",
                   }
           }
           onSubmit={
             Step === 1
-              ? async (values) => {
+              ? async (values, { setFieldValue }) => {
                   try {
                     const response = await postSendVerifyMessage(values.gmail);
                     console.log(response);
@@ -98,29 +99,31 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                     }
                   } catch (error) {
                     if (error.response) {
-                      console.log("Error Data :", error.response.data);
-                      if (error.response.data.success) {
+                      console.log("Response status:", error.response.status);
+                      console.log("Response headers:", error.response.headers);
+                      console.log("Error Data: ", error.response.data);
+                      if (error.response.data.success === false) {
                         alert(error.response.data.message);
                       } else {
                         console.log("خطایی رخ داده است");
                       }
                     } else if (error.request) {
                       alert(
-                        "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
+                        "خطا در ارتباط با سرور لطفا اینترنت خود را بررسی کنید",
                       );
                       console.log(
-                        "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
+                        "خطا در ارتباط با سرور لطفا اینترنت خود را بررسی کنید",
                       );
                     } else {
                       console.error(error);
                     }
                   } finally {
-                    document.getElementById("gmail").value = "";
+                    setFieldValue("gmail", "");
                     console.log(values);
                   }
                 }
               : Step === 2
-                ? async (values) => {
+                ? async (values, { setFieldValue }) => {
                     try {
                       const response = await postVerifyMessage(
                         values.gmail,
@@ -132,29 +135,34 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                       }
                     } catch (error) {
                       if (error.response) {
-                        console.log("Error Data :", error.response.data);
-                        if (error.response.success === false) {
+                        console.log("Response status:", error.response.status);
+                        console.log(
+                          "Response headers:",
+                          error.response.headers,
+                        );
+
+                        console.log("Error Data: ", error.response.data);
+                        if (error.response.data.success === false) {
                           alert(error.response.data.message);
                         } else {
-                          console.log("خطایی  رخ داده است");
+                          console.log("خطایی رخ داده است");
                         }
                       } else if (error.request) {
                         alert(
-                          "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
+                          "خطا در ارتباط با سرور لطفا اینترنت خود را بررسی کنید",
                         );
                         console.log(
-                          "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
-                        );
+                          "خطا در ارتباط با سرور لطفا اینترنت خود را بررسی کنید",
+                        error.message);
                       } else {
                         console.error(error);
                       }
                     } finally {
-                      document.getElementById("gmail").value = "";
-                      document.getElementById("verifyCode").value = "";
+                      setFieldValue("verifyCode", "");
                       console.log(values);
                     }
                   }
-                : async (values) => {
+                : async (values, { setFieldValue }) => {
                     try {
                       const response = await postRegister(
                         values.password,
@@ -168,7 +176,13 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                       console.log(response);
                     } catch (error) {
                       if (error.response) {
-                        console.log("Error Data:", error.response.data);
+                        console.log("Response status:", error.response.status);
+                        console.log(
+                          "Response headers:",
+                          error.response.headers,
+                        );
+
+                        console.log("Error Data: ", error.response.data);
                         if (error.response.data.success === false) {
                           alert(error.response.data.message);
                         } else {
@@ -176,18 +190,17 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                         }
                       } else if (error.request) {
                         alert(
-                          "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
+                          "خطا در ارتباط با سرور لطفا اینترنت خود را بررسی کنید",
                         );
                         console.log(
-                          "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
+                          "خطا در ارتباط با سرور لطفا اینترنت خود را بررسی کنید",
                         );
                       } else {
                         console.error(error);
                       }
                     } finally {
-                      document.getElementById("phoneNumber").value = "";
-                      document.getElementById("password").value = "";
-
+                      setFieldValue("phoneNumber", "");
+                      setFieldValue("password", "");
                       console.log(values);
                     }
                   }
@@ -235,14 +248,14 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                       </button>
                     </div>
                   </div>{" "}
-                  <div className="text-black flex justify-center max-w-100 sm:max-w-105  max-md:max-w-75 mt-5 cursor-pointer">
+                  <div className="text-black flex justify-center max-w-100 sm:max-w-105  max-md:max-w-75 mt-5">
                     حساب کاربری دارید؟{" "}
                     <span
                       onClick={() => {
                         setStatus("login");
                         setStep(1);
                       }}
-                      className="text-[20px] text-[#1BCBE3]   cursor-pointer"
+                      className="text-[20px] text-[#1BCBE3] "
                     >
                       وارد شوید{" "}
                     </span>
@@ -284,7 +297,7 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                       ساخت حساب کاربری{" "}
                     </button>
                   </div>
-                  <div className="text-black flex justify-center  cursor-pointer">
+                  <div className="text-black flex justify-center">
                     کد ارسال نشد؟{" "}
                     <span
                       onClick={() => {
@@ -298,7 +311,7 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                   </div>
                 </div>
               ) : (
-                <div className="flex flex-col justify-center gap-7  mt-10">
+                <div className="flex flex-col justify-center gap-7  ">
                   <Field
                     type="text"
                     name="phoneNumber"
@@ -323,9 +336,9 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                     component={"span"}
                     className="text-red-700 mr-10"
                   />
-                  <div className="flex justify-center mt-8  md:max-w-100 max-xl:h-15 max-xl:flex max-xl:justify-center">
+                  <div className="flex justify-center mt-8 pb-13 md:max-w-100 max-xl:h-15 max-xl:flex max-xl:justify-center">
                     <button
-                      className="w-52 h-14 rounded-[80px]    bg-[#1BCBE3] text-white cursor-pointer  flex justify-center items-center"
+                      className="w-52 h-14 rounded-[80px]   bg-[#1BCBE3] text-white cursor-pointer  flex justify-center items-center"
                       type="submit"
                     >
                       {" "}

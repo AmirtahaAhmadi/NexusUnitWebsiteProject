@@ -192,7 +192,7 @@ const Login = ({ setStatus, Step, setStep }) => {
                       دریافت کد تایید{" "}
                     </button>
                   </div>
-                  <div className="text-black text-[14px] pb-7 cursor-pointer max-md:gap-2 flex justify-center gap-1">
+                  <div className="text-black text-[14px] pb-6 cursor-pointer max-md:gap-2 flex justify-center gap-1">
                     حساب کاربری دارید؟{" "}
                     <span
                       onClick={() => {
