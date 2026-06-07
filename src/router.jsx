@@ -1,20 +1,41 @@
 import { createBrowserRouter } from 'react-router-dom';
 import MainLayout from './layout/MainLayout';
+import AuthLayout from './Pages/AuthLayout';
 import CoursesPageMain from './Pages/CoursesPageMain';
 import AuthLayout from './pages/AuthLayout'
 import BlogsLayout  from './pages/BlogsLayout'
 import MainPage from './Pages/MainPage';
 import ProductDetail from './Pages/ProductDetail';
-import BlogDetails from "./components/BlogComponent/BlogDetailComponent/BlogDetails";
+import BlogsLayout from './Pages/BlogsLayout';
+import BlogDetails from './Components/BlogComponent/BlogDetailComponent/BlogDetails';
+import DashboardLayout from './Pages/DashboardLayout';
+import OverViewTab from './Components/DashboardComponents/InfoComponents/OverviewTab';
+import ProfileInfoTab from './Components/DashboardComponents/InfoComponents/ProfileInfoTab';
+import MyCoursesTab from './Components/DashboardComponents/InfoComponents/MyCoursesTab';
+import MyReservedCoursesTab from './Components/DashboardComponents/InfoComponents/MyReservedCoursesTab';
+import FavoritesTab from './Components/DashboardComponents/InfoComponents/FavoritesTab';
+import CommentsTab from './Components/DashboardComponents/InfoComponents/CommentsTab';
+import PaymentsTab from './Components/DashboardComponents/InfoComponents/PaymentsTab';
 const router = createBrowserRouter([
   {
     path: "/", element: <MainLayout />, children: [
       { path: "/", element: <MainPage /> },
-      {path:"/Auth", element:<AuthLayout />},
+      { path: "/auth", element: <AuthLayout /> },
       { path: "/courses", element: <CoursesPageMain /> },
       { path: "/courseDetails", element: <ProductDetail /> },
-      {path:"/Blog", element:<BlogsLayout />},
-      { path: "/BlogDetail/:id", element:<BlogDetails/>},
+      { path: "/blog", element: <BlogsLayout /> },
+      { path: "/blogDetail/:id", element: <BlogDetails /> },
+      {
+        path: "/dashboard", element: <DashboardLayout />, children: [
+          { index: true, element: <OverViewTab /> },
+          { path: "profile-info", element: <ProfileInfoTab /> },
+          { path: "courses", element: <MyCoursesTab /> },
+          { path: "reserved-courses", element: <MyReservedCoursesTab /> },
+          { path: "favorites", element: <FavoritesTab /> },
+          { path: "comments", element: <CommentsTab /> },
+          { path: "payments", element: <PaymentsTab /> },
+        ]
+      },
     ]
   }
 ]);

@@ -1,0 +1,53 @@
+import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { getUserProfileInfo } from '../core/Interceptor/Services/DashboardServices/get';
+import isAuthenticated from '../StatusChecking/AuthenticationStatus';
+import SideBar from '../Components/DashboardComponents/SideBar';
+import ShowInfo from '../Components/DashboardComponents/ShowInfo';
+
+const DashboardLayout = () => {
+  const isLoggedIn = isAuthenticated();
+  const [isLoading, setIsLoading] = useState(false);
+  const [currentTab, setCurrentTab] = useState('overview');
+  const [userInfo, setUserInfo] = useState([]);
+  const fetchUserInfo = async () => {
+    setIsLoading(true);
+    try {
+      const response = await getUserProfileInfo();
+      setUserInfo(response.data)
+      // console.log(response.data)
+    } catch (error) {
+      console.error(error)
+    }
+    finally {
+      setIsLoading(false)
+    }
+  }
+  useEffect(() => {
+    fetchUserInfo();
+  }, [])
+  const navigate1 = useNavigate();
+  const HandleIsNotLoggedIn = () => {
+    useEffect(() => {
+      navigate1('/auth')
+    }, [])
+  }
+  return (
+    <>
+      {isLoggedIn ? (
+        <div className='w-full xl:h-225 flex justify-center items-center'>
+          <div className='w-360 max-w-400 max-[1440px]:w-full xl:h-225 relative p-5 max-[1440px]:p-0 flex justify-between max-xl:bg-white-100'>
+            <SideBar userInfo={userInfo} currentTab={currentTab} setCurrentTab={setCurrentTab} />
+            {isLoading ? (
+              <p className='text-sm'>درحال فراخوانی دیتا...</p>
+            ) : (
+              <ShowInfo userInfo={userInfo} currentTab={currentTab} />
+            )}
+          </div>
+        </div>
+      ) : HandleIsNotLoggedIn()}
+    </>
+  )
+}
+
+export default DashboardLayout;
