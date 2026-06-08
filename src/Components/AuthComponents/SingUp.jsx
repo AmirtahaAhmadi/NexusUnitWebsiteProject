@@ -5,7 +5,11 @@ import cancele from "../../assets/close-circle.svg";
 import { useNavigate } from "react-router-dom";
 import OtpInput from "react-otp-input";
 import OtpTimer from "./Timer";
-import { postRegister, postSendVerifyMessage, postVerifyMessage } from "../../core/Interceptor/Services/AuthPageServices/post";
+import {
+  postRegister,
+  postSendVerifyMessage,
+  postVerifyMessage,
+} from "../../core/Interceptor/Services/AuthPageServices/post";
 
 const SingUp = ({ setStatus, Step, setStep }) => {
   const navigate1 = useNavigate();
@@ -62,19 +66,29 @@ const SingUp = ({ setStatus, Step, setStep }) => {
             </h3>
           </div>
         ) : (
-          <div className="justify-between flex flex-wrap max-md:max-w-100 max-md:flex max-md:justify-around  w-100 max-2xl:w-75  ">
-            <h3 className="text-[32px] text-custom-gray-1 ">
-              {" "}
-ورود به حساب            </h3>
-            <img
-              src={cancele}
-              alt=""
-              className=""
-              onClick={handelNavigate}
-            />
+          <div className="justify-between flex flex-wrap max-md:max-w-100 max-md:flex max-md:justify-around  w-100 max-2xl:w-75  pb-2.5 ">
+            <h3 className="text-[32px] text-custom-gray-1 "> ورود به حساب </h3>
+            <img src={cancele} alt="" className="" onClick={handelNavigate} />
           </div>
         )}
         <Formik
+          initialValues={
+            Step === 1
+              ? {
+                  gmail: "",
+                }
+              : Step === 2
+                ? {
+                    gmail: "",
+                    verifyCode: "",
+                  }
+                : {
+                    gmail: "",
+                    phoneNumber: "",
+                    password: "",
+                    repetpassword: "",
+                  }
+          }
           onSubmit={
             Step === 1
               ? async (values) => {
@@ -137,7 +151,7 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                         console.error(error);
                       }
                     } finally {
-                      document.getElementById("gmail").value = "";
+                      document.getElementById("verifyCode").value = "";
                       console.log(values);
                     }
                   }
@@ -177,20 +191,6 @@ const SingUp = ({ setStatus, Step, setStep }) => {
 
                       console.log(values);
                     }
-                  }
-          }
-          initialValues={
-            Step === 1
-              ? {
-                  gmail: "",
-                }
-              : Step === 2
-                ? {
-                    verifyCode: "",
-                  }
-                : {
-                    phoneNumber: "",
-                    password: "",
                   }
           }
           validationSchema={
@@ -250,30 +250,29 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                   </div>
                 </>
               ) : Step === 2 ? (
-                <div className="flex flex-col justify-center gap-8  ">
-                     <div className="flex justify-center ">
-                      <OtpInput
-                        className="border-2 border-gray-600 bg-amber-300 flex justify-center"
-                        value={values.verifyCode}
-                        onChange={(val) => setFieldValue("verifyCode", val)}
-                        numInputs={6}
-                        renderInput={(props) => (
-                          <input
-                            {...props}
-                            className="border-2 border-gray-400 text-black rounded-2xl"
-                          />
-                        )}
-                        inputStyle={{
-                          width: isMobile ? "35px" : "45px",
-                          height: isMobile ? "40px" : "50px",
-                          margin: "5px",
-                          fontSize: isMobile ? "16px" : "20px",
-
-                        }}
-                      />
-                    </div>
+                <div className="flex flex-col justify-center gap-8  h-fit ">
+                  <div className="flex justify-center ">
+                    <OtpInput
+                      className="border-2 border-gray-600 bg-amber-300 flex justify-center"
+                      value={values.verifyCode}
+                      onChange={(val) => setFieldValue("verifyCode", val)}
+                      numInputs={6}
+                      renderInput={(props) => (
+                        <input
+                          {...props}
+                          className="border-2 border-gray-400 text-black rounded-2xl"
+                        />
+                      )}
+                      inputStyle={{
+                        width: isMobile ? "35px" : "45px",
+                        height: isMobile ? "40px" : "50px",
+                        margin: "5px",
+                        fontSize: isMobile ? "16px" : "20px",
+                      }}
+                    />
+                  </div>
                   <ErrorMessage
-                    name="receivedCode"
+                    name="verifyCode"
                     component={"span"}
                     className="text-red-700 mr-10"
                   />
@@ -300,7 +299,7 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                   </div>
                 </div>
               ) : (
-                <div className="flex flex-col justify-center gap-7  mt-10">
+                <div className="flex flex-col justify-center gap-7  ">
                   <Field
                     type="text"
                     name="phoneNumber"
@@ -325,7 +324,19 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                     component={"span"}
                     className="text-red-700 mr-10"
                   />
-                  <div className="flex justify-center mt-8  md:max-w-100 max-xl:h-15 max-xl:flex max-xl:justify-center">
+                  <Field
+                    type="text"
+                    name="repetpassword"
+                    id="repetpassword"
+                    placeholder="تکرار رمز عبور"
+                    className="w-91.25 h-14 rounded-[50px] max-w-82.5 md:w-92.5 text-gray-400 border-2 border-[#cfd8dc] flex justify-center mr-3.5 pr-2 max-2xl:w-70"
+                  />
+                  <ErrorMessage
+                    name="repetpassword"
+                    component="span"
+                    className="text-red-700 mr-10"
+                  />
+                  <div className="flex justify-center mt-8 pb-13 md:max-w-100 max-xl:h-15 max-xl:flex max-xl:justify-center">
                     <button
                       className="w-52 h-14 rounded-[80px]   bg-[#1BCBE3] text-white cursor-pointer  flex justify-center items-center"
                       type="submit"

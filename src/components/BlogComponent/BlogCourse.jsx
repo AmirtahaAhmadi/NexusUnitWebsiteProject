@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import photo from "../../assets/photo.png";
 import view from "../../assets/eye.png";
@@ -6,6 +6,7 @@ import calende from "../../assets/calendar-2.png";
 import { getNewsWidthPagination } from "../../core/Interceptor/Services/BlogsPageServices/get";
 import { Link, Outlet } from "react-router-dom";
 const BlogCourse = () => {
+  const topRef = useRef();
   const [overViewStatus, setoverViewStatus] = useState("score");
   const showALL = () => {
     setoverViewStatus("score");
@@ -161,7 +162,7 @@ const BlogCourse = () => {
         </div>
       </div>
 
-      <div className="flex w-full justify-center">
+      <div className="flex w-full justify-center" ref={topRef}>
         {isLoading ? (
           <p className="text-green-500 flex justify-center items-center ">
             {" "}
@@ -209,11 +210,17 @@ const BlogCourse = () => {
           </>
         )}
       </div>
-      <div className="flex flex-wrap w-full justify-center h-8 gap-4 max-xl:mt-9 ">
+      <div className="flex flex-wrap w-full justify-center h-8 gap-4 max-xl:mt-9">
         {Array.from({ length: totalPages }, (_, index) => (
           <button
             key={index + 1}
-            onClick={() => setCurrentPage(index + 1)}
+            onClick={() => {
+              setCurrentPage(index + 1);
+
+              topRef.current?.scrollIntoView({
+                behavior: "smooth",
+              });
+            }}
             className={`w-10 h-10 rounded-full ${
               currentPage === index + 1
                 ? "bg-blue-500 text-white"
