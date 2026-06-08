@@ -24,6 +24,8 @@ import { Card } from "../Components/Card";
 import CommentSectionSee from "../Components/CommentSectionSee/CommentSectionWrite";
 import { GetCommentsByID } from "../core/Interceptor/Services/GeCommentsById/GetCommentsByID";
 import { ToRound } from "../assets/MakeRound/MakeRound";
+import Header from "../Components/LandingPage/LandingPageComponents/Header";
+import Navbar from "../Components/Navbar";
 const ProductDetail = () => {
   
  const {id}= useParams()
@@ -242,7 +244,9 @@ useEffect(() => {
 
   
   return (
-    <div className="max-w-[1800px] flex justify-center mt-5 gap-4 flex-wrap mx-auto">
+  
+    <div className="max-w-[1900px] flex justify-center mt-5 gap-4 flex-wrap mx-auto">
+        <Navbar/>
       <div className="w-[97%] mx-auto xl:mx-0   xl:w-[848px] flex flex-col">
         <div className="w-[100%] relative  rounded-[24px] overflow-hidden">
           <img src={img} />
