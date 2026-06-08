@@ -4,7 +4,7 @@ import Eye from "../icons/Eye";
 import Calendar from "../icons/Calendar";
 import teacher from "../pictures/photo.png";
 import GetNews from "../apiCore/GetNews";
-import { toLocalDate } from "../assets/TolocalDate/TolocalDate";
+import { dateToLocal } from "../assets/TolocalDate/TolocalDate";
 const NewsAndjournal = () => {
   const [news, setnews] = useState([]);
   const [PageNumber, setPageNumber] = useState(1);
@@ -31,10 +31,10 @@ const NewsAndjournal = () => {
 
       });
   }, []);
-  useEffect(() => {
-    console.log("new:", news);
-    console.log("totalCount", totalCount);
-  }, [news, totalCount]);
+  // useEffect(() => {
+  //   console.log("new:", news);
+  //   console.log("totalCount", totalCount);
+  // }, [news, totalCount]);
   return (
     <div className="max-w-[1800px] mx-auto overflow-x-hidden mt-10">
       <div className="text-[#263238] font-[900] text-[40px] mt-4 flex justify-center items-center mx-auto w-fit p-4  relative">
@@ -43,7 +43,7 @@ const NewsAndjournal = () => {
       </div>
 
       <div className="xl:flex mx-auto justify-between  gap-0 my-10">
-        {isLoading ? (<div>Loading...</div>) : loaded ? (<div className="xl:w-fit  mx-auto   flex flex-col ">
+        {isLoading ? (<div>در حال اتصال به سرور</div>) : loaded ? (<div className="xl:w-fit  mx-auto   flex flex-col ">
           <div className="w-[90%] mx-auto  my-4 gap-4   ">
             <div className="w-[100%] mx-auto  rounded-[24px] overflow-hidden  ">
               <img className="w-[100%]" src={teacher} />
@@ -60,7 +60,7 @@ const NewsAndjournal = () => {
 
               <div className="flex items-center gap-1 bg-[#DAEEFF] px-4 py-2 rounded-[80px]">
                 <div className="text-[14px] text-BlueForSomeicons  ">
-                  {loaded && <div>{toLocalDate(news[0].insertDate)}</div>}
+                  {loaded && <div>{dateToLocal(news[0].insertDate)}</div>}
                 </div>
                 <Calendar />
               </div>
@@ -86,7 +86,7 @@ const NewsAndjournal = () => {
 
         <div className="w-[100%] xl:w-[50%] xl:flex xl:flex-col xl:items-center shrink-0   mx-auto  -r-pink-900  ">
           {isLoading ? (
-            <div className="text-center ">loading...</div>
+            <div className="text-center ">در حال اتصال به سرور</div>
           ) : loaded ? (
             news?.map((el, index) => (
               <div className="w-[90%] mx-auto  md:flex  shrink-0  xl:mx-0    gap-4  ">
@@ -110,7 +110,7 @@ const NewsAndjournal = () => {
 
                       <div className="flex items-center gap-1 px-4 py-2 md:px-0 md:hidden  md:py-0 bg-[#DAEEFF] md:bg-transparent rounded-[80px]">
                         <div className="text-[14px] text-BlueForSomeicons ">
-                          {toLocalDate(el.insertDate)}
+                          {dateToLocal(el.insertDate)}
                         </div>
                         <Calendar />
                       </div>
@@ -134,7 +134,7 @@ const NewsAndjournal = () => {
                         <div className="w-[8px] h-[8px] rounded-full bg-BlueForSomeicons hidden md:flex"></div>
                         <div className="md:flex items-center gap-1 hidden">
                           <div className="text-[14px] text-BlueForSomeicons ">
-                            {toLocalDate(el.insertDate)}
+                            {dateToLocal(el.insertDate)}
                           </div>
                           <Calendar />
                         </div>
