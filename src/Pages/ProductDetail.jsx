@@ -25,6 +25,44 @@ import CommentSectionSee from "../Components/CommentSectionSee/CommentSectionWri
 import { GetCommentsByID } from "../core/Interceptor/Services/GeCommentsById/GetCommentsByID";
 import { ToRound } from "../assets/MakeRound/MakeRound";
 const ProductDetail = () => {
+  
+ const {id}= useParams()
+  //اضافه به لوکال استوریج
+  const AddtoBasket = ()=>{
+       const Basket = JSON.parse(localStorage.getItem('basketlist')) || [];
+      const FoundORnot = Basket.find((el)=> el === id)
+      if(!FoundORnot){
+          Basket.push(id)
+  
+          localStorage.setItem('basketlist', JSON.stringify(Basket))  
+                  console.log("basketADded",Basket)
+          setadded(true)
+      }
+
+  }
+
+  //تو سکت هست یا نه
+  const [added,setadded] = useState(false)
+    
+  //اولین چک برا نشون دادن ایکن
+  useEffect(()=>{
+      const basket = JSON.parse(localStorage.getItem('basketlist')) || [];
+      const checkit = basket.find((el)=> el === id)
+      if(checkit){
+        setadded(true)
+      }
+
+  },[id])
+
+  //حذف از بسکت
+  const removeFromBasket = ()=>{
+    const basket = JSON.parse(localStorage.getItem('basketlist')) || [];
+    const checkBasket = basket.filter((el)=> el !== id)
+    localStorage.setItem('basketlist',JSON.stringify(checkBasket))
+        setadded(false)
+  }
+
+
 
   // درحال لود
  const [isLoading, setisLoading] = useState(false);
@@ -45,7 +83,6 @@ const ProductDetail = () => {
 //ای دی از لینک گرفته میشه
 
 
- const {id}= useParams()
 
  //کورس میره این داخل
   const [course,setCourse] = useState([])
@@ -456,9 +493,39 @@ useEffect(() => {
               </div>
             </div>
             <div className="flex justify-between items-center my-6">
-              <div className="p-4 bg-BlueForSomeicons cursor-pointer text-white rounded-[80px] font-semibold">
-                شرکت در دوره
+
+
+              {!added ? (
+
+                    <div 
+                onClick={
+                    ()=>{
+                      AddtoBasket()
+                    }
+
+
+                } 
+              
+              
+              className="p-4 bg-BlueForSomeicons cursor-pointer text-white rounded-[80px] font-semibold">
+                اضافه کردن
               </div>
+
+              
+              ) : (<div
+                onClick={
+                       ()=>{
+                    removeFromBasket()
+                    }
+
+                }
+              
+                className="p-4 bg-custom-red-4 cursor-pointer text-white rounded-[80px] font-semibold"
+              >
+                 تجدید نظر
+
+              </div>)}
+            
               <div className="flex gap-1 items-center">
                 <div className="text-BlueForSomeicons font-semibold">
                 {loaded && course.cost}
