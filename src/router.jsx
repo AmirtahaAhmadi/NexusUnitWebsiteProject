@@ -9,9 +9,7 @@ const router = createBrowserRouter([
     path: "/", element: <MainLayout />, children: [
       { path: "/", element: <MainPage /> },
       { path: "/courses", element: <CoursesPageMain /> },
-      { path: "courseDetails", element: <ProductDetail />, children: [
-        {}
-      ] }
+      {path: "/courseDetails/:id", element: <ProductDetail />}
     ]
   }
 ]);

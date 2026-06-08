@@ -1,7 +1,7 @@
 import React from 'react';
 import Navbar from '../Components/Navbar';
 import CoursesPageHeader from '../Components/CoursesPageComponents/CoursesPageHeader';
-import FiltersSection from '../Components/CoursesPageComponents/FiltersSection';
+// import FiltersSection from '../Components/CoursesPageComponents/FiltersSection';
 
 const CoursesPageMain = () => {
   return (
@@ -12,7 +12,7 @@ const CoursesPageMain = () => {
       <div className='w-full pl-29.25 flex justify-center items-center m-auto'>
         <CoursesPageHeader />
       </div>
-      <FiltersSection />
+      {/* <FiltersSection /> */}
     </>
   )
 }

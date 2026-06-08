@@ -4,6 +4,7 @@ import Varagh from "../icons/Varagh";
 import Clock from "../icons/Clock";
 import Calendar2 from "../icons/Calendar2";
 import Hearts from "../icons/Hearts";
+import PayamHa from "../icons/PayamHa";
 const DOrehayeAmozeshi = () => {
   return (
     <div className="max-w-[1800px] mx-auto my-8 ">
