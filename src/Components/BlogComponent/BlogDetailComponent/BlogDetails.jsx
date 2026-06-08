@@ -15,7 +15,6 @@ import faceBook from "../../../assets/Social Medias.png";
 import toueter from "../../../assets/Social Medias(1).png";
 import message from "../../../assets/messages-2.png";
 import instagram from "../../../assets/Social Medias(2).png";
-import AddComment from '../../../components/BlogComponent/BlogdetailComponent/AddComment'
 import like from "../../../assets/like.png";
 import dislike from "../../../assets/dislike.png";
 import star from "../../../assets/Stars.png";
@@ -23,8 +22,36 @@ import Navbar from "../../Navbar";
 import Footer from "../../Footer/Footer";
 import * as Yup from "yup";
 import { Field, Form, Formik, ErrorMessage } from "formik";
+import { getUserProfileInfo } from "../../../core/Interceptor/Services/DashboardServices/get";
 
 const CoursesPage = () => {
+  const validationSchema = Yup.object({
+    title: Yup.string().required("عنوان الزامی است"),
+    describe: Yup.string().required("متن کامنت الزامی است"),
+  });
+
+
+  const initialValues = {
+    title: "",
+    describe: "",
+  };
+  const [isLoadingid, setIsLoadingid] = useState(false);
+  const [userInfo, setUserInfo] = useState([]);
+  const fetchUserInfo = async () => {
+    setIsLoadingid(true);
+    try {
+      const response = await getUserProfileInfo();
+      setUserInfo(response.data);
+      console.log("دیتا:", response.data);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setIsLoadingid(false);
+    }
+  };
+  useEffect(() => {
+    fetchUserInfo();
+  }, []);
   const ValidationSchema = Yup.object({
     comment: Yup.string().required("کامنت را نمیتوانید خالی بزارید"),
   });
@@ -74,7 +101,6 @@ const CoursesPage = () => {
     fetchBlogComment(NewsId);
   }, [NewsId]);
 
-  
   return (
     <>
       <div className="flex justify-center">
@@ -144,7 +170,6 @@ const CoursesPage = () => {
                     </h1>
 
                     <h2 className="text-Text text-[16px] ">
-                      
                       فرض کنید شما در حال خواندن یک کتاب هستید، در صفحه 30 یک
                       چیزی را متوجه نشدین. در حالت عادی شما به یک صفحه قبل
                       میروید و دوباره خواندن را شروع میکنید و فرض کنید در صفحه
@@ -252,7 +277,6 @@ const CoursesPage = () => {
                       <h2 className="font-bold text-2xl flex justify-center mt-7">
                         نظر کاربران درباره این مقاله
                       </h2>
-              <AddComment />
                       <div className="flex w-194.5 h-142.5  flex-col">
                         {isLoadingComment ? (
                           <p className="text-green-400">درحال فراخوانی دیتا</p>
@@ -261,6 +285,45 @@ const CoursesPage = () => {
                             <div className="w-194.74 h-139.25 flex flex-col   gap-5  2xl:gap-12 max-lg:gap-10  max-sm:gap-15  max-md:gap-15  max-xl:gap-10  max-2xl:gap-14">
                               {BlogComment.map((comment) => (
                                 <>
+                                  <>
+                                    {isLoadingid ? (
+                                      <p className="text-sm">
+                                        درحال فراخوانی دیتا...
+                                      </p>
+                                    ) : (
+                                      <div className="text-BigText "></div>
+                                    )}
+                                    <Formik
+                                      initialValues={initialValues}
+                                      validationSchema={validationSchema}
+                                      // onSubmit={}
+                                    >
+                                      <Form className="flex flex-col justify-center gap-5 mt-10">
+                                        <Field
+                                          as="textarea"
+                                          name="describe"
+                                          id="describe"
+                                          placeholder="متن کامنت"
+                                          className="w-194.75 text-[16px] h-25 rounded-[10px] outline-0 border-2 border-[#cfd8dc] text-gray-400 flex justify-center mr-3.5 pr-2 md:w-165 sm:w-140 max-2xl:w-120 max-xl:w-110 max-lg:w-100 max-md:w-90 max-sm:w-70"
+                                        />
+
+                                        <ErrorMessage
+                                          name="describe"
+                                          component={"span"}
+                                          className="text-red-700 mr-14"
+                                        />
+
+                                        <div className="flex justify-center">
+                                          <button
+                                            type="submit"
+                                            className="w-21 h-12 rounded-[80px] pt-3 pr-6 pb-2.5 pl-6 text-[12px] text-white-100 bg-BlueForSomeicons flex justify-center"
+                                          >
+                                            ارسال
+                                          </button>
+                                        </div>
+                                      </Form>
+                                    </Formik>
+                                  </>
                                   <div
                                     key={comment.id}
                                     className="w-194.75 h-25 flex-wrap justify-between mr-10  md:w-165 sm:w-140 max-2xl:w-120 max-xl:w-110 max-lg:w-100 max-md:w-90 max-sm:w-70"
