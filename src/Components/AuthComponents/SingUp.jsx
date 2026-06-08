@@ -86,11 +86,12 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                     gmail: "",
                     phoneNumber: "",
                     password: "",
+                    repetpassword: "",
                   }
           }
           onSubmit={
             Step === 1
-              ? async (values, { setFieldValue }) => {
+              ? async (values) => {
                   try {
                     const response = await postSendVerifyMessage(values.gmail);
                     console.log(response);
@@ -99,31 +100,29 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                     }
                   } catch (error) {
                     if (error.response) {
-                      console.log("Response status:", error.response.status);
-                      console.log("Response headers:", error.response.headers);
-                      console.log("Error Data: ", error.response.data);
-                      if (error.response.data.success === false) {
+                      console.log("Error Data :", error.response.data);
+                      if (error.response.data.success) {
                         alert(error.response.data.message);
                       } else {
                         console.log("خطایی رخ داده است");
                       }
                     } else if (error.request) {
                       alert(
-                        "خطا در ارتباط با سرور لطفا اینترنت خود را بررسی کنید",
+                        "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
                       );
                       console.log(
-                        "خطا در ارتباط با سرور لطفا اینترنت خود را بررسی کنید",
+                        "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
                       );
                     } else {
                       console.error(error);
                     }
                   } finally {
-                    setFieldValue("gmail", "");
+                    document.getElementById("gmail").value = "";
                     console.log(values);
                   }
                 }
               : Step === 2
-                ? async (values, { setFieldValue }) => {
+                ? async (values) => {
                     try {
                       const response = await postVerifyMessage(
                         values.gmail,
@@ -135,34 +134,28 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                       }
                     } catch (error) {
                       if (error.response) {
-                        console.log("Response status:", error.response.status);
-                        console.log(
-                          "Response headers:",
-                          error.response.headers,
-                        );
-
-                        console.log("Error Data: ", error.response.data);
-                        if (error.response.data.success === false) {
+                        console.log("Error Data :", error.response.data);
+                        if (error.response.success === false) {
                           alert(error.response.data.message);
                         } else {
-                          console.log("خطایی رخ داده است");
+                          console.log("خطایی  رخ داده است");
                         }
                       } else if (error.request) {
                         alert(
-                          "خطا در ارتباط با سرور لطفا اینترنت خود را بررسی کنید",
+                          "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
                         );
                         console.log(
-                          "خطا در ارتباط با سرور لطفا اینترنت خود را بررسی کنید",
-                        error.message);
+                          "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
+                        );
                       } else {
                         console.error(error);
                       }
                     } finally {
-                      setFieldValue("verifyCode", "");
+                      document.getElementById("verifyCode").value = "";
                       console.log(values);
                     }
                   }
-                : async (values, { setFieldValue }) => {
+                : async (values) => {
                     try {
                       const response = await postRegister(
                         values.password,
@@ -176,13 +169,7 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                       console.log(response);
                     } catch (error) {
                       if (error.response) {
-                        console.log("Response status:", error.response.status);
-                        console.log(
-                          "Response headers:",
-                          error.response.headers,
-                        );
-
-                        console.log("Error Data: ", error.response.data);
+                        console.log("Error Data:", error.response.data);
                         if (error.response.data.success === false) {
                           alert(error.response.data.message);
                         } else {
@@ -190,17 +177,18 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                         }
                       } else if (error.request) {
                         alert(
-                          "خطا در ارتباط با سرور لطفا اینترنت خود را بررسی کنید",
+                          "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
                         );
                         console.log(
-                          "خطا در ارتباط با سرور لطفا اینترنت خود را بررسی کنید",
+                          "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
                         );
                       } else {
                         console.error(error);
                       }
                     } finally {
-                      setFieldValue("phoneNumber", "");
-                      setFieldValue("password", "");
+                      document.getElementById("phoneNumber").value = "";
+                      document.getElementById("password").value = "";
+
                       console.log(values);
                     }
                   }
@@ -262,7 +250,7 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                   </div>
                 </>
               ) : Step === 2 ? (
-                <div className="flex flex-col justify-center gap-8  ">
+                <div className="flex flex-col justify-center gap-8  h-fit ">
                   <div className="flex justify-center ">
                     <OtpInput
                       className="border-2 border-gray-600 bg-amber-300 flex justify-center"
@@ -334,6 +322,18 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                   <ErrorMessage
                     name="password"
                     component={"span"}
+                    className="text-red-700 mr-10"
+                  />
+                  <Field
+                    type="text"
+                    name="repetpassword"
+                    id="repetpassword"
+                    placeholder="تکرار رمز عبور"
+                    className="w-91.25 h-14 rounded-[50px] max-w-82.5 md:w-92.5 text-gray-400 border-2 border-[#cfd8dc] flex justify-center mr-3.5 pr-2 max-2xl:w-70"
+                  />
+                  <ErrorMessage
+                    name="repetpassword"
+                    component="span"
                     className="text-red-700 mr-10"
                   />
                   <div className="flex justify-center mt-8 pb-13 md:max-w-100 max-xl:h-15 max-xl:flex max-xl:justify-center">

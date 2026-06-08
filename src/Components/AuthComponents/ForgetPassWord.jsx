@@ -1,5 +1,5 @@
 import { ErrorMessage, Field, Form, Formik } from "formik";
-import React from "react";
+import React, { useState } from "react";
 import * as Yup from "yup";
 import cancele from "../../assets/close-circle.svg";
 import { useNavigate } from "react-router-dom";
@@ -11,6 +11,8 @@ import {
 } from "../../core/Interceptor/Services/AuthPageServices/post";
 
 const ForgetPassWord = ({ setStatus, Step, setStep }) => {
+  const [userEmail, setUserEmail] = useState("");
+
   const navigate1 = useNavigate();
   const handelNavigate = () => {
     navigate1("/");
@@ -96,6 +98,7 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                     );
                     console.log(response);
                     if (response.data.success === true) {
+                      setUserEmail(values.email);
                       setStep(2);
                     }
                   } catch (error) {
@@ -123,16 +126,30 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                 }
               : Step === 2
                 ? async (values) => {
-                    if (values.verifyCode == "000000") {
-                      setStep(3);
+                    try {
+                      const response = await postResetPassword(
+                        userEmail,
+                        values.verifyCode,
+                        values.verifyCode,
+                      );
+                      console.log(response);
+                      if (response.data.success === true) {
+                        setStep(3);
+                      } else {
+                        alert(response.data.message);
+                      }
+                    } catch (error) {
+                      if (error.response?.data?.success === false) {
+                        alert(error.response.data.message);
+                      } else {
+                        alert("خطا در ارتباط با سرور");
+                      }
                     }
-                    document.getElementById("verifyCode").value = "";
-                    console.log(values);
                   }
                 : async (values) => {
                     try {
                       const response = await postResetPassword(
-                        values.email,
+                        userEmail,
                         values.newPassword,
                         values.newPassword,
                       );
