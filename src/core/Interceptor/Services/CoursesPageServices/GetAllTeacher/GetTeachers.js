@@ -1,4 +1,4 @@
-import apiClient from "../../interceptor";
+import apiClient from "../../../interceptor";
 
 export const getAllTeachers = () => {
   return apiClient.get("/Home/GetTeachers");
