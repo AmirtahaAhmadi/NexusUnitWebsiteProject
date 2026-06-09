@@ -1,5 +1,5 @@
 import apiClient from "../../interceptor";
 
 export const GetMyCoursesReserve = () => {
-  return apiClient.get("/CourseReserve");
+  return apiClient.get("/SharePanel/GetMyCoursesReserve");
 };
