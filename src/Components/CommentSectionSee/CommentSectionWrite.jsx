@@ -12,9 +12,9 @@ const CommentSectionSee = ({AllComments}) => {
 
 
   return (
-    <div className='flex gap-1 flex-col flex-col-reverse p-3 '>
+    <div className='flex gap-1 flex-col flex-col-reverse p-3  '>
             <div className='w-full relative
-             rounded-[10px] text-[13px] p-3 pb-10 mb-1'>
+             rounded-[10px] text-[13px] p-3 pb-10 mb-1 '>
                 {AllComments.describe}
 
                 <div className='absolute   right-18 bottom-1  flex gap-2 items-center px-2 rounded-[10px] bg-[#ECEFF1]' >

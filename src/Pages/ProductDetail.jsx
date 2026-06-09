@@ -24,9 +24,60 @@ import { Card } from "../Components/Card";
 import CommentSectionSee from "../Components/CommentSectionSee/CommentSectionWrite";
 import { GetCommentsByID } from "../core/Interceptor/Services/GeCommentsById/GetCommentsByID";
 import { ToRound } from "../assets/MakeRound/MakeRound";
+import Header from "../Components/LandingPage/LandingPageComponents/Header";
 import Navbar from "../Components/Navbar";
-import Footer from "../Components/Footer/Footer";
 const ProductDetail = () => {
+  
+ const {id}= useParams()
+
+  useEffect(() => {
+  window.scrollTo(
+    {top: 0,
+    behavior: "smooth"}
+
+
+  );
+
+  }, [id]);
+
+
+
+  //اضافه به لوکال استوریج
+  const AddtoBasket = ()=>{
+       const Basket = JSON.parse(localStorage.getItem('basketlist')) || [];
+      const FoundORnot = Basket.find((el)=> el === id)
+      if(!FoundORnot){
+          Basket.push(id)
+  
+          localStorage.setItem('basketlist', JSON.stringify(Basket))  
+                  console.log("basketADded",Basket)
+          setadded(true)
+      }
+
+  }
+
+  //تو سکت هست یا نه
+  const [added,setadded] = useState(false)
+    
+  //اولین چک برا نشون دادن ایکن
+  useEffect(()=>{
+      const basket = JSON.parse(localStorage.getItem('basketlist')) || [];
+      const checkit = basket.find((el)=> el === id)
+      if(checkit){
+        setadded(true)
+      }
+
+  },[id])
+
+  //حذف از بسکت
+  const removeFromBasket = ()=>{
+    const basket = JSON.parse(localStorage.getItem('basketlist')) || [];
+    const checkBasket = basket.filter((el)=> el !== id)
+    localStorage.setItem('basketlist',JSON.stringify(checkBasket))
+        setadded(false)
+  }
+
+
 
   // درحال لود
   const [isLoading, setisLoading] = useState(false);
@@ -47,7 +98,6 @@ const ProductDetail = () => {
   //ای دی از لینک گرفته میشه
 
 
-  const { id } = useParams()
 
   //کورس میره این داخل
   const [course, setCourse] = useState([])
@@ -126,9 +176,8 @@ const ProductDetail = () => {
         setCourse(respond?.data);
 
 
-        const techString = (respond?.data?.courseTech ?? [])
-          .map((item) => item?.tech?.techName)
-          .join(",");
+            const techString = respond?.data?.courseTech
+            .map((item) => item?.tech?.techName).join(",");
 
         setProductDetailCategory(techString);
 
@@ -207,14 +256,12 @@ const ProductDetail = () => {
 
 
   return (
-    <>
-      <div className='w-full max-w-400 pt-8 flex justify-center items-center m-auto'>
-        <Navbar />
-      </div>
-      <div className="max-w-[1800px] flex justify-center mt-10 gap-4 flex-wrap mx-auto">
-        <div className="w-[97%] mx-auto xl:mx-0 xl:w-[848px] flex flex-col">
-          <div className="w-[100%] relative  rounded-[24px] overflow-hidden">
-            <img src={img} />
+  
+    <div className="max-w-[1900px] flex justify-center mt-5 gap-4 flex-wrap mx-auto">
+        <Navbar/>
+      <div className="w-[97%] mx-auto xl:mx-0   xl:w-[848px] flex flex-col">
+        <div className="w-[100%] relative  rounded-[24px] overflow-hidden">
+          <img src={img} />
 
             <div className="absolute flex w-fit items-center rounded-[24px] right-4 top-4 bg-[#FFFFFF] py-2 px-3 gap-1">
               <div className="w-[24px] select-none">
@@ -281,38 +328,38 @@ const ProductDetail = () => {
                   }
 
 
-                  }
-
-                  className="font-bold text-[12px] px-4 py-2 bg-BlueForSomeicons text-white rounded-[80px] cursor-pointer">
-                  ثبت دیدگاه
-                </div>
-              </div>
-              <div className="flex gap-2 ">
-                <div className="flex gap-2 p-2 justify-center items-center  bg-[#ECEFF1] rounded-[50px] w-[83px]">
-                  <div>
-                    <Like1 />
-                  </div>
-                  <div>{loaded && course.likeCount}</div>
-                </div>
-                <div className="flex  p-2 bg-[#ECEFF1] gap-2 justify-center items-center   rounded-[50px] w-[83px]">
-                  <div>
-                    <Disslike />
-                  </div>
-                  <div className="">{loaded && course.dissLikeCount}</div>
-                </div>
+                }
+              
+              className="font-bold text-[12px] px-4 py-2 bg-BlueForSomeicons text-white rounded-[80px] cursor-pointer">
+                ثبت دیدگاه
               </div>
             </div>
-            <div></div>
+            <div className="flex gap-2 ">
+              <div className="flex  p-1 justify-center items-center gap-1.5 pt-2  group cursor-pointer  bg-[#ECEFF1] rounded-[50px] w-[83px]">
+                <div  className="group-hover:-translate-y-1 pb-2 group-hover:-rotate-20 transition-all">
+                  <Like1 />
+                </div>
+                <div>{loaded && course.likeCount}</div>
+              </div>
+              <div className="flex  p-1 bg-[#ECEFF1] gap-1.5 pt-2 justify-center group items-center  cursor-pointer  rounded-[50px] w-[83px]">
+                <div className="group-hover:-translate-y-1 pt-1 group-hover:rotate-20 transition-all">
+                  <Disslike />
+                </div>
+                <div className="">{loaded && course.dissLikeCount}</div>
+              </div>
+            </div>
           </div>
-          <div className="border rounded-[24px] border-[#ECEFF1] bg-white ">
-            <div className="   w-full   ">
-              <div className="w-full pt-5 px-5 flex mb-2 gap-5 font-bold text-[#607D8B] select-none">
-                <div
-                  ref={firstWidth}
-
-                  className="cursor-pointer "
-                  onClick={() => {
-                    firstIcon()
+          <div></div>
+        </div>
+        <div className="border rounded-[24px] border-[#ECEFF1] bg-white ">
+        <div className="   w-full   ">
+          <div className="w-full pt-5 px-5 flex mb-2 gap-5 font-bold text-[#607D8B] select-none">
+            <div 
+                ref={firstWidth}
+            
+            className="cursor-pointer "
+              onClick={()=>{
+                  firstIcon()
 
 
                   }}
@@ -366,11 +413,11 @@ const ProductDetail = () => {
               <div className={`${online == 2 ? 'flex flex-col' : 'hidden'}`}>
                 <CommentSection />
 
-                {loadedComment &&
-                  getComments.map((el) => (
-                    <div className="w-full"><CommentSectionSee key={el.id} AllComments={el} /></div>
-                  ))}
-
+                       {loadedComment &&
+                        getComments.map((el) => (
+                          <div className="w-full overflow-auto max-h-[800] overflow-y-auto"><CommentSectionSee key={el.id} AllComments={el} /></div> 
+                        ))}
+               
 
               </div>
               <div className={`${online == 1 ? 'flex col' : 'hidden'}`}>
@@ -386,19 +433,19 @@ const ProductDetail = () => {
             </div></div>
         </div>
 
-        <div className=" w-[97%] mx-auto  xl:w-[405px] xl:mx-0  ">
-          <div className="flex flex-col justify-center items-center w-full rounded-[24px] shadow-[0px_10px_1px_rgba(221,_221,_221,_1),_0_10px_20px_rgba(204,_204,_204,_1)]">
-            <div className="text-center font-semibold text-[24px] p-5 my-4">
-              مشخصات دوره
-            </div>
-            <div className="w-[90%] mx-auto">
-              <div className=" p-2 border-y border-[#ECEFF1]  flex justify-between ">
-                <div className="flex gap-2">
-                  <div className="flex justify-center items-center w-[40px] h-[40px] bg-BlueForSomeicons rounded-full">
-                    <div className="w-[25px] mx-auto">
-                      <Adama />
-                    </div>
+      <div className=" w-[97%] mx-auto  xl:w-[405px] xl:mx-0  ">
+        <div className="flex flex-col justify-center items-center w-full rounded-[24px] shadow-[0px_10px_1px_rgba(221,_221,_221,_1),_0_10px_20px_rgba(204,_204,_204,_1)]">
+          <div className="text-center font-semibold text-[24px] p-5 my-4">
+            مشخصات دوره
+          </div>
+          <div className="w-[90%] mx-auto ">
+            <div className=" p-2 border-y border-[#ECEFF1]  flex justify-between ">
+              <div className="flex gap-2">
+                <div className="flex justify-center items-center w-[40px] h-[40px] bg-BlueForSomeicons rounded-full">
+                  <div className="w-[25px] mx-auto">
+                    <Adama />
                   </div>
+                </div>
 
                   <div className="flex justify-center items-center">
                     تعداد دانشجو
@@ -457,23 +504,53 @@ const ProductDetail = () => {
                   </div>
                 </div>
 
-                <div className="flex justify-center items-center font-semibold">
-                  {loaded && dateToLocal(course.endTime)}
-                </div>
+              <div className="flex justify-center items-center font-semibold">
+                     {loaded && dateToLocal(course.endTime)}
               </div>
-              <div className="flex justify-between items-center my-6">
-                <div className="p-4 bg-BlueForSomeicons cursor-pointer text-white rounded-[80px] font-semibold">
-                  شرکت در دوره
+            </div>
+            <div className="flex justify-between items-center my-6">
+
+
+              {!added ? (
+
+                    <div 
+                onClick={
+                    ()=>{
+                      AddtoBasket()
+                    }
+
+
+                } 
+              
+              
+              className="p-4 bg-BlueForSomeicons cursor-pointer text-white rounded-[80px] font-semibold">
+                اضافه کردن
+              </div>
+
+              
+              ) : (<div
+                onClick={
+                       ()=>{
+                    removeFromBasket()
+                    }
+
+                }
+              
+                className="p-4 bg-custom-red-4 cursor-pointer text-white rounded-[80px] font-semibold"
+              >
+                 تجدید نظر
+
+              </div>)}
+            
+              <div className="flex gap-1 items-center">
+                <div className="text-BlueForSomeicons font-semibold">
+                {loaded && course.cost}
                 </div>
-                <div className="flex gap-1 items-center">
-                  <div className="text-BlueForSomeicons font-semibold">
-                    {loaded && course.cost}
-                  </div>
-                  <div className="font-semibold">تومان</div>
-                </div>
+                <div className="font-semibold">تومان</div>
               </div>
             </div>
           </div>
+        </div>
 
           <div className="p-6 w-fit  flex gap-2 justify-start items-center w-full my-8 rounded-[24px]  shadow-[0px_10px_1px_rgba(221,_221,_221,_1),_0_10px_20px_rgba(204,_204,_204,_1)]">
             <div className="w-[64px] ">
@@ -485,23 +562,20 @@ const ProductDetail = () => {
                   <TeacherKolah />
                 </div>
 
-                <div> دکتر بحرالعلوم</div>
-              </div>
-              <div>برنامه نویسی تحت فرانت و بکند</div>
+              <div> دکتر بحرالعلوم</div>
             </div>
+            <div>برنامه نویسی تحت فرانت و بکند</div>
           </div>
         </div>
-        <div className="overflow-hidden">
-
-          {setsimilarLoaded && <DoreHayeMoshabeh courses={similarCourses} />}
-
-
-        </div>
       </div>
-      <div className='overflow-hidden'>
-        <Footer />
-      </div>
-    </>
+            <div className="overflow-hidden  py-8">
+              
+             {similarLoaded && <DoreHayeMoshabeh  courses={similarCourses}/> }
+              
+              
+              </div>
+
+    </div>
   );
 };
 

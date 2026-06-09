@@ -65,7 +65,7 @@ const Asatid = () => {
              <Swiper
           modules={[Navigation, Pagination, Autoplay]}
           spaceBetween={5}
-          loop={pagnation}
+          loop={true}
           navigation={{ prevEl: ".custom-prev", nextEl: ".custom-next" }}
           pagination={{ clickable: pagnation }}
           autoplay={{ delay: 4000, disableOnInteraction: false }}

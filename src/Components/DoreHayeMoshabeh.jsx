@@ -31,7 +31,9 @@ const DoreHayeMoshabeh = ({ courses }) => {
       </div>
 
       {/* Slider Wrapper */}
-      <div className="asatid-wrapper w-full max-w-[1600px] px-10 md:px-16 relative flex justify-center items-center">
+      <div className="asatid-wrapper w-full
+       max-w-[1600px] px-10 md:px-16 relative 
+       flex justify-center items-center ">
         
         {/* Custom Arrows */}
         <div className="custom-prev bg-BlueForSomeicons ring-2 ring-white">
@@ -66,7 +68,7 @@ const DoreHayeMoshabeh = ({ courses }) => {
           {co.map((course, index) => (
             <SwiperSlide
               key={index}
-              className="flex justify-center items-center mb-15 "
+              className="flex justify-center items-center mb-15 py-5 "
             >
               <Card course={course} />
             </SwiperSlide>
