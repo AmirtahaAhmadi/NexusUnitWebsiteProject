@@ -29,6 +29,19 @@ import Navbar from "../Components/Navbar";
 const ProductDetail = () => {
   
  const {id}= useParams()
+
+  useEffect(() => {
+  window.scrollTo(
+    {top: 0,
+    behavior: "smooth"}
+
+
+  );
+
+  }, [id]);
+
+
+
   //اضافه به لوکال استوریج
   const AddtoBasket = ()=>{
        const Basket = JSON.parse(localStorage.getItem('basketlist')) || [];
@@ -163,9 +176,8 @@ const ProductDetail = () => {
           setCourse(respond?.data);
 
 
-            const techString = (respond?.data?.courseTech ?? [])
-            .map((item) => item?.tech?.techName)
-            .join(",");
+            const techString = respond?.data?.courseTech
+            .map((item) => item?.tech?.techName).join(",");
 
           setProductDetailCategory(techString);
 
@@ -323,14 +335,14 @@ useEffect(() => {
               </div>
             </div>
             <div className="flex gap-2 ">
-              <div className="flex gap-2 p-2 justify-center items-center  bg-[#ECEFF1] rounded-[50px] w-[83px]">
-                <div>
+              <div className="flex  p-1 justify-center items-center gap-1.5 pt-2  group cursor-pointer  bg-[#ECEFF1] rounded-[50px] w-[83px]">
+                <div  className="group-hover:-translate-y-1 pb-2 group-hover:-rotate-20 transition-all">
                   <Like1 />
                 </div>
                 <div>{loaded && course.likeCount}</div>
               </div>
-              <div className="flex  p-2 bg-[#ECEFF1] gap-2 justify-center items-center   rounded-[50px] w-[83px]">
-                <div>
+              <div className="flex  p-1 bg-[#ECEFF1] gap-1.5 pt-2 justify-center group items-center  cursor-pointer  rounded-[50px] w-[83px]">
+                <div className="group-hover:-translate-y-1 pt-1 group-hover:rotate-20 transition-all">
                   <Disslike />
                 </div>
                 <div className="">{loaded && course.dissLikeCount}</div>
@@ -403,7 +415,7 @@ useEffect(() => {
 
                        {loadedComment &&
                         getComments.map((el) => (
-                          <div className="w-full"><CommentSectionSee key={el.id} AllComments={el} /></div> 
+                          <div className="w-full overflow-auto max-h-[800] overflow-y-auto"><CommentSectionSee key={el.id} AllComments={el} /></div> 
                         ))}
                
 
@@ -426,7 +438,7 @@ useEffect(() => {
           <div className="text-center font-semibold text-[24px] p-5 my-4">
             مشخصات دوره
           </div>
-          <div className="w-[90%] mx-auto">
+          <div className="w-[90%] mx-auto ">
             <div className=" p-2 border-y border-[#ECEFF1]  flex justify-between ">
               <div className="flex gap-2">
                 <div className="flex justify-center items-center w-[40px] h-[40px] bg-BlueForSomeicons rounded-full">
@@ -556,9 +568,9 @@ useEffect(() => {
           </div>
         </div>
       </div>
-            <div className="overflow-hidden">
+            <div className="overflow-hidden  py-8">
               
-             {setsimilarLoaded && <DoreHayeMoshabeh  courses={similarCourses}/> }
+             {similarLoaded && <DoreHayeMoshabeh  courses={similarCourses}/> }
               
               
               </div>
