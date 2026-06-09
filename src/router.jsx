@@ -20,7 +20,7 @@ const router = createBrowserRouter([
       { path: "/", element: <MainPage /> },
       { path: "/auth", element: <AuthLayout /> },
       { path: "/courses", element: <CoursesPageMain /> },
-      { path: "/courseDetails", element: <ProductDetail /> },
+      { path: "/courseDetails/:id", element: <ProductDetail /> },
       { path: "/blog", element: <BlogsLayout /> },
       { path: "/blogDetail/:id", element: <BlogDetails /> },
       {

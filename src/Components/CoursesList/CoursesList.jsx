@@ -46,7 +46,7 @@ const CoursesList = ({ filters, setTotalPages, itemsInPageView, viewNumber }) =>
       ) : (
         <>
           {viewNumber === 1 ? (
-            <CoursesListView1 courses={courses} dateToLocalFunction={dateToLocal} />
+            <CoursesListView1 courses={courses} />
           ) : (
             <CoursesListView2 courses={courses} dateToLocalFunction={dateToLocal} />
           )}
