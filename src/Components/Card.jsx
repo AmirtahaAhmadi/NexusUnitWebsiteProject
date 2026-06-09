@@ -6,7 +6,7 @@ import noteIcon from '../core/Icons/note-2.svg';
 import timeIcon from '../core/Icons/clock-2.svg';
 import calenderIcon from '../core/Icons/calendar-2.svg';
 import likeIcon from '../core/Icons/heart.svg';
-import like2Icon from '../core/Icons/heart-2.svg';
+// import like2Icon from '../core/Icons/heart-2.svg';
 import { AddCardToFavorites } from '../Functions/AddCardToFavorites';
 export const Card = ({ course, favoriteCourses }) => {
   // console.log(favoriteCourses)
@@ -40,7 +40,7 @@ export const Card = ({ course, favoriteCourses }) => {
             e.stopPropagation()
             e.preventDefault()
             AddCardToFavorites(course.courseId)
-          }} className='w-12.75 h-8 px-1 flex justify-around items-center bg-custom-red-2 text-custom-red-1 transition-all duration-100 cursor-pointer rounded-3xl hover:bg-custom-red-3'>
+          }} className='w-12.75 h-8 px-1 flex justify-center gap-1 items-center bg-custom-red-2 text-custom-red-1 transition-all duration-100 cursor-pointer rounded-3xl hover:bg-custom-red-3'>
             <img src={likeIcon} alt="likeIcon" className='w-4 h-4' />
             <p className='pt-px text-[14px]'>{course.likeCount}</p>
           </button>
