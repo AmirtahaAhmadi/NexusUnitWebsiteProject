@@ -1,8 +1,12 @@
 import React from 'react';
 import notificationIcon from '../../core/Icons/notification.svg';
+import useDarkMode from '../../Hooks/useDarkMode';
 import shoppingBagIcon from '../../core/Icons/shopping-bag.svg';
+import moonIcon from '../../core/Icons/MoonIcon.svg';
+import sunImg from '/Images/SunImg.png';
 
 const InfoTabsTitle = ({ currentTab }) => {
+  const { isDarkOn, toggle } = useDarkMode();
   return (
     <>
       <div className='w-full h-20 max-sm:h-16 relative max-[1100px]:pr-15 max-sm:pr-12 flex flex-col justify-between items-center'>
@@ -25,6 +29,9 @@ const InfoTabsTitle = ({ currentTab }) => {
             </p>
           </div>
           <div className='flex items-center gap-2'>
+            <div onClick={() => { toggle() }} className={`w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex justify-center items-center ${isDarkOn ? 'bg-custom-gray-1 hover:bg-custom-gray-4' : 'bg-white-200 hover:bg-white-400'} transition-all duration-100 cursor-pointer rounded-full`}>
+              <img src={isDarkOn ? moonIcon : sunImg} alt="themeIcon" className='w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4' />
+            </div>
             <div className='w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 relative pb-px flex justify-center items-center bg-custom-blue-1 transition-all duration-100 cursor-pointer rounded-full hover:bg-custom-blue-2'>
               <img src={notificationIcon} alt="notificationIcon" className='w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4 cursor-pointer' />
             </div>
