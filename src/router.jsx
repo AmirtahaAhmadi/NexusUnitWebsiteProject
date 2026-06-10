@@ -14,6 +14,7 @@ import MyReservedCoursesTab from './Components/DashboardComponents/InfoComponent
 import FavoritesTab from './Components/DashboardComponents/InfoComponents/FavoritesTab';
 import CommentsTab from './Components/DashboardComponents/InfoComponents/CommentsTab';
 import PaymentsTab from './Components/DashboardComponents/InfoComponents/PaymentsTab';
+import NotFoundPage from './Pages/NotFoundPage';
 const router = createBrowserRouter([
   {
     path: "/", element: <MainLayout />, children: [
@@ -34,6 +35,7 @@ const router = createBrowserRouter([
           { path: "payments", element: <PaymentsTab /> },
         ]
       },
+      { path: "*", element: <NotFoundPage /> },
     ]
   }
 ]);

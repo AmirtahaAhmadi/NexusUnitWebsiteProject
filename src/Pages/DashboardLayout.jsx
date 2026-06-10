@@ -24,7 +24,10 @@ const DashboardLayout = () => {
     }
   }
   useEffect(() => {
-    fetchUserInfo();
+    const timeoutForUserInfo = setTimeout(() => {
+      fetchUserInfo();
+    }, 100)
+    return () => clearTimeout(timeoutForUserInfo)
   }, [])
   const navigate1 = useNavigate();
   const HandleIsNotLoggedIn = () => {
