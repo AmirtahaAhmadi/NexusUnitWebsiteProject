@@ -3,7 +3,8 @@ import { useNavigate, useOutletContext } from "react-router-dom";
 import { GetMyCoursesReserve } from "../../../core/Interceptor/Services/MYreservedCourseTab/get";
 
 const MyReservedCoursesTab = () => {
-  console.log({ ...localStorage });
+  localStorage.getItem("token");
+
   const dateToLocal = (a) => {
     const d = new Date(a);
     const f = d.toLocaleDateString("fa-IR");
@@ -15,20 +16,30 @@ const MyReservedCoursesTab = () => {
   const [MyreservedCourseTab, setMyreservedCourseTab] = useState([]);
   const [isLoadingreserved, setIsLoadingreserved] = useState(false);
 
-  const fetchDash = async () => {
-    setIsLoadingreserved(true);
-    try {
-      const response = await GetMyCoursesReserve();
-      console.log("کل response.data:", response.data);
-      setMyreservedCourseTab(response.data);
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setIsLoadingreserved(false);
-    }
-  };
   useEffect(() => {
-    fetchDash();
+    let isMounted = true;
+
+    const fetchDashBoard = async () => {
+      setIsLoadingreserved(true);
+      try {
+        const response = await GetMyCoursesReserve();
+        if (isMounted) {
+          setMyreservedCourseTab(response.data);
+        }
+      } catch (error) {
+        console.error(error);
+      } finally {
+        if (isMounted) {
+          setIsLoadingreserved(false);
+        }
+      }
+    };
+
+    fetchDashBoard();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
   const navigateToCourseDetails = useNavigate();
   const handleNavigationTCD = (courseId) => {

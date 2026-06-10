@@ -91,7 +91,7 @@ const SingUp = ({ setStatus, Step, setStep }) => {
           }
           onSubmit={
             Step === 1
-              ? async (values) => {
+              ? async (values, { resetForm }) => {
                   try {
                     const response = await postSendVerifyMessage(values.gmail);
                     console.log(response);
@@ -110,19 +110,15 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                       alert(
                         "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
                       );
-                      console.log(
-                        "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
-                      );
                     } else {
                       console.error(error);
                     }
                   } finally {
-                    document.getElementById("gmail").value = "";
-                    console.log(values);
+                    resetForm();
                   }
                 }
               : Step === 2
-                ? async (values) => {
+                ? async (values, { resetForm }) => {
                     try {
                       const response = await postVerifyMessage(
                         values.gmail,
@@ -144,18 +140,14 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                         alert(
                           "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
                         );
-                        console.log(
-                          "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
-                        );
                       } else {
                         console.error(error);
                       }
                     } finally {
-                      document.getElementById("verifyCode").value = "";
-                      console.log(values);
+                      resetForm();
                     }
                   }
-                : async (values) => {
+                : async (values, { resetForm }) => {
                     try {
                       const response = await postRegister(
                         values.password,
@@ -179,17 +171,11 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                         alert(
                           "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
                         );
-                        console.log(
-                          "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
-                        );
                       } else {
                         console.error(error);
                       }
                     } finally {
-                      document.getElementById("phoneNumber").value = "";
-                      document.getElementById("password").value = "";
-
-                      console.log(values);
+                      resetForm();
                     }
                   }
           }

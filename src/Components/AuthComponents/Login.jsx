@@ -105,9 +105,9 @@ const Login = ({ setStatus, Step, setStep }) => {
                   if (values.verifyCode == "000000") {
                     localStorage.setItem("token", token);
                     navigate1("/");
+                  } else {
+                    alert("کد اشتباه است"); 
                   }
-                  document.getElementById("verifyCode").value = "";
-                  console.log("values");
                 }
           }
           initialValues={
