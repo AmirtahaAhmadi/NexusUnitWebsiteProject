@@ -28,6 +28,10 @@ const Navbar = () => {
   const handleNavigation5 = () => {
     navigate5('/blog')
   }
+  const navigate6 = useNavigate();
+  const handleNavigation6 = () => {
+    navigate6('/teacher')
+  }
   return (
     <div className='w-360 max-xl:w-full h-12.5 lg:px-20 sm:px-8 max-sm:px-3 flex justify-between items-center z-150'>
       <div onClick={() => { handleNavigation1() }} className='h-7.75 flex items-center gap-3 max-sm:gap-1'>
@@ -66,7 +70,7 @@ const Navbar = () => {
             <>
               <div className='w-25 absolute top-10 left-0 py-3 flex flex-col items-center gap-3 bg-white-100 z-100 rounded-2xl rounded-tl-none'>
                 <button type='button' onClick={() => { handleNavigation2() }} className='h-8 text-[14px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>دوره ها</button>
-                <button type='button' className='h-8 text-[14px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>اساتید</button>
+                <button type='button'  onClick={() => { handleNavigation6() }} className='h-8 text-[14px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>اساتید</button>
                 <button type='button' className='h-8 text-[14px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>ارتباط با ما</button>
                 <button type='button' onClick={() => { handleNavigation5() }} className='h-8 text-[14px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>اخبار و مقالات</button>
               </div>
