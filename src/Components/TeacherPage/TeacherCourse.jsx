@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { GetTeachers } from "../../core/Interceptor/Services/TeacherPageServices/get";
 import pictureAddress from "../../assets/Rectangle 39(3).png";
+import { Link } from "react-router-dom";
 const TeacherCourse = () => {
   const [Teacher, setTeacher] = useState([]);
   const [isLoadingTecher, setisLoadingTecher] = useState(false);
@@ -41,9 +42,10 @@ const TeacherCourse = () => {
         ) : (
           <>
             <div className="flex gap-8 flex-wrap items-center  justify-center w-full h-fit ">
-              {Teacher.map((teacher) => (
-                <div
+              {Teacher.map((teacher, id) => (
+                <Link
                   key={teacher.id}
+                  to={"/teacherDetail/" + id}
                   className="w-88.76 h-86.5 flex-col bg-white-100 rounded-[20px]"
                 >
                   <div className="w-75.5 h-45.75  ">
@@ -77,7 +79,7 @@ const TeacherCourse = () => {
                       </div>
                     </div>
                   </div>
-                </div>
+                </Link>
               ))}
             </div>
           </>

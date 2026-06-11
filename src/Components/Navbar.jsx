@@ -64,13 +64,17 @@ const Navbar = () => {
         <button
           type="button"
           className="h-8 xl:text-[16px] lg:text-[15px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2"
-         onClick={() => {
+          onClick={() => {
             handleNavigation6();
-          }} >
+          }}
+        >
           اساتید
         </button>
         <button
           type="button"
+          onClick={() => {
+            handleNavigation7();
+          }}
           className="h-8 xl:text-[16px] lg:text-[15px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2"
         >
           ارتباط با ما
@@ -78,7 +82,7 @@ const Navbar = () => {
         <button
           type="button"
           onClick={() => {
-            handleNavigation7();
+            handleNavigation5();
           }}
           className="h-8 xl:text-[16px] lg:text-[15px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2"
         >

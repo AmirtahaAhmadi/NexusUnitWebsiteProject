@@ -17,6 +17,7 @@ import PaymentsTab from "./Components/DashboardComponents/InfoComponents/Payment
 import NotFoundPage from "./Pages/NotFoundPage";
 import TeacherPage from "./pages/TeacherPage";
 import ContactUs from "./pages/ContactUs ";
+import TeacherDetail from "./pages/TeacherDetail";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -30,6 +31,8 @@ const router = createBrowserRouter([
       { path: "/blogDetail/:id", element: <BlogDetails /> },
       { path: "/teacher", element: <TeacherPage /> },
       { path: "/ContactUs", element: <ContactUs /> },
+      { path: "/teacherDetail/:id", element: <TeacherDetail /> },
+
       {
         path: "/dashboard",
         element: <DashboardLayout />,
