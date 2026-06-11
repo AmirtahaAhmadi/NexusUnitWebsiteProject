@@ -24,6 +24,7 @@ import { getUserProfileInfo } from "../../../core/Interceptor/Services/Dashboard
 import { addComment } from "../../../core/Interceptor/Services/BlogDetailsServices/post";
 import Disslike from "../../../icons/Dislike";
 import Like1 from "../../../icons/Like";
+import Hearts from "../../../icons/Hearts";
 const CoursesPage = () => {
   const [visibleCount, setVisibleCount] = useState(3);
   const [isLoadingid, setIsLoadingid] = useState(false);
@@ -145,6 +146,12 @@ const CoursesPage = () => {
                     alt=""
                     className="w-128.75 h-85 mr-47.75 2xl:w-128.75 lg:w-100 lg:mr-0 md:mr-0  sm:w-60 sm:mr-0  max-2xl:w-50 max-2xl:mr-90 max-md:mr-0   "
                   />
+                    <div className="absolute flex w-fit items-center rounded-3xl right-26.75 top-34.75 bg-[#FFFFFF] py-2 px-3 gap-1">
+              <div className="w-6 select-none">
+                <Hearts />
+              </div>
+              <div className="text-khoshRed">12</div>
+            </div>
                   <div className="flex flex-col 2xl:w-200 md:w-100">
                     <div className="flex flex-col w-183.25 h-64.5 gap-3">
                       <h2 className="text-[32px] 2xl:w-200 md:w-100 sm:w-80 max-2xl:w-50">
