@@ -1,12 +1,13 @@
-import { postAddCourseFavorite } from "../core/Interceptor/Services/CoursesPageServices/post";
+import { postAddCourseFavorite } from "../core/Interceptor/Services/CoursesPageServices/postAddCourseFavorite";
 
 export const AddCardToFavorites = async (courseId) => {
   try {
     const response = await postAddCourseFavorite(courseId);
     console.log(response);
     if (response.data.success === true) {
-      console.log(response.data.message);
+      console.log(response.data);
     }
+    return true;
   } catch (error) {
     if (error.response) {
       console.log("Error Data: ", error.response.data);

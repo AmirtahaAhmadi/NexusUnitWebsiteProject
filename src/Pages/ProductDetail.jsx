@@ -26,9 +26,26 @@ import { GetCommentsByID } from "../core/Interceptor/Services/GeCommentsById/Get
 import { ToRound } from "../assets/MakeRound/MakeRound";
 import Header from "../Components/LandingPage/LandingPageComponents/Header";
 import Navbar from "../Components/Navbar";
+import { getCurrentUserFavoriteCourses } from "../core/Interceptor/Services/getMyfavoriteCourse/getmyfavoriteCourse";
+import { callmyFavoriteCourses } from "../core/Interceptor/CheckFavorite/CheckFavorite";
+import { Togglefavorite } from "../Functions/togglefavorite";
+
 const ProductDetail = () => {
   
  const {id}= useParams()
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   useEffect(() => {
   window.scrollTo(
@@ -50,7 +67,7 @@ const ProductDetail = () => {
           Basket.push(id)
   
           localStorage.setItem('basketlist', JSON.stringify(Basket))  
-                  console.log("basketADded",Basket)
+                  // console.log("basketADded",Basket)
           setadded(true)
       }
 
@@ -68,6 +85,14 @@ const ProductDetail = () => {
       }
 
   },[id])
+
+
+
+
+
+
+
+
 
   //حذف از بسکت
   const removeFromBasket = ()=>{
@@ -201,7 +226,7 @@ const ProductDetail = () => {
   useEffect(() => {
     if (loaded) {
       document.title = course?.googleTitle;
-      console.log("course", course)
+      // console.log("course", course)
       // console.log("this one",productDetailCategory)
     }
   }, [course]);
@@ -240,7 +265,7 @@ const ProductDetail = () => {
 
 
         setGetComment(respond.data);
-        console.log("respond", respond);
+        // console.log("respond", respond);
         setloadedComment(true);
       })
       .catch((err) => {
@@ -255,6 +280,36 @@ const ProductDetail = () => {
 
 
 
+
+
+
+ 
+
+
+
+    const [favOrNot, setfavOrNot] = useState(false);
+    const [loaded1, setloaded1] = useState(false);
+
+//چک کردن فیوریت کورس و تشخیص فیوریت بودن یا نه
+ useEffect(() => {
+  const run = async () => {
+    const result = await callmyFavoriteCourses(id);
+    setfavOrNot(result);
+    setloaded1(true)
+  };
+
+  run();
+}, [id,loaded1]);
+
+
+
+
+
+
+
+
+
+
   return (
   
     <div className="max-w-[1900px] flex justify-center mt-5 gap-4 flex-wrap mx-auto">
@@ -263,9 +318,26 @@ const ProductDetail = () => {
         <div className="w-[100%] relative  rounded-[24px] overflow-hidden">
           <img src={img} />
 
-            <div className="absolute flex w-fit items-center rounded-[24px] right-4 top-4 bg-[#FFFFFF] py-2 px-3 gap-1">
-              <div className="w-[24px] select-none">
-                <Hearts />
+            <div 
+               onClick={(e) =>
+                        Togglefavorite(
+                        e,
+                         course.courseId,
+                         favOrNot,
+                         loaded1,
+                         setfavOrNot,
+                         setloaded1
+                        )
+                        }
+            
+            
+            
+            className="absolute flex w-fit items-center cursor-pointer rounded-[24px] right-4 top-4 bg-[#FFFFFF] py-2 px-3 gap-1">
+              <div 
+               
+              
+              className="w-[24px] select-none">
+                <Hearts  state={favOrNot} />
               </div>
               <div className="text-khoshRed">12</div>
             </div>
