@@ -7,10 +7,10 @@ const FavoritesTab = () => {
   const userInfo = useOutletContext();
   return (
     <div className="flex flex-col">
-      <div className="font-bold text-[24px] my-3">بلاگ های موردعلاقه</div>
-        <div className="flex gap-4">
-      <div className="">
-        <div className="flex gap-2 mr-1">
+      <div className="font-bold text-[24px] my-3 ">بلاگ های موردعلاقه</div>
+        <div className="flex gap-4  flex-wrap">
+          <div className="">
+          <div className="flex gap-2 mr-1">
           <Search size={24} />
           <div>جست و جو</div>
         </div>
@@ -42,7 +42,7 @@ const FavoritesTab = () => {
     
       
       </div>
-        <div className="my-2 rounded-[16px] w-[98%] mx-auto bg-[#F6F6F6] overflow-hidden"><ListTab/></div>
+        <div className="my-2 rounded-[16px] w-[98%] mx-auto bg-[#F6F6F6] overflow-y-auto max-h-[500px] "><ListTab/></div>
     </div>
   );
 };

@@ -29,7 +29,8 @@ import Navbar from "../Components/Navbar";
 import { getCurrentUserFavoriteCourses } from "../core/Interceptor/Services/getMyfavoriteCourse/getmyfavoriteCourse";
 import { callmyFavoriteCourses } from "../core/Interceptor/CheckFavorite/CheckFavorite";
 import { Togglefavorite } from "../Functions/togglefavorite";
-
+import { ChevronRightCircle } from "lucide";
+import PishNamayesh from "../Components/ProductDetailComponents/PishNamayesh";
 const ProductDetail = () => {
   
  const {id}= useParams()
@@ -494,8 +495,8 @@ const ProductDetail = () => {
               </div>
               <div className={`${online == 1 ? 'flex col' : 'hidden'}`}>
                 <div className="mt-4 w-full">
-                  <div className="w-[90%] bg-[#2196F3] h-[56px] rounded-[12px] mx-auto my-2"></div>
-                  <div className="w-[90%] bg-[#2196F3] h-[56px] rounded-[12px] mx-auto my-2"></div>
+                 
+                  <PishNamayesh/>
                 </div>
 
               </div>

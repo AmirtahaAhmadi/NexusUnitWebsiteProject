@@ -16,12 +16,17 @@ import { Togglefavorite } from "../Functions/togglefavorite";
 export const Card = ({ course }) => {
   const [favOrNot, setfavOrNot] = useState(false);
   const [loaded, setloaded] = useState(false);
-  useEffect(() => {
+
     const run = async () => {
       const result = await callmyFavoriteCourses(course.courseId);
       setfavOrNot(result);
       setloaded(true);
     };
+
+
+
+  useEffect(() => {
+  
 
     run();
   }, [course.courseId,loaded]);
