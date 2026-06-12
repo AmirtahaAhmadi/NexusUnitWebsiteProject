@@ -21,16 +21,16 @@ export function ListTab() {
 
 
   
-  const [favorites, setfavorites] = useState([]);
-  useEffect(() => {
-    const run = async () => {
-      const result = await getmyfavoritecourseCall();
-      setfavorites(result.data.favoriteCourseDto);
+const [favorites, setfavorites] = useState([]);
+    useEffect(() => {
+  const run = async () => {
+    const result = await getmyfavoritecourseCall();
+    setfavorites(result.data.favoriteCourseDto);
     console.log('result',result.data.favoriteCourseDto)
-    };
+  };
 
-    run();
-  }, []);
+  run();
+}, []);
 
 
 
@@ -54,20 +54,20 @@ export function ListTab() {
 
 
       {favorites.map((el)=>(    
-          <TableBody className="divide-y">
-            <TableRow key={el.favoriteId} className="bg-white border-b">
-              <TableCell className="font-medium text-gray-900 text-right">
-                {el.courseTitle}
-              </TableCell>
-              <TableCell className="text-right">{el.teacheName}</TableCell>
+         <TableBody className="divide-y">
+          <TableRow key={el.favoriteId} className="bg-white border-b">
+            <TableCell className="font-medium text-gray-900 text-right">
+             {el.courseTitle}
+            </TableCell>
+            <TableCell className="text-right">{el.teacheName}</TableCell>
             <TableCell className="text-center">{dateToLocal(el.course.startTime)}</TableCell>
             <TableCell className="text-center">{dateToLocal(el.course.endTime)}</TableCell>
-              <TableCell className="text-center">
-                <button className="text-red-500 hover:text-red-700 transition-colors">
-                  <X size={18} />
-                </button>
-              </TableCell>
-            </TableRow>
+            <TableCell className="text-center">
+              <button className="text-red-500 hover:text-red-700 transition-colors">
+                <X size={18} />
+              </button>
+            </TableCell>
+          </TableRow>
         </TableBody>)
           
 
