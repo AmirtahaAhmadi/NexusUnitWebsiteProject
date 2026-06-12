@@ -13,11 +13,107 @@ const ProductDetail = () => {
         <div className="w-[100%] relative">
           <img src={img} />
 
-          <div className="absolute flex w-fit items-center rounded-[24px] right-4 top-4 bg-[#FFFFFF] py-2 px-3 gap-1">
+            <div 
+               onClick={(e) =>
+                        Togglefavorite(
+                        e,
+                         course.courseId,
+                         favOrNot,
+                         loaded1,
+                         setfavOrNot,
+                         setloaded1
+                        )
+                        }
             
-          <div className="w-[24px]"><Hearts/></div>  
-            <div className="text-khoshRed">12</div>
             
+            
+            className="absolute flex w-fit items-center cursor-pointer rounded-[24px] right-4 top-4 bg-[#FFFFFF] py-2 px-3 gap-1">
+              <div 
+               
+              
+              className="w-[24px] select-none">
+                <Hearts  state={favOrNot} />
+              </div>
+            
+            </div>
+
+            <div className="absolute flex w-fit items-center rounded-[24px] left-4 bottom-4 bg-[#FFFFFF] py-2 px-3 gap-1">
+              <div className="w-[25px] select-none ">
+                <Clock />
+              </div>
+              <div className="">120</div>
+              <div className="">درس</div>
+            </div>
+
+            <div className="absolute flex w-fit items-center rounded-[24px] left-35 bottom-4 bg-[#FFFFFF] py-2 px-3 gap-1">
+              <div className="w-[24px] select-none">
+                {" "}
+                <Note />
+              </div>
+              <div className="">120</div>
+              <div className="">ساعت</div>
+            </div>
+          </div>
+          {/* <div className="flex gap-2 border px-4">
+  {loaded && course?.courseTech?.map((el,index) => (
+    <div key={index}>{el.tech.techName} </div>
+  ))}
+</div> */}
+          <div className=" font-bold text-[32px] my-8 ">
+            {loaded && course?.title}
+          </div>
+          <div>
+            {loaded && course?.describe}
+
+
+          </div>
+
+
+
+          <div className="flex justify-between flex-wrap">
+            <div className="flex gap-3 my-5 justify-between items-center w-full  flex-wrap">
+              <div className="flex  items-center gap-3">
+                <div className="flex">
+                  {" "}
+                  <StarCreator num={course.currentRate} />
+                </div>
+                <div className="text-[16px] mt-1">{loaded &&
+
+
+
+
+
+                  ToRound(course.courseRate)}
+
+
+                </div>
+                <div
+                  onClick={() => {
+
+                    thirdIcon()
+
+                  }
+
+
+                }
+              
+              className="font-bold text-[12px] px-4 py-2 bg-BlueForSomeicons text-white rounded-[80px] cursor-pointer">
+                ثبت دیدگاه
+              </div>
+            </div>
+            <div className="flex gap-2 ">
+              <div className="flex  p-1 justify-center items-center gap-1.5 pt-2  group cursor-pointer  bg-[#ECEFF1] rounded-[50px] w-[83px]">
+                <div  className="group-hover:-translate-y-1 pb-2 group-hover:-rotate-20 transition-all">
+                  <Like1 />
+                </div>
+                <div>{loaded && course.likeCount}</div>
+              </div>
+              <div className="flex  p-1 bg-[#ECEFF1] gap-1.5 pt-2 justify-center group items-center  cursor-pointer  rounded-[50px] w-[83px]">
+                <div className="group-hover:-translate-y-1 pt-1 group-hover:rotate-20 transition-all">
+                  <Disslike />
+                </div>
+                <div className="">{loaded && course.dissLikeCount}</div>
+              </div>
             </div>
         </div>
 
