@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import ima from './pic.png'
-import Like1 from '../../icons/Like'
-import Disslike from '../../icons/Dislike'
+import Like1 from '../../icons/LikeFalse'
+import Disslike from '../../icons/DislikeFalse'
 import PayamHa from '../../icons/PayamHa'
 const CommentSectionSee = ({AllComments}) => {
         useEffect(()=>{

@@ -9,8 +9,8 @@ import Hearts from "../icons/Hearts";
 import Note from "../icons/Note";
 import Clock from "../icons/Clock";
 import Star from "../icons/Star";
-import Like1 from "../icons/Like";
-import Disslike from "../icons/Dislike";
+import Like1 from "../icons/LikeFalse";
+import Disslike from "../icons/DislikeFalse";
 import { useState } from "react";
 import { useRef } from "react";
 import { useParams } from "react-router-dom";
@@ -31,6 +31,7 @@ import { callmyFavoriteCourses } from "../core/Interceptor/CheckFavorite/CheckFa
 import { Togglefavorite } from "../Functions/togglefavorite";
 import { ChevronRightCircle } from "lucide";
 import PishNamayesh from "../Components/ProductDetailComponents/PishNamayesh";
+import ProductDetailDislike from "../Components/ProductDetailComponents/ProductDetailDislike";
 const ProductDetail = () => {
   
  const {id}= useParams()
@@ -227,7 +228,7 @@ const ProductDetail = () => {
   useEffect(() => {
     if (loaded) {
       document.title = course?.googleTitle;
-      // console.log("course", course)
+      console.log("course", course)
       // console.log("this one",productDetailCategory)
     }
   }, [course]);
@@ -408,25 +409,17 @@ const ProductDetail = () => {
               </div>
             </div>
             <div className="flex gap-2 ">
-              <div className="flex  p-1 justify-center items-center gap-1.5 pt-2  group cursor-pointer  bg-[#ECEFF1] rounded-[50px] w-[83px]">
-                <div  className="group-hover:-translate-y-1 pb-2 group-hover:-rotate-20 transition-all">
-                  <Like1 />
-                </div>
-                <div>{loaded && course.likeCount}</div>
-              </div>
-              <div className="flex  p-1 bg-[#ECEFF1] gap-1.5 pt-2 justify-center group items-center  cursor-pointer  rounded-[50px] w-[83px]">
-                <div className="group-hover:-translate-y-1 pt-1 group-hover:rotate-20 transition-all">
-                  <Disslike />
-                </div>
-                <div className="">{loaded && course.dissLikeCount}</div>
-              </div>
+           
+          {loaded && <ProductDetailDislike  disslikecount={course.dissLikeCount} courseId={course.courseId} currentUserDissLike={course.userIsDissLike}
+                             likecount={course.likeCount} currentUserLike={course.userIsLiked}
+                                          />}   
             </div>
           </div>
           <div></div>
         </div>
         <div className="border rounded-[24px] border-[#ECEFF1] bg-white ">
         <div className="   w-full   ">
-          <div className="w-full pt-5 px-5 flex mb-2 gap-5 font-bold text-[#607D8B] select-none">
+          <div className="w-full  pt-5 px-5 flex mb-2 gap-5 font-bold text-[#607D8B] select-none">
             <div 
                 ref={firstWidth}
             
