@@ -61,32 +61,32 @@ const ProductDetail = () => {
 
 
 
-  //اضافه به لوکال استوریج
-  const AddtoBasket = ()=>{
-       const Basket = JSON.parse(localStorage.getItem('basketlist')) || [];
-      const FoundORnot = Basket.find((el)=> el === id)
-      if(!FoundORnot){
-          Basket.push(id)
+  // //اضافه به لوکال استوریج
+  // const AddtoBasket = ()=>{
+  //      const Basket = JSON.parse(localStorage.getItem('basketlist')) || [];
+  //     const FoundORnot = Basket.find((el)=> el === id)
+  //     if(!FoundORnot){
+  //         Basket.push(id)
   
-          localStorage.setItem('basketlist', JSON.stringify(Basket))  
-                  // console.log("basketADded",Basket)
-          setadded(true)
-      }
+  //         localStorage.setItem('basketlist', JSON.stringify(Basket))  
+  //                 // console.log("basketADded",Basket)
+  //         setadded(true)
+  //     }
 
-  }
+  // }
 
   //تو سکت هست یا نه
   const [added,setadded] = useState(false)
     
-  //اولین چک برا نشون دادن ایکن
-  useEffect(()=>{
-      const basket = JSON.parse(localStorage.getItem('basketlist')) || [];
-      const checkit = basket.find((el)=> el === id)
-      if(checkit){
-        setadded(true)
-      }
+  // //اولین چک برا نشون دادن ایکن
+  // useEffect(()=>{
+  //     const basket = JSON.parse(localStorage.getItem('basketlist')) || [];
+  //     const checkit = basket.find((el)=> el === id)
+  //     if(checkit){
+  //       setadded(true)
+  //     }
 
-  },[id])
+  // },[id])
 
 
 
@@ -409,10 +409,16 @@ const ProductDetail = () => {
               </div>
             </div>
             <div className="flex gap-2 ">
-           
-          {loaded && <ProductDetailDislike  disslikecount={course.dissLikeCount} courseId={course.courseId} currentUserDissLike={course.userIsDissLike}
-                             likecount={course.likeCount} currentUserLike={course.userIsLiked}
-                                          />}   
+     <ProductDetailDislike  
+  disslikecount={course.dissLikeCount}
+  courseId={course.courseId}
+  currentUserDissLike={course.userIsDissLike}
+  likecount={course.likeCount}
+  currentUserLike={course.userIsLiked}
+  userDissLikeId={course.userDissLikeId}
+  userLikedId={course.userLikeId}
+/>
+                          {/* {loaded &&  <ProductDetailDislike id={course.courseId}/>} */}
             </div>
           </div>
           <div></div>
@@ -582,7 +588,7 @@ const ProductDetail = () => {
                     <div 
                 onClick={
                     ()=>{
-                      AddtoBasket()
+              
                     }
 
 

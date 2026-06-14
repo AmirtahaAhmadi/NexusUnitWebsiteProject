@@ -1,8 +1,8 @@
-import { AddCourseLike } from "./AddCourseDissLike";
+import { DeleteCourseLike } from "./DeleteCourselike";
 
-export const AddCourseLikeCall = async (courseId) => {
+export const deleteCourseLikeCall = async (userLikeId) => {
   try {
-    const response = await AddCourseLike(courseId);
+    const response = await DeleteCourseLike(userLikeId);
     console.log(response);
     if (response.data.success === true) {
       console.log(response.data);

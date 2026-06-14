@@ -1,9 +1,10 @@
-import apiClient from "../Interceptor/interceptor";
-export const deletelike = (CourseId) => {
-  const formData = new FormData();
-  formData.append("CourseFavoriteId", CourseId);
+import apiClient from "../../interceptor";
 
-  return apiClient.delete("/Course/DeleteCourseFavorite", {
+export const DeleteCourseLike = (courseLikeId) => {
+  const formData = new FormData();
+  formData.append("CourseLikeId", courseLikeId);
+
+  return apiClient.delete("/Course/DeleteCourseLike", {
     data: formData,
   });
 };
