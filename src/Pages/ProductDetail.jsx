@@ -26,7 +26,6 @@ import { GetCommentsByID } from "../core/Interceptor/Services/GeCommentsById/Get
 import { ToRound } from "../assets/MakeRound/MakeRound";
 import Header from "../Components/LandingPage/LandingPageComponents/Header";
 import Navbar from "../Components/Navbar";
-import { ReserveAdd } from "../core/Interceptor/Services/MYreservedCourseTab/post";
 const ProductDetail = () => {
   const { id } = useParams();
 
@@ -495,38 +494,7 @@ const ProductDetail = () => {
               {!added ? (
                 <div
                   onClick={() => {
-                    AddtoBasket(  
-                      (async () => {
-                          try {
-                            const response = await ReserveAdd(
-                              added.courseId,
-                            );
-                            console.log(response);
-                            if (response.data.success === true) {
-                              console.log(response.data.message);
-                            }
-                          } catch (error) {
-                            if (error.response) {
-                              console.log("error data", error.response.data);
-                              if (error.response.data.success === false) {
-                                alert(error.response.data.message);
-                              } else {
-                                console.log("خطایی از رخ داده است");
-                              }
-                            } else if (error.request) {
-                              alert(
-                                "خطاییی از سمت سرور اینترنت خود را برسی کنسد",
-                              );
-                              console.log(
-                                "خطاییی از سمت سرور اینترنت خود را برسی کنسد",
-                              );
-                            } else {
-                              console.error(error);
-                            }
-                          } finally {
-                            console.log("");
-                          }
-                        }));
+                    AddtoBasket();
                 
              
                       
