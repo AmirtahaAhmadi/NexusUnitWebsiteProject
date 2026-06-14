@@ -11,3 +11,7 @@ export const postSelectProfileImage = (imageId) => {
   formData.append("ImageId", imageId);
   return apiClient.post("/SharePanel/SelectProfileImage", formData);
 };
+
+export const postChangePassword = (oldPassword, newPassword) => {
+  return apiClient.post("/SharePanel/ChangePassword", {oldPassword: oldPassword, newPassword: newPassword});
+};
