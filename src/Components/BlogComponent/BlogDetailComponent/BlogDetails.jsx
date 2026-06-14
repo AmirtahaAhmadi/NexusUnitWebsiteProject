@@ -15,8 +15,7 @@ import faceBook from "../../../assets/Social Medias.png";
 import toueter from "../../../assets/Social Medias(1).png";
 import message from "../../../assets/messages-2.png";
 import instagram from "../../../assets/Social Medias(2).png";
-import like from "../../../assets/like.png";
-import dislike from "../../../assets/dislike.png";
+
 import star from "../../../assets/Stars.png";
 import Navbar from "../../Navbar";
 import Footer from "../../Footer/Footer";
@@ -101,7 +100,6 @@ const CoursesPage = () => {
 
       console.log("جواب سرور:", response.data);
 
-      // کامنت جدید رو دستی اضافه کن
       const newComment = {
         id: Date.now().toString(),
         title: values.title,
