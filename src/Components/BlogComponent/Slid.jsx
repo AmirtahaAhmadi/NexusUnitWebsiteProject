@@ -9,12 +9,13 @@ const Slid = () => {
           <div className="w-full h-112.25 flex flex-wrap justify-between">
             <div className="w-[320px] h-[320px] md:w-[300px] md:h-[300px]  sm:w-[250px] sm:h-[250px]  rounded-tl-[150px] bg-[#e3f2fd] max-lg:w-[250px] max-lg:h-[250px] max-md:w-full ">
               {" "}
-              <div className="  rounded-tl-[150px] bg-AsatidBartar ml-42  z-40 ">
-                <div className="flex flex-col gap-2">
-                  <h2 className="text-[40px] font-black text-[#263238] ml-[-71px] w-[800px] mt-10 md:text-4xl  md:w-[400px] max-sm:flex max-md:justify-center  max-md:w-[400px] max-md:text-2xl max-sm:w-[270px]">
+              <div className="  rounded-tl-[150px] bg-AsatidBartar   z-40  ">
+                <div className="flex flex-col gap-3  justify-center items-center w-131.5 h-31  mt-17 mr-19.5  md:mr-0 max-md:mr-0 max-sm:mr-0  max-sm:w-80
+                ">
+                  <h2 className="text-[40px] font-black text-[#263238]  w-[800px]   md:text-4xl  md:w-[400px] max-sm:flex max-md:justify-center  max-md:w-[400px] max-md:text-2xl max-sm:w-[270px]">
                     اخبار و مقالات هگزا اسکواد
                   </h2>
-                  <h3 className="font-medium text-[16px] text-[#455a64] ml-[-172px] md:text-[14px]  w-[800px]  md:w-[400px] max-lg:w-[300px]  max-sm:flex max-md:text-[13px]  max-md:w-[400px] max-sm:w-[250px]">
+                  <h3 className="font-medium text-[16px] text-[#455a64]  md:text-[14px]  w-[800px]  md:w-[400px] max-lg:w-[300px]  max-sm:flex max-md:text-[13px]  max-md:w-[400px] max-sm:w-[250px]">
                     {" "}
                     آموزش برنامه نویسی یکی از دوره‌های محبوب در حوزه فناوری
                     اطلاعات است. برنامه نویسی مهارتی است که به افراد امکان
@@ -22,7 +23,7 @@ const Slid = () => {
                   </h3>
                 </div>{" "}
               </div>
-              <div className="relative w-32 h-32 top-[-64px] left-[-257px]  md:left-[-237px]  sm:left-[-187px] sm:top-[90px] max-md:top-[-90px]  max-lg:top-[36px] max-lg:left-[-186px]  max-2xl:hidden">
+              <div className="relative w-32 h-32 top-[-64px] left-[-257px]  md:left-[-237px]  sm:left-[-187px] sm:top-[44px] max-md:top-[-64px]  max-lg:top-[36px] max-lg:left-[-186px]  max-2xl:hidden">
                 <div className="w-full h-full rounded-full border-8 border-[#ff007a]"></div>
 
                 <div className="absolute top-0 right-0 w-16 h-16 bg-[#e3f2fd] "></div>
