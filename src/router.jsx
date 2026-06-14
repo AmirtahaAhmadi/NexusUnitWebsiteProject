@@ -14,6 +14,7 @@ import MyReservedCoursesTab from './Components/DashboardComponents/InfoComponent
 import FavoritesTab from './Components/DashboardComponents/InfoComponents/FavoritesTab';
 import CommentsTab from './Components/DashboardComponents/InfoComponents/CommentsTab';
 import PaymentsTab from './Components/DashboardComponents/InfoComponents/PaymentsTab';
+import SecuritySettingsTab from './Components/DashboardComponents/InfoComponents/SecuritySettingsTab';
 import NotFoundPage from './Pages/NotFoundPage';
 const router = createBrowserRouter([
   {
@@ -33,6 +34,7 @@ const router = createBrowserRouter([
           { path: "favorites", element: <FavoritesTab /> },
           { path: "comments", element: <CommentsTab /> },
           { path: "payments", element: <PaymentsTab /> },
+          { path: "security-settings", element: <SecuritySettingsTab /> },
         ]
       },
       { path: "*", element: <NotFoundPage /> },
