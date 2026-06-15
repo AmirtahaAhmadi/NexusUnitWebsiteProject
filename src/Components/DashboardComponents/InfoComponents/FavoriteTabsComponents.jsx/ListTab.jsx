@@ -1,11 +1,11 @@
-// import {
-//   Table,
-//   TableBody,
-//   TableCell,
-//   TableHead,
-//   TableHeadCell,
-//   TableRow,
-// } from "flowbite-react";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeadCell,
+  TableRow,
+} from "flowbite-react";
 import { X } from "lucide-react";
 import { useState } from "react";
 import { useEffect } from "react";
