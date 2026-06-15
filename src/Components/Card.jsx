@@ -5,7 +5,7 @@ import courseImg from "/Images/CourseImg.png";
 import noteIcon from "../core/Icons/note-2.svg";
 import timeIcon from "../core/Icons/clock-2.svg";
 import calenderIcon from "../core/Icons/calendar-2.svg";
-import likeIcon from "../core/Icons/heart.svg";
+// import likeIcon from "../core/Icons/heart.svg";
 // import like2Icon from '../core/Icons/heart-2.svg';
 import { callmyFavoriteCourses } from "../core/Interceptor/CheckFavorite/CheckFavorite";
 import { AddCardToFavorites } from "../Functions/AddCardToFavorites";
@@ -79,7 +79,7 @@ export const Card = ({ course }) => {
           )
           }
             className="w-12.75 h-8 px-1 flex justify-center items-center gap-1 bg-custom-red-2 text-custom-red-1 transition-all duration-100 cursor-pointer rounded-3xl hover:bg-custom-red-3">
-            <div className="w-[18px]">
+            <div className="w-4.5">
               <Hearts state={favOrNot} />
             </div>
             <p className="pt-px text-[14px]">{course.likeCount}</p>
