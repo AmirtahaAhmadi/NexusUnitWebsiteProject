@@ -15,7 +15,6 @@ const DashboardLayout = () => {
     try {
       const response = await getUserProfileInfo();
       setUserInfo(response.data)
-      // console.log(response.data)
     } catch (error) {
       console.error(error)
     }
@@ -38,8 +37,8 @@ const DashboardLayout = () => {
   return (
     <>
       {isLoggedIn ? (
-        <div className='w-full xl:h-225 flex justify-center items-center'>
-          <div className='w-360 max-w-400 max-[1440px]:w-full xl:h-225 relative p-5 max-[1440px]:p-0 flex justify-between max-xl:bg-white-100'>
+        <div className='w-full xl:h-225 max-xl:h-screen flex justify-center xl:items-center max-xl:bg-white-100'>
+          <div className='w-360 max-w-400 max-[1440px]:w-full xl:h-225 relative p-5 max-[1440px]:p-0 flex justify-between max-[1440px]:bg-white-100'>
             <SideBar userInfo={userInfo} currentTab={currentTab} setCurrentTab={setCurrentTab} />
             {isLoading ? (
               <p className='text-sm'>درحال فراخوانی دیتا...</p>
