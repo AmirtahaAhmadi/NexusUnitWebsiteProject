@@ -29,7 +29,7 @@ import Navbar from "../Components/Navbar";
 import Like1 from "../icons/Like";
 import Disslike from "../icons/Dislike";
 import { getUserProfileInfo } from "../core/Interceptor/Services/DashboardServices/get";
-import { addCourseComment } from "../core/Interceptor/Services/CoursesPageServices/post";
+import { addCourseComment } from "../core/Interceptor/Services/CoursesPageServices/postAddCourseFavorite";
 const ProductDetail = () => {
   const { id } = useParams();
   const dateToLocal = (a) => {
