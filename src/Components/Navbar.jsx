@@ -1,13 +1,17 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import isAuthenticated from '../StatusChecking/AuthenticationStatus';
+import useDarkMode from '../Hooks/useDarkMode';
 import shoppingBagIcon from '../core/Icons/shopping-bag.svg';
 import siteIcon from '/SiteIcon.svg';
 import userIcon from '../core/Icons/User.svg';
+import moonIcon from '../core/Icons/MoonIcon.svg';
+import sunImg from '/Images/SunImg.png';
 
 const Navbar = () => {
   const isLoggedIn = isAuthenticated();
   const [menuBarStatus, setMenuBarStatus] = useState(false);
+  const { isDarkOn, toggle } = useDarkMode();
   const navigate1 = useNavigate();
   const handleNavigation1 = () => {
     navigate1('/')
@@ -42,6 +46,9 @@ const Navbar = () => {
       </div>
       <div className='lg:w-49.75 h-12.5 flex justify-between items-center max-lg:gap-3 max-sm:gap-2'>
         <div className='flex items-center gap-3 max-sm:gap-2'>
+          <div onClick={() => { toggle() }} className={`w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex justify-center items-center ${isDarkOn ? 'bg-custom-gray-1 hover:bg-custom-gray-4' : 'bg-white-100 hover:bg-white-600'} transition-all duration-100 cursor-pointer rounded-full`}>
+            <img src={isDarkOn ? moonIcon : sunImg} alt="themeIcon" className='w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4' />
+          </div>
           <div className='w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 pr-3 max-lg:pr-2.5 max-sm:pr-2 relative flex justify-between items-center bg-white-100 transition-all duration-100 cursor-pointer rounded-[100%] hover:bg-white-600'>
             <img src={shoppingBagIcon} alt="shoppingBagIcon" className='w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4' />
             <div className='w-4.5 max-sm:w-3.5 h-4.5 max-sm:h-3.5 pt-0.5 max-sm:pt-px max-sm:pb-[0.5px] pl-px absolute -top-1 -right-px flex justify-center items-center bg-custom-blue-1 border-3 max-sm:border-2 border-custom-green-1 text-white-100 text-[8px] max-sm:text-[6px] rounded-[100%]'>0</div>
