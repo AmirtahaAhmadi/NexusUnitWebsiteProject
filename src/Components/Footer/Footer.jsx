@@ -10,7 +10,7 @@ const Footer = () => {
 
   return (
     <>
-      <div className="w-screen bg-[#252641] text-[#FFFFFF] mt-20">
+      <div className="w-screen bg-custom-blue-3 dark:bg-custom-blue-3-dark text-[#FFFFFF] mt-20">
         <div className="my-6">
           <div className="flex justify-center items-center  text-center gap-2 mb-4">
             <div className=" text-[24px] font-[900] my-10">هگزا اسکواد</div>
@@ -24,7 +24,7 @@ const Footer = () => {
             تعرفه و بدون نیاز مراجعه حضوری در کل فرایند ثبت
           </div>
         </div>
-        <div className="max-w-[300px] justify-center items-center flex w-[90%] mx-auto my-6">
+        <div className="justify-center items-center flex text-[16px] max-[420px]:text-[15px] mx-auto my-6">
           <div>برای دریافت اخبار از طریق ایمیل ثبت نام کنید</div>
         </div>
 
@@ -70,14 +70,14 @@ const Footer = () => {
               تمام حقوق مادی و معنوی این مجموعه متعلق به HexaSquad.ir میباشد
             </div>
             <div className="md:py-0 py-4 flex gap-2 mx-auto w-fit md:mx-0">
-             <div className="cursor-pointer"><Facebook/></div> 
-          <div className="cursor-pointer"><INSDd/></div>    
-           <div className="cursor-pointer"><Whats/></div>   
-          <div className="cursor-pointer"><TWiiter/></div>    
+              <div className="cursor-pointer"><Facebook /></div>
+              <div className="cursor-pointer"><INSDd /></div>
+              <div className="cursor-pointer"><Whats /></div>
+              <div className="cursor-pointer"><TWiiter /></div>
             </div>
           </div>
         </div>
-              <div className="user-none opacity-0">sad</div>
+        <div className="user-none opacity-0">sad</div>
       </div>
 
     </>
