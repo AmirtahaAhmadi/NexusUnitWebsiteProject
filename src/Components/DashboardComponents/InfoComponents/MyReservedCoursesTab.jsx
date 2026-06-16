@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { useOutletContext } from "react-router-dom";
 
 const MyReservedCoursesTab = () => {
@@ -16,6 +17,12 @@ const MyReservedCoursesTab = () => {
  <div> MyReservedCoursesTab</div>
   )
 >>>>>>> feature/dashboard-reservedCourses
+=======
+import React from "react";
+const MyReservedCoursesTab = () => {
+  
+  return <></>;
+>>>>>>> feaute/dashboard-dashboard
 };
 
 export default MyReservedCoursesTab;
