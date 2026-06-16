@@ -1,22 +1,23 @@
-import { createBrowserRouter } from 'react-router-dom';
-import MainLayout from './layout/MainLayout';
-import CoursesPageMain from './Pages/CoursesPageMain';
-import AuthLayout from './pages/AuthLayout'
-import MainPage from './Pages/MainPage';
-import ProductDetail from './Pages/ProductDetail';
-import BlogsLayout from './Pages/BlogsLayout';
-import BlogDetails from './Components/BlogComponent/BlogDetailComponent/BlogDetails';
-import DashboardLayout from './Pages/DashboardLayout';
-import OverViewTab from './Components/DashboardComponents/InfoComponents/OverviewTab';
-import ProfileInfoTab from './Components/DashboardComponents/InfoComponents/ProfileInfoTab';
-import MyCoursesTab from './Components/DashboardComponents/InfoComponents/MyCoursesTab';
-import MyReservedCoursesTab from './Components/DashboardComponents/InfoComponents/MyReservedCoursesTab';
-import FavoritesTab from './Components/DashboardComponents/InfoComponents/FavoritesTab';
-import CommentsTab from './Components/DashboardComponents/InfoComponents/CommentsTab';
-import PaymentsTab from './Components/DashboardComponents/InfoComponents/PaymentsTab';
-import SecuritySettingsTab from './Components/DashboardComponents/InfoComponents/SecuritySettingsTab';
-import TeacherPage from './pages/TeacherPage'
-import NotFoundPage from './Pages/NotFoundPage';
+import { createBrowserRouter } from "react-router-dom";
+import MainLayout from "./layout/MainLayout";
+import CoursesPageMain from "./Pages/CoursesPageMain";
+import AuthLayout from "./pages/AuthLayout";
+import MainPage from "./Pages/MainPage";
+import ProductDetail from "./Pages/ProductDetail";
+import BlogsLayout from "./Pages/BlogsLayout";
+import BlogDetails from "./Components/BlogComponent/BlogDetailComponent/BlogDetails";
+import DashboardLayout from "./Pages/DashboardLayout";
+import OverViewTab from "./Components/DashboardComponents/InfoComponents/OverviewTab";
+import ProfileInfoTab from "./Components/DashboardComponents/InfoComponents/ProfileInfoTab";
+import MyCoursesTab from "./Components/DashboardComponents/InfoComponents/MyCoursesTab";
+import MyReservedCoursesTab from "./Components/DashboardComponents/InfoComponents/MyReservedCoursesTab";
+import FavoritesTab from "./Components/DashboardComponents/InfoComponents/FavoritesTab";
+import CommentsTab from "./Components/DashboardComponents/InfoComponents/CommentsTab";
+import PaymentsTab from "./Components/DashboardComponents/InfoComponents/PaymentsTab";
+import NotFoundPage from "./Pages/NotFoundPage";
+import TeacherPage from "./pages/TeacherPage";
+import ContactUs from "./pages/ContactUs ";
+import TeacherDetail from "./pages/TeacherDetail";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -29,6 +30,9 @@ const router = createBrowserRouter([
       { path: "/blog", element: <BlogsLayout /> },
       { path: "/blogDetail/:id", element: <BlogDetails /> },
       { path: "/teacher", element: <TeacherPage /> },
+      { path: "/ContactUs", element: <ContactUs /> },
+      { path: "/teacherDetail/:id", element: <TeacherDetail /> },
+
       {
         path: "/dashboard",
         element: <DashboardLayout />,
