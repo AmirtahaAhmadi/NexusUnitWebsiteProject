@@ -24,6 +24,8 @@ import * as Yup from "yup";
 import { Field, Form, Formik, ErrorMessage } from "formik";
 import { getUserProfileInfo } from "../../../core/Interceptor/Services/DashboardServices/get";
 import { addComment } from "../../../core/Interceptor/Services/BlogDetailsServices/post";
+import Disslike from "../../../icons/Dislike";
+import Like1 from "../../../icons/Like";
 const CoursesPage = () => {
   const [visibleCount, setVisibleCount] = useState(3);
   const [isLoadingid, setIsLoadingid] = useState(false);
@@ -59,6 +61,7 @@ const CoursesPage = () => {
       setIsLoadingid(false);
     }
   };
+  
 
   const fetchDetail = async (Id) => {
     setIsLoadingDetail(true);
@@ -269,22 +272,18 @@ const CoursesPage = () => {
                       </h2>
                       <div className="flex flex-wrap  gap-4">
                         <div className="w-20.75 h-12 flex flex-wrap gap-1.5 bg-[#eceff1] rounded-[50px] ">
-                          <img
-                            src={like}
-                            alt=""
-                            className="w-6 h-6 mr-4 mt-3"
-                          />
+                          <div className="group-hover:-translate-y-1 pb-2 group-hover:-rotate-20 transition-all flex flex-wrap items-center mr-4">
+                            <Like1 />
+                          </div>
                           <h3 className=" mt-3">
                             {" "}
                             {BlogDetails.currentLikeCount}
                           </h3>
                         </div>
                         <div className="w-20.75 h-12 flex flex-wrap gap-1.5 bg-[#eceff1] rounded-[50px]">
-                          <img
-                            src={dislike}
-                            alt=""
-                            className="w-6 h-6 mr-4 mt-3"
-                          />
+                          <div className="group-hover:-translate-y-1 pb-2 group-hover:-rotate-20 transition-all flex flex-wrap items-center mr-4">
+                             <Disslike />
+                          </div>
                           <h3 className=" mt-3">
                             {" "}
                             {BlogDetails.currentDissLikeCount}

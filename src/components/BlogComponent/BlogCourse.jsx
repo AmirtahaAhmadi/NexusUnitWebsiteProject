@@ -107,7 +107,7 @@ const BlogCourse = () => {
 "
           >
             <div
-              className="w-26 h-10   font-bold text-[16px]  flex justify-center items-center  rounded-[14px]  mt-2
+              className="w-26 h-10   font-bold text-[16px]  flex justify-center items-center  rounded-[14px]  mt-1
 
  "
               onClick={showALL}
@@ -121,7 +121,7 @@ const BlogCourse = () => {
               </span>
             </div>
             <div
-              className="w-30 h-10  font-bold text-[16px] flex justify-center items-center  rounded-[14px]  mt-2 "
+              className="w-30 h-10  font-bold text-[16px] flex justify-center items-center  rounded-[14px]  mt-1 "
               onClick={showFavorite}
               style={FavoriteBtnStyle}
             >
@@ -134,7 +134,7 @@ const BlogCourse = () => {
               </span>
             </div>
             <div
-              className="w-32.5 h-10  font-bold text-[16px] flex justify-center items-center  rounded-[14px]  mt-2 "
+              className="w-32.5 h-10  font-bold text-[16px] flex justify-center items-center  rounded-[14px]  mt-1 "
               onClick={showTopViewed}
               style={TopViewedBtnStyle}
             >
@@ -146,7 +146,7 @@ const BlogCourse = () => {
               </span>
             </div>
             <div
-              className="w-26 h-10 font-bold text-[16px]  flex justify-center items-center rounded-[14px]  mt-2 "
+              className="w-26 h-10 font-bold text-[16px]  flex justify-center items-center rounded-[14px]  mt-1 "
               onClick={showTrending}
               style={TrendingBtnStyle}
             >

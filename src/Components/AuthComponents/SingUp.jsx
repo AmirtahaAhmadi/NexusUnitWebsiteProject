@@ -91,7 +91,7 @@ const SingUp = ({ setStatus, Step, setStep }) => {
           }
           onSubmit={
             Step === 1
-              ? async (values) => {
+              ? async (values, { resetForm }) => {
                   try {
                     const response = await postSendVerifyMessage(values.gmail);
                     console.log(response);
@@ -110,19 +110,15 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                       alert(
                         "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
                       );
-                      console.log(
-                        "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
-                      );
                     } else {
                       console.error(error);
                     }
                   } finally {
-                    document.getElementById("gmail").value = "";
-                    console.log(values);
+                    resetForm();
                   }
                 }
               : Step === 2
-                ? async (values) => {
+                ? async (values, { resetForm }) => {
                     try {
                       const response = await postVerifyMessage(
                         values.gmail,
@@ -144,18 +140,14 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                         alert(
                           "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
                         );
-                        console.log(
-                          "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
-                        );
                       } else {
                         console.error(error);
                       }
                     } finally {
-                      document.getElementById("verifyCode").value = "";
-                      console.log(values);
+                      resetForm();
                     }
                   }
-                : async (values) => {
+                : async (values, { resetForm }) => {
                     try {
                       const response = await postRegister(
                         values.password,
@@ -179,17 +171,11 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                         alert(
                           "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
                         );
-                        console.log(
-                          "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
-                        );
                       } else {
                         console.error(error);
                       }
                     } finally {
-                      document.getElementById("phoneNumber").value = "";
-                      document.getElementById("password").value = "";
-
-                      console.log(values);
+                      resetForm();
                     }
                   }
           }
@@ -252,24 +238,26 @@ const SingUp = ({ setStatus, Step, setStep }) => {
               ) : Step === 2 ? (
                 <div className="flex flex-col justify-center gap-8  h-fit ">
                   <div className="flex justify-center ">
-                    <OtpInput
-                      className="border-2 border-gray-600 bg-amber-300 flex justify-center"
-                      value={values.verifyCode}
-                      onChange={(val) => setFieldValue("verifyCode", val)}
-                      numInputs={6}
-                      renderInput={(props) => (
-                        <input
-                          {...props}
-                          className="border-2 border-gray-400 text-black rounded-2xl"
-                        />
-                      )}
-                      inputStyle={{
-                        width: isMobile ? "35px" : "45px",
-                        height: isMobile ? "40px" : "50px",
-                        margin: "5px",
-                        fontSize: isMobile ? "16px" : "20px",
-                      }}
-                    />
+                    <div className="otp-container" style={{ direction: "ltr" }}>
+                      <OtpInput
+                        className="border-2 border-gray-600 bg-amber-300 flex justify-center"
+                        value={values.verifyCode}
+                        onChange={(val) => setFieldValue("verifyCode", val)}
+                        numInputs={6}
+                        renderInput={(props) => (
+                          <input
+                            {...props}
+                            className="border-2 border-gray-400 text-black rounded-2xl"
+                          />
+                        )}
+                        inputStyle={{
+                          width: isMobile ? "35px" : "45px",
+                          height: isMobile ? "40px" : "50px",
+                          margin: "5px",
+                          fontSize: isMobile ? "16px" : "20px",
+                        }}
+                      />
+                    </div>
                   </div>
                   <ErrorMessage
                     name="verifyCode"

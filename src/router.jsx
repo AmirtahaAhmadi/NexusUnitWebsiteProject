@@ -15,18 +15,24 @@ import FavoritesTab from './Components/DashboardComponents/InfoComponents/Favori
 import CommentsTab from './Components/DashboardComponents/InfoComponents/CommentsTab';
 import PaymentsTab from './Components/DashboardComponents/InfoComponents/PaymentsTab';
 import SecuritySettingsTab from './Components/DashboardComponents/InfoComponents/SecuritySettingsTab';
+
 import NotFoundPage from './Pages/NotFoundPage';
 const router = createBrowserRouter([
   {
-    path: "/", element: <MainLayout />, children: [
+    path: "/",
+    element: <MainLayout />,
+    children: [
       { path: "/", element: <MainPage /> },
       { path: "/auth", element: <AuthLayout /> },
       { path: "/courses", element: <CoursesPageMain /> },
       { path: "/courseDetails/:id", element: <ProductDetail /> },
       { path: "/blog", element: <BlogsLayout /> },
       { path: "/blogDetail/:id", element: <BlogDetails /> },
+      { path: "/teacher", element: <TeacherPage /> },
       {
-        path: "/dashboard", element: <DashboardLayout />, children: [
+        path: "/dashboard",
+        element: <DashboardLayout />,
+        children: [
           { index: true, element: <OverViewTab /> },
           { path: "profile-info", element: <ProfileInfoTab /> },
           { path: "courses", element: <MyCoursesTab /> },
@@ -34,12 +40,14 @@ const router = createBrowserRouter([
           { path: "favorites", element: <FavoritesTab /> },
           { path: "comments", element: <CommentsTab /> },
           { path: "payments", element: <PaymentsTab /> },
-          { path: "security-settings", element: <SecuritySettingsTab /> },
+                { path: "security-settings", element: <SecuritySettingsTab /> },
+
         ]
       },
+
       { path: "*", element: <NotFoundPage /> },
-    ]
-  }
+    ],
+  },
 ]);
 
 export default router;

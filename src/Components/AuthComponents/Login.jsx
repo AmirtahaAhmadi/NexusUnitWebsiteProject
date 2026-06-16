@@ -105,9 +105,9 @@ const Login = ({ setStatus, Step, setStep }) => {
                   if (values.verifyCode == "000000") {
                     localStorage.setItem("token", token);
                     navigate1("/");
+                  } else {
+                    alert("کد اشتباه است"); 
                   }
-                  document.getElementById("verifyCode").value = "";
-                  console.log("values");
                 }
           }
           initialValues={
@@ -186,7 +186,6 @@ const Login = ({ setStatus, Step, setStep }) => {
                     <button
                       className="w-52 h-14 rounded-[80px]   text-[16px]  bg-[#1BCBE3] text-white cursor-pointer "
                       type="submit"
-                    
                     >
                       {" "}
                       دریافت کد تایید{" "}
@@ -210,24 +209,29 @@ const Login = ({ setStatus, Step, setStep }) => {
                   {" "}
                   <div className="flex flex-col justify-center mt-7 pr-7">
                     <div className="flex justify-center   ">
-                      <OtpInput
-                        className="border-2 border-gray-600 bg-amber-300 flex justify-center"
-                        value={values.verifyCode}
-                        onChange={(val) => setFieldValue("verifyCode", val)}
-                        numInputs={6}
-                        renderInput={(props) => (
-                          <input
-                            {...props}
-                            className="border-2 border-gray-400 text-black rounded-2xl"
-                          />
-                        )}
-                        inputStyle={{
-                          width: isMobile ? "35px" : "45px",
-                          height: isMobile ? "40px" : "50px",
-                          margin: "5px",
-                          fontSize: isMobile ? "16px" : "20px",
-                        }}
-                      />
+                      <div
+                        className="otp-container"
+                        style={{ direction: "ltr" }}
+                      >
+                        <OtpInput
+                          className="border-2 border-gray-600 bg-amber-300 flex justify-center"
+                          value={values.verifyCode}
+                          onChange={(val) => setFieldValue("verifyCode", val)}
+                          numInputs={6}
+                          renderInput={(props) => (
+                            <input
+                              {...props}
+                              className="border-2 border-gray-400 text-black rounded-2xl"
+                            />
+                          )}
+                          inputStyle={{
+                            width: isMobile ? "35px" : "45px",
+                            height: isMobile ? "40px" : "50px",
+                            margin: "5px",
+                            fontSize: isMobile ? "16px" : "20px",
+                          }}
+                        />
+                      </div>
                     </div>
                     <ErrorMessage
                       name="verifyCode"

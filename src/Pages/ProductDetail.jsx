@@ -48,16 +48,8 @@ const ProductDetail = () => {
 
 
   useEffect(() => {
-  window.scrollTo(
-    {top: 0,
-    behavior: "smooth"}
-
-
-  );
-
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }, [id]);
-
-
 
   //اضافه به لوکال استوریج
   const AddtoBasket = ()=>{
@@ -74,8 +66,8 @@ const ProductDetail = () => {
   }
 
   //تو سکت هست یا نه
-  const [added,setadded] = useState(false)
-    
+  const [added, setadded] = useState(false);
+
   //اولین چک برا نشون دادن ایکن
   useEffect(()=>{
       const basket = JSON.parse(localStorage.getItem('basketlist')) || [];
@@ -95,14 +87,12 @@ const ProductDetail = () => {
 
 
   //حذف از بسکت
-  const removeFromBasket = ()=>{
-    const basket = JSON.parse(localStorage.getItem('basketlist')) || [];
-    const checkBasket = basket.filter((el)=> el !== id)
-    localStorage.setItem('basketlist',JSON.stringify(checkBasket))
-        setadded(false)
-  }
-
-
+  const removeFromBasket = () => {
+    const basket = JSON.parse(localStorage.getItem("basketlist")) || [];
+    const checkBasket = basket.filter((el) => el !== id);
+    localStorage.setItem("basketlist", JSON.stringify(checkBasket));
+    setadded(false);
+  };
 
   // درحال لود
   const [isLoading, setisLoading] = useState(false);
@@ -115,10 +105,9 @@ const ProductDetail = () => {
   const line = useRef();
 
   // الکی
-  const firstWidth = useRef()
-  const SecondWidth = useRef()
-  const ThirdWidth = useRef()
-
+  const firstWidth = useRef();
+  const SecondWidth = useRef();
+  const ThirdWidth = useRef();
 
   //ای دی از لینک گرفته میشه
 
@@ -165,10 +154,9 @@ const ProductDetail = () => {
 
       return
     }
-    setONline(0)
+    setONline(0);
     setpos(15);
-    setDivWith(firstWidth.current.getBoundingClientRect().width)
-
+    setDivWith(firstWidth.current.getBoundingClientRect().width);
   };
   //ایکن سوم
   const thirdIcon = () => {
@@ -177,11 +165,9 @@ const ProductDetail = () => {
       return
     }
 
-
-
     setpos(215);
-    setDivWith(ThirdWidth.current.getBoundingClientRect().width)
-    setONline(2)
+    setDivWith(ThirdWidth.current.getBoundingClientRect().width);
+    setONline(2);
   };
 
   // اینجا موقعیت داده میشه
@@ -201,8 +187,9 @@ const ProductDetail = () => {
         setCourse(respond?.data);
 
 
-            const techString = respond?.data?.courseTech
-            .map((item) => item?.tech?.techName).join(",");
+          const techString = respond?.data?.courseTech
+            .map((item) => item?.tech?.techName)
+            .join(",");
 
         setProductDetailCategory(techString);
 
@@ -218,7 +205,6 @@ const ProductDetail = () => {
       })
       .finally(() => {
         setisLoading(false);
-
       });
   }, [id]);
 
@@ -311,9 +297,8 @@ const ProductDetail = () => {
 
 
   return (
-  
     <div className="max-w-[1900px] flex justify-center mt-5 gap-4 flex-wrap mx-auto">
-        <Navbar/>
+      <Navbar />
       <div className="w-[97%] mx-auto xl:mx-0   xl:w-[848px] flex flex-col">
         <div className="w-[100%] relative  rounded-[24px] overflow-hidden">
           <img src={img} />
@@ -408,7 +393,7 @@ const ProductDetail = () => {
             </div>
             <div className="flex gap-2 ">
               <div className="flex  p-1 justify-center items-center gap-1.5 pt-2  group cursor-pointer  bg-[#ECEFF1] rounded-[50px] w-[83px]">
-                <div  className="group-hover:-translate-y-1 pb-2 group-hover:-rotate-20 transition-all">
+                <div className="group-hover:-translate-y-1 pb-2 group-hover:-rotate-20 transition-all">
                   <Like1 />
                 </div>
                 <div>{loaded && course.likeCount}</div>
@@ -424,9 +409,9 @@ const ProductDetail = () => {
           <div></div>
         </div>
         <div className="border rounded-[24px] border-[#ECEFF1] bg-white ">
-        <div className="   w-full   ">
-          <div className="w-full pt-5 px-5 flex mb-2 gap-5 font-bold text-[#607D8B] select-none">
-            <div 
+          <div className="   w-full   ">
+            <div className="w-full pt-5 px-5 flex mb-2 gap-5 font-bold text-[#607D8B] select-none">
+              <div
                 ref={firstWidth}
             
             className="cursor-pointer "
@@ -577,46 +562,68 @@ const ProductDetail = () => {
                 </div>
 
               <div className="flex justify-center items-center font-semibold">
-                     {loaded && dateToLocal(course.endTime)}
+                {loaded && dateToLocal(course.endTime)}
               </div>
             </div>
             <div className="flex justify-between items-center my-6">
-
-
               {!added ? (
+                <div
+                  onClick={() => {
+                    AddtoBasket(  
+                      (async () => {
+                          try {
+                            const response = await ReserveAdd(
+                              added.courseId,
+                            );
+                            console.log(response);
+                            if (response.data.success === true) {
+                              console.log(response.data.message);
+                            }
+                          } catch (error) {
+                            if (error.response) {
+                              console.log("error data", error.response.data);
+                              if (error.response.data.success === false) {
+                                alert(error.response.data.message);
+                              } else {
+                                console.log("خطایی از رخ داده است");
+                              }
+                            } else if (error.request) {
+                              alert(
+                                "خطاییی از سمت سرور اینترنت خود را برسی کنسد",
+                              );
+                              console.log(
+                                "خطاییی از سمت سرور اینترنت خود را برسی کنسد",
+                              );
+                            } else {
+                              console.error(error);
+                            }
+                          } finally {
+                            console.log("");
+                          }
+                        }));
+                
+             
+                      
+                
+                  }}
+                  className="p-4 bg-BlueForSomeicons cursor-pointer text-white rounded-[80px] font-semibold"
+                >
+                  اضافه کردن
+                </div>
+              ) : (
+                <div
+                  onClick={() => {
+                    removeFromBasket();
+                  }}
+                  className="p-4 bg-custom-red-4 cursor-pointer text-white rounded-[80px] font-semibold"
+                >
+                  تجدید نظر
+                </div>
+              )}
 
-                    <div 
-                onClick={
-                    ()=>{
-                      AddtoBasket()
-                    }
-
-
-                } 
-              
-              
-              className="p-4 bg-BlueForSomeicons cursor-pointer text-white rounded-[80px] font-semibold">
-                اضافه کردن
-              </div>
-
-              
-              ) : (<div
-                onClick={
-                       ()=>{
-                    removeFromBasket()
-                    }
-
-                }
-              
-                className="p-4 bg-custom-red-4 cursor-pointer text-white rounded-[80px] font-semibold"
-              >
-                 تجدید نظر
-
-              </div>)}
-            
               <div className="flex gap-1 items-center">
                 <div className="text-BlueForSomeicons font-semibold">
-                {loaded && course.cost}
+                  {loaded && course.cost}
                 </div>
                 <div className="font-semibold">تومان</div>
               </div>
@@ -640,13 +647,9 @@ const ProductDetail = () => {
           </div>
         </div>
       </div>
-            <div className="overflow-hidden  py-8">
-              
-             {similarLoaded && <DoreHayeMoshabeh  courses={similarCourses}/> }
-              
-              
-              </div>
-
+      <div className="overflow-hidden  py-8">
+        {similarLoaded && <DoreHayeMoshabeh courses={similarCourses} />}
+      </div>
     </div>
   );
 };
