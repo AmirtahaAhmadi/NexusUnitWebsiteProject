@@ -1,15 +1,16 @@
-export const DeleteCourseFavoritecall = async (courseId) => {
+import { postReserveAdd } from "./postReserve";
+export const PostReserveCall = async (courseId) => {
   try {
-    const response = await deleteCourseFavorite(courseId);
+    const response = await postReserveAdd(courseId);
     console.log(response);
     if (response.data.success === true) {
-      console.log("عملیات با", response.data);
+      return response.data;
     }
   } catch (error) {
     if (error.response) {
       console.log("Error Data: ", error.response.data);
       if (error.response.data.success === false) {
-        // alert(error.response.data.message);
+        alert(error.response.data.message);
       } else {
         console.log("خطایی رخ داده است");
       }

@@ -1,10 +1,14 @@
-import React from "react";
+import React, { useState } from "react";
 import { useOutletContext } from "react-router-dom";
 import { Search } from "lucide-react";
-import { CalendarDaysIcon } from "lucide-react";
+import { LucideNotebookText } from "lucide-react";
 import { ListTab } from "./FavoriteTabsComponents.jsx/ListTab";
 const FavoritesTab = () => {
   const userInfo = useOutletContext();
+
+  const [typeOfFavorite,setTypeofFavorite] = useState(false)
+
+
   return (
     <div className="flex flex-col">
       <div className="font-bold text-[24px] my-3 ">بلاگ های موردعلاقه</div>
@@ -32,17 +36,51 @@ const FavoritesTab = () => {
       
        <div className="">
         <div className="flex gap-2 mr-1">
-          <CalendarDaysIcon size={24} />
-          <div>تاریخ برگزاری - اتمام</div>
+          <LucideNotebookText size={24} />
+            <div>نوع علاقه مندی</div>
         </div>
-          <div className="bg-[#F1F1F1] p-4 rounded-[16px] my-2">29 اردیبهشت 1403 - 5 خرداد 1403</div>
+          <div className="bg-[#F1F1F1] p-2 rounded-[16px] my-2 flex gap-2">
+  
+  <div
+    onClick={() =>
+      
+      setTypeofFavorite(false)
+    
+    }
+    className={`text-[14px] px-4  py-2 rounded-[12px] cursor-pointer ${
+      !typeOfFavorite ? "bg-white shadow" : ""
+    }`}
+  >
+    دوره ها
+  </div>
+
+  <div
+    onClick={() => 
+      setTypeofFavorite(true)
+    }
+    className={` text-[14px] px-4  py-2 rounded-[12px] cursor-pointer ${
+      typeOfFavorite ? "bg-white shadow" : ""
+    }`}
+  >
+    بلاگ ها
+  </div>
+
+</div>
       </div>
       
       
     
       
       </div>
-        <div className="my-2 rounded-[16px] w-[98%] mx-auto bg-[#F6F6F6] overflow-y-auto max-h-[500px] "><ListTab/></div>
+        <div className="my-2 rounded-[16px]
+         w-[98%] mx-auto 
+         bg-[#F6F6F6]
+          overflow-y-auto max-h-[500px] ">
+            
+            <ListTab/>
+            
+            
+            </div>
     </div>
   );
 };
