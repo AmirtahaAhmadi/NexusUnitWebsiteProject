@@ -15,7 +15,7 @@ import FavoritesTab from './Components/DashboardComponents/InfoComponents/Favori
 import CommentsTab from './Components/DashboardComponents/InfoComponents/CommentsTab';
 import PaymentsTab from './Components/DashboardComponents/InfoComponents/PaymentsTab';
 import SecuritySettingsTab from './Components/DashboardComponents/InfoComponents/SecuritySettingsTab';
-
+import TeacherPage from './pages/TeacherPage'
 import NotFoundPage from './Pages/NotFoundPage';
 const router = createBrowserRouter([
   {
