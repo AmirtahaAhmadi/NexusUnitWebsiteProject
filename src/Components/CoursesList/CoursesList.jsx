@@ -63,7 +63,7 @@ const CoursesList = ({ filters, setTotalPages, itemsInPageView, viewNumber }) =>
   return (
     <>
       {isLoading ? (
-        <p className='text-sm text-custom-gray-1'>درحال فراخوانی دیتا...</p>
+        <p className='text-sm text-custom-gray-1 dark:text-white-400'>درحال فراخوانی دیتا...</p>
       ) : (
         <>
           {viewNumber === 1 ? (
