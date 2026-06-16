@@ -23,22 +23,22 @@ const ContactUs = () => {
       <div className="w-full h-fit flex flex-col flex-wrap">
         <HeroSection />
         <div className="flex flex-wrap justify-around w-full h-fit">
-          <div className="flex flex-col gap-3 w-146.25 h-fit">
-            <h2 className="text-4xl font-bold">
+          <div className="flex flex-col  w-146.25 h-fit gap-5">
+            <h2 className="text-4xl font-bold dark:text-AsatidBartar">
               به کمک نیاز دارید؟ ما اینجاییم! فرم زیر را پر کنید تا سریعاً با
               شما
               <span className="text-4xl font-bold text-BlueForSomeicons">
                 تماس بگیریم
               </span>
             </h2>
-            <h3 className="text-[#1e1e1e] text-[16px] font-normal">
+            <h3 className="text-[#1e1e1e] text-[16px] font-normal dark:text-AsatidBartar">
               ما اینجاییم تا به شما کمک کنیم بهترین تصمیم را بگیرید...
             </h3>
             <div className="flex flex-col gap-3.5">
               <div className="flex flex-wrap gap-1">
                 <div className="w-11 h-11 bg-BlueForSomeicons flex-wrap rounded-[50px]">
                   <img src={phone} alt="" className="w-5 h-5 mr-3.5 mt-2.5" />
-                  <h2 className="text-[16px] font-bold h-fit mr-16 -mt-3.5 w-30">
+                  <h2 className="text-[16px] font-bold h-fit mr-16 -mt-3.5 w-30 text-AsatidBartar">
                     011-123-45-678
                   </h2>
                 </div>
@@ -46,7 +46,7 @@ const ContactUs = () => {
               <div className="flex flex-wrap gap-1">
                 <div className="w-11 h-11 bg-BlueForSomeicons flex-wrap rounded-[50px]">
                   <img src={message} alt="" className="w-5 h-5 mr-3.5 mt-2.5" />
-                  <h2 className="text-[16px] font-bold w-fit mr-16 -mt-3.5">
+                  <h2 className="text-[16px] font-bold w-fit mr-16 -mt-3.5 text-AsatidBartar">
                     yourEmailAddress@gmail.com
                   </h2>
                 </div>

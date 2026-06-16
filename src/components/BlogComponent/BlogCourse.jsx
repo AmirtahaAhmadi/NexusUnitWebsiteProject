@@ -95,7 +95,7 @@ const BlogCourse = () => {
               id="blogSearch"
               value={searchQValue}
               placeholder="دنبال چی میگردی "
-              className="text-custom-gray-2 w-180.5 h-14 rounded-2xl  shadow-[0px_0px_20px_0px_#0000000D]  pt-3.75 pr-5 pl-5 pb-3.75 lg:w-125 md:w-75 sm:w-75 max-2xl:w-50"
+              className="text-custom-gray-2 w-180.5 h-14 rounded-2xl dark:bg-white  shadow-[0px_0px_20px_0px_#0000000D]  pt-3.75 pr-5 pl-5 pb-3.75 lg:w-125 md:w-75 sm:w-75 max-2xl:w-50"
               onChange={(e) => {
                 setSearchQValue(e.target.value);
               }}

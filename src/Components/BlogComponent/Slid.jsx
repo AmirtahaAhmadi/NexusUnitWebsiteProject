@@ -35,7 +35,7 @@ const Slid = () => {
               <img src={images2} alt="" className="ml-[-310px] mt-20 " />
             </div>
 
-            <div className="xl:w-180 h-112.25 flex z-40 md:w-87.5 sm:w-50  max-sm:hidden">
+            <div className="xl:w-150 h-112.25 flex z-40 md:w-87.5 sm:w-50  max-sm:hidden">
               <img src={images1} alt="" />
             </div>
           </div>
