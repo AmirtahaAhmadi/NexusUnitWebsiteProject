@@ -100,7 +100,6 @@ const CoursesPage = () => {
 
       console.log("جواب سرور:", response.data);
 
-      // کامنت جدید رو دستی اضافه کن
       const newComment = {
         id: Date.now().toString(),
         title: values.title,
