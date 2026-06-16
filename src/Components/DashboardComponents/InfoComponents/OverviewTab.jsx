@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { GetMyCourses } from '../../../core/Interceptor/Services/DashboardServicess/get';
+import { GetMyCourses } from '../../../core/Interceptor/Services/DashboardInfoServicess/get';
 
 const OverviewTab = ({ userInfo }) => {
   console.log(userInfo);
