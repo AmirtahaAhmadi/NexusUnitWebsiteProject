@@ -1,10 +1,26 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import shoppingBagIcon from "../../core/Icons/shopping-bag.svg";
 import im from "./asd.webp";
 
 const ShoppingBasket = () => {
   const [open, setOpen] = useState(false);
+  
+  const OutsideClick = ()=>{
+      setOpen(false)
 
+
+  }
+
+
+useEffect(()=>{
+ document.addEventListener('click', OutsideClick)
+  return ()=>{
+
+      document.removeEventListener("click", OutsideClick);
+  }
+
+},[])
+  
   return (
     <div className="relative">
       
@@ -14,7 +30,7 @@ const ShoppingBasket = () => {
           e.stopPropagation();
           setOpen(!open);
         }}
-        className="w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex items-center justify-center bg-white hover:bg-gray-100 rounded-full cursor-pointer transition"
+        className="w-12 border  max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex items-center justify-center bg-white hover:bg-gray-100 rounded-full cursor-pointer transition"
       >
         <img
           src={shoppingBagIcon}
@@ -29,13 +45,13 @@ const ShoppingBasket = () => {
 
       {open && (
         <>
-          {/* click outside */}
+
           <div
             onClick={() => setOpen(false)}
             className="fixed inset-0 z-40"
           ></div>
 
-          {/* basket panel */}
+  
           <div
             onClick={(e) => e.stopPropagation()}
             className="
@@ -52,16 +68,18 @@ const ShoppingBasket = () => {
               rounded-2xl
               p-5
               border border-gray-100
-              
               md:absolute
               md:top-14
               md:left-0
               md:right-auto
               md:mx-0
               md:w-[500px]
+               dark:bg-[#60b764]
+              
+            
             "
           >
-            {/* items */}
+   
             <div className="flex flex-col overflow-y-auto max-h-[300px] gap-4">
 
               <div className="flex gap-3 w-full border-b pb-2">

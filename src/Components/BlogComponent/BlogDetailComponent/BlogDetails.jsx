@@ -22,8 +22,8 @@ import * as Yup from "yup";
 import { Field, Form, Formik, ErrorMessage } from "formik";
 import { getUserProfileInfo } from "../../../core/Interceptor/Services/DashboardServices/get";
 import { addComment } from "../../../core/Interceptor/Services/BlogDetailsServices/post";
-import Disslike from "../../../icons/Dislike";
-import Like1 from "../../../icons/Like";
+
+// import Like1 from "../../../icons/Like";
 import Hearts from "../../../icons/Hearts";
 const CoursesPage = () => {
   const [visibleCount, setVisibleCount] = useState(3);
@@ -277,7 +277,7 @@ const CoursesPage = () => {
                       <div className="flex flex-wrap  gap-4">
                         <div className="w-20.75 h-12 flex flex-wrap gap-1.5 bg-[#eceff1] rounded-[50px] ">
                           <div className="group-hover:-translate-y-1 pb-2 group-hover:-rotate-20 transition-all flex flex-wrap items-center mr-4">
-                            <Like1 />
+                            {/* <Like1 /> */}
                           </div>
                           <h3 className=" mt-3">
                             {" "}
@@ -286,7 +286,7 @@ const CoursesPage = () => {
                         </div>
                         <div className="w-20.75 h-12 flex flex-wrap gap-1.5 bg-[#eceff1] rounded-[50px]">
                           <div className="group-hover:-translate-y-1 pb-2 group-hover:-rotate-20 transition-all flex flex-wrap items-center mr-4">
-                             <Disslike />
+                             {/* <Disslike /> */}
                           </div>
                           <h3 className=" mt-3">
                             {" "}

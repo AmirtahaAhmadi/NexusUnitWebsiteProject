@@ -15,7 +15,7 @@ import * as Yup from "yup";
 import { Field, Form, Formik, ErrorMessage } from "formik";
 
 import Star from "../icons/Star";
-import Like1 from "../icons/LikeFalse";
+
 import Disslike from "../icons/DislikeFalse";
 import { useState } from "react";
 import { useRef } from "react";
@@ -29,8 +29,8 @@ import { GetCommentsByID } from "../core/Interceptor/Services/GeCommentsById/Get
 import { ToRound } from "../assets/MakeRound/MakeRound";
 import Header from "../Components/LandingPage/LandingPageComponents/Header";
 import Navbar from "../Components/Navbar";
-import Like1 from "../icons/Like";
-import Disslike from "../icons/Dislike";
+
+
 import { getUserProfileInfo } from "../core/Interceptor/Services/DashboardServices/get";
 import { addCourseComment } from "../core/Interceptor/Services/CoursesPageServices/postAddCourseFavorite";
 const ProductDetail = () => {
@@ -85,7 +85,7 @@ const ProductDetail = () => {
       console.error("خطا:", error.response?.data);
     }
   };
-  const { id } = useParams();
+
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -140,15 +140,13 @@ const ProductDetail = () => {
   const firstWidth = useRef();
   const SecondWidth = useRef();
   const ThirdWidth = useRef();
-  const firstWidth = useRef();
-  const SecondWidth = useRef();
-  const ThirdWidth = useRef();
+ 
 
   //ای دی از لینک گرفته میشه
 
   //کورس میره این داخل
   const [course, setCourse] = useState([]);
-  const [course, setCourse] = useState([]);
+
 
   //لیست تکنولوژی اینجا میره
   const [productDetailCategory, setProductDetailCategory] = useState([]);
@@ -158,20 +156,19 @@ const ProductDetail = () => {
 
   // ویت دیو
   const [DivWidth, setDivWith] = useState(65);
-  const [DivWidth, setDivWith] = useState(65);
+
 
   // رو کدوم خطه
   const [online, setONline] = useState(0);
 
   // کورس هایه مشابه میره این داخل
   const [similarCourses, setsimilarCourses] = useState([]);
-  const [similarCourses, setsimilarCourses] = useState([]);
+
 
   //برایه دریافت کامنت ها
   const [getComments, setGetComment] = useState([]);
   const [loadedComment, setloadedComment] = useState(false);
-  const [getComments, setGetComment] = useState([]);
-  const [loadedComment, setloadedComment] = useState(false);
+
 
   // ایکن دوم
   const SecondIcon = () => {
@@ -191,7 +188,7 @@ const ProductDetail = () => {
     setONline(0);
     setpos(15);
     setDivWith(firstWidth.current.getBoundingClientRect().width);
-    setDivWith(firstWidth.current.getBoundingClientRect().width);
+
   };
   //ایکن سوم
   const thirdIcon = () => {
@@ -202,8 +199,7 @@ const ProductDetail = () => {
     setpos(215);
     setDivWith(ThirdWidth.current.getBoundingClientRect().width);
     setONline(2);
-    setDivWith(ThirdWidth.current.getBoundingClientRect().width);
-    setONline(2);
+;
   };
 
   // اینجا موقعیت داده میشه
@@ -295,7 +291,7 @@ const ProductDetail = () => {
   return (
     <div className="max-w-[1900px] flex justify-center mt-5 gap-4 flex-wrap mx-auto">
       <Navbar />
-      <Navbar />
+
       <div className="w-[97%] mx-auto xl:mx-0   xl:w-[848px] flex flex-col">
         <div className="w-[100%] relative  rounded-[24px] overflow-hidden">
           <img src={img} />
