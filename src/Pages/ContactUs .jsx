@@ -127,7 +127,9 @@ const ContactUs = () => {
             </Formik>
           </div>
         </div>
-        <Footer />
+        <div className="overflow-hidden">
+          <Footer />
+        </div>
       </div>
     </>
   );

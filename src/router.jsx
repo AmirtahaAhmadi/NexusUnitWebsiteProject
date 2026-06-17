@@ -15,7 +15,6 @@ import FavoritesTab from "./Components/DashboardComponents/InfoComponents/Favori
 import CommentsTab from "./Components/DashboardComponents/InfoComponents/CommentsTab";
 import PaymentsTab from "./Components/DashboardComponents/InfoComponents/PaymentsTab";
 import SecuritySettingsTab from "./Components/DashboardComponents/InfoComponents/SecuritySettingsTab";
-
 import NotFoundPage from "./Pages/NotFoundPage";
 import TeacherPage from "./pages/TeacherPage";
 import ContactUs from "./pages/ContactUs ";

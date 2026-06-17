@@ -12,8 +12,8 @@ const CoursesPageHeader = () => {
         <div className='w-117 h-38.5 absolute top-63 right-2 max-[1440px]:right-5 max-xl:hidden  -z-10'><img src={dotsImg2} alt="dotsImg2" className='w-full h-full' /></div>
         <div className='w-131.5 max-[1280px]:w-110 max-[1130px]:w-90 max-[1000px]:w-full xl:h-43.25 flex flex-col justify-between max-[1280px]:gap-3'>
           <p className='text-custom-blue-1 text-[20px] max-[1280px]:text-[17px] max-[1130px]:text-[15px] max-[1000px]:text-[18px] max-[640px]:text-[14px] max-[560px]:text-[12px] max-[410px]:text-[11px] font-bold'>مهمه از کی یاد می گیری!!</p>
-          <p className='text-custom-gray-1 text-[35px] max-[1280px]:text-[30px] max-[1130px]:text-[25px] max-[1000px]:text-[30px] max-[640px]:text-[24px] max-[560px]:text-[20px] max-[410px]:text-[18px] font-bold'>اموزش برنامه نویسی با بهترین ها</p>
-          <p className='text-custom-gray-4 text-[14px] max-[1280px]:text-[12px] max-[1130px]:text-[11px] max-[1000px]:text-[13px] max-[640px]:text-[11px] max-[560px]:text-[10px] max-[410px]:text-[9px] leading-6.5'>
+          <p className='text-custom-gray-1 dark:text-white-400 text-[35px] max-[1280px]:text-[30px] max-[1130px]:text-[25px] max-[1000px]:text-[30px] max-[640px]:text-[24px] max-[560px]:text-[20px] max-[410px]:text-[18px] font-bold'>اموزش برنامه نویسی با بهترین ها</p>
+          <p className='text-custom-gray-4 dark:text-white-300 text-[14px] max-[1280px]:text-[12px] max-[1130px]:text-[11px] max-[1000px]:text-[13px] max-[640px]:text-[11px] max-[560px]:text-[10px] max-[410px]:text-[9px] leading-6.5'>
             آموزش برنامه نویسی یکی از دوره‌های محبوب در حوزه فناوری اطلاعات است.
             برنامه نویسی مهارتی است که به افراد امکان می‌دهد تا نرم‌افزارهای کامپیوتری را ایجاد و توسعه دهند.
           </p>
