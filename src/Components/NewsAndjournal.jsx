@@ -5,6 +5,7 @@ import Calendar from "../icons/Calendar";
 import teacher from "../pictures/photo.png";
 import GetNews from "../apiCore/GetNews";
 import { dateToLocal } from "../assets/TolocalDate/TolocalDate";
+import { useNavigate } from "react-router-dom";
 const NewsAndjournal = () => {
   const [news, setnews] = useState([]);
   const [PageNumber, setPageNumber] = useState(1);
@@ -31,13 +32,17 @@ const NewsAndjournal = () => {
 
       });
   }, []);
+  const navigateToNewsPage = useNavigate();
+  const handleNavigationN = () => {
+    navigateToNewsPage('/blog')
+  }
   // useEffect(() => {
   //   console.log("new:", news);
   //   console.log("totalCount", totalCount);
   // }, [news, totalCount]);
   return (
     <div className="max-w-[1800px] mx-auto overflow-x-hidden mt-10">
-      <div className="text-[#263238] font-[900] text-[40px] mt-4 flex justify-center items-center mx-auto w-fit p-4  relative">
+      <div className="text-custom-gray-1 dark:text-white-400 font-black text-[40px] mt-4 flex justify-center items-center mx-auto w-fit p-4  relative">
         اخبار و مقالات
         <div class="absolute bottom-3 left-0 w-full h-[4px] bg-gradient-to-r from-BlueForSomeicons/10 via-BlueForSomeicons to-BlueForSomeicons/10"></div>
       </div>
@@ -52,9 +57,9 @@ const NewsAndjournal = () => {
             <div className="flex   gap-2 items-center   my-2 ">
               <div className="flex items-center gap-1  bg-[#DAEEFF] px-4 py-2 rounded-[80px]">
                 <div className="text-[14px] text-BlueForSomeicons flex ">
-                      <div className="pt-0.5"> {loaded && <div>{news[0].currentView}</div>}</div>
+                  <div className="pt-0.5"> {loaded && <div>{news[0].currentView}</div>}</div>
                   <div className="pt-0.5">بازدید</div>
-              
+
                 </div>
                 <Eye />
               </div>
@@ -100,12 +105,12 @@ const NewsAndjournal = () => {
                     <div className="flex   gap-2 items-center my-2  ">
                       <div className="flex items-center justify-center gap-2  px-4 py-2 md:px-0 md:hidden md:py-0 bg-[#DAEEFF] md:bg-transparent rounded-[80px]">
                         <div className="  text-[14px] text-BlueForSomeicons flex gap-0  ">
-                   
-                        
-                            {" "}
-                            <div className="pt-0.5">{el.currentView}</div>
-                                   <div className="pt-0.5">بازدید</div>
-                      
+
+
+                          {" "}
+                          <div className="pt-0.5">{el.currentView}</div>
+                          <div className="pt-0.5">بازدید</div>
+
                         </div>
                         <Eye />
                       </div>
@@ -152,7 +157,7 @@ const NewsAndjournal = () => {
         </div>
       </div>
 
-      <div className=" flex justify-center items-center w-[131px] h-[48px] rounded-[80px] text-white mx-auto bg-BlueForSomeicons">
+      <div onClick={() => { handleNavigationN() }} className=" flex justify-center items-center w-32.75 h-12 rounded-[80px] text-white-100 dark:text-white-400 text-[14px] mx-auto transition-all duration-100 bg-BlueForSomeicons cursor-pointer hover:bg-custom-blue-2">
         مشاهده همه
       </div>
     </div>

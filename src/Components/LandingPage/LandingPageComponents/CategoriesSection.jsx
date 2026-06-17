@@ -27,8 +27,8 @@ const CategoriesSection = () => {
     <>
       <div className='w-360 max-w-400 max-[1440px]:w-7xl max-xl:w-full xl:h-188 relative px-20 max-sm:px-5 flex max-xl:flex-col justify-between items-center max-2xl:gap-5 max-xl:gap-10 m-auto mt-15'>
         <div className='w-115 max-sm:w-full lg:h-42.25 flex flex-col justify-between max-lg:gap-3'>
-          <p className='text-custom-gray-1 text-[40px] max-lg:text-[37px] max-md:text-[35px] max-sm:text-[31px] font-bold'>دسته بندی‌ دوره‌ها</p>
-          <p className='w-full text-custom-gray-4 text-[14px] max-lg:text-[13px] max-md:text-[12px] max-sm:text-[10px] leading-7'>
+          <p className='text-custom-gray-1 dark:text-white-400 text-[40px] max-lg:text-[37px] max-md:text-[35px] max-sm:text-[31px] font-bold'>دسته بندی‌ دوره‌ها</p>
+          <p className='w-full text-custom-gray-4 dark:text-white-300 text-[14px] max-lg:text-[13px] max-md:text-[12px] max-sm:text-[10px] leading-7'>
             لورم  ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ  و با استفاده از  طراحان گرافیک است   چاپگرها و متون بلکه روزنامه و مجله در ستون و  سطر آنچنان که لازم است   و برای شرایط فعلی تکنولوژی مورد نیاز
           </p>
         </div>
@@ -66,9 +66,9 @@ const CategoriesSection = () => {
             </>
           )}
         </div>
-        <div className='w-40 h-40 max-lg:hidden absolute top-60 max-xl:-top-8 right-10 max-xl:right-60 bg-custom-yellow-1 rounded-tr-[100px] -z-10'></div>
-        <div className='w-101.25 h-38.5 max-xl:hidden absolute bottom-14 right-25 max-2xl:right-0 max-xl:right-15 -z-20'><img src={dotsImg} alt="dotsImg" className='w-full h-full' /></div>
-        <div className='w-251 max-xl:w-[86%] max-lg:w-[92%] h-120 max-md:hidden absolute top-40 max-xl:top-80 left-0 bg-custom-green-1 rounded-tr-[150px] -z-40'></div>
+        <div className='w-40 h-40 max-lg:hidden absolute top-60 max-xl:-top-8 right-10 max-xl:right-60 bg-custom-yellow-1 dark:bg-custom-yellow-1-dark rounded-tr-[100px] -z-10'></div>
+        <div className='w-101.25 h-38.5 max-xl:hidden absolute bottom-14 right-25.25 max-2xl:right-0 max-xl:right-15 -z-50'><img src={dotsImg} alt="dotsImg" className='w-full h-full' /></div>
+        <div className='w-251 max-xl:w-[86%] max-lg:w-[92%] h-120 max-md:hidden absolute top-40 max-xl:top-80 left-0 bg-custom-green-1 dark:bg-custom-green-1-dark rounded-tr-[150px] -z-40'></div>
         <div className='w-30 h-30 max-xl:hidden absolute bottom-10 left-180 border-8 border-custom-pink-1 rounded-[100%] -z-50'></div>
       </div>
     </>

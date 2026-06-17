@@ -1,0 +1,92 @@
+import React, { useEffect, useState } from "react";
+import { GetTeachers } from "../../core/Interceptor/Services/TeacherPageServices/get";
+import pictureAddress from "../../assets/Rectangle 39(3).png";
+import { Link } from "react-router-dom";
+const TeacherCourse = () => {
+  const [Teacher, setTeacher] = useState([]);
+  const [isLoadingTecher, setisLoadingTecher] = useState(false);
+  const fetchTeacher = async () => {
+    setisLoadingTecher(true);
+
+    try {
+      const response = await GetTeachers({});
+      console.log(response.data);
+
+      setTeacher(response.data);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setisLoadingTecher(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchTeacher();
+  }, []);
+  return (
+    <>
+      <div className="w-full h-fit flex flex-col justify-center gap-3">
+        <div className="w-full h-fit flex justify-center">
+          {" "}
+          <input
+            type="text"
+            placeholder="نام اساتید...."
+            className="w-200 h-18 rounded-2xl bg-white-100 shadow-[0px_ 2px_ 5px_ 0px_ #00000026] pr-5 md:w-170 sm:w-150 max-2xl:w-130 max-xl:w-100 max-md:w-80 max-sm:w-50"
+          />
+        </div>
+        {isLoadingTecher ? (
+          <p className="text-green-500 flex justify-center items-center ">
+            {" "}
+            درحال فراخانی دیتا
+          </p>
+        ) : (
+          <>
+            <div className="flex gap-8 flex-wrap items-center  justify-center w-full h-fit ">
+              {Teacher.map((teacher, id) => (
+                <Link
+                  key={teacher.id}
+                  to={"/teacherDetail/" + id}
+                  className="w-88.76 h-86.5 flex-col bg-white-100 rounded-[20px]"
+                >
+                  <div className="w-75.5 h-45.75  ">
+                    <img
+                      src={pictureAddress}
+                      alt=""
+                      className="w-70.5 h-45.75 rounded-[20px] mr-2 mt-4"
+                    />
+                  </div>
+                  <h2 className="flex justify-center mt-3">
+                    {teacher.fullName}
+                  </h2>
+                  <div className="flex justify-center mt-6">
+                    <div className="flex  w-32 h-12.5 justify-around  items-center ">
+                      <div className="flex flex-col    ">
+                        {" "}
+                        <h2 className="flex justify-center mt-3">
+                          {teacher.courseCounts}
+                        </h2>
+                        <h2 className="flex justify-center mt-3 w-15 text-gray-400">
+                          دوره ها
+                        </h2>
+                      </div>
+                      <div className="flex flex-col">
+                        <h2 className="flex justify-center mt-3">
+                          {teacher.teacherId}
+                        </h2>
+                        <h2 className="flex justify-center mt-3 text-gray-400">
+                          مقالات{" "}
+                        </h2>
+                      </div>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </>
+        )}
+      </div>{" "}
+    </>
+  );
+};
+
+export default TeacherCourse;

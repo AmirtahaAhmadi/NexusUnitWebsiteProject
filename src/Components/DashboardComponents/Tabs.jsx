@@ -7,6 +7,7 @@ import myReseredCoursesTabIcon from '../../core/Icons/MyReseredCoursesTabIcon.sv
 import myFavoritesTabIcon from '../../core/Icons/MyFavoritesTabIcon.svg';
 import myCommentsTabIcon from '../../core/Icons/MyCommentsTabIcon.svg';
 import myPaymentsTabIcon from '../../core/Icons/MyPaymentsTabIcon.svg';
+import securitySettingsTabIcon from '/Images/SecuritySettingsTabIcon.png';
 
 const Tabs = ({ currentTab, setCurrentTab, setSideBarOpen }) => {
   const tabs = [
@@ -17,6 +18,7 @@ const Tabs = ({ currentTab, setCurrentTab, setSideBarOpen }) => {
     { id: 5, tabName: 'favorites', cTabName: 'favorites', tabText: 'علاقه مندی ها', imageName: myFavoritesTabIcon },
     { id: 6, tabName: 'comments', cTabName: 'comments', tabText: 'دیدگاه های من', imageName: myCommentsTabIcon },
     { id: 7, tabName: 'payments', cTabName: 'payments', tabText: 'پرداخت ها', imageName: myPaymentsTabIcon },
+    { id: 8, tabName: 'security-settings', cTabName: 'security-settings', tabText: 'تنظیمات امنیتی', imageName: securitySettingsTabIcon },
   ];
   const handleClickedTabEvent = (tName) => {
     setCurrentTab(tName)

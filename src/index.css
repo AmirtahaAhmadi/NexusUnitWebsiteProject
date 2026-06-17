@@ -11,10 +11,6 @@
   font-family: YekanBakh;
 }
 
-body {
-  background: #f7f7f7;
-}
-
 :root {
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -46,6 +42,7 @@ body {
   --color-white-700: #CFD8DC;
   --color-white-800: #c4c4c4;
   --color-white-900: #ffffff39;
+  --color-white-1000: #f7f7f74a;
   --color-custom-black-1: #0000001d;
   --color-custom-black-2: #00000063;
   --color-custom-green-1: #E3F2FD;
@@ -54,16 +51,27 @@ body {
   --color-custom-green-4: #60B764;
   --color-custom-blue-1: #2196F3;
   --color-custom-blue-2: #1f8be4;
+  --color-custom-blue-3: #252641;
   --color-custom-gray-1: #263238;
   --color-custom-gray-2: #526a80;
   --color-custom-gray-3: #607D8B;
   --color-custom-gray-4: #455A64;
+  --color-custom-gray-5: #848484;
+  --color-custom-gray-6: #37474F;
   --color-custom-red-1: #F44336;
   --color-custom-red-2: #f4433653;
   --color-custom-red-3: #f4433667;
   --color-custom-red-4: #e54034;
+  --color-custom-red-5: #df2424;
   --color-custom-yellow-1: #FFF5DB;
   --color-custom-pink-1: #FF007A;
+  --color-custom-green-1-dark: #203530;
+  --color-custom-green-2-dark: #1A2E3570;
+  --color-white-200-dark: #242424;
+  --color-white-200-dark-2: #2424244a;
+  --color-white-300-dark: #3D3D3D;
+  --color-custom-blue-3-dark: #1A1A2E;
+  --color-custom-yellow-1-dark: #32301A;
   --color-BigText: #263238;
   --color-Text: #455A64;
   --color-BlueForSomeicons: #2196f3;

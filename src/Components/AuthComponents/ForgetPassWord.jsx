@@ -11,7 +11,10 @@ import {
 } from "../../core/Interceptor/Services/AuthPageServices/post";
 
 const ForgetPassWord = ({ setStatus, Step, setStep }) => {
-  const [userEmail, setUserEmail] = useState("");
+  const [userEmail, setUserEmail] = useState(
+    localStorage.getItem("resetEmail") || "",
+  );
+  const [resetCode, setResetCode] = useState("");
 
   const navigate1 = useNavigate();
   const handelNavigate = () => {
@@ -77,16 +80,10 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
         <Formik
           initialValues={
             Step === 1
-              ? {
-                  email: "",
-                }
+              ? { email: "" }
               : Step === 2
-                ? {
-                    verifyCode: "",
-                  }
-                : {
-                    newPassword: "",
-                  }
+                ? { verifyCode: "" }
+                : { newPassword: "" }
           }
           onSubmit={
             Step === 1
@@ -99,6 +96,7 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                     console.log(response);
                     if (response.data.success === true) {
                       setUserEmail(values.email);
+                      localStorage.setItem("resetEmail", values.email);
                       setStep(2);
                     }
                   } catch (error) {
@@ -127,35 +125,44 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
               : Step === 2
                 ? async (values) => {
                     try {
+                      console.log({
+                        userEmail,
+                        verifyCode: values.verifyCode,
+                      });
                       const response = await postResetPassword(
                         userEmail,
-                        values.verifyCode,
+                        "",
                         values.verifyCode,
                       );
+
                       console.log(response);
+
                       if (response.data.success === true) {
+                        setResetCode(values.verifyCode);
                         setStep(3);
                       } else {
                         alert(response.data.message);
                       }
                     } catch (error) {
-                      if (error.response?.data?.success === false) {
-                        alert(error.response.data.message);
-                      } else {
-                        alert("خطا در ارتباط با سرور");
-                      }
+                      alert("خطا در ارتباط با سرور");
                     }
                   }
                 : async (values) => {
                     try {
+                      console.log({
+                        userEmail,
+                        verifyCode: values.verifyCode,
+                      });
+
                       const response = await postResetPassword(
                         userEmail,
-                        values.newPassword,
-                        values.newPassword,
+                        "",
+                        values.verifyCode,
                       );
                       console.log();
 
-                      if (response.data.success == true) {
+                      if (response.data.success === true) {
+                        localStorage.removeItem("resetEmail");
                         setStatus("login");
                         setStep(1);
                       }
@@ -229,25 +236,28 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                 </>
               ) : Step === 2 ? (
                 <div className="flex flex-col justify-center gap-8  ">
-                  <div className="flex justify-center ">
-                    <OtpInput
-                      className="border-2 border-gray-600 bg-amber-300 flex justify-center"
-                      value={values.verifyCode}
-                      onChange={(val) => setFieldValue("verifyCode", val)}
-                      numInputs={6}
-                      renderInput={(props) => (
-                        <input
-                          {...props}
-                          className="border-2 border-gray-400 text-black rounded-2xl"
-                        />
-                      )}
-                      inputStyle={{
-                        width: isMobile ? "35px" : "45px",
-                        height: isMobile ? "40px" : "50px",
-                        margin: "5px",
-                        fontSize: isMobile ? "16px" : "20px",
-                      }}
-                    />
+                  <div className="flex justify-center   ">
+                    <div className="otp-container" style={{ direction: "ltr" }}>
+                      <OtpInput
+                        value={values.verifyCode || ""}
+                        onChange={(val) => {
+                          setFieldValue("verifyCode", val);
+                        }}
+                        numInputs={6}
+                        renderInput={(props) => (
+                          <input
+                            {...props}
+                            className="border-2 border-gray-400 text-black rounded-2xl"
+                          />
+                        )}
+                        inputStyle={{
+                          width: isMobile ? "35px" : "45px",
+                          height: isMobile ? "40px" : "50px",
+                          margin: "5px",
+                          fontSize: isMobile ? "16px" : "20px",
+                        }}
+                      />
+                    </div>
                   </div>
                   <ErrorMessage
                     name="verifyCode"
@@ -279,6 +289,7 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                     id="newPassword"
                     placeholder=" رمز عبور جدید را وارد کنید"
                     className="w-91.25  h-14 rounded-[50px] max-w-82.5 max-md:max-w-65  text-gray-400 border-2 border-[#cfd8dc] flex justify-center mr-3.5 pr-2"
+                    value={values.newPassword || ""}
                   />
                   <ErrorMessage
                     name="newPassword"

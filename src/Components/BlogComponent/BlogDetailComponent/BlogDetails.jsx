@@ -3,7 +3,7 @@ import React from "react";
 import { Link, Outlet, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { NewsBlogDetail } from "../../../core/Interceptor/Services/BlogDetailsServices/get";
-import photo2 from "../../../assets/photo2.png";
+import photo2 from "../../../assets/Rectangle 34.png";
 import eyes from "../../../assets/eye.png";
 import calender from "../../../assets/calendar-2.png";
 import face from "../../../assets/Rectangle 16.png";
@@ -15,8 +15,6 @@ import faceBook from "../../../assets/Social Medias.png";
 import toueter from "../../../assets/Social Medias(1).png";
 import message from "../../../assets/messages-2.png";
 import instagram from "../../../assets/Social Medias(2).png";
-import like from "../../../assets/like.png";
-import dislike from "../../../assets/dislike.png";
 import star from "../../../assets/Stars.png";
 import Navbar from "../../Navbar";
 import Footer from "../../Footer/Footer";
@@ -24,6 +22,9 @@ import * as Yup from "yup";
 import { Field, Form, Formik, ErrorMessage } from "formik";
 import { getUserProfileInfo } from "../../../core/Interceptor/Services/DashboardServices/get";
 import { addComment } from "../../../core/Interceptor/Services/BlogDetailsServices/post";
+import Disslike from "../../../icons/Dislike";
+import Like1 from "../../../icons/Like";
+import Hearts from "../../../icons/Hearts";
 const CoursesPage = () => {
   const [visibleCount, setVisibleCount] = useState(3);
   const [isLoadingid, setIsLoadingid] = useState(false);
@@ -59,6 +60,7 @@ const CoursesPage = () => {
       setIsLoadingid(false);
     }
   };
+  
 
   const fetchDetail = async (Id) => {
     setIsLoadingDetail(true);
@@ -98,7 +100,6 @@ const CoursesPage = () => {
 
       console.log("جواب سرور:", response.data);
 
-      // کامنت جدید رو دستی اضافه کن
       const newComment = {
         id: Date.now().toString(),
         title: values.title,
@@ -144,6 +145,12 @@ const CoursesPage = () => {
                     alt=""
                     className="w-128.75 h-85 mr-47.75 2xl:w-128.75 lg:w-100 lg:mr-0 md:mr-0  sm:w-60 sm:mr-0  max-2xl:w-50 max-2xl:mr-90 max-md:mr-0   "
                   />
+                    <div className="absolute flex w-fit items-center rounded-3xl right-26.75 top-34.75 bg-[#FFFFFF] py-2 px-3 gap-1">
+              <div className="w-6 select-none">
+                <Hearts />
+              </div>
+              <div className="text-khoshRed">12</div>
+            </div>
                   <div className="flex flex-col 2xl:w-200 md:w-100">
                     <div className="flex flex-col w-183.25 h-64.5 gap-3">
                       <h2 className="text-[32px] 2xl:w-200 md:w-100 sm:w-80 max-2xl:w-50">
@@ -269,22 +276,18 @@ const CoursesPage = () => {
                       </h2>
                       <div className="flex flex-wrap  gap-4">
                         <div className="w-20.75 h-12 flex flex-wrap gap-1.5 bg-[#eceff1] rounded-[50px] ">
-                          <img
-                            src={like}
-                            alt=""
-                            className="w-6 h-6 mr-4 mt-3"
-                          />
+                          <div className="group-hover:-translate-y-1 pb-2 group-hover:-rotate-20 transition-all flex flex-wrap items-center mr-4">
+                            <Like1 />
+                          </div>
                           <h3 className=" mt-3">
                             {" "}
                             {BlogDetails.currentLikeCount}
                           </h3>
                         </div>
                         <div className="w-20.75 h-12 flex flex-wrap gap-1.5 bg-[#eceff1] rounded-[50px]">
-                          <img
-                            src={dislike}
-                            alt=""
-                            className="w-6 h-6 mr-4 mt-3"
-                          />
+                          <div className="group-hover:-translate-y-1 pb-2 group-hover:-rotate-20 transition-all flex flex-wrap items-center mr-4">
+                             <Disslike />
+                          </div>
                           <h3 className=" mt-3">
                             {" "}
                             {BlogDetails.currentDissLikeCount}

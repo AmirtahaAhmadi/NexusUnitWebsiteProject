@@ -8,32 +8,83 @@ import TeacherKolah from "../icons/TeacherKolah";
 import Hearts from "../icons/Hearts";
 import Note from "../icons/Note";
 import Clock from "../icons/Clock";
+import ima from "../assets/Unsplash-Avatars_0005s_0007_emile-guillemot-vfijBqzoQE0-unsplash.png";
+import likeCat from "../assets/heart.png";
+import message from "../assets/messages-2.png";
+import * as Yup from "yup";
+import { Field, Form, Formik, ErrorMessage } from "formik";
+
 import Star from "../icons/Star";
 import Like1 from "../icons/LikeFalse";
 import Disslike from "../icons/DislikeFalse";
 import { useState } from "react";
 import { useRef } from "react";
 import { useParams } from "react-router-dom";
-import CommentSection from "../Components/CommentSectionWrite/CommentSectionWrite";
 import GetCourseByID from "../apiCore/GetCourseById";
-import { dateToLocal } from "../assets/TolocalDate/TolocalDate";
 import StarCreator from "../assets/StarCreator/StarCreator";
 import DoreHayeMoshabeh from "../Components/DoreHayeMoshabeh";
 import { getCourseWithPagination } from "../core/Interceptor/Services/LandingPageServices/get";
 import { Card } from "../Components/Card";
-import CommentSectionSee from "../Components/CommentSectionSee/CommentSectionWrite";
 import { GetCommentsByID } from "../core/Interceptor/Services/GeCommentsById/GetCommentsByID";
 import { ToRound } from "../assets/MakeRound/MakeRound";
 import Header from "../Components/LandingPage/LandingPageComponents/Header";
 import Navbar from "../Components/Navbar";
-import { getCurrentUserFavoriteCourses } from "../core/Interceptor/Services/getMyfavoriteCourse/getmyfavoriteCourse";
-import { callmyFavoriteCourses } from "../core/Interceptor/CheckFavorite/CheckFavorite";
-import { Togglefavorite } from "../Functions/togglefavorite";
-import { ChevronRightCircle } from "lucide";
-import PishNamayesh from "../Components/ProductDetailComponents/PishNamayesh";
-import ProductDetailDislike from "../Components/ProductDetailComponents/ProductDetailDislike";
-import EzafeKardan from "../Components/ProductDetailComponents/EzafeKardan";
+import Like1 from "../icons/Like";
+import Disslike from "../icons/Dislike";
+import { getUserProfileInfo } from "../core/Interceptor/Services/DashboardServices/get";
+import { addCourseComment } from "../core/Interceptor/Services/CoursesPageServices/postAddCourseFavorite";
 const ProductDetail = () => {
+  const { id } = useParams();
+  const dateToLocal = (a) => {
+    const d = new Date(a);
+    return d.toLocaleDateString("fa-IR");
+  };
+  const [isLoadingid, setIsLoadingid] = useState(false);
+  const [userInfo, setUserInfo] = useState({});
+
+  const validationSchema = Yup.object({
+    describe: Yup.string().required("متن کامنت الزامی است"),
+  });
+
+  const initialValues = {
+    describe: "",
+  };
+  const fetchUserInfo = async () => {
+    setIsLoadingid(true);
+    try {
+      const response = await getUserProfileInfo();
+      setUserInfo(response.data);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setIsLoadingid(false);
+    }
+  };
+  useEffect(() => {
+    fetchUserInfo();
+  }, []);
+
+  const handleSubmitComment = async (values, { resetForm }) => {
+    if (!userInfo.id) {
+      alert("لطفاً ابتدا لاگین کنید");
+      return;
+    }
+
+    const newComment = {
+      id: Date.now().toString(),
+      describe: values.describe,
+      author: userInfo.fName + " " + userInfo.lName,
+      likeCount: 0,
+    };
+    setGetComment((prev) => [newComment, ...prev]);
+    resetForm();
+
+    try {
+      await addCourseComment(Number(id), values.describe, Number(userInfo.id));
+    } catch (error) {
+      console.error("خطا:", error.response?.data);
+    }
+  };
   const { id } = useParams();
 
   useEffect(() => {
@@ -89,10 +140,14 @@ const ProductDetail = () => {
   const firstWidth = useRef();
   const SecondWidth = useRef();
   const ThirdWidth = useRef();
+  const firstWidth = useRef();
+  const SecondWidth = useRef();
+  const ThirdWidth = useRef();
 
   //ای دی از لینک گرفته میشه
 
   //کورس میره این داخل
+  const [course, setCourse] = useState([]);
   const [course, setCourse] = useState([]);
 
   //لیست تکنولوژی اینجا میره
@@ -103,14 +158,18 @@ const ProductDetail = () => {
 
   // ویت دیو
   const [DivWidth, setDivWith] = useState(65);
+  const [DivWidth, setDivWith] = useState(65);
 
   // رو کدوم خطه
   const [online, setONline] = useState(0);
 
   // کورس هایه مشابه میره این داخل
   const [similarCourses, setsimilarCourses] = useState([]);
+  const [similarCourses, setsimilarCourses] = useState([]);
 
   //برایه دریافت کامنت ها
+  const [getComments, setGetComment] = useState([]);
+  const [loadedComment, setloadedComment] = useState(false);
   const [getComments, setGetComment] = useState([]);
   const [loadedComment, setloadedComment] = useState(false);
 
@@ -132,6 +191,7 @@ const ProductDetail = () => {
     setONline(0);
     setpos(15);
     setDivWith(firstWidth.current.getBoundingClientRect().width);
+    setDivWith(firstWidth.current.getBoundingClientRect().width);
   };
   //ایکن سوم
   const thirdIcon = () => {
@@ -142,10 +202,13 @@ const ProductDetail = () => {
     setpos(215);
     setDivWith(ThirdWidth.current.getBoundingClientRect().width);
     setONline(2);
+    setDivWith(ThirdWidth.current.getBoundingClientRect().width);
+    setONline(2);
   };
 
   // اینجا موقعیت داده میشه
   useEffect(() => {
+    //  console.log('pos',pos)
     //  console.log('pos',pos)
     // console.log('id',id)
     line.current.style.right = pos + "px";
@@ -207,7 +270,7 @@ const ProductDetail = () => {
     GetCommentsByID(id)
       .then((respond) => {
         setGetComment(respond.data);
-        // console.log("respond", respond);
+        console.log("respond", respond);
         setloadedComment(true);
       })
       .catch((err) => {
@@ -231,6 +294,7 @@ const ProductDetail = () => {
 
   return (
     <div className="max-w-[1900px] flex justify-center mt-5 gap-4 flex-wrap mx-auto">
+      <Navbar />
       <Navbar />
       <div className="w-[97%] mx-auto xl:mx-0   xl:w-[848px] flex flex-col">
         <div className="w-[100%] relative  rounded-[24px] overflow-hidden">
@@ -363,18 +427,74 @@ const ProductDetail = () => {
             </div>
 
             <div className={`${online == 2 ? "flex flex-col" : "hidden"}`}>
-              <CommentSection />
+              <Formik
+                initialValues={initialValues}
+                validationSchema={validationSchema}
+                onSubmit={handleSubmitComment}
+              >
+                <Form className="flex flex-col justify-center gap-5 mt-10">
+                  <Field
+                    as="textarea"
+                    name="describe"
+                    placeholder="متن کامنت"
+                    className="w-194.75 text-[16px] h-25 rounded-[10px] outline-0 border-2 border-[#cfd8dc] text-gray-400 flex justify-center mr-3.5 pr-2 md:w-165 sm:w-140 max-2xl:w-120 max-xl:w-110 max-lg:w-100 max-md:w-90 max-sm:w-70"
+                  />
+                  <ErrorMessage
+                    name="describe"
+                    component="span"
+                    className="text-red-700 mr-14"
+                  />
+                  <div className="flex justify-center md:w-165 sm:w-140 max-2xl:w-120 max-xl:w-110 max-lg:w-100 max-md:w-90 max-sm:w-70">
+                    <button
+                      type="submit"
+                      className="w-21 h-12 rounded-[80px] pt-3 pr-6 pb-2.5 pl-6 text-[12px] text-white-100 bg-BlueForSomeicons flex justify-center"
+                    >
+                      ارسال
+                    </button>
+                  </div>
+                </Form>
+              </Formik>
 
               {loadedComment &&
                 getComments.map((el) => (
                   <div className="w-full overflow-auto max-h-[800] overflow-y-auto">
-                    <CommentSectionSee key={el.id} AllComments={el} />
+                    {" "}
+                    <div className="flex gap-1 flex-col flex-col-reverse p-3  ">
+                      <div
+                        className="w-full relative
+             rounded-[10px] text-[13px] p-3 pb-10 mb-1 "
+                      >
+                        {el.describe}
+
+                        <div className="absolute   right-18 bottom-1  flex gap-2 items-center px-2 rounded-[10px] bg-[#ECEFF1]">
+                          <div></div>
+                          <img src={likeCat} alt="" />
+                          <div className="pt-1.5 ">{el.likeCount}</div>
+                        </div>
+
+                        <div className="absolute  right-35 bottom-2 flex flex-row-reverse select-none cursor-pointer gap-2  items-center px-2 rounded-[10px]">
+                          <div className="w-[15px]">
+                            <img src={message} alt="" />{" "}
+                          </div>
+                          <div className=" ">پاسخ</div>
+                        </div>
+                      </div>
+                      <div className="w-fit relative flex justify-center  items-center gap-2">
+                        <div className=" rounded-[100%] overflow-hidden  shrink-0 w-[50px] h-[50px]">
+                          <img className="w-full" src={ima} />
+                        </div>
+                        <div className="text-[14px]">
+                          {el.addUserFullName || el.author}
+                        </div>{" "}
+                      </div>
+                    </div>
                   </div>
                 ))}
             </div>
             <div className={`${online == 1 ? "flex col" : "hidden"}`}>
               <div className="mt-4 w-full">
-                <PishNamayesh />
+                <div className="w-[90%] bg-[#2196F3] h-[56px] rounded-[12px] mx-auto my-2"></div>
+                <div className="w-[90%] bg-[#2196F3] h-[56px] rounded-[12px] mx-auto my-2"></div>
               </div>
             </div>
           </div>
