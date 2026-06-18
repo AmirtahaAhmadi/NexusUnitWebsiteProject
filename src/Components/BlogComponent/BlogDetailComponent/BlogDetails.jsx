@@ -26,6 +26,13 @@ import { addComment } from "../../../core/Interceptor/Services/BlogDetailsServic
 // import Like1 from "../../../icons/Like";
 import Hearts from "../../../icons/Hearts";
 const CoursesPage = () => {
+    const { id } = useParams();
+
+// to explain if heart is empty or filled
+  const [HeartState,setHeartState] = useState(false)
+
+
+
   const [visibleCount, setVisibleCount] = useState(3);
   const [isLoadingid, setIsLoadingid] = useState(false);
   const [userInfo, setUserInfo] = useState({});
@@ -34,7 +41,10 @@ const CoursesPage = () => {
   const [BlogComment, setBlogComment] = useState([]);
   const [isLoadingComment, setisLoadingComment] = useState(false);
 
-  const { id } = useParams();
+
+
+
+
 
   const dateToLocal = (a) => {
     const d = new Date(a);
@@ -48,6 +58,9 @@ const CoursesPage = () => {
   const initialValues = {
     describe: "",
   };
+
+
+
 
   const fetchUserInfo = async () => {
     setIsLoadingid(true);
@@ -129,10 +142,10 @@ const CoursesPage = () => {
 
   return (
     <>
-      <div className="flex justify-center">
+      <div className="flex justify-center borde border-red-600">
         <Navbar />
       </div>
-      <div className="w-full max-w-400 pt-8 flex justify-center items-center m-auto">
+      <div className="w-full max-w-400 pt-8 flex justify-center items-center m-auto border border-red-800">
         <div className="w-full h-fit flex justify-center mt-8 ">
           <Outlet />
 
@@ -140,17 +153,29 @@ const CoursesPage = () => {
             {!isLoadingDetail && BlogDetails ? (
               <>
                 <div className="text-black w-7xl h-85  flex gap-8  justify-center md:mr-30  max-2xl:w-2xl max-2xl:flex max-2xl:justify-center max-md:flex max-md:flex-col max-md:mr-30 max-sm:mr-15 max-md:mt-5 ">
-                  <img
+                  
+                   <div className="relative border border-green-950">
+
+                    <img
                     src={photo2}
                     alt=""
-                    className="w-128.75 h-85 mr-47.75 2xl:w-128.75 lg:w-100 lg:mr-0 md:mr-0  sm:w-60 sm:mr-0  max-2xl:w-50 max-2xl:mr-90 max-md:mr-0   "
+                    className="w-128.75  mr-47.75 2xl:w-128.75 lg:w-100 lg:mr-0 md:mr-0  sm:w-60 sm:mr-0  max-2xl:w-50 max-2xl:mr-90 max-md:mr-0   "
                   />
-                    <div className="absolute flex w-fit items-center rounded-3xl right-26.75 top-34.75 bg-[#FFFFFF] py-2 px-3 gap-1">
-              <div className="w-6 select-none">
-                <Hearts />
-              </div>
-              <div className="text-khoshRed">12</div>
-            </div>
+
+
+                    <div className="absolute  flex w-fit items-center rounded-3xl right-5 cursor-pointer top-5 bg-[#FFFFFF] py-2 px-3 gap-1 border border-red-700">
+                         <div className="w-6 select-none  ">
+                        <Hearts />
+                         </div>
+                       <div className="text-khoshRed">12</div>
+
+                  
+
+
+                      </div></div>
+                  
+                
+                 
                   <div className="flex flex-col 2xl:w-200 md:w-100">
                     <div className="flex flex-col w-183.25 h-64.5 gap-3">
                       <h2 className="text-[32px] 2xl:w-200 md:w-100 sm:w-80 max-2xl:w-50">

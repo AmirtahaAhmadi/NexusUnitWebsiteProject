@@ -13,9 +13,8 @@ import likeCat from "../assets/heart.png";
 import message from "../assets/messages-2.png";
 import * as Yup from "yup";
 import { Field, Form, Formik, ErrorMessage } from "formik";
-
 import Star from "../icons/Star";
-
+import ProductDetailDislike from "../Components/ProductDetailComponents/ProductDetailDislike";
 import Disslike from "../icons/DislikeFalse";
 import { useState } from "react";
 import { useRef } from "react";
@@ -30,9 +29,11 @@ import { ToRound } from "../assets/MakeRound/MakeRound";
 import Header from "../Components/LandingPage/LandingPageComponents/Header";
 import Navbar from "../Components/Navbar";
 
-
+import { Togglefavorite } from "../Functions/togglefavorite";
 import { getUserProfileInfo } from "../core/Interceptor/Services/DashboardServices/get";
 import { addCourseComment } from "../core/Interceptor/Services/CoursesPageServices/postAddCourseFavorite";
+import { callmyFavoriteCourses } from "../core/Interceptor/CheckFavorite/CheckFavorite";
+import EzafeKardan from "../Components/ProductDetailComponents/EzafeKardan";
 const ProductDetail = () => {
   const { id } = useParams();
   const dateToLocal = (a) => {
@@ -91,40 +92,12 @@ const ProductDetail = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [id]);
 
-  // //اضافه به لوکال استوریج
-  // const AddtoBasket = ()=>{
-  //      const Basket = JSON.parse(localStorage.getItem('basketlist')) || [];
-  //     const FoundORnot = Basket.find((el)=> el === id)
-  //     if(!FoundORnot){
-  //         Basket.push(id)
-
-  //         localStorage.setItem('basketlist', JSON.stringify(Basket))
-  //                 // console.log("basketADded",Basket)
-  //         setadded(true)
-  //     }
-
-  // }
+  
 
   //تو سکت هست یا نه
   const [added, setadded] = useState(false);
 
-  // //اولین چک برا نشون دادن ایکن
-  // useEffect(()=>{
-  //     const basket = JSON.parse(localStorage.getItem('basketlist')) || [];
-  //     const checkit = basket.find((el)=> el === id)
-  //     if(checkit){
-  //       setadded(true)
-  //     }
 
-  // },[id])
-
-  // //حذف از بسکت
-  // const removeFromBasket = () => {
-  //   const basket = JSON.parse(localStorage.getItem("basketlist")) || [];
-  //   const checkBasket = basket.filter((el) => el !== id);
-  //   localStorage.setItem("basketlist", JSON.stringify(checkBasket));
-  //   setadded(false);
-  // };
 
   // درحال لود
   const [isLoading, setisLoading] = useState(false);
