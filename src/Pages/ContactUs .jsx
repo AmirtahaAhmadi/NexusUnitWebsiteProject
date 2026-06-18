@@ -21,7 +21,12 @@ const ContactUs = () => {
         <Navbar />
       </div>
       <div className="w-full h-fit flex flex-col flex-wrap">
+              <div className="w-full max-w-400 pt-8 flex justify-center items-center m-auto">
+
         <HeroSection />
+       </div>
+             <div className="w-full max-w-400 pt-8 flex justify-center items-center m-auto">
+
         <div className="flex flex-wrap justify-around w-full h-fit">
           <div className="flex flex-col  w-146.25 h-fit gap-5">
             <h2 className="text-4xl font-bold dark:text-AsatidBartar">
@@ -68,13 +73,13 @@ const ContactUs = () => {
               }}
             >
               <Form
-                className="bg-white-100 shadow-[0px_2px_5px_0px_#00000026] rounded-[25px] w-131.75 h-132.75 flex flex-col justify-center items-center gap-3.5 max-2xl:w-100 max-xl:w-80
+                className="bg-white-100 dark:bg-custom-gray-6 shadow-[0px_2px_5px_0px_#00000026] rounded-[25px] w-131.75 h-132.75 flex flex-col justify-center items-center gap-3.5 max-2xl:w-100 max-xl:w-80
 "
               >
                 <Field
                   name="name"
                   placeholder="نام"
-                  className="w-115.75 h-15 bg-[#f3f4f6] rounded-[100px] pr-5 max-2xl:w-100 max-xl:w-80"
+                  className="w-115.75 h-15 dark:bg-custom-gray-4 outline-0 bg-[#f3f4f6] rounded-[100px] pr-5 max-2xl:w-100 max-xl:w-80"
                 />
                 <ErrorMessage
                   name="name"
@@ -86,7 +91,7 @@ const ContactUs = () => {
                   name="email"
                   type="email"
                   placeholder="ایمیل"
-                  className="w-115.75 h-15 bg-[#f3f4f6] rounded-[100px] pr-5 max-2xl:w-100  max-xl:w-80"
+                  className="w-115.75 h-15 bg-[#f3f4f6] rounded-[100px]  dark:bg-custom-gray-4 outline-0 pr-5 max-2xl:w-100  max-xl:w-80"
                 />
                 <ErrorMessage
                   name="email"
@@ -97,7 +102,7 @@ const ContactUs = () => {
                 <Field
                   name="phone"
                   placeholder="شماره موبایل"
-                  className="w-115.75 h-15 bg-[#f3f4f6] rounded-[100px] pr-5 max-2xl:w-100  max-xl:w-80"
+                  className="w-115.75 h-15 bg-[#f3f4f6] rounded-[100px] pr-5 max-2xl:w-100  dark:bg-custom-gray-4 outline-0 max-xl:w-80"
                 />
                 <ErrorMessage
                   name="phone"
@@ -109,7 +114,7 @@ const ContactUs = () => {
                   name="message"
                   as="textarea"
                   placeholder="پیام"
-                  className="w-115.75 h-15 bg-[#f3f4f6] max-2xl:w-100 rounded-[100px] pr-5 max-xl:w-80"
+                  className="w-115.75 h-15 bg-[#f3f4f6] resize-none  dark:bg-custom-gray-4 outline-0 max-2xl:w-100 rounded-[100px] pr-5 max-xl:w-80"
                 />
                 <ErrorMessage
                   name="message"
@@ -119,13 +124,14 @@ const ContactUs = () => {
 
                 <button
                   type="submit"
-                  className="w-52 h-14 rounded-[80px]   bg-[#1BCBE3] text-white cursor-pointer  flex justify-center items-center"
+                  className="w-52 h-14 rounded-[80px]    bg-[#1BCBE3] text-white cursor-pointer  flex justify-center items-center"
                 >
                   ارسال
                 </button>
               </Form>
             </Formik>
           </div>
+        </div>
         </div>
         <div className="overflow-hidden">
           <Footer />

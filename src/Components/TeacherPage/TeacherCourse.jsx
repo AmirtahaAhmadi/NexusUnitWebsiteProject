@@ -31,7 +31,7 @@ const TeacherCourse = () => {
           <input
             type="text"
             placeholder="نام اساتید...."
-            className="w-200 h-18 rounded-2xl bg-white-100 shadow-[0px_ 2px_ 5px_ 0px_ #00000026] pr-5 md:w-170 sm:w-150 max-2xl:w-130 max-xl:w-100 max-md:w-80 max-sm:w-50"
+            className="w-200 h-18 rounded-2xl bg-white-100 dark:bg-custom-gray-6 shadow-[0px_ 2px_ 5px_ 0px_ #00000026] pr-5 md:w-170 sm:w-150 max-2xl:w-130 max-xl:w-100 max-md:w-80 max-sm:w-50"
           />
         </div>
         {isLoadingTecher ? (
