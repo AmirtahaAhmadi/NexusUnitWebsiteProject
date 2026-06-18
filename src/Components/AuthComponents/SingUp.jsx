@@ -1,7 +1,7 @@
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import * as Yup from "yup";
 import cancele from "../../assets/close-circle.svg";
-
+import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 import OtpInput from "react-otp-input";
 import OtpTimer from "./Timer";
@@ -10,8 +10,10 @@ import {
   postSendVerifyMessage,
   postVerifyMessage,
 } from "../../core/Interceptor/Services/AuthPageServices/post";
+import { useState } from "react";
 
 const SingUp = ({ setStatus, Step, setStep }) => {
+  const [userGmail, setUserGmail] = useState("");
   const navigate1 = useNavigate();
   const handelNavigate = () => {
     navigate1("/");
@@ -96,19 +98,21 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                     const response = await postSendVerifyMessage(values.gmail);
                     console.log(response);
                     if (response.data.success === true) {
+                      setUserGmail(values.gmail);
                       setStep(2);
+                      toast.success("کد تایید ارسال شد");
                     }
                   } catch (error) {
                     if (error.response) {
                       console.log("Error Data :", error.response.data);
                       if (error.response.data.success) {
-                        alert(error.response.data.message);
+                        toast.error(error.response.data.message);
                       } else {
                         console.log("خطایی رخ داده است");
                       }
                     } else if (error.request) {
-                      alert(
-                        "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
+                      toast.error(
+                        "خطا در ارتباط با سرور، اینترنت خود را بررسی کنید",
                       );
                     } else {
                       console.error(error);
@@ -118,58 +122,58 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                   }
                 }
               : Step === 2
-                ? async (values, { resetForm }) => {
+                ? async (values, { setFieldValue }) => {
                     try {
                       const response = await postVerifyMessage(
-                        values.gmail,
+                        userGmail,
                         values.verifyCode,
                       );
                       console.log(response);
                       if (response.data.success == true) {
                         setStep(3);
+                        toast.success("کد تایید شد");
                       }
                     } catch (error) {
                       if (error.response) {
                         console.log("Error Data :", error.response.data);
-                        if (error.response.success === false) {
-                          alert(error.response.data.message);
+                        if (error.response.data.success === false) {
+                          toast.error(error.response.data.message);
                         } else {
                           console.log("خطایی  رخ داده است");
                         }
                       } else if (error.request) {
-                        alert(
-                          "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
-                        );
+                        toast.error("خطا در ارتباط با سرور");
                       } else {
                         console.error(error);
                       }
                     } finally {
-                      resetForm();
+                      setFieldValue("verifyCode", "");
                     }
                   }
                 : async (values, { resetForm }) => {
                     try {
                       const response = await postRegister(
                         values.password,
-                        values.gmail,
+                        userGmail,
                         values.phoneNumber,
                       );
                       if (response.data.success == true) {
                         setStatus("login");
                         setStep(1);
+                        toast.success("ثبت نام با موفقیت انجام شد");
                       }
                       console.log(response);
                     } catch (error) {
                       if (error.response) {
                         console.log("Error Data:", error.response.data);
                         if (error.response.data.success === false) {
-                          alert(error.response.data.message);
+                          toast.error(error.response.data.message);
                         } else {
                           console.log("خطایی رخ داده است");
                         }
                       } else if (error.request) {
-                        alert(
-                          "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
+                        toast.error(
+                          "خطا در ارتباط با سرور، اینترنت خود را بررسی کنید",
                         );
                       } else {
                         console.error(error);
@@ -241,7 +245,7 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                     <div className="otp-container" style={{ direction: "ltr" }}>
                       <OtpInput
                         className="border-2 border-gray-600 bg-amber-300 flex justify-center"
-                        value={values.verifyCode}
+                        value={values.verifyCode || ""}
                         onChange={(val) => setFieldValue("verifyCode", val)}
                         numInputs={6}
                         renderInput={(props) => (

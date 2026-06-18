@@ -10,6 +10,7 @@ import {
   postResetPassword,
 } from "../../core/Interceptor/Services/AuthPageServices/post";
 
+import { toast } from "react-toastify";
 const ForgetPassWord = ({ setStatus, Step, setStep }) => {
   const [userEmail, setUserEmail] = useState(
     localStorage.getItem("resetEmail") || "",
@@ -87,7 +88,7 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
           }
           onSubmit={
             Step === 1
-              ? async (values) => {
+              ? async (values, { resetForm }) => {
                   try {
                     const response = await postForgetPassword(
                       values.email,
@@ -98,18 +99,19 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                       setUserEmail(values.email);
                       localStorage.setItem("resetEmail", values.email);
                       setStep(2);
+                      toast.success("کد تایید به ایمیل ارسال شد");
                     }
                   } catch (error) {
                     if (error.response) {
                       console.log("Error Data:", error.response.data);
                       if (error.response.data.success === false) {
-                        alert(error.response.data.message);
+                        toast.error(error.response.data.message);
                       } else {
                         console.log("خطایی رخ داده است");
                       }
                     } else if (error.request) {
-                      alert(
-                        "خطا در ارتباط با سرور لطفا اینترنت خود را برسی کنید",
+                      toast.error(
+                        "خطا در ارتباط با سرور، اینترنت خود را بررسی کنید",
                       );
                       console.log(
                         "خطا در ارتباط با سرور لطفا اینترنت خود را برسی کنید",
@@ -118,21 +120,19 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                       console.error(error);
                     }
                   } finally {
-                    document.getElementById("email").value = "";
-                    console.log(values);
+                    resetForm();
                   }
                 }
               : Step === 2
-                ? async (values) => {
+                ? async (values, { resetForm }) => {
+                    console.log("کدی که میفرستم:", values.verifyCode);
                     try {
-                      console.log({
-                        userEmail,
-                        verifyCode: values.verifyCode,
-                      });
+                      const email = localStorage.getItem("resetEmail");
+
                       const response = await postResetPassword(
-                        userEmail,
-                        "",
+                        email,
                         values.verifyCode,
+                        "",
                       );
 
                       console.log(response);
@@ -140,24 +140,23 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                       if (response.data.success === true) {
                         setResetCode(values.verifyCode);
                         setStep(3);
+                        toast.success("کد تایید شد");
                       } else {
-                        alert(response.data.message);
+                        toast.error(response.data.message);
                       }
                     } catch (error) {
-                      alert("خطا در ارتباط با سرور");
+                      console.log(error.response?.data);
+                      toast.error(error.response?.data?.message || "خطا");
+                    } finally {
+                      resetForm();
                     }
                   }
-                : async (values) => {
+                : async (values, { resetForm }) => {
                     try {
-                      console.log({
-                        userEmail,
-                        verifyCode: values.verifyCode,
-                      });
-
                       const response = await postResetPassword(
                         userEmail,
-                        "",
-                        values.verifyCode,
+                        values.newPassword,
+                        resetCode,
                       );
                       console.log();
 
@@ -165,14 +164,20 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                         localStorage.removeItem("resetEmail");
                         setStatus("login");
                         setStep(1);
+                        toast.success("رمز عبور با موفقیت تغییر کرد");
                       }
                       console.log(response);
                     } catch (error) {
+                      console.log("STATUS:", error.response?.status);
+                      console.log("DATA:", error.response?.data);
+                      toast.error(error.response?.data?.message || "خطا");
                       if (error.response) {
                         console.log("error data", error.response.data);
 
                         if (error.response.data.success === false) {
-                          alert(error.response.data.message);
+                          toast.error(
+                            "خطا در ارتباط با سرور، اینترنت خود را بررسی کنید",
+                          );
                         } else {
                           console.log("خطایی رخ داده است");
                         }
@@ -184,8 +189,7 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                           "خطا در ارتباط با سرور لطفا اینترنت خود را برسی کنید",
                         );
                       } else {
-                        document.getElementById("newPassword").value = "";
-                        console.error(error);
+                        resetForm();
                       }
                     }
                   }
@@ -239,9 +243,9 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                   <div className="flex justify-center   ">
                     <div className="otp-container" style={{ direction: "ltr" }}>
                       <OtpInput
-                        value={values.verifyCode || ""}
+                        value={String(values.verifyCode || "")}
                         onChange={(val) => {
-                          setFieldValue("verifyCode", val);
+                          setFieldValue("verifyCode", String(val));
                         }}
                         numInputs={6}
                         renderInput={(props) => (
@@ -276,7 +280,13 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                   </div>
                   <div className="text-black flex justify-center pb-6">
                     کد ارسال نشد؟{" "}
-                    <span className="text-[20px] text-[#1BCBE3]">
+                    <span
+                      className="text-[20px] text-[#1BCBE3]"
+                      onClick={() => {
+                        setStatus("ForgetPassWord");
+                        setStep(1);
+                      }}
+                    >
                       ارسال دوباره{" "}
                     </span>
                   </div>

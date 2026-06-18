@@ -1,6 +1,8 @@
 import { Field, Form, Formik, ErrorMessage } from "formik";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+
 import * as Yup from "yup";
 import cancele from "../../assets/close-circle.svg";
 import OtpInput from "react-otp-input";
@@ -72,6 +74,7 @@ const Login = ({ setStatus, Step, setStep }) => {
                     );
                     console.log(response);
                     if (response.data.success === true) {
+                      toast.success("کد تایید ارسال شد");
                       setToken(response.data.token);
                       console.log(response.data);
                       console.log(response.data.token);
@@ -81,13 +84,13 @@ const Login = ({ setStatus, Step, setStep }) => {
                     if (error.response) {
                       console.log("Error Data :", error.response.data);
                       if (error.response.data.success === false) {
-                        alert(error.response.data.message);
+                        toast.error(error.response.data.message);
                       } else {
                         console.log("خطایی رخ داده است");
                       }
                     } else if (error.request) {
-                      alert(
-                        "خطا در ارتباط با سرور لطفا اینترنت خود را برسی کنید",
+                      toast.error(
+                        "خطا در ارتباط با سرور، اینترنت خود را بررسی کنید",
                       );
                       console.log(
                         "خطا در ارتباط با سرور لطفا اینترنت خود را برسی کنید",
@@ -106,7 +109,8 @@ const Login = ({ setStatus, Step, setStep }) => {
                     localStorage.setItem("token", token);
                     navigate1("/");
                   } else {
-                    alert("کد اشتباه است"); 
+                    toast.error("کد اشتباه است");
+                    toast.success("ورود موفق بود");
                   }
                 }
           }
