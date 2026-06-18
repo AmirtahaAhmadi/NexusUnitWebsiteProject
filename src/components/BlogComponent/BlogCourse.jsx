@@ -170,11 +170,11 @@ const BlogCourse = () => {
           </p>
         ) : (
           <>
-            <div className="flex gap-8 flex-wrap  justify-center w-7xl h-355.25 max-xl:h-fit  ">
+            <div className="flex gap-8 flex-wrap  justify-center w-7xl h-355.25 max-xl:h-fit  max-lg:gap-10 ">
               {News.map((News, id) => (
                 <Link
                   key={News.id}
-                  className=" w-101.25 h-111.75 max-xl:w-72.5 max-xl:h-105 "
+                  className=" w-101.25 h-111.75 max-xl:w-72.5 max-xl:h-105  "
                   to={"/BlogDetail/" + id}
                 >
                   <div className="w-101.25 h-70">
@@ -185,10 +185,10 @@ const BlogCourse = () => {
                     />
                   </div>
                   <div className="flex  w-101.25 h-26.25 flex-col  ">
-                    <h2 className="text-custom-gray-1   pt-2 text-[20px] font-bold max-md:text-[18px] ">
+                    <h2 className="text-custom-gray-1   pt-2 text-[20px] font-bold max-md:text-[17px]  md:w-80 max-sm:w-70 ">
                       {News.title}
                     </h2>
-                    <h2 className="text-custom-gray-2 max-md:w-56.25  pt-2 text-[14px] font-medium ml-0 ">
+                    <h2 className="text-custom-gray-2 max-md:w-56.25  pt-2 text-[14px] max-md:text-[12px] font-medium ml-0 md:w-80 max-sm:w-70 ">
                       {News.describe}
                     </h2>
                   </div>
