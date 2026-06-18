@@ -26,6 +26,8 @@ const router = createBrowserRouter([
     children: [
       { path: "/", element: <MainPage /> },
       { path: "/auth", element: <AuthLayout /> },
+      { path: "/auth/:code", element: <AuthLayout /> },
+      { path: "/Auth/:code", element: <AuthLayout /> },
       { path: "/courses", element: <CoursesPageMain /> },
       { path: "/courseDetails/:id", element: <ProductDetail /> },
       { path: "/blog", element: <BlogsLayout /> },
@@ -45,9 +47,8 @@ const router = createBrowserRouter([
           { path: "favorites", element: <FavoritesTab /> },
           { path: "comments", element: <CommentsTab /> },
           { path: "payments", element: <PaymentsTab /> },
-                { path: "security-settings", element: <SecuritySettingsTab /> },
-
-        ]
+          { path: "security-settings", element: <SecuritySettingsTab /> },
+        ],
       },
 
       { path: "*", element: <NotFoundPage /> },

@@ -1,5 +1,5 @@
 import { ErrorMessage, Field, Form, Formik } from "formik";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import * as Yup from "yup";
 import cancele from "../../assets/close-circle.svg";
 import { useNavigate } from "react-router-dom";
@@ -9,14 +9,20 @@ import {
   postForgetPassword,
   postResetPassword,
 } from "../../core/Interceptor/Services/AuthPageServices/post";
-
 import { toast } from "react-toastify";
-const ForgetPassWord = ({ setStatus, Step, setStep }) => {
+const ForgetPassWord = ({ setStatus, Step, setStep, resetCode: urlCode }) => {
   const [userEmail, setUserEmail] = useState(
     localStorage.getItem("resetEmail") || "",
   );
-  const [resetCode, setResetCode] = useState("");
 
+  const [resetCode, setResetCode] = useState(urlCode || "");
+
+  useEffect(() => {
+    if (urlCode) {
+      setResetCode(urlCode);
+      setStep(3);
+    }
+  }, [urlCode]);
   const navigate1 = useNavigate();
   const handelNavigate = () => {
     navigate1("/");
@@ -92,7 +98,7 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                   try {
                     const response = await postForgetPassword(
                       values.email,
-                      "http://localhost:5173/Auth",
+                     "http://localhost:5173/auth",
                     );
                     console.log(response);
                     if (response.data.success === true) {
@@ -153,13 +159,22 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                   }
                 : async (values, { resetForm }) => {
                     try {
+                      const email = localStorage.getItem("resetEmail");
+
                       const response = await postResetPassword(
-                        userEmail,
+                        email,
                         values.newPassword,
                         resetCode,
                       );
                       console.log();
-
+                      console.log("success value:", response.data.success);
+                      console.log("full data:", response.data);
+                      console.log("resetCode که می‌فرستم:", resetCode);
+                      console.log("email که می‌فرستم:", email);
+                      console.log(
+                        "newPassword که می‌فرستم:",
+                        values.newPassword,
+                      );
                       if (response.data.success === true) {
                         localStorage.removeItem("resetEmail");
                         setStatus("login");
