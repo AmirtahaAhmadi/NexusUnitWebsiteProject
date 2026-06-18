@@ -137,14 +137,14 @@ const BlogCourse = () => {
                   />
                 </div>
                 <div className="flex w-101.25 h-26.25 flex-col">
-                  <h2 className="text-custom-gray-1 pt-2 text-[20px] font-bold max-md:text-[18px]">
+                  <h2 className="text-custom-gray-1 pt-2 xl:w-130 text-[24px] font-bold md:w-75 md:text-[18px] max-md:text-[18px]">
                     {News.title}
                   </h2>
-                  <h2 className="text-custom-gray-2 max-md:w-56.25 pt-2 text-[14px] font-medium ml-0">
+                  <h2 className="text-custom-gray-2 xl:w-100 md:w-56.25 max-md:w-56.25 pt-2 text-[14px] font-medium ml-0">
                     {News.describe}
                   </h2>
                 </div>
-                <div className="flex flex-wrap gap-4 mt-6">
+                <div className="flex flex-wrap gap-4 mt-8">
                   <img src={view} alt="" />
                   <h2 className="text-custom-blue-2 -mr-3">
                     {News.currentView}بازدید
