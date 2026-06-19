@@ -281,7 +281,7 @@ const ProductDetail = () => {
                 setloaded1,
               )
             }
-            className="absolute flex w-fit items-center cursor-pointer rounded-[24px] right-4 top-4 bg-[#FFFFFF] py-2 px-3 gap-1">
+            className="absolute flex w-fit items-center cursor-pointer rounded-[24px] right-4 top-4  bg-[#FFFFFF] py-2 px-3 gap-1">
             <div className="w-[24px] select-none">
               <Hearts state={favOrNot} />
             </div>
