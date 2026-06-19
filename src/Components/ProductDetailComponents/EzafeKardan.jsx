@@ -1,37 +1,75 @@
 import React, { useEffect, useState } from 'react'
 import { PostReserveCall } from '../../core/Interceptor/Services/Reserve/postReserveCall'
+import { GetReserveCourseCall } from '../../core/Interceptor/Services/Reserve/GetReserveCourseCall'
+import { CheckReserve } from '../../core/Interceptor/Services/Reserve/CheckReserve'
+import { DeleteReserveCourseCall } from '../../core/Interceptor/Services/Reserve/DeleteReserveCourseCall'
 const EzafeKardan = (
     {CourseCost,
         CourseId,
         Loaded
     }
 ) => {
+
      const [Courseid,setCourseid] = useState()
-    const [Coursecost,setCourseCost] = useState()
-    const [isLoading,setisLoading] = useState(true)
-
+    const [courseCost,setCourseCost] = useState()
+    const [resOrNot,setresOrNot] = useState(true)
+    const [getid,setgetid] = useState()
+  const [refresh,setrefresh] =  useState(false)
     useEffect(()=>{
+      if(CourseId){ 
         setCourseid(CourseId)
-        setCourseCost(CourseCost)
-
-     
-
-
+        setCourseCost(CourseCost)}
+    
+    },[Courseid])
 
 
-    },[])
+
+
 
  const ReserveHandler = async () => {
         const result = await PostReserveCall(Courseid);
+        if(result){
+                  setresOrNot(false)
+
+        }
+  }
+
+
+  const deleteReserveHandle = async()=>{
+          const result = await DeleteReserveCourseCall(getid);
+          if(result)   setresOrNot(true)
+  }
+
+
+
+  const Check = async()=>{
+    const result = await CheckReserve(Courseid)
+      if(result){
+        
+          setgetid(result)
+          setresOrNot(false)
+
+      }
+      if(result == false){
+              setresOrNot(true)
+        
+      }
 
   }
+
+  useEffect(()=>{
+     
+      Check()
+
+
+  },[Courseid,resOrNot])
 
 
   return (
       <div className="flex justify-between items-center my-6">
 
 
-              {isLoading ? (
+              {resOrNot ? (
 
                     <div 
                 onClick={
@@ -51,7 +89,7 @@ const EzafeKardan = (
               ) : (<div
                 onClick={
                        ()=>{
-            
+                        deleteReserveHandle()
                     }
 
                 }

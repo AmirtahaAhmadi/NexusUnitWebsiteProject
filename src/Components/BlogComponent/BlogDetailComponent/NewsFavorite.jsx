@@ -11,7 +11,7 @@ import { GetBlogByid } from "../../../apiCore/post/Add&deleteFavoriteNews/GetBlo
 const NewsFavorite = ({ ID }) => {
 
   const [newId, setNewid] = useState();
-  const [getCheckthisNews, setCheckthisNews] = useState([]);
+  const [getCheckthisNews, setCheckthisNews] = useState();
   const [HeartState, setHeartState] = useState(false);
   
 
@@ -72,7 +72,7 @@ const addOrDelete = async () => {
     }else{setHeartState(false)}
 
 
-  },[])
+  },[getCheckthisNews])
 
   return (
     <div
