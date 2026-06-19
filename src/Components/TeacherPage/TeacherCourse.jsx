@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { GetTeachers } from "../../core/Interceptor/Services/TeacherPageServices/get";
-import pictureAddress from "../../assets/Rectangle 39(3).png";
+import pictureAddress from "../../assets/Rectangle 58(2).png";
 import { Link } from "react-router-dom";
 const TeacherCourse = () => {
   const [Teacher, setTeacher] = useState([]);
