@@ -158,7 +158,7 @@ const TeacherDetail = () => {
                           <p className="text-[13px]">
                             مدرس: {course.teacherName}
                           </p>
-                          <p className="text-[13px]">
+                          <p className="text-[13px] dark:text-white-400">
                             {course.capacity} دانش آموز
                           </p>
                         </div>
