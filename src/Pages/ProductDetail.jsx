@@ -70,19 +70,24 @@ const ProductDetail = () => {
     const newComment = {
       id: Date.now().toString(),
       describe: values.describe,
-      author: userInfo.fName + " " + userInfo.lName,
+      addUserFullName: userInfo.fName + " " + userInfo.lName,
       likeCount: 0,
+      insertDate: new Date().toISOString(),
     };
     setGetComment((prev) => [newComment, ...prev]);
     resetForm();
 
     try {
       await addCourseComment(Number(id), values.describe, Number(userInfo.id));
+      const response = await GetCommentsByID(id);
+      const comments = Array.isArray(response.data)
+        ? response.data
+        : response.data?.comments || response.data?.data || [];
+      setGetComment(comments);
     } catch (error) {
       console.error("خطا:", error.response?.data);
     }
   };
-
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [id]);
@@ -395,64 +400,85 @@ const ProductDetail = () => {
                 validationSchema={validationSchema}
                 onSubmit={handleSubmitComment}
               >
-                <Form className="flex flex-col justify-center gap-5 mt-10">
+                <Form className="flex flex-col gap-4 mt-6 px-4">
                   <Field
                     as="textarea"
                     name="describe"
-                    placeholder="متن کامنت"
-                    className="w-194.75 text-[16px] h-25 resize-none  rounded-[10px] outline-0 border-2 border-[#cfd8dc] text-gray-400 flex justify-center mr-3.5 pr-2 md:w-165 sm:w-140 max-2xl:w-120 max-xl:w-110 max-lg:w-100 max-md:w-90 max-sm:w-70"
+                    placeholder="نظر خود را بنویسید..."
+                    className="w-full text-[14px] h-32 resize-none rounded-2xl outline-none border-2 border-[#ECEFF1] focus:border-[#2196F3] text-[#455A64] p-4 bg-[#F5F7F8] transition-colors"
                   />
                   <ErrorMessage
                     name="describe"
                     component="span"
-                    className="text-red-700 mr-14"
+                    className="text-red-500 text-[12px] pr-1"
                   />
-                  <div className="flex justify-center md:w-165 sm:w-140 max-2xl:w-120 max-xl:w-110 max-lg:w-100 max-md:w-90 max-sm:w-70">
+                  <div className="flex justify-center">
                     <button
                       type="submit"
-                      className="w-21 h-12 rounded-[80px] pt-3 pr-6 pb-2.5 pl-6 text-[12px] text-white-100 bg-BlueForSomeicons flex justify-center"
+                      className="px-8 py-3 text-[13px] font-semibold flex justify-center items-center text-white bg-BlueForSomeicons rounded-[80px] hover:opacity-90 transition-opacity"
                     >
-                      ارسال
+                      ارسال نظر
                     </button>
                   </div>
                 </Form>
               </Formik>
 
-              {loadedComment &&
-                getComments.map((el) => (
-                  <div className="w-full overflow-auto max-h-[800] overflow-y-auto">
-                    {" "}
-                    <div className="flex gap-1 flex-col flex-col-reverse p-3  ">
-                      <div
-                        className="w-full relative
-             rounded-[10px] text-[13px] p-3 pb-10 mb-1 "
-                      >
-                        {el.describe}
-
-                        <div className="absolute   right-18 bottom-1  flex gap-2 items-center px-2 rounded-[10px] bg-[#ECEFF1]">
-                          <div></div>
-                          <img src={likeCat} alt="" />
-                          <div className="pt-1.5 ">{el.likeCount}</div>
+              {loadedComment && getComments.length > 0 ? (
+                <div className="flex flex-col gap-3 mt-6 px-4 pb-4">
+                  {getComments.map((el, index) => (
+                    <div
+                      key={el.id || index}
+                      className="bg-[#F5F7F8] rounded-2xl p-4"
+                    >
+                      {/* هدر - اطلاعات کاربر */}
+                      <div className="flex items-center gap-3 mb-3">
+                        <div className="rounded-full overflow-hidden shrink-0 w-[42px] h-[42px] bg-gray-200">
+                          <img
+                            className="w-full h-full object-cover"
+                            src={ima}
+                            alt=""
+                          />
                         </div>
-
-                        <div className="absolute  right-35 bottom-2 flex flex-row-reverse select-none cursor-pointer gap-2  items-center px-2 rounded-[10px]">
-                          <div className="w-[15px]">
-                            <img src={message} alt="" />{" "}
-                          </div>
-                          <div className=" ">پاسخ</div>
+                        <div className="flex flex-col">
+                          <span className="text-[14px] font-semibold text-[#263238]">
+                            {el.addUserFullName || el.author || "کاربر"}
+                          </span>
+                          {el.insertDate && (
+                            <span className="text-[11px] text-[#90A4AE]">
+                              {dateToLocal(el.insertDate)}
+                            </span>
+                          )}
                         </div>
                       </div>
-                      <div className="w-fit relative flex justify-center  items-center gap-2">
-                        <div className=" rounded-[100%] overflow-hidden  shrink-0 w-[50px] h-[50px]">
-                          <img className="w-full" src={ima} />
+
+                      {/* متن کامنت */}
+                      <p className="text-[13px] text-[#455A64] leading-6 mb-3 pr-1">
+                        {el.describe}
+                      </p>
+
+                      {/* فوتر */}
+                      <div className="flex items-center gap-4 mt-2">
+                        <div className="flex items-center gap-1 bg-white px-3 py-1.5 rounded-full border border-[#ECEFF1]">
+                          <img src={likeCat} alt="" className="w-4 h-4" />
+                          <span className="text-[12px] text-[#607D8B]">
+                            {el.likeCount || 0}
+                          </span>
                         </div>
-                        <div className="text-[14px]">
-                          {el.addUserFullName || el.author}
-                        </div>{" "}
+                        <div className="flex items-center gap-1 cursor-pointer hover:opacity-70 transition-opacity">
+                          <img src={message} alt="" className="w-4 h-4" />
+                          <span className="text-[12px] text-[#607D8B]">
+                            پاسخ
+                          </span>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
+              ) : loadedComment && getComments.length === 0 ? (
+                <div className="text-center text-[#90A4AE] py-8 text-[14px]">
+                  هنوز نظری ثبت نشده، اولین نفر باشید!
+                </div>
+              ) : null}
             </div>
             <div className={`${online == 1 ? "flex col" : "hidden"}`}>
               <div className="mt-4 w-full">
