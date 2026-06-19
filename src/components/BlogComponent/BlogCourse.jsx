@@ -14,7 +14,8 @@ const BlogCourse = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [searchQValue, setSearchQValue] = useState("");
-  const [sortOption, setSortOption] = useState("score");
+  const [sortCol, setSortCol] = useState("Score");
+  const [sortType, setSortType] = useState("DESC");
 
   const getBtnClass = (status) =>
     overViewStatus === status
@@ -23,22 +24,17 @@ const BlogCourse = () => {
 
   const dateToLocal = (a) => new Date(a).toLocaleDateString("fa-IR");
 
-  const fetchNews = async (page, rows, sort, search) => {
-    console.log("SORT VALUE:", sort);
-
+  const fetchNews = async (page, rows, col, type, search) => {
     setIsLoading(true);
-
     try {
       const response = await getNewsWidthPagination({
         RowsOfPage: rows,
         Query: search,
-        SortingCol: sort,
-        SortType: sort,
+        SortingCol: col,
+        SortType: type,
         pageNumber: page,
+        _t: Date.now(),
       });
-
-      console.log(response.data);
-
       setNews(response.data.news);
       setTotalPages(Math.ceil(response.data.totalCount / rows));
     } finally {
@@ -47,14 +43,14 @@ const BlogCourse = () => {
   };
 
   useEffect(() => {
-    fetchNews(currentPage, rowsOfPage, sortOption, searchQValue);
-  }, [currentPage, rowsOfPage, searchQValue, sortOption]);
+    fetchNews(currentPage, rowsOfPage, sortCol, sortType, searchQValue);
+  }, [currentPage, rowsOfPage, searchQValue, sortCol, sortType]);
 
   const filters = [
-    { label: "همه", value: "All", status: "score" },
-    { label: "محبوب ترین ها", value: "Favorite", status: "Favorite" },
-    { label: "پر بازدید ترین ها", value: "TopViewed", status: "comments" },
-    { label: "جدید ترین ها", value: "Trending", status: "Trending" },
+    { label: "همه",             col: "Score",            type: "DESC", status: "score" },
+    { label: "محبوب ترین ها",  col: "currentLikeCount", type: "DESC", status: "Favorite" },
+    { label: "پر بازدید ترین", col: "currentView",      type: "DESC", status: "comments" },
+    { label: "جدید ترین ها",  col: "insertDate",       type: "DESC", status: "Trending" },
   ];
 
   return (
@@ -76,7 +72,9 @@ const BlogCourse = () => {
               className={`px-4 py-2 font-bold text-sm rounded-xl transition-colors ${getBtnClass(f.status)}`}
               onClick={() => {
                 setoverViewStatus(f.status);
-                setSortOption(f.value);
+                setSortCol(f.col);
+                setSortType(f.type);
+                setCurrentPage(1);
               }}
             >
               {f.label}
@@ -90,7 +88,7 @@ const BlogCourse = () => {
           <p className="text-green-500">درحال فراخوانی دیتا</p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-7xl">
-            {News.map((item, idx) => (
+            {News.map((item) => (
               <Link
                 key={item.id}
                 to={"/blogDetail/" + item.id}
@@ -101,7 +99,7 @@ const BlogCourse = () => {
                   alt=""
                   className="w-full h-56 object-cover rounded-2xl"
                 />
-                <h2 className="text-custom-gray-1  dark:text-white-400 text-lg font-bold line-clamp-2">
+                <h2 className="text-custom-gray-1 dark:text-white-400 text-lg font-bold line-clamp-2">
                   {item.title}
                 </h2>
                 <p className="text-custom-gray-2 text-sm line-clamp-2 dark:text-white-300">
