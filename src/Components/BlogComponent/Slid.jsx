@@ -4,7 +4,7 @@ import images2 from "../../assets/Dots.png";
 import images3 from "../../assets/Dot.png";
 const Slid = () => {
   return (
-<<<<<<< HEAD
+<<<<<<< 
     <div className="w-full h-fit flex flex-col flex-wrap">
       <div className="w-full  flex flex-col mt-10">
         <div className="w-full h-112.25 flex flex-wrap justify-between">
