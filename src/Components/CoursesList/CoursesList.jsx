@@ -30,6 +30,7 @@ const CoursesList = ({ filters, setTotalPages, itemsInPageView, viewNumber }) =>
         teacherId: filters.teacherId,
         pageNumber: filters.pageNumber,
       });
+      console.log('hey!',response.data)
       setCourses(response.data.courseFilterDtos)
       setTotalPages(Math.ceil(response.data.totalCount / itemsInPageView)) || ''
     } catch (error) {
@@ -44,7 +45,7 @@ const CoursesList = ({ filters, setTotalPages, itemsInPageView, viewNumber }) =>
     try {
       const response = await getCurrentUserFavoriteCourses();
       setCurrentUserFavoriteCourses(response.data.favoriteCourseDto)
-      // console.log(currentUserFavoriteCourses)
+      // console.log("curren",currentUserFavoriteCourses)
     } catch (error) {
       console.error(error)
     }

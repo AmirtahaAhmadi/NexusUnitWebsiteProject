@@ -22,14 +22,14 @@ import * as Yup from "yup";
 import { Field, Form, Formik, ErrorMessage } from "formik";
 import { getUserProfileInfo } from "../../../core/Interceptor/Services/DashboardServices/get";
 import { addComment } from "../../../core/Interceptor/Services/BlogDetailsServices/post";
-
+import { AddFavoriteNewsCall } from "../../../apiCore/post/Add&deleteFavoriteNews/AddFavoriteNewsCall";
 // import Like1 from "../../../icons/Like";
 import Hearts from "../../../icons/Hearts";
+import NewsFavorite from "./NewsFavorite";
 const CoursesPage = () => {
     const { id } = useParams();
 
-// to explain if heart is empty or filled
-  const [HeartState,setHeartState] = useState(false)
+
 
 
 
@@ -81,6 +81,7 @@ const CoursesPage = () => {
       const response = await NewsBlogDetail({ Id: Id });
       const newsItem = response.data.news.find((item) => item.id === Id);
       setBlogDetails(newsItem);
+      // console.log("news",newsItem)
     } catch (error) {
       console.error(error);
     } finally {
@@ -130,15 +131,15 @@ const CoursesPage = () => {
 
   useEffect(() => {
     fetchUserInfo();
-  }, []);
-
-  useEffect(() => {
     fetchDetail(id);
+       fetchBlogComment(id);
   }, [id]);
 
-  useEffect(() => {
-    fetchBlogComment(id);
-  }, [id]);
+
+
+
+
+
 
   return (
     <>
@@ -152,7 +153,7 @@ const CoursesPage = () => {
           <div className="flex w-full h-fit justify-center flex-col">
             {!isLoadingDetail && BlogDetails ? (
               <>
-                <div className="text-black w-7xl h-85  flex gap-8  justify-center md:mr-30  max-2xl:w-2xl max-2xl:flex max-2xl:justify-center max-md:flex max-md:flex-col max-md:mr-30 max-sm:mr-15 max-md:mt-5 ">
+                <div className="  text-black w-7xl h-85  flex gap-8  justify-center md:mr-30  max-2xl:w-2xl max-2xl:flex max-2xl:justify-center max-md:flex max-md:flex-col max-md:mr-30 max-sm:mr-15 max-md:mt-5 ">
                   
                    <div className="relative border border-green-950">
 
@@ -162,17 +163,11 @@ const CoursesPage = () => {
                     className="w-128.75  mr-47.75 2xl:w-128.75 lg:w-100 lg:mr-0 md:mr-0  sm:w-60 sm:mr-0  max-2xl:w-50 max-2xl:mr-90 max-md:mr-0   "
                   />
 
-
-                    <div className="absolute  flex w-fit items-center rounded-3xl right-5 cursor-pointer top-5 bg-[#FFFFFF] py-2 px-3 gap-1 border border-red-700">
-                         <div className="w-6 select-none  ">
-                        <Hearts />
-                         </div>
-                       <div className="text-khoshRed">12</div>
-
-                  
+                  <div className="absolute top-3 right-3"><NewsFavorite ID={id}/></div>
 
 
-                      </div></div>
+
+                </div>
                   
                 
                  

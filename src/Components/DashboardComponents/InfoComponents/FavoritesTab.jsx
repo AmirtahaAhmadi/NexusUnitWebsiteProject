@@ -3,11 +3,15 @@ import { useOutletContext } from "react-router-dom";
 import { Search } from "lucide-react";
 import { LucideNotebookText } from "lucide-react";
 import { ListTab } from "./FavoriteTabsComponents.jsx/ListTab";
+import { GetMyfavoriteNewsCall } from "../../../apiCore/post/Add&deleteFavoriteNews/GetMyFavoriteNewsCall";
+import { ListTabNews } from "./FavoriteTabsComponents.jsx/ListTabNews";
 const FavoritesTab = () => {
+
   const userInfo = useOutletContext();
 
   const [typeOfFavorite,setTypeofFavorite] = useState(false)
-
+  
+  const [search,setsearch] = useState('')
 
   return (
     <div className="flex flex-col">
@@ -21,7 +25,12 @@ const FavoritesTab = () => {
         <form onSubmit='#' className="flex items-center w-[260px] bg-[#F1F1F1] rounded-[16px] px-2 py-1 mr-1 my-2 focus-within:ring-2 focus-within:ring-custom-blue-1 transition">
           <input
             type="text"
-            value={(e)=>{e.target.value}}
+            value={search
+            }
+            onChange={(e)=>{
+             setsearch(e.target.value) 
+            }}
+
             placeholder="دوره مورد نظر را جست و جو کنید"
             className="flex-1 bg-transparent outline-none   placeholder:text-gray-500 p-4 text-[12px]"
           />
@@ -77,7 +86,7 @@ const FavoritesTab = () => {
          bg-[#F6F6F6]
           overflow-y-auto max-h-[500px] ">
             
-            <ListTab/>
+          {!typeOfFavorite ? <ListTab search={search}/> : <ListTabNews search={search}/>  }
             
             
             </div>

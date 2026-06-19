@@ -189,6 +189,7 @@ const ProductDetail = () => {
     GetCourseByID(id)
       .then((respond) => {
         if (respond?.data) {
+          console.log('need Response here',respond)
           setCourse(respond?.data);
 
           const techString = respond?.data?.courseTech

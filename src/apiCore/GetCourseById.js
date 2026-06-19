@@ -1,7 +1,7 @@
 import apiClient from "./BaseUrl";
 
 const GetCourseByID = (id) => {
-  return apiClient.get("Home/GetCourseDetails", {
+  return apiClient.get("/Home/GetCourseDetails", {
     params: {
       CourseId: id,
     },
