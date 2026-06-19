@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { GetTeachers } from "../../core/Interceptor/Services/TeacherPageServices/get";
-import pictureAddress from "../../assets/Rectangle 39(3).png";
+import pictureAddress from "../../assets/Rectangle 58(2).png";
 import { Link } from "react-router-dom";
 const TeacherCourse = () => {
   const [Teacher, setTeacher] = useState([]);
@@ -52,7 +52,7 @@ const TeacherCourse = () => {
                     <img
                       src={pictureAddress}
                       alt=""
-                      className="w-70.5 h-45.75 rounded-[20px] mr-2 mt-4"
+                      className="w-70.5 h-45.75 rounded-[20px] mr-2 "
                     />
                   </div>
                   <h2 className="flex justify-center mt-3  dark:text-white-600" >
