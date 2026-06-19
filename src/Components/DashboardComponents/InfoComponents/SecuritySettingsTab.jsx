@@ -5,7 +5,7 @@ import * as Yup from 'yup';
 import { postChangePassword } from '../../../core/Interceptor/Services/DashboardServices/post';
 
 const SecuritySettingsTab = () => {
-  const userInfo = useOutletContext();
+  const { userInfo, setProfileInfoRender } = useOutletContext();
   const validationSchema1 = Yup.object({
     oldPassword: Yup.string().required("اینپوت رمز فعلی نمی تواند خالی باشد"),
     newPassword: Yup.string().required("اینپوت رمز جدید نمی تواند خالی باشد"),

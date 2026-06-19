@@ -6,7 +6,7 @@ import cameraIcon from '../../../../core/Icons/CameraIcon.svg';
 import { putUpdateUserProfileInfo } from '../../../../core/Interceptor/Services/DashboardServices/put';
 import ProfileImageOption from './ProfileImageOption';
 
-const GeneralInfoSection = ({ userInfo }) => {
+const GeneralInfoSection = ({ userInfo, setProfileInfoRender }) => {
   const [profileImageOptOpenStatus, setProfileImageOptOpenStatus] = useState(false);
   const validationSchema1 = Yup.object({
     fName: Yup.string().required("اینپوت نام نمی تواند خالی باشد"),
@@ -22,15 +22,15 @@ const GeneralInfoSection = ({ userInfo }) => {
           <button type="button" onClick={() => { setProfileImageOptOpenStatus(true) }} className='w-full h-12 absolute bottom-0 flex justify-center items-center bg-custom-black-2 cursor-pointer'><img src={cameraIcon} alt="cameraIcon" className='w-8 max-[500px]:w-7 h-8 max-[500px]:h-7' /></button>
         </div>
         {profileImageOptOpenStatus ? (
-          <ProfileImageOption userInfo={userInfo} setProfileImageOptOpenStatus={setProfileImageOptOpenStatus} />
+          <ProfileImageOption userInfo={userInfo} setProfileImageOptOpenStatus={setProfileImageOptOpenStatus} setProfileInfoRender={setProfileInfoRender} />
         ) : (<></>)}
         <Formik
           initialValues={{
-            fName: userInfo.fName,
-            lName: userInfo.lName,
-            nationalCode: userInfo.nationalCode,
-            birthDay: userInfo.birthDay,
-            userAbout: userInfo.userAbout,
+            fName: userInfo.fName === 'null' || userInfo.fName === 'undefined' ? '' : userInfo.fName,
+            lName: userInfo.lName === 'null' || userInfo.lName === 'undefined' ? '' : userInfo.lName,
+            nationalCode: userInfo.nationalCode === 'null' || userInfo.nationalCode === 'undefined' ? '' : userInfo.nationalCode,
+            birthDay: userInfo.birthDay === 'null' || userInfo.birthDay === 'undefined' ? '' : userInfo.birthDay,
+            userAbout: userInfo.userAbout === 'null' || userInfo.userAbout === 'undefined' ? '' : userInfo.userAbout,
           }}
           onSubmit={async (values) => {
             try {
@@ -49,7 +49,7 @@ const GeneralInfoSection = ({ userInfo }) => {
               );
               console.log(response)
               if (response.data.success === true) {
-                alert(response.data.message)
+                // alert(response.data.message)
               }
             } catch (error) {
               if (error.response) {
@@ -66,7 +66,8 @@ const GeneralInfoSection = ({ userInfo }) => {
               }
             }
             finally {
-              console.log('');
+              setProfileInfoRender(prev => prev + 1)
+              // console.log('');
             }
           }}
           validationSchema={validationSchema1}

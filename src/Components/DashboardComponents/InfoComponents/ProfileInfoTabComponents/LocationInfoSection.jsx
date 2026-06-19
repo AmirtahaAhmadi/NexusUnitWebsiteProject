@@ -4,7 +4,7 @@ import * as Yup from 'yup';
 import mapImg from '/Images/MapImg.png';
 import { putUpdateUserProfileInfo } from '../../../../core/Interceptor/Services/DashboardServices/put';
 
-const LocationInfoSection = ({ userInfo }) => {
+const LocationInfoSection = ({ userInfo, setProfileInfoRender }) => {
   const validationSchema2 = Yup.object({
     homeAdderess: Yup.string().required("اینپوت آدرس نمی تواند خالی باشد"),
   });
@@ -13,9 +13,9 @@ const LocationInfoSection = ({ userInfo }) => {
       <div className='w-full flex flex-col items-center gap-7'>
         <Formik
           initialValues={{
-            homeAdderess: userInfo.homeAdderess,
-            longitude: userInfo.longitude,
-            latitude: userInfo.latitude,
+            homeAdderess: userInfo.homeAdderess === 'null' || userInfo.homeAdderess === 'undefined' ? '' : userInfo.homeAdderess,
+            longitude: userInfo.longitude === 'null' || userInfo.longitude === 'undefined' ? '' : userInfo.longitude,
+            latitude: userInfo.latitude === 'null' || userInfo.latitude === 'undefined' ? '' : userInfo.latitude,
           }}
           onSubmit={async (values) => {
             try {
@@ -34,7 +34,7 @@ const LocationInfoSection = ({ userInfo }) => {
               );
               console.log(response)
               if (response.data.success === true) {
-                alert(response.data.message)
+                // alert(response.data.message)
               }
             } catch (error) {
               if (error.response) {
@@ -51,7 +51,8 @@ const LocationInfoSection = ({ userInfo }) => {
               }
             }
             finally {
-              console.log('');
+              setProfileInfoRender(prev => prev + 1)
+              // console.log('');
             }
           }}
           validationSchema={validationSchema2}

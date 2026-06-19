@@ -4,7 +4,7 @@ import { Search } from "lucide-react";
 import { CalendarDaysIcon } from "lucide-react";
 import { ListTab } from "./FavoriteTabsComponents.jsx/ListTab";
 const FavoritesTab = () => {
-  const userInfo = useOutletContext();
+  const { userInfo, setProfileInfoRender } = useOutletContext();
   return (
     <div className="flex flex-col">
       <div className="font-bold text-[24px] my-3">بلاگ های موردعلاقه</div>

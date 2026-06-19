@@ -1,6 +1,6 @@
 import React from 'react';
 
-const OverviewTab = ({ userInfo }) => {
+const OverviewTab = ({ userInfo, setProfileInfoRender }) => {
   return (
     <div>OverviewTab</div>
   )

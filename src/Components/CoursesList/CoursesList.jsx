@@ -31,6 +31,7 @@ const CoursesList = ({ filters, setTotalPages, itemsInPageView, viewNumber }) =>
         pageNumber: filters.pageNumber,
       });
       setCourses(response.data.courseFilterDtos)
+      // console.log(response.data.courseFilterDtos)
       setTotalPages(Math.ceil(response.data.totalCount / itemsInPageView)) || ''
     } catch (error) {
       console.error(error)

@@ -7,19 +7,15 @@ import ShowInfo from '../Components/DashboardComponents/ShowInfo';
 
 const DashboardLayout = () => {
   const isLoggedIn = isAuthenticated();
-  const [isLoading, setIsLoading] = useState(false);
   const [currentTab, setCurrentTab] = useState('overview');
+  const [profileInfoRender, setProfileInfoRender] = useState(0);
   const [userInfo, setUserInfo] = useState([]);
   const fetchUserInfo = async () => {
-    setIsLoading(true);
     try {
       const response = await getUserProfileInfo();
       setUserInfo(response.data)
     } catch (error) {
       console.error(error)
-    }
-    finally {
-      setIsLoading(false)
     }
   }
   useEffect(() => {
@@ -27,7 +23,7 @@ const DashboardLayout = () => {
       fetchUserInfo();
     }, 100)
     return () => clearTimeout(timeoutForUserInfo)
-  }, [])
+  }, [profileInfoRender])
   const navigate1 = useNavigate();
   const HandleIsNotLoggedIn = () => {
     useEffect(() => {
@@ -40,11 +36,11 @@ const DashboardLayout = () => {
         <div className='w-full xl:h-225 max-xl:h-screen flex justify-center xl:items-center max-xl:bg-white-100'>
           <div className='w-360 max-w-400 max-[1440px]:w-full xl:h-225 relative p-5 max-[1440px]:p-0 flex justify-between max-[1440px]:bg-white-100'>
             <SideBar userInfo={userInfo} currentTab={currentTab} setCurrentTab={setCurrentTab} />
-            {isLoading ? (
+            {/* {isLoading ? (
               <p className='text-sm'>درحال فراخوانی دیتا...</p>
-            ) : (
-              <ShowInfo userInfo={userInfo} currentTab={currentTab} />
-            )}
+            ) : ( */}
+              <ShowInfo userInfo={userInfo} currentTab={currentTab} setProfileInfoRender={setProfileInfoRender} />
+            {/* )} */}
           </div>
         </div>
       ) : HandleIsNotLoggedIn()}

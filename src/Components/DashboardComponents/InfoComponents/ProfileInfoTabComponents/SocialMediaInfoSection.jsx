@@ -3,14 +3,14 @@ import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
 import { putUpdateUserProfileInfo } from '../../../../core/Interceptor/Services/DashboardServices/put';
 
-const SocialMediaInfoSection = ({ userInfo }) => {
+const SocialMediaInfoSection = ({ userInfo, setProfileInfoRender }) => {
   return (
     <>
       <div className='w-full flex flex-col items-center gap-7'>
         <Formik
           initialValues={{
-            linkdinProfile: userInfo.linkdinProfile,
-            telegramLink: userInfo.telegramLink,
+            linkdinProfile: userInfo.linkdinProfile === 'null' || userInfo.linkdinProfile === 'undefined' ? '' : userInfo.linkdinProfile,
+            telegramLink: userInfo.telegramLink === 'null' || userInfo.telegramLink === 'undefined' ? '' : userInfo.telegramLink,
           }}
           onSubmit={async (values) => {
             try {
@@ -29,7 +29,7 @@ const SocialMediaInfoSection = ({ userInfo }) => {
               );
               console.log(response)
               if (response.data.success === true) {
-                alert(response.data.message)
+                // alert(response.data.message)
               }
             } catch (error) {
               if (error.response) {
@@ -46,7 +46,8 @@ const SocialMediaInfoSection = ({ userInfo }) => {
               }
             }
             finally {
-              console.log('');
+              setProfileInfoRender(prev => prev + 1)
+              // console.log('');
             }
           }}
         >

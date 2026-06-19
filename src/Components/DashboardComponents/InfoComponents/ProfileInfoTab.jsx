@@ -5,8 +5,8 @@ import LocationInfoSection from './ProfileInfoTabComponents/LocationInfoSection'
 import SocialMediaInfoSection from './ProfileInfoTabComponents/SocialMediaInfoSection';
 
 const ProfileInfoTab = () => {
-  const userInfo = useOutletContext();
-  // console.log(userInfo)
+  const { userInfo, setProfileInfoRender } = useOutletContext();
+  console.log(userInfo)
   const [infoTabSectionStatus, setInfoTabSectionStatus] = useState('generalInfoSection');
   const handleinfoSectionsStatus = (infoSectionName) => {
     setInfoTabSectionStatus(infoSectionName)
@@ -24,11 +24,11 @@ const ProfileInfoTab = () => {
           <div onClick={() => { handleinfoSectionsStatus('socialMediaInfoSection') }} className={`w-27 max-[380px]:w-20 h-11 flex justify-center items-center text-[14px] max-[380px]:text-[11px] font-medium ${infoTabSectionStatus === 'socialMediaInfoSection' ? 'text-white-100 bg-custom-blue-1' : 'text-custom-gray-5 border border-custom-gray-5 hover:bg-white-200'} transition-all duration-100 cursor-pointer rounded-2xl`}>شبکه اجتماعی</div>
         </div>
         {infoTabSectionStatus === 'generalInfoSection' ? (
-          <GeneralInfoSection userInfo={userInfo} />
+          <GeneralInfoSection userInfo={userInfo} setProfileInfoRender={setProfileInfoRender} />
         ) : infoTabSectionStatus === 'locationInfoSection' ? (
-          <LocationInfoSection userInfo={userInfo} />
+          <LocationInfoSection userInfo={userInfo} setProfileInfoRender={setProfileInfoRender} />
         ) : (
-          <SocialMediaInfoSection userInfo={userInfo} />
+          <SocialMediaInfoSection userInfo={userInfo} setProfileInfoRender={setProfileInfoRender} />
         )
         }
       </div>
