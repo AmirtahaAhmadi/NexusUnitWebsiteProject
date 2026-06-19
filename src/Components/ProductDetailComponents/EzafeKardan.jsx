@@ -27,32 +27,42 @@ const EzafeKardan = (
 
 
  const ReserveHandler = async () => {
+    setrefresh(true)
         const result = await PostReserveCall(Courseid);
         if(result){
                   setresOrNot(false)
-
+            setrefresh(false)
         }
   }
 
 
   const deleteReserveHandle = async()=>{
+          setrefresh(true)
           const result = await DeleteReserveCourseCall(getid);
-          if(result)   setresOrNot(true)
+          if(result)  {
+
+              console.log('result',result)
+               setresOrNot(true)
+                 setrefresh(false)
+          } 
   }
 
 
 
   const Check = async()=>{
+       setrefresh(true)
     const result = await CheckReserve(Courseid)
+      
       if(result){
-        
           setgetid(result)
           setresOrNot(false)
+           setrefresh(false)
+    
 
       }
       if(result == false){
               setresOrNot(true)
-        
+                setrefresh(false)
       }
 
   }
@@ -74,6 +84,7 @@ const EzafeKardan = (
                     <div 
                 onClick={
                     ()=>{
+                      if(refresh) return
                             ReserveHandler()
                     }
 
@@ -89,7 +100,8 @@ const EzafeKardan = (
               ) : (<div
                 onClick={
                        ()=>{
-                        deleteReserveHandle()
+                             if(refresh) return
+                            deleteReserveHandle()
                     }
 
                 }
