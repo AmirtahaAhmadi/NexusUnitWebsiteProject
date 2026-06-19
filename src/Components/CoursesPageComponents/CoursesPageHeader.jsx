@@ -7,7 +7,7 @@ const CoursesPageHeader = () => {
   return (
     <>
       <div className='w-330.75 max-xl:w-full [1200px]:h-121.25 max-w-400 relative max-[1000px]:pt-8 pr-17 max-[640px]:pr-10 max-[500px]:pr-5 flex max-[1000px]:flex-col justify-between items-center max-[1000px]:gap-9 mt-8'>
-        <div className='w-26 max-[560px]:w-23 h-26 max-[560px]:h-23 absolute top-25 max-[1400px]:top-20 max-[1130px]:top-10 max-[1000px]:top-0 max-[560px]:top-2 right-10 max-[640px]:right-5 max-[500px]:right-2 bg-custom-green-3 rounded-bl-[100px] -z-10'></div>
+        <div className='w-26 max-[560px]:w-23 h-26 max-[560px]:h-23 absolute top-25 max-[1400px]:top-20 max-[1130px]:top-10 max-[1000px]:top-0 max-[560px]:top-2 right-10 max-[640px]:right-5 max-[500px]:right-2 bg-custom-green-3 dark:bg-custom-green-3-dark rounded-bl-[100px] -z-10'></div>
         <div className='w-38.5 h-49 absolute top-10 2xl:right-125 xl:right-110 max-xl:hidden -z-10'><img src={dotsImg} alt="dotsImg" className='w-full h-full' /></div>
         <div className='w-117 h-38.5 absolute top-63 right-2 max-[1440px]:right-5 max-xl:hidden  -z-10'><img src={dotsImg2} alt="dotsImg2" className='w-full h-full' /></div>
         <div className='w-131.5 max-[1280px]:w-110 max-[1130px]:w-90 max-[1000px]:w-full xl:h-43.25 flex flex-col justify-between max-[1280px]:gap-3'>

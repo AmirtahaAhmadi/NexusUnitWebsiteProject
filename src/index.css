@@ -30,6 +30,7 @@
 .DirectionLeftToRight {
   direction: ltr;
 }
+/* eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2NvdW50cyI6W3sicGhvbmUiOiIwOTExMTIzMTIzNCIsImlkIjo5MywiaXNVc2UiOnRydWV9XSwiaWF0IjoxNzgxNTQ2NTkyLCJleHAiOjE3ODE1ODI1OTJ9.L0eIW9yh4knOk6JZ4ZAOge35XEoTbDAKjAY_me_ZOEY */
 
 /* custom colors */
 @theme {
@@ -67,6 +68,7 @@
   --color-custom-pink-1: #FF007A;
   --color-custom-green-1-dark: #203530;
   --color-custom-green-2-dark: #1A2E3570;
+  --color-custom-green-3-dark: #22302E;
   --color-white-200-dark: #242424;
   --color-white-200-dark-2: #2424244a;
   --color-white-300-dark: #3D3D3D;

@@ -116,7 +116,7 @@ const FiltersSection = () => {
   }, [])
   return (
     <>
-      <div className='w-[90%] max-[720px]:w-[97%] max-w-360 relative flex max-[1000px]:flex-col justify-between max-[1000px]:items-center text-custom-gray-1 m-auto mt-20'>
+      <div className='w-[90%] max-[720px]:w-[97%] max-w-360 relative flex max-[1000px]:flex-col justify-between max-[1000px]:items-center text-custom-gray-1 dark:text-white-400 m-auto mt-20'>
         {isLoading ? (<p className='text-sm'>درحال فراخوانی دیتا...</p>) : (
           <>
             <div onClick={() => {
@@ -127,13 +127,13 @@ const FiltersSection = () => {
               }
               setFiltersBarOpen(prev => !prev)
             }} className={`w-10 h-10 absolute top-1 max-[640px]:top-0.5 right-0 pt-0.5 hidden max-[1000px]:flex justify-center items-center ${!filtersBarOpen ? 'bg-white-100 hover:bg-white-500' : 'bg-white-700 hover:bg-white-800'} transition-all duration-100 cursor-pointer rounded-2xl`}><img src={filterIcon} alt="filterIcon" className='w-5 h-5' /></div>
-            <div className={`w-74 max-[1440px]:w-63 max-h-270 pt-3 ${filtersBarOpen && !filtersBarOpenAbsolute ? 'flex' : filtersBarOpen && filtersBarOpenAbsolute ? 'flex absolute top-15 right-0' : 'hidden'} flex-col items-center gap-5 bg-white-100 shadow-[0px_0px_15px_0px_#e1e1e1] rounded-3xl z-10`}>
-              <div className='w-68 max-[1440px]:w-[95%] h-12 px-2 flex justify-between items-center bg-white-400 rounded-2xl'>
+            <div className={`w-74 max-[1440px]:w-63 max-h-270 pt-3 ${filtersBarOpen && !filtersBarOpenAbsolute ? 'flex' : filtersBarOpen && filtersBarOpenAbsolute ? 'flex absolute top-15 right-0' : 'hidden'} flex-col items-center gap-5 bg-white-100 dark:bg-custom-gray-6 shadow-[0px_0px_15px_0px_#e1e1e1] dark:shadow-[0px_0px_15px_0px_#3D3D3D] rounded-3xl z-10`}>
+              <div className='w-68 max-[1440px]:w-[95%] h-12 px-2 flex justify-between items-center bg-white-400 dark:bg-custom-gray-1 rounded-2xl'>
                 <div className='flex items-center gap-2'>
                   <img src={filterIcon} alt="filterIcon" className='w-5 h-5 max-[1000px]:hidden' />
                   <p className='text-[16px] font-bold'>فیلتر</p>
                 </div>
-                <div onClick={() => { handleResetFilters() }} className='w-8 h-8 flex justify-center items-center bg-custom-red-1 transition-all duration-100 cursor-pointer rounded-xl hover:bg-custom-red-4'><img src={trashIcon} alt="resetFiltersIcon" className='w-5 h-5 cursor-pointer' /></div>
+                <div onClick={() => { handleResetFilters() }} className='w-8 h-8 pr-px flex justify-center items-center bg-custom-red-1 transition-all duration-100 cursor-pointer rounded-xl hover:bg-custom-red-4'><img src={trashIcon} alt="resetFiltersIcon" className='w-5 h-5 cursor-pointer' /></div>
               </div>
               <div className='w-full p-2 px-6 flex flex-col gap-3 border-b border-b-white-400'>
                 <div onClick={() => { setCategoriesOpenStatus(prev => !prev) }} className='w-full h-6.25 flex justify-between items-center cursor-pointer'>
@@ -212,7 +212,7 @@ const FiltersSection = () => {
                   ))}
                 </div>
               </div>
-              <div className='w-full p-2 px-6 flex flex-col gap-3 border-b border-b-white-400'>
+              <div className='w-full p-2 px-6 flex flex-col gap-3'>
                 <div onClick={() => { setTeachersOpenStatus(prev => !prev) }} className='w-full h-6.25 flex justify-between items-center cursor-pointer'>
                   <p className='text-[16px] font-bold'>اساتید</p>
                   <img src={teachersOpenStatus ? arrowUpIcon : arrowDownIcon} alt="teachersArrowIcon" className='w-4 h-4 cursor-pointer' />
