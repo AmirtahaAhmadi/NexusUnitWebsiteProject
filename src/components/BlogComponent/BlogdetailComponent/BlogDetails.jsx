@@ -89,6 +89,7 @@ const blogdetail = () => {
       const response = await addComment(id, "", "", values.describe, userInfo.id);
       const newComment = {
         id: Date.now().toString(),
+        title: values.title,
         describe: values.describe,
         addUserFullName: userInfo.userName || "کاربر",
         currentLikeCount: 0,
@@ -110,13 +111,11 @@ const blogdetail = () => {
         <Navbar />
       </div>
 
-<<<<<<< HEAD
       <div className="w-full px-4 sm:px-6 lg:px-8 pt-8 max-w-7xl mx-auto">
         <Outlet />
 
         {!isLoadingDetail && BlogDetails ? (
           <>
-            {/* هدر بلاگ */}
             <div className="flex flex-col md:flex-row gap-6 mt-8 items-start">
               <div className="relative w-full md:w-1/2">
                 <img src={photo2} alt="" className="w-full h-auto rounded-2xl object-cover" />
@@ -135,7 +134,6 @@ const blogdetail = () => {
                     <div className="flex items-center gap-1">
                       <img src={eyes} alt="" className="w-4 h-4" />
                       <span className="text-sm text-custom-blue-1">{BlogDetails.currentView} بازدید</span>
-=======
           <div className="flex w-full h-fit justify-center flex-col">
             {!isLoadingDetail && BlogDetails ? (
               <>
@@ -254,7 +252,6 @@ const blogdetail = () => {
                       <h2 className="font-bold text-Text text-[16px] text-white-400 ">
                         اشتراک گذاری
                       </h2>
->>>>>>> feature/editDarkModeM
                     </div>
                     <div className="flex items-center gap-1">
                       <img src={calender} alt="" className="w-4 h-4" />
@@ -266,7 +263,6 @@ const blogdetail = () => {
                     <span className="font-bold text-sm">{BlogDetails.addUserFullName}</span>
                   </div>
                 </div>
-<<<<<<< HEAD
               </div>
             </div>
 
@@ -286,7 +282,6 @@ const blogdetail = () => {
               <img src={vidio} alt="" className="w-full max-w-3xl rounded-3xl" />
             </div>
 
-            {/* متن پایانی */}
             <div className="mt-6 flex flex-col gap-3">
               <p className="text-base text-gray-600 leading-8">
                 مثال برای آموزش از روی کتاب بود ولی برای ویدئو یا پادکست هم صدق میکند.
@@ -294,7 +289,6 @@ const blogdetail = () => {
               <p className="text-base text-gray-600">امیدوارم مقاله مفیدی برای شما واقع بوده باشه.</p>
             </div>
 
-            {/* اشتراک گذاری */}
             <div className="mt-6 flex justify-between items-center bg-white rounded-2xl px-6 py-4 shadow-sm">
               <div className="flex items-center gap-2">
                 <img src={share} alt="" className="h-5 w-5" />
@@ -307,7 +301,6 @@ const blogdetail = () => {
               </div>
             </div>
 
-            {/* امتیاز و لایک */}
             <div className="mt-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
               <div className="flex items-center gap-4 flex-wrap">
                 <img src={star} alt="" className="h-6" />
@@ -331,7 +324,6 @@ const blogdetail = () => {
               </div>
             </div>
 
-            {/* بخش کامنت‌ها */}
             <div className="mt-10 mb-10">
               <div className="bg-white rounded-3xl shadow-sm p-6 flex flex-col gap-6">
                 <h2 className="font-bold text-2xl text-center">نظر کاربران درباره این مقاله</h2>
@@ -384,7 +376,6 @@ const blogdetail = () => {
                               <span className="text-sm text-gray-500">پاسخ</span>
                               <img src={message} alt="" className="w-4 h-4" />
                             </div>
-=======
                 <div className="w-full h-fit flex justify-center mt-5 ">
                   <div className="w-210.5 h-12 flex flex-wrap justify-between ">
                     <div className="flex flex-wrap w-100 h-13 gap-4 ">
@@ -404,14 +395,8 @@ const blogdetail = () => {
                         <div className="w-20.75 h-12 flex flex-wrap gap-1.5 bg-[#eceff1] rounded-[50px] ">
                           <div className="group-hover:-translate-y-1 pb-2 group-hover:-rotate-20 transition-all flex flex-wrap items-center mr-4">
                             <Like1 />
->>>>>>> feature/editDarkModeM
                           </div>
-                          <h3 className=" mt-3">
-                            {" "}
-                            {BlogDetails.currentLikeCount}
-                          </h3>
                         </div>
-<<<<<<< HEAD
                       ))}
 
                       {visibleCount < BlogComment.length && (
@@ -422,7 +407,6 @@ const blogdetail = () => {
                           >
                             نمایش بیشتر
                           </button>
-=======
                         <div className="w-20.75 h-12 flex flex-wrap gap-1.5 bg-[#eceff1] rounded-[50px]">
                           <div className="group-hover:-translate-y-1 pb-2 group-hover:-rotate-20 transition-all flex flex-wrap items-center mr-4">
                             <Disslike />
@@ -431,20 +415,17 @@ const blogdetail = () => {
                             {" "}
                             {BlogDetails.currentDissLikeCount}
                           </h3>
->>>>>>> feature/editDarkModeM
                         </div>
                       )}
                     </>
                   )}
                 </div>
-<<<<<<< HEAD
               </div>
             </div>
           </>
         ) : (
           <p className="text-center mt-10">دیتایی برای نمایش وجود ندارد.</p>
         )}
-=======
 
                 <div className="w-full h-fit flex flex-col  mt-10">
                   <div className="flex justify-center">
@@ -546,7 +527,6 @@ const blogdetail = () => {
             )}
           </div>
         </div>
->>>>>>> feature/editDarkModeM
       </div>
 
       <Footer />

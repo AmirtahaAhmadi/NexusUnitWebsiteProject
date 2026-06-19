@@ -109,8 +109,6 @@ const TeacherDetail = () => {
               ) : (
                 <p>دیتایی برای نمایش وجود ندارد.</p>
               )}
-<<<<<<< HEAD
-=======
               <div className="w-full [1440px]:h-97.25 flex md:flex-wrap max-md:flex-col justify-between items-center gap-3 max-md:gap-5">
                 {!isLoadingTecherCourse && TeacherCourse.length > 0 ? (
                   <div className="flex justify-center items-center DirectionRightToLeft flex-wrap gap-4">
@@ -200,7 +198,6 @@ const TeacherDetail = () => {
                   <p>دیتایی برای نمایش وجود ندارد.</p>
                 )}
               </div>
->>>>>>> feature/editDarkModeM
             </div>
           </div>
         </div>
