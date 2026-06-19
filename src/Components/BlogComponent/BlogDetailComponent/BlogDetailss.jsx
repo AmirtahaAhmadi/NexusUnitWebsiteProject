@@ -127,7 +127,6 @@ const CoursesPage = () => {
 
         {!isLoadingDetail && BlogDetails ? (
           <>
-            {/* هدر */}
             <div className="flex flex-col md:flex-row gap-8 mt-8 items-start justify-center">
               <div className="relative w-full md:w-1/2">
                 <img
@@ -179,7 +178,6 @@ const CoursesPage = () => {
               </div>
             </div>
 
-            {/* متن */}
             <div className="flex justify-center mt-10">
               <div className="w-full max-w-4xl flex flex-col gap-6">
                 <h1 className="text-BigText text-2xl font-bold dark:text-white-400">
@@ -195,14 +193,12 @@ const CoursesPage = () => {
               </div>
             </div>
 
-            {/* ویدیو */}
             <div className="flex justify-center mt-8">
               <div className="w-full max-w-4xl rounded-3xl overflow-hidden">
                 <img src={vidio} alt="" className="w-full" />
               </div>
             </div>
 
-            {/* متن پایانی */}
             <div className="flex justify-center mt-8">
               <div className="w-full max-w-4xl flex flex-col gap-4">
                 <p className="text-Text text-[16px] dark:text-white-400">
@@ -215,7 +211,6 @@ const CoursesPage = () => {
               </div>
             </div>
 
-            {/* اشتراک گذاری */}
             <div className="flex justify-center mt-6">
               <div className="w-full max-w-4xl flex justify-between items-center bg-white-400 dark:bg-custom-gray-1 rounded-2xl px-6 py-4 flex-wrap gap-4">
                 <div className="flex items-center gap-2">
@@ -232,7 +227,6 @@ const CoursesPage = () => {
               </div>
             </div>
 
-            {/* امتیاز و لایک */}
             <div className="flex justify-center mt-6">
               <div className="w-full max-w-4xl flex justify-between items-center flex-wrap gap-4">
                 <div className="flex items-center gap-4 flex-wrap">
@@ -262,7 +256,6 @@ const CoursesPage = () => {
               </div>
             </div>
 
-            {/* کامنت‌ها */}
             <div className="flex justify-center mt-10 mb-10">
               <div className="w-full max-w-4xl shadow-[0px_0px_50px_0px_#0000000D] rounded-3xl p-6 flex flex-col gap-6">
                 <h2 className="font-bold text-2xl text-center dark:text-white-400">
