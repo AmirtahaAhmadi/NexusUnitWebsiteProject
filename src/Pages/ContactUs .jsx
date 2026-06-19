@@ -21,29 +21,24 @@ const ContactUs = () => {
         <Navbar />
       </div>
       <div className="w-full h-fit flex flex-col flex-wrap">
-              <div className="w-full max-w-400 pt-8 flex justify-center items-center m-auto">
-
         <HeroSection />
-       </div>
-             <div className="w-full max-w-400 pt-8 flex justify-center items-center m-auto">
-
         <div className="flex flex-wrap justify-around w-full h-fit">
-          <div className="flex flex-col  w-146.25 h-fit gap-5">
-            <h2 className="text-4xl font-bold dark:text-AsatidBartar">
+          <div className="flex flex-col gap-3 w-146.25 h-fit">
+            <h2 className="text-4xl font-bold">
               به کمک نیاز دارید؟ ما اینجاییم! فرم زیر را پر کنید تا سریعاً با
               شما
               <span className="text-4xl font-bold text-BlueForSomeicons">
                 تماس بگیریم
               </span>
             </h2>
-            <h3 className="text-[#1e1e1e] text-[16px] font-normal dark:text-AsatidBartar">
+            <h3 className="text-[#1e1e1e] text-[16px] font-normal">
               ما اینجاییم تا به شما کمک کنیم بهترین تصمیم را بگیرید...
             </h3>
             <div className="flex flex-col gap-3.5">
               <div className="flex flex-wrap gap-1">
                 <div className="w-11 h-11 bg-BlueForSomeicons flex-wrap rounded-[50px]">
                   <img src={phone} alt="" className="w-5 h-5 mr-3.5 mt-2.5" />
-                  <h2 className="text-[16px] font-bold h-fit mr-16 -mt-3.5 w-30 dark:text-AsatidBartar text-custom-gray-1">
+                  <h2 className="text-[16px] font-bold h-fit mr-16 -mt-3.5 w-30">
                     011-123-45-678
                   </h2>
                 </div>
@@ -51,7 +46,7 @@ const ContactUs = () => {
               <div className="flex flex-wrap gap-1">
                 <div className="w-11 h-11 bg-BlueForSomeicons flex-wrap rounded-[50px]">
                   <img src={message} alt="" className="w-5 h-5 mr-3.5 mt-2.5" />
-                  <h2 className="text-[16px] font-bold w-fit mr-16 -mt-3.5 dark:text-AsatidBartar text-custom-gray-1">
+                  <h2 className="text-[16px] font-bold w-fit mr-16 -mt-3.5">
                     yourEmailAddress@gmail.com
                   </h2>
                 </div>
@@ -73,13 +68,13 @@ const ContactUs = () => {
               }}
             >
               <Form
-                className="bg-white-100 dark:bg-custom-gray-6 shadow-[0px_2px_5px_0px_#00000026] rounded-[25px] w-131.75 h-132.75 flex flex-col justify-center items-center gap-3.5 max-2xl:w-100 max-xl:w-80
+                className="bg-white-100 shadow-[0px_2px_5px_0px_#00000026] rounded-[25px] w-131.75 h-132.75 flex flex-col justify-center items-center gap-3.5 max-2xl:w-100 max-xl:w-80
 "
               >
                 <Field
                   name="name"
                   placeholder="نام"
-                  className="w-115.75 h-15 dark:bg-custom-gray-4 outline-0 bg-[#f3f4f6] rounded-[100px] pr-5 max-2xl:w-100 max-xl:w-80"
+                  className="w-115.75 h-15 bg-[#f3f4f6] rounded-[100px] pr-5 max-2xl:w-100 max-xl:w-80"
                 />
                 <ErrorMessage
                   name="name"
@@ -91,7 +86,7 @@ const ContactUs = () => {
                   name="email"
                   type="email"
                   placeholder="ایمیل"
-                  className="w-115.75 h-15 bg-[#f3f4f6] rounded-[100px]  dark:bg-custom-gray-4 outline-0 pr-5 max-2xl:w-100  max-xl:w-80"
+                  className="w-115.75 h-15 bg-[#f3f4f6] rounded-[100px] pr-5 max-2xl:w-100  max-xl:w-80"
                 />
                 <ErrorMessage
                   name="email"
@@ -102,7 +97,7 @@ const ContactUs = () => {
                 <Field
                   name="phone"
                   placeholder="شماره موبایل"
-                  className="w-115.75 h-15 bg-[#f3f4f6] rounded-[100px] pr-5 max-2xl:w-100  dark:bg-custom-gray-4 outline-0 max-xl:w-80"
+                  className="w-115.75 h-15 bg-[#f3f4f6] rounded-[100px] pr-5 max-2xl:w-100  max-xl:w-80"
                 />
                 <ErrorMessage
                   name="phone"
@@ -114,7 +109,7 @@ const ContactUs = () => {
                   name="message"
                   as="textarea"
                   placeholder="پیام"
-                  className="w-115.75 h-15 bg-[#f3f4f6] resize-none  dark:bg-custom-gray-4 outline-0 max-2xl:w-100 rounded-[100px] pr-5 max-xl:w-80"
+                  className="w-115.75 h-15 bg-[#f3f4f6] max-2xl:w-100 rounded-[100px] pr-5 max-xl:w-80"
                 />
                 <ErrorMessage
                   name="message"
@@ -124,14 +119,13 @@ const ContactUs = () => {
 
                 <button
                   type="submit"
-                  className="w-52 h-14 rounded-[80px]    bg-[#1BCBE3] text-white cursor-pointer  flex justify-center items-center"
+                  className="w-52 h-14 rounded-[80px]   bg-[#1BCBE3] text-white cursor-pointer  flex justify-center items-center"
                 >
                   ارسال
                 </button>
               </Form>
             </Formik>
           </div>
-        </div>
         </div>
         <div className="overflow-hidden">
           <Footer />

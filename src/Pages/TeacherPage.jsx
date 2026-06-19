@@ -13,7 +13,7 @@ const TeacherPage = () => {
         <div className="w-full h-30 flex justify-center items-center">
           {" "}
           <div className="w-full max-w-400 pt-8 flex justify-center items-center m-auto">
-            <h2 className="text-4xl flex justify-center items-center font-bold dark:text-AsatidBartar">
+            <h2 className="text-4xl flex justify-center items-center font-bold">
               {" "}
               اساتید
             </h2>
