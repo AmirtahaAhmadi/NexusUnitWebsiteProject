@@ -52,7 +52,7 @@ const TeacherCourse = () => {
                     <img
                       src={pictureAddress}
                       alt=""
-                      className="w-70.5 h-45.75 rounded-[20px] mr-2 mt-4"
+                      className="w-70.5 h-45.75 rounded-[20px] mr-2 "
                     />
                   </div>
                   <h2 className="flex justify-center mt-3  dark:text-white-600" >
