@@ -10,8 +10,6 @@ export const Togglefavorite = async (
   setloaded,
 ) => {
   e.stopPropagation();
-  e.preventDefault();
-
   if (!loaded) return;
 
   if (!favOrNot) {

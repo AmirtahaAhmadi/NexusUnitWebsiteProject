@@ -15,12 +15,13 @@ const EzafeKardan = (
     const [resOrNot,setresOrNot] = useState(true)
     const [getid,setgetid] = useState()
   const [refresh,setrefresh] =  useState(false)
+
     useEffect(()=>{
       if(CourseId){ 
         setCourseid(CourseId)
         setCourseCost(CourseCost)}
     
-    },[Courseid])
+    },[CourseId])
 
 
 

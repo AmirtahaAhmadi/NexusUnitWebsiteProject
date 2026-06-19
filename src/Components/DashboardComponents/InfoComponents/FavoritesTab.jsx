@@ -22,7 +22,7 @@ const FavoritesTab = () => {
           <Search size={24} />
           <div>جست و جو</div>
         </div>
-        <form onSubmit='#' className="flex items-center w-[260px] bg-[#F1F1F1] rounded-[16px] px-2 py-1 mr-1 my-2 focus-within:ring-2 focus-within:ring-custom-blue-1 transition">
+        <form  className="flex items-center w-[260px] bg-[#F1F1F1] rounded-[16px] px-2 py-1 mr-1 my-2 focus-within:ring-2 focus-within:ring-custom-blue-1 transition">
           <input
             type="text"
             value={search

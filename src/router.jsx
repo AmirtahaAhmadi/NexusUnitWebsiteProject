@@ -45,7 +45,7 @@ const router = createBrowserRouter([
           { path: "favorites", element: <FavoritesTab /> },
           { path: "comments", element: <CommentsTab /> },
           { path: "payments", element: <PaymentsTab /> },
-                { path: "security-settings", element: <SecuritySettingsTab /> },
+              { path: "security-settings", element: <SecuritySettingsTab /> },
 
         ]
       },
