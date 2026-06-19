@@ -60,7 +60,6 @@ const CoursesPage = () => {
       setIsLoadingid(false);
     }
   };
-  
 
   const fetchDetail = async (Id) => {
     setIsLoadingDetail(true);
@@ -145,18 +144,18 @@ const CoursesPage = () => {
                     alt=""
                     className="w-128.75 h-85 mr-47.75 2xl:w-128.75 lg:w-100 lg:mr-0 md:mr-0  sm:w-60 sm:mr-0  max-2xl:w-50 max-2xl:mr-90 max-md:mr-0   "
                   />
-                    <div className="absolute flex w-fit items-center rounded-3xl right-26.75 top-34.75 bg-[#FFFFFF] py-2 px-3 gap-1">
-              <div className="w-6 select-none">
-                <Hearts />
-              </div>
-              <div className="text-khoshRed">12</div>
-            </div>
+                  <div className="absolute flex w-fit items-center rounded-3xl right-26.75 top-34.75 bg-[#FFFFFF] py-2 px-3 gap-1">
+                    <div className="w-6 select-none">
+                      <Hearts />
+                    </div>
+                    <div className="text-khoshRed">12</div>
+                  </div>
                   <div className="flex flex-col 2xl:w-200 md:w-100">
                     <div className="flex flex-col w-183.25 h-64.5 gap-3">
-                      <h2 className="text-[32px] 2xl:w-200 md:w-100 sm:w-80 max-2xl:w-50">
+                      <h2 className="text-[32px] 2xl:w-200 md:w-100 sm:w-80 max-2xl:w-50 dark:text-white-400">
                         {BlogDetails.title}
                       </h2>
-                      <p className="lg:w-125   md:w-80 sm:w-60 max-2xl:w-50">
+                      <p className="lg:w-125   md:w-80 sm:w-60 max-2xl:w-50 dark:text-white-300">
                         {BlogDetails.describe}
                       </p>
                     </div>
@@ -180,7 +179,7 @@ const CoursesPage = () => {
                         </div>{" "}
                       </div>
                       <div
-                        className="flex flex-wrap w-46.5 h-16 shadow-[0px_0px_50px_0px_#0000000D] rounded-2xl gap-4
+                        className="flex flex-wrap w-46.5 h-16 shadow-[0px_0px_50px_0px_#0000000D] rounded-2xl gap-4 dark:bg-custom-gray-6
 "
                       >
                         <img
@@ -188,20 +187,23 @@ const CoursesPage = () => {
                           alt=""
                           className="w-37.5 h-37.5 -mr-10.5 -mt-10.5 rounded-2xl"
                         />
-                        <h3 className="text-BigText text-[16px] font-bold flex items-center mb-10.25 -mr-7.25">
+                        <Link
+                          to={`/teacherDetail/${BlogDetails.addUserId}`}
+                          className="text-BigText dark:text-AsatidBartar text-[16px] font-bold flex items-center mb-10.25 -mr-7.25"
+                        >
                           {BlogDetails.addUserFullName}
-                        </h3>
+                        </Link>
                       </div>
                     </div>
                   </div>
                 </div>
                 <div className="w-full h-fit flex justify-center">
                   <div className="w-210.5 h-140.25 flex flex-col justify-center max-sm:mt-20 max-sm:mb-20">
-                    <h1 className="text-BigText text-2xl font-bold">
+                    <h1 className="text-BigText text-2xl font-bold dark:text-white-400">
                       چگونه اموزش ببینیم ؟
                     </h1>
 
-                    <h2 className="text-Text text-[16px] ">
+                    <h2 className="text-Text text-[16px] dark:text-white-300">
                       فرض کنید شما در حال خواندن یک کتاب هستید، در صفحه 30 یک
                       چیزی را متوجه نشدین. در حالت عادی شما به یک صفحه قبل
                       میروید و دوباره خواندن را شروع میکنید و فرض کنید در صفحه
@@ -215,7 +217,7 @@ const CoursesPage = () => {
                       شروع کنید. شما تا پایان این کتاب به درک عمیق اون مطلبی که
                       قرار بود آموزش ببینید میرسید.
                     </h2>
-                    <h2 className="text-Text text-[16px] ">
+                    <h2 className="text-Text text-[16px] dark:text-white-300 ">
                       افزایش انرژی: کافئین به‌عنوان یک محرک عصبی عمل می‌کند و با
                       ورود به جریان خون، کافئین به مغز می‌رود و سیستم عصب مرکزی
                       را تحریک می‌کند. این احتشام ممکن است احساس افزایش انرژی و
@@ -230,7 +232,7 @@ const CoursesPage = () => {
                 </div>
                 <div className="w-full h-fit flex justify-center mt-5 max-md:mt-20  ">
                   <div className="flex justify-center w-210.5 h-32 flex-col gap-4">
-                    <h3 className="font-normal text-[16px] text-Text">
+                    <h3 className="font-normal text-[16px] text-Text dark:text-white-400">
                       {" "}
                       مثال برای آموزش از روی کتاب بود ولی برای ویدئو یا پادکست
                       یا هر آنچه که میتوانید از آن مطلبی یاد بگیرید هم صدق
@@ -238,17 +240,17 @@ const CoursesPage = () => {
                       مطلب را مرور میکنید و هم نکته هایی مهم که در طول آموزش
                       متوجه نشده بودین را متوجه میشوید و این اصل قضیه است.
                     </h3>
-                    <h3 className="font-normal text-[16px] text-Text">
+                    <h3 className="font-normal text-[16px] text-Text dark:text-white-200">
                       {" "}
                       امیدوارم مقاله مفیدی برای شما واقع بوده باشه.
                     </h3>
                   </div>
                 </div>
                 <div className="w-full h-fit flex justify-center flex-wrap">
-                  <div className="w-210.5 h-16 flex flex-wrap justify-between bg-white-400 rounded-2xl pt-4 pr-6 pb-4 pl-6">
+                  <div className="w-210.5 h-16 flex flex-wrap justify-between bg-white-400 dark:bg-custom-gray-1  rounded-2xl pt-4 pr-6 pb-4 pl-6">
                     <div className="flex flex-wrap gap-1">
                       <img src={share} alt="" className="h-5 w-5" />
-                      <h2 className="font-bold text-Text text-[16px]">
+                      <h2 className="font-bold text-Text text-[16px] text-white-400 ">
                         اشتراک گذاری
                       </h2>
                     </div>
@@ -263,7 +265,7 @@ const CoursesPage = () => {
                   <div className="w-210.5 h-12 flex flex-wrap justify-between ">
                     <div className="flex flex-wrap w-100 h-13 gap-4 ">
                       <img src={star} alt="" className="w-38 h-6" />
-                      <h3 className="text-BigText text-[16px] font-medium  mt-0.5">
+                      <h3 className="text-BigText text-[16px] font-medium  mt-0.5 dark:text-white-400">
                         امتیار{BlogDetails.currentView}نفر
                       </h3>
                       <button className="w-20.25 h-8 rounded-[80px] pt-1.75 pr-1.5 pb-1.5 pl-1.5 text-[12px] text-white-100 bg-BlueForSomeicons  ">
@@ -271,7 +273,7 @@ const CoursesPage = () => {
                       </button>
                     </div>
                     <div className="flex flex-wrap gap-6  -mt-4">
-                      <h2 className="font-medium text-[16px] text-Text ">
+                      <h2 className="font-medium text-[16px] text-Text dark:text-white-400 ">
                         آیا از این مقاله راضی بودید؟
                       </h2>
                       <div className="flex flex-wrap  gap-4">
@@ -286,7 +288,7 @@ const CoursesPage = () => {
                         </div>
                         <div className="w-20.75 h-12 flex flex-wrap gap-1.5 bg-[#eceff1] rounded-[50px]">
                           <div className="group-hover:-translate-y-1 pb-2 group-hover:-rotate-20 transition-all flex flex-wrap items-center mr-4">
-                             <Disslike />
+                            <Disslike />
                           </div>
                           <h3 className=" mt-3">
                             {" "}
@@ -301,7 +303,7 @@ const CoursesPage = () => {
                 <div className="w-full h-fit flex flex-col  mt-10">
                   <div className="flex justify-center">
                     <div className="flex w-210 h-fit shadow-[0px_0px_50px_0px_#0000000D] flex-col rounded-3xl md:w-175 sm:w-160 max-2xl:w-140 max-xl:w-120 max-lg:w-110 max-md:w-100 max-sm:w-80">
-                      <h2 className="font-bold text-2xl flex justify-center mt-7">
+                      <h2 className="font-bold text-2xl flex justify-center mt-7 dark:text-white-400">
                         نظر کاربران درباره این مقاله
                       </h2>
 
@@ -315,7 +317,7 @@ const CoursesPage = () => {
                             as="textarea"
                             name="describe"
                             placeholder="متن کامنت"
-                            className="w-194.75 text-[16px] h-25 rounded-[10px] outline-0 border-2 border-[#cfd8dc] text-gray-400 flex justify-center mr-3.5 pr-2 md:w-165 sm:w-140 max-2xl:w-120 max-xl:w-110 max-lg:w-100 max-md:w-90 max-sm:w-70"
+                            className="w-194.75 text-[16px] h-25 rounded-[10px] resize-none dark:bg-custom-gray-6 outline-0 border-2 border-[#cfd8dc] text-gray-400 flex justify-center mr-3.5 pr-2 md:w-165 sm:w-140 max-2xl:w-120 max-xl:w-110 max-lg:w-100 max-md:w-90 max-sm:w-70"
                           />
                           <ErrorMessage
                             name="describe"
@@ -347,13 +349,13 @@ const CoursesPage = () => {
                                   <div className="flex flex-wrap justify-between">
                                     <div className="flex flex-wrap gap-3">
                                       <img src={face2} alt="" />
-                                      <h2 className="text-black mt-1.5">
+                                      <h2 className="text-black mt-1.5 dark:text-white-400">
                                         {comment.addUserFullName}
                                       </h2>
                                     </div>
-                                    <h2 className="text-Text">2روز پیش</h2>
+                                    <h2 className="text-Text dark:text-white-400">2روز پیش</h2>
                                   </div>
-                                  <h2 className="mt-2.5 text-Text">
+                                  <h2 className="mt-2.5 text-Text dark:text-shadow-custom-blue-3-dark">
                                     {comment.describe}
                                   </h2>
                                   <div className="flex flex-wrap gap-3">
@@ -364,7 +366,7 @@ const CoursesPage = () => {
                                       <img src={hart} alt="" />
                                     </div>
                                     <div className="mt-4 flex flex-wrap gap-2">
-                                      <h2 className="text-Text text-[16px]">
+                                      <h2 className="text-Text text-[16px] dark:text-white-400">
                                         پاسخ
                                       </h2>
                                       <img src={message} alt="" />
