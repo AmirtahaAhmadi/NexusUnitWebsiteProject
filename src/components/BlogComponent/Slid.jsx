@@ -4,6 +4,7 @@ import images2 from "../../assets/Dots.png";
 import images3 from "../../assets/Dot.png";
 const Slid = () => {
   return (
+<<<<<<< 
     <div className="w-full h-fit flex flex-col flex-wrap">
       <div className="w-full  flex flex-col mt-10">
         <div className="w-full h-112.25 flex flex-wrap justify-between">
@@ -49,6 +50,7 @@ const Slid = () => {
             <div className="relative w-32 h-32 top-[-64px] left-[-257px]  md:left-[-237px]  sm:left-[-187px] sm:top-[44px] max-md:top-[-64px]  max-lg:top-[36px] max-lg:left-[-186px]  max-2xl:hidden">
               <div className="w-full h-full rounded-full border-8 border-[#ff007a]"></div>
 
+<<<<<<< HEAD
               <div className="absolute top-0 right-0 w-16 h-16 bg-[#e3f2fd]  dark:bg-custom-green-1-dark"></div>
             </div>{" "}
           </div>
@@ -66,5 +68,15 @@ const Slid = () => {
     </div>
   );
 };
+=======
+            <div className="xl:w-150 h-112.25 flex z-40 md:w-87.5 md:h-100 sm:w-50 sm:h-80  max-2xl:w-40 max-2xl:h-70 max-xl:w-30 max-xl:h-60">
+              <img src={images1} alt="" />
+            </div>
+          </div>
+        </div>
+        
+      </div>   )
+}
+>>>>>>> feature/editDarkModeM
 
 export default Slid;
