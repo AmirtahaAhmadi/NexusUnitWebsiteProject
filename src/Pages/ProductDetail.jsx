@@ -400,7 +400,7 @@ const ProductDetail = () => {
                     as="textarea"
                     name="describe"
                     placeholder="متن کامنت"
-                    className="w-194.75 text-[16px] h-25 rounded-[10px] outline-0 border-2 border-[#cfd8dc] text-gray-400 flex justify-center mr-3.5 pr-2 md:w-165 sm:w-140 max-2xl:w-120 max-xl:w-110 max-lg:w-100 max-md:w-90 max-sm:w-70"
+                    className="w-194.75 text-[16px] h-25 resize-none  rounded-[10px] outline-0 border-2 border-[#cfd8dc] text-gray-400 flex justify-center mr-3.5 pr-2 md:w-165 sm:w-140 max-2xl:w-120 max-xl:w-110 max-lg:w-100 max-md:w-90 max-sm:w-70"
                   />
                   <ErrorMessage
                     name="describe"

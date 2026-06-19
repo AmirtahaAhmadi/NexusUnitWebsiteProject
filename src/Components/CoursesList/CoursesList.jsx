@@ -25,7 +25,7 @@ const CoursesList = ({ filters, setTotalPages, itemsInPageView, viewNumber }) =>
         costDown: filters.costDown,
         costUp: 10000000,
         listTech: filters.listTech,
-        courseLvlId: filters.courseLvlId || 1,
+        // courseLvlId: filters.courseLvlId || 1,
         courseTypeId: filters.courseTypeId,
         teacherId: filters.teacherId,
         pageNumber: filters.pageNumber,
