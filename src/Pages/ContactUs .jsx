@@ -43,7 +43,7 @@ const ContactUs = () => {
               <div className="flex flex-wrap gap-1">
                 <div className="w-11 h-11 bg-BlueForSomeicons flex-wrap rounded-[50px]">
                   <img src={phone} alt="" className="w-5 h-5 mr-3.5 mt-2.5" />
-                  <h2 className="text-[16px] font-bold h-fit mr-16 -mt-3.5 w-30 text-AsatidBartar">
+                  <h2 className="text-[16px] font-bold h-fit mr-16 -mt-3.5 w-30 dark:text-AsatidBartar text-custom-gray-1">
                     011-123-45-678
                   </h2>
                 </div>
@@ -51,7 +51,7 @@ const ContactUs = () => {
               <div className="flex flex-wrap gap-1">
                 <div className="w-11 h-11 bg-BlueForSomeicons flex-wrap rounded-[50px]">
                   <img src={message} alt="" className="w-5 h-5 mr-3.5 mt-2.5" />
-                  <h2 className="text-[16px] font-bold w-fit mr-16 -mt-3.5 text-AsatidBartar">
+                  <h2 className="text-[16px] font-bold w-fit mr-16 -mt-3.5 dark:text-AsatidBartar text-custom-gray-1">
                     yourEmailAddress@gmail.com
                   </h2>
                 </div>

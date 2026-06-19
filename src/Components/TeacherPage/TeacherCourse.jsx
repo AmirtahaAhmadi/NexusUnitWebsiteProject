@@ -46,7 +46,7 @@ const TeacherCourse = () => {
                 <Link
                   key={teacher.id}
                   to={"/teacherDetail/" + id}
-                  className="w-88.76 h-86.5 flex-col bg-white-100 rounded-[20px]"
+                  className="w-74 max-md:w-100 max-sm:w-74 h-97.25 max-md:h-120 max-sm:h-97.25 p-3 flex flex-col justify-between items-center bg-white-100 text-custom-gray-1 dark:bg-custom-gray-6 shadow-[0px_0px_15px_0px_#e1e1e1] transition-all duration-150 rounded-3xl hover:-translate-y-2 dark:shadow-[0px_0px_15px_#3d3d3d]"
                 >
                   <div className="w-75.5 h-45.75  ">
                     <img
