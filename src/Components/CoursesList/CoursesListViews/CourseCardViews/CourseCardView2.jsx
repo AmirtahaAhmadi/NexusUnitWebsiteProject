@@ -26,7 +26,7 @@ const CourseCardView2 = ({ course, favoriteCourses }) => {
             </button>
           </div>
         </div>
-        <div className='w-157 max-[1360px]:w-full [1360px]:h-full flex flex-col justify-between items-center max-[1360px]:gap-2'>
+        <div className='w-157 max-[1360px]:w-full [1360px]:h-full flex flex-col justify-between items-center gap-2'>
           <p className='w-full text-[16px] font-bold'>{course.title}</p>
           <p className='w-full text-custom-gray-4 text-[13px]'>
             محبوب ترین کتابخانه ی جاوااسکریپت حل مساله به روش کدنویسی پیشرفته و تمیز؛
@@ -57,7 +57,7 @@ const CourseCardView2 = ({ course, favoriteCourses }) => {
                 <p className='pt-0.5 text-[14px]'>{dateToLocal(course.startTime)}</p>
               </div>
             </div>
-            <p className='text-[14px]'><span className='text-custom-blue-1 text-[18px]'>{course.cost}</span> تومان</p>
+            <p className='text-[14px] max-[1100px]:text-[12px] max-[1000px]:text-[14px]'><span className='text-custom-blue-1 text-[18px]'>{course.cost}</span> تومان</p>
           </div>
         </div>
       </div>

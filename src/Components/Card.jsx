@@ -24,7 +24,7 @@ export const Card = ({ course }) => {
     };
 
     run();
-  }, [course.courseId,loaded]);
+  }, [course.courseId, loaded]);
 
   // console.log(favoriteCourses)
   return (
@@ -68,16 +68,16 @@ export const Card = ({ course }) => {
         <div className="w-full flex justify-between items-center">
           <button
             type="button"
-       onClick={(e) =>
-          Togglefavorite(
-          e,
-           course.courseId,
-           favOrNot,
-           loaded,
-           setfavOrNot,
-           setloaded
-          )
-          }
+            onClick={(e) =>
+              Togglefavorite(
+                e,
+                course.courseId,
+                favOrNot,
+                loaded,
+                setfavOrNot,
+                setloaded
+              )
+            }
             className="w-12.75 h-8 px-1 flex justify-center items-center gap-1 bg-custom-red-2 text-custom-red-1 transition-all duration-100 cursor-pointer rounded-3xl hover:bg-custom-red-3">
             <div className="w-[18px]">
               <Hearts state={favOrNot} />

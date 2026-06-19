@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Range, getTrackBackground } from 'react-range';
 import { getAllTeachers } from '../../core/Interceptor/Services/CoursesPageServices/get';
 import { getAllTechs } from '../../core/Interceptor/Services/LandingPageServices/get';
 import FilteredCoursesSection from './FilteredCoursesSection';
@@ -16,7 +17,7 @@ const FiltersSection = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [filters, setFilters] = useState([]);
   const [teachers, setTeachers] = useState([]);
-  const [v4, setV4] = useState(0);
+  const [priceValues, setPriceValues] = useState([0, 10000000]);
   const [teacherSearchQ, setTeacherSearchQ] = useState('');
   const [resetFiltersStatus, setResetFiltersStatus] = useState(false);
   const [fSorting, setFSorting] = useState({
@@ -35,6 +36,8 @@ const FiltersSection = () => {
   const [teachersOpenStatus, setTeachersOpenStatus] = useState(true);
   const [filtersBarOpen, setFiltersBarOpen] = useState(true);
   const [filtersBarOpenAbsolute, setFiltersBarOpenAbsolute] = useState(false);
+  const [showAllTechs, setShowAllTechs] = useState(false);
+  const [showAllTeachers, setShowAllTeachers] = useState(false);
   const costStatus = [
     { id: 1, status: 'free', statusText: 'فقط رایگان' },
     { id: 2, status: 'cost', statusText: 'فقط پولی' },
@@ -66,7 +69,7 @@ const FiltersSection = () => {
         filteredCoursePrice: '',
         filteredSortingCol: '',
       }))
-      setV4(0)
+      setPriceValues([0, 10000000])
       setTeacherSearchQ('')
       setFSorting(() => ({
         sortingCostStatus: '',
@@ -103,6 +106,10 @@ const FiltersSection = () => {
       setIsLoading(false)
     }
   }
+  const techsToShow = showAllTechs ? filters : filters.slice(0, 6);
+  const teachersToShow = showAllTeachers ? teachers : teachers.slice(0, 3);
+  const MIN = 0;
+  const MAX = 10000000;
   useEffect(() => {
     setFiltersForShow(() => ({
       filteredSortingCol: [fSorting.sortingCostStatus, fSorting.sortingTimeSpan].join(','),
@@ -141,7 +148,7 @@ const FiltersSection = () => {
                   <img src={categoriesOpenStatus ? arrowUpIcon : arrowDownIcon} alt="categoriesArrowIcon" className='w-4 h-4 cursor-pointer' />
                 </div>
                 <div className={`w-full flex flex-col items-center transition-all duration-200 gap-2 ease-in-out ${categoriesOpenStatus ? `max-h-${filters.length * 10} opacity-100` : 'max-h-0 opacity-0'}`}>
-                  {filters.map((tech) => (
+                  {techsToShow.map((tech) => (
                     <div key={tech.id} className='w-full flex items-center gap-2'>
                       <input type="checkbox" name={tech.id} id={tech.id} onChange={(e) => {
                         if (fCategories.includes(e.target.id)) {
@@ -157,6 +164,9 @@ const FiltersSection = () => {
                       <label htmlFor={tech.id} className='text-[14px] text-gray-500'>{tech.techName}</label>
                     </div>
                   ))}
+                  {showAllTechs ? (<></>) : (
+                    <div onClick={() => { setShowAllTechs(true) }} className='w-full text-custom-blue-1 text-[14px] transition-all duration-100 cursor-pointer hover:text-custom-blue-2'>مشاهده بیشتر</div>
+                  )}
                 </div>
               </div>
               <div className='w-full p-2 px-6 flex flex-col gap-3 border-b border-b-white-400'>
@@ -165,18 +175,35 @@ const FiltersSection = () => {
                   <img src={priceOpenStatus ? arrowUpIcon : arrowDownIcon} alt="priceArrowIcon" className='w-4 h-4 cursor-pointer' />
                 </div>
                 <div className={`w-full flex flex-col items-center transition-all duration-200 gap-5 ease-in-out ${priceOpenStatus ? `max-h-60 opacity-100` : 'max-h-0 opacity-0'}`}>
-                  <div className='w-full flex flex-col items-center gap-1'>
+                  <div className='w-full flex flex-col items-center gap-2'>
                     <div className='w-full flex justify-between items-center'>
-                      <p className='text-[12px] text-gray-500'>از {v4} تومان</p>
-                      <p className='text-[12px] text-gray-500'>تا 10,000,000 تومان</p>
+                      <p className='text-[12px] text-gray-500'>از {priceValues[0].toLocaleString('fa-IR')} تومان</p>
+                      <p className='text-[12px] text-gray-500'>تا {priceValues[1].toLocaleString('fa-IR')} تومان</p>
                     </div>
-                    <input type="range" name="price" id="price" min={0} max={10000000} step={50000} value={v4} onChange={(e) => {
-                      setV4(e.target.value)
-                      setFiltersForShow(prevState => ({
-                        ...prevState,
-                        filteredCoursePrice: e.target.value,
-                      }))
-                    }} className='w-full' />
+                    <Range
+                      min={MIN}
+                      max={MAX}
+                      step={100000}
+                      values={priceValues}
+                      onChange={(v) => setPriceValues(v)}
+                      rtl={true}
+                      renderTrack={({ props, children }) => (
+                        <div {...props} className='w-full h-1.5 rounded-full' style={{
+                          background: priceValues.length === 2 ? getTrackBackground({
+                            values: priceValues,
+                            colors: ['#e1e1e1', '#1f8be4', '#e1e1e1'],
+                            min: MIN,
+                            max: MAX,
+                            rtl: true,
+                          }) : '#e1e1e1',
+                        }}>
+                          {children}
+                        </div>
+                      )}
+                      renderThumb={({ props }) => (
+                        <div {...props} key={props.key} className='w-4.5 h-4.5 bg-custom-blue-1 border-2 border-white-400 outline-0 rounded-full' />
+                      )}
+                    />
                   </div>
                   <div className='w-full flex justify-between items-center'>
                     {costStatus.map((status) => (
@@ -224,7 +251,7 @@ const FiltersSection = () => {
                     }} placeholder='جستجوی استاد' className='w-56 max-[1440px]:w-[90%] h-full pb-0.75 pr-3 lg:text-[14px] sm:text-[12px] max-sm:text-[11px] outline-0 rounded-r-2xl' />
                     <label htmlFor="teacherSearch" className='w-11 max-[1440px]:w-[10%] h-full max-[1440px]:pb-0.5 pl-1 max-[1440px]:pl-2 flex justify-center items-center rounded-l-2xl'><img src={searchIcon} alt="searchIcon" className='w-4 h-4' /></label>
                   </form>
-                  {teachers.map((teacher) => (
+                  {teachersToShow.map((teacher) => (
                     <div key={teacher.id} className='w-full flex items-center gap-2'>
                       <input type="checkbox" name={teacher.teacherId} id={teacher.teacherId} onChange={(e) => {
                         if (fCourseTeachers.includes(e.target.id)) {
@@ -237,10 +264,12 @@ const FiltersSection = () => {
                           filteredCourseTeachersIds: fCourseTeachers.join(','),
                         }))
                       }} className='w-5 h-5 appearance-none border border-white-700 bg-white-400 cursor-pointer rounded-lg checked:bg-[url("/Images/checkbox.png")] checked:bg-size-[100%_100%] checked:bg-no-repeat checked:border-0' />
-                      <label htmlFor={teacher.teacherId} className='text-[14px] text-gray-500'>{teacher.teacherId}</label>
+                      <label htmlFor={teacher.teacherId} className='text-[14px] text-gray-500'>{teacher.fullName}</label>
                     </div>
                   ))}
-                  <div className='w-full text-custom-blue-1 text-[14px]'>مشاهده بیشتر</div>
+                  {showAllTeachers ? (<></>) : (
+                    <div onClick={() => { setShowAllTeachers(true) }} className='w-full text-custom-blue-1 text-[14px] transition-all duration-100 cursor-pointer hover:text-custom-blue-2'>مشاهده بیشتر</div>
+                  )}
                 </div>
               </div>
             </div>

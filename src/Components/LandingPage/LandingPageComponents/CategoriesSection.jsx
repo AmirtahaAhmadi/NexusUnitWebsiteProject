@@ -44,7 +44,7 @@ const CategoriesSection = () => {
                     <div className='flex flex-col items-center gap-3'>
                       <p className='text-custom-gray-1 text-[27px] max-lg:text-[24px] font-bold'>{tech1.techName}</p>
                       <p className='text-custom-gray-4 text-[16px] max-lg:text-[13px] max-sm:text-[12px] text-center leading-7'>
-                        لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ  و با استفاده از طراحان گرافیک است
+                        {tech1.describe}
                       </p>
                     </div>
                   </div>
@@ -57,7 +57,7 @@ const CategoriesSection = () => {
                     <div className='flex flex-col items-center gap-3'>
                       <p className='text-custom-gray-1 text-[27px] max-lg:text-[24px] font-bold'>{tech2.techName}</p>
                       <p className='text-custom-gray-4 text-[16px] max-lg:text-[13px] max-sm:text-[12px] text-center leading-7'>
-                        لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ  و با استفاده از طراحان گرافیک است
+                        {tech2.describe}
                       </p>
                     </div>
                   </div>
