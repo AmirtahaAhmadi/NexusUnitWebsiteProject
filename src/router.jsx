@@ -5,7 +5,7 @@ import AuthLayout from "./pages/AuthLayout";
 import MainPage from "./Pages/MainPage";
 import ProductDetail from "./Pages/ProductDetail";
 import BlogsLayout from "./Pages/BlogsLayout";
-import BlogDetails from "./Components/BlogComponent/BlogDetailComponent/BlogDetailss";
+import BlogDetails from "./Components/BlogComponent/BlogDetailComponent/BlogDetails";
 import DashboardLayout from "./Pages/DashboardLayout";
 import OverViewTab from "./Components/DashboardComponents/InfoComponents/OverviewTab";
 import ProfileInfoTab from "./Components/DashboardComponents/InfoComponents/ProfileInfoTab";
