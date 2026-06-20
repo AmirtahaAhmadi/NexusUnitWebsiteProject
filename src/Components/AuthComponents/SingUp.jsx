@@ -246,7 +246,7 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                       name="gmail"
                       id="gmail"
                       placeholder="ایمیل     "
-                      className="w-91.25  h-14 rounded-[50px] max-w-82.5 max-md:max-w-65  text-gray-400 border-2 border-[#cfd8dc] flex justify-center mr-3.5 pr-2"
+                      className="w-91.25 outline-0 h-14 rounded-[50px] max-w-82.5 max-md:max-w-65  text-gray-400 border-2 border-[#cfd8dc] flex justify-center mr-3.5 pr-2"
                     />
                     <ErrorMessage
                       name="gmail"
@@ -334,7 +334,7 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                     name="phoneNumber"
                     id="phoneNumber"
                     placeholder=" ایمیل    "
-                    className="w-91.25  h-14 rounded-[50px] max-w-82.5 md:w-92.5 max-md: text-gray-400 border-2 border-[#cfd8dc]   flex justify-center mr-3.5 pr-2 max-2xl:w-70 "
+                    className="w-91.25 outline-0 h-14 rounded-[50px] max-w-82.5 md:w-92.5 max-md: text-gray-400 border-2 border-[#cfd8dc]   flex justify-center mr-3.5 pr-2 max-2xl:w-70 "
                   />
                   <ErrorMessage
                     name="phoneNumber"
@@ -346,7 +346,7 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                     name="password"
                     id="password"
                     placeholder=" رمز عبور    "
-                    className="w-91..25  h-14 rounded-[50px] max-w-82.5 md:w-92.5 max-md: text-gray-400 border-2 border-[#cfd8dc]   flex justify-center mr-3.5 pr-2 max-2xl:w-70 "
+                    className="w-91..25 outline-0 h-14 rounded-[50px] max-w-82.5 md:w-92.5 max-md: text-gray-400 border-2 border-[#cfd8dc]   flex justify-center mr-3.5 pr-2 max-2xl:w-70 "
                   />
                   <ErrorMessage
                     name="password"
@@ -358,7 +358,7 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                     name="repetpassword"
                     id="repetpassword"
                     placeholder="تکرار رمز عبور"
-                    className="w-91.25 h-14 rounded-[50px] max-w-82.5 md:w-92.5 text-gray-400 border-2 border-[#cfd8dc] flex justify-center mr-3.5 pr-2 max-2xl:w-70"
+                    className="w-91.25 h-14 outline-0 rounded-[50px] max-w-82.5 md:w-92.5 text-gray-400 border-2 border-[#cfd8dc] flex justify-center mr-3.5 pr-2 max-2xl:w-70"
                   />
                   <ErrorMessage
                     name="repetpassword"

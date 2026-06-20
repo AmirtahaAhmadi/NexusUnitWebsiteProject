@@ -174,7 +174,7 @@ const Login = ({ setStatus, Step, setStep }) => {
                       name="phoneOrGmail"
                       id="phoneOrGmail"
                       placeholder="    ایمیل یا شماره موبایل"
-                      className="w-91.25 text-[16px]  h-14 rounded-[50px] max-w-82.5 border-2 border-[#cfd8dc]  max-md:max-w-67.5  text-gray-400  flex justify-center mr-3.5 pr-2"
+                      className="w-91.25 text-[16px]  h-14 rounded-[50px] outline-0 max-w-82.5 border-2 border-[#cfd8dc]  max-md:max-w-67.5  text-gray-400  flex justify-center mr-3.5 pr-2"
                     />
                     <ErrorMessage
                       name="phoneOrGmail"
@@ -188,7 +188,7 @@ const Login = ({ setStatus, Step, setStep }) => {
                       name="password"
                       id="password"
                       placeholder="رمز عبور"
-                      className="w-91.25  text-[16px] h-14 rounded-[50px] max-w-82.5 max-md:max-w-67.5 border-2 border-[#cfd8dc]  text-gray-400  flex justify-center mr-3.5 pr-2"
+                      className="w-91.25  text-[16px] h-14 rounded-[50px] outline-0 max-w-82.5 max-md:max-w-67.5 border-2 border-[#cfd8dc]  text-gray-400  flex justify-center mr-3.5 pr-2"
                     />
                     <ErrorMessage
                       name="password"

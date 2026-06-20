@@ -290,7 +290,7 @@ const ForgetPassWord = ({ setStatus, Step, setStep, resetCode: urlCode }) => {
                       name="email"
                       id="email"
                       placeholder="ایمیل خود را وارد کنید"
-                      className="w-91.25  h-14 rounded-[50px] max-w-82.5 max-md:max-w-65  text-gray-400 border-2 border-[#cfd8dc] flex justify-center mr-3.5 pr-2"
+                      className="w-91.25  h-14 rounded-[50px] outline-0 max-w-82.5 max-md:max-w-65  text-gray-400 border-2 border-[#cfd8dc] flex justify-center mr-3.5 pr-2"
                     />
                     <ErrorMessage
                       name="email"
@@ -368,7 +368,7 @@ const ForgetPassWord = ({ setStatus, Step, setStep, resetCode: urlCode }) => {
                     name="newPassword"
                     id="newPassword"
                     placeholder=" رمز عبور جدید را وارد کنید"
-                    className="w-91.25  h-14 rounded-[50px] max-w-82.5 max-md:max-w-65  text-gray-400 border-2 border-[#cfd8dc] flex justify-center mr-3.5 pr-2"
+                    className="w-91.25  h-14 outline-0 rounded-[50px] max-w-82.5 max-md:max-w-65  text-gray-400 border-2 border-[#cfd8dc] flex justify-center mr-3.5 pr-2"
                     value={values.newPassword || ""}
                   />
                   <ErrorMessage
