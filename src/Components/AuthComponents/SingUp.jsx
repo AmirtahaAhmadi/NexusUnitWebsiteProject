@@ -11,8 +11,15 @@ import {
   postVerifyMessage,
 } from "../../core/Interceptor/Services/AuthPageServices/post";
 import { useState } from "react";
+import moonIcon from "../../core/Icons/MoonIcon.svg";
+import sunImg from "../../assets/SunImg.png";
+import useDarkMode from "../../Hooks/useDarkMode";
+
+
 
 const SingUp = ({ setStatus, Step, setStep }) => {
+    const { isDarkOn, toggle } = useDarkMode();
+
   const [userGmail, setUserGmail] = useState("");
   const navigate1 = useNavigate();
   const handelNavigate = () => {
@@ -41,12 +48,27 @@ const SingUp = ({ setStatus, Step, setStep }) => {
               <h2 className="text-[32px] text-[#161439] font-semibold  mr-5 max-2xl:text-2xl">
                 ساخت حساب کاربری{" "}
               </h2>
-              <img
-                src={cancele}
-                alt=""
-                className=" "
-                onClick={handelNavigate}
-              />
+            <div className="flex flex-wrap gap-3 justify-around items-center">
+                       {" "}
+                       <img
+                         src={cancele}
+                         alt=""
+                         className="ml-3"
+                         onClick={handelNavigate}
+                       />
+                       <div
+                         onClick={() => {
+                           toggle();
+                         }}
+                         className={`w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex justify-center items-center ${isDarkOn ? "bg-custom-gray-6 hover:bg-custom-gray-4" : "bg-white-100 hover:bg-white-600"} transition-all duration-100 cursor-pointer rounded-full`}
+                       >
+                         <img
+                           src={isDarkOn ? moonIcon : sunImg}
+                           alt="themeIcon"
+                           className="w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4"
+                         />
+                       </div>
+                     </div>
             </div>
           </>
         ) : Step == 2 ? (
@@ -55,12 +77,27 @@ const SingUp = ({ setStatus, Step, setStep }) => {
               {" "}
               کد تایید{" "}
             </h2>
-            <img
-              src={cancele}
-              alt=""
-              className="ml-6   max-md:mt-5.75"
-              onClick={handelNavigate}
-            />
+             <div className="flex flex-wrap gap-3 justify-around items-center">
+                        {" "}
+                        <img
+                          src={cancele}
+                          alt=""
+                          className="ml-3"
+                          onClick={handelNavigate}
+                        />
+                        <div
+                          onClick={() => {
+                            toggle();
+                          }}
+                          className={`w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex justify-center items-center ${isDarkOn ? "bg-custom-gray-6 hover:bg-custom-gray-4" : "bg-white-100 hover:bg-white-600"} transition-all duration-100 cursor-pointer rounded-full`}
+                        >
+                          <img
+                            src={isDarkOn ? moonIcon : sunImg}
+                            alt="themeIcon"
+                            className="w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4"
+                          />
+                        </div>
+                      </div>
 
             <h3 className="text-[16px] text-[#6d6c80] mr-4  ">
               {" "}
