@@ -79,8 +79,8 @@ const blogdetail = () => {
     setIsLoadingDetail(true);
     try {
       const response = await NewsBlogDetail({ Id: Id });
-      const newsItem = response.data?.news?.find((item) => item.id === Id);
-      setBlogDetails(newsItem || null);
+      const newsItem = response.data.news.find((item) => item.id === Id);
+      setBlogDetails(newsItem);
       setNewsLikeCount(newsItem?.currentLikeCount || 0);
       setNewsDissLikeCount(newsItem?.currentDissLikeCount || 0);
     } catch (error) {
