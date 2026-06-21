@@ -23,7 +23,6 @@ import { getUserProfileInfo } from "../../../core/Interceptor/Services/Dashboard
 import {
   addComment,
   addNewsLike,
-  addNewsDissLike,
   addCommentLike,
   addReplyComment,
 } from "../../../core/Interceptor/Services/BlogDetailsServices/post";
@@ -39,15 +38,20 @@ const blogdetail = () => {
   const [isLoadingDetail, setIsLoadingDetail] = useState(false);
   const [BlogComment, setBlogComment] = useState([]);
   const [isLoadingComment, setisLoadingComment] = useState(false);
+
   const [newsLikeCount, setNewsLikeCount] = useState(0);
   const [newsDissLikeCount, setNewsDissLikeCount] = useState(0);
-  const [newsLikeStatus, setNewsLikeStatus] = useState(null);
+  const [newsLikeStatus, setNewsLikeStatus] = useState(null); // "like" | "disslike" | null
   const [isLikeLoading, setIsLikeLoading] = useState(false);
-  const [activeReplyId, setActiveReplyId] = useState(null);
+
+  const [activeReplyId, setActiveReplyId] = useState(null); // id کامنتی که فرم ریپلی باز است
 
   const { id } = useParams();
 
-  const dateToLocal = (a) => new Date(a).toLocaleDateString("fa-IR");
+  const dateToLocal = (a) => {
+    const d = new Date(a);
+    return d.toLocaleDateString("fa-IR");
+  };
 
   const validationSchema = Yup.object({
     describe: Yup.string().required("متن کامنت الزامی است"),
@@ -60,11 +64,14 @@ const blogdetail = () => {
   const initialValues = { describe: "" };
 
   const fetchUserInfo = async () => {
+    setIsLoadingid(true);
     try {
       const response = await getUserProfileInfo();
       setUserInfo(response.data);
     } catch (error) {
       console.error(error);
+    } finally {
+      setIsLoadingid(false);
     }
   };
 
@@ -72,8 +79,8 @@ const blogdetail = () => {
     setIsLoadingDetail(true);
     try {
       const response = await NewsBlogDetail({ Id: Id });
-      const newsItem = response.data?.news?.find((item) => item.id === Id);
-      setBlogDetails(newsItem || null);
+      const newsItem = response.data.news.find((item) => item.id === Id);
+      setBlogDetails(newsItem);
       setNewsLikeCount(newsItem?.currentLikeCount || 0);
       setNewsDissLikeCount(newsItem?.currentDissLikeCount || 0);
     } catch (error) {
@@ -87,7 +94,7 @@ const blogdetail = () => {
     setisLoadingComment(true);
     try {
       const response = await NewsBlogDetail({ NewsId: newsId });
-      setBlogComment(Array.isArray(response.data?.news) ? response.data.news : []);
+      setBlogComment(response.data.news);
     } catch (error) {
       console.error(error);
     } finally {
@@ -105,7 +112,8 @@ const blogdetail = () => {
         setNewsLikeStatus(null);
       } else {
         setNewsLikeCount((prev) => prev + 1);
-        if (newsLikeStatus === "disslike") setNewsDissLikeCount((prev) => prev - 1);
+        if (newsLikeStatus === "disslike")
+          setNewsDissLikeCount((prev) => prev - 1);
         setNewsLikeStatus("like");
       }
     } catch (error) {
