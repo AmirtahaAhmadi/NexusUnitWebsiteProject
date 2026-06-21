@@ -31,7 +31,7 @@ import Disslike from "../../../icons/Dislike";
 import Like1 from "../../../icons/Like";
 import Hearts from "../../../icons/Hearts";
 
-const CoursesPage = () => {
+const blogdetail = () => {
   const [visibleCount, setVisibleCount] = useState(3);
   const [isLoadingid, setIsLoadingid] = useState(false);
   const [userInfo, setUserInfo] = useState({});
@@ -167,17 +167,7 @@ const CoursesPage = () => {
   // ارسال کامنت اصلی
   const handleSubmitComment = async (values, { resetForm }) => {
     try {
-<<<<<<< HEAD
-      const response = await addComment(
-        id,
-        "",
-        "",
-        values.describe,
-        userInfo.id,
-      );
-=======
       await addComment(id, "", "", values.describe, userInfo.id);
->>>>>>> feature/dashboard-MyComment
       const newComment = {
         id: Date.now().toString(),
         describe: values.describe,
@@ -192,8 +182,6 @@ const CoursesPage = () => {
     }
   };
 
-<<<<<<< HEAD
-=======
   // ارسال ریپلی
   const handleSubmitReply = async (commentId, values, { resetForm }) => {
     try {
@@ -218,7 +206,6 @@ const CoursesPage = () => {
     }
   };
 
->>>>>>> feature/dashboard-MyComment
   useEffect(() => {
     fetchUserInfo();
   }, []);
@@ -235,23 +222,20 @@ const CoursesPage = () => {
         <Navbar />
       </div>
 
-      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-20 pt-8 max-w-screen-2xl mx-auto">
+      <div className="w-full px-4 sm:px-6 lg:px-8 pt-8 max-w-7xl mx-auto">
         <Outlet />
 
         {!isLoadingDetail && BlogDetails ? (
           <>
-            <div className="flex flex-col md:flex-row gap-8 mt-8 items-start justify-center">
+            {/* هدر بلاگ */}
+            <div className="flex flex-col md:flex-row gap-6 mt-8 items-start">
               <div className="relative w-full md:w-1/2">
                 <img
                   src={photo2}
                   alt=""
                   className="w-full h-auto rounded-2xl object-cover"
                 />
-<<<<<<< HEAD
-                <div className="absolute flex items-center rounded-3xl right-4 top-4 bg-white py-2 px-3 gap-1">
-=======
                 <div className="absolute flex items-center rounded-3xl right-3 top-3 bg-white py-2 px-3 gap-1">
->>>>>>> feature/dashboard-MyComment
                   <div className="w-6 select-none">
                     <Hearts />
                   </div>
@@ -260,138 +244,38 @@ const CoursesPage = () => {
               </div>
 
               <div className="flex flex-col gap-4 w-full md:w-1/2">
-<<<<<<< HEAD
-                <h2 className="text-2xl sm:text-3xl xl:text-[32px] font-bold dark:text-white-400">
-                  {BlogDetails.title}
-                </h2>
-                <p className="text-base text-gray-600 dark:text-white-300">
-=======
                 <h2 className="text-2xl sm:text-3xl font-bold">
                   {BlogDetails.title}
                 </h2>
                 <p className="text-base text-gray-600">
->>>>>>> feature/dashboard-MyComment
                   {BlogDetails.describe}
                 </p>
 
-                <div className="flex justify-between items-center flex-wrap gap-4 mt-2">
-                  <div className="flex gap-4 flex-wrap">
+                <div className="hidden md:flex justify-between items-center">
+                  <div className="flex gap-4">
                     <div className="flex items-center gap-1">
                       <img src={eyes} alt="" className="w-4 h-4" />
-<<<<<<< HEAD
-                      <span className="text-custom-blue-1 text-sm">
-=======
                       <span className="text-sm text-custom-blue-1">
->>>>>>> feature/dashboard-MyComment
                         {BlogDetails.currentView} بازدید
                       </span>
                     </div>
                     <div className="flex items-center gap-1">
                       <img src={calender} alt="" className="w-4 h-4" />
-<<<<<<< HEAD
-                      <span className="text-custom-blue-2 text-sm">
-=======
                       <span className="text-sm text-custom-blue-2">
->>>>>>> feature/dashboard-MyComment
                         {dateToLocal(BlogDetails.insertDate)}
                       </span>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2 shadow-[0px_0px_50px_0px_#0000000D] rounded-2xl px-3 py-2 dark:bg-custom-gray-6">
+                  <div className="flex items-center gap-2 shadow rounded-2xl p-2">
                     <img src={face} alt="" className="w-10 h-10 rounded-xl" />
-<<<<<<< HEAD
-                    <Link
-                      to={`/teacherDetail/${BlogDetails.addUserId}`}
-                      className="text-BigText dark:text-AsatidBartar text-[16px] font-bold"
-                    >
-                      {BlogDetails.addUserFullName}
-                    </Link>
-=======
                     <span className="font-bold text-sm">
                       {BlogDetails.addUserFullName}
                     </span>
->>>>>>> feature/dashboard-MyComment
                   </div>
                 </div>
               </div>
             </div>
 
-<<<<<<< HEAD
-            <div className="flex justify-center mt-10">
-              <div className="w-full max-w-4xl flex flex-col gap-6">
-                <h1 className="text-BigText text-2xl font-bold dark:text-white-400">
-                  چگونه اموزش ببینیم ؟
-                </h1>
-                <p className="text-Text text-[16px] leading-8 dark:text-white-300">
-                  فرض کنید شما در حال خواندن یک کتاب هستید، در صفحه 30 یک چیزی
-                  را متوجه نشدین...
-                </p>
-                <p className="text-Text text-[16px] leading-8 dark:text-white-300">
-                  افزایش انرژی: کافئین به‌عنوان یک محرک عصبی عمل می‌کند...
-                </p>
-              </div>
-            </div>
-
-            <div className="flex justify-center mt-8">
-              <div className="w-full max-w-4xl rounded-3xl overflow-hidden">
-                <img src={vidio} alt="" className="w-full" />
-              </div>
-            </div>
-
-            <div className="flex justify-center mt-8">
-              <div className="w-full max-w-4xl flex flex-col gap-4">
-                <p className="text-Text text-[16px] dark:text-white-400">
-                  مثال برای آموزش از روی کتاب بود ولی برای ویدئو یا پادکست هم
-                  صدق میکند.
-                </p>
-                <p className="text-Text text-[16px] dark:text-white-200">
-                  امیدوارم مقاله مفیدی برای شما واقع بوده باشه.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex justify-center mt-6">
-              <div className="w-full max-w-4xl flex justify-between items-center bg-white-400 dark:bg-custom-gray-1 rounded-2xl px-6 py-4 flex-wrap gap-4">
-                <div className="flex items-center gap-2">
-                  <img src={share} alt="" className="h-5 w-5" />
-                  <span className="font-bold text-Text text-[16px]">
-                    اشتراک گذاری
-                  </span>
-                </div>
-                <div className="flex gap-4">
-                  <img src={faceBook} alt="" />
-                  <img src={toueter} alt="" />
-                  <img src={instagram} alt="" />
-                </div>
-              </div>
-            </div>
-
-            <div className="flex justify-center mt-6">
-              <div className="w-full max-w-4xl flex justify-between items-center flex-wrap gap-4">
-                <div className="flex items-center gap-4 flex-wrap">
-                  <img src={star} alt="" className="h-6" />
-                  <span className="text-BigText text-[16px] font-medium dark:text-white-400">
-                    امتیاز {BlogDetails.currentView} نفر
-                  </span>
-                  <button className="px-4 py-2 rounded-[80px] text-[12px] text-white-100 bg-BlueForSomeicons">
-                    ثبت دیدگاه
-                  </button>
-                </div>
-                <div className="flex items-center gap-4 flex-wrap">
-                  <span className="font-medium text-[16px] text-Text dark:text-white-400">
-                    آیا از این مقاله راضی بودید؟
-                  </span>
-                  <div className="flex gap-3">
-                    <div className="flex items-center gap-1.5 bg-[#eceff1] rounded-[50px] px-4 py-2">
-                      <Like1 />
-                      <span>{BlogDetails.currentLikeCount}</span>
-                    </div>
-                    <div className="flex items-center gap-1.5 bg-[#eceff1] rounded-[50px] px-4 py-2">
-                      <Disslike />
-                      <span>{BlogDetails.currentDissLikeCount}</span>
-                    </div>
-                  </div>
-=======
             {/* متن بلاگ */}
             <div className="mt-10 flex flex-col gap-4">
               <h1 className="text-xl font-bold">چگونه اموزش ببینیم ؟</h1>
@@ -477,21 +361,14 @@ const CoursesPage = () => {
                     <Disslike />
                     <span>{newsDissLikeCount}</span>
                   </button>
->>>>>>> feature/dashboard-MyComment
                 </div>
               </div>
             </div>
 
-<<<<<<< HEAD
-            <div className="flex justify-center mt-10 mb-10">
-              <div className="w-full max-w-4xl shadow-[0px_0px_50px_0px_#0000000D] rounded-3xl p-6 flex flex-col gap-6">
-                <h2 className="font-bold text-2xl text-center dark:text-white-400">
-=======
             {/* بخش کامنت‌ها */}
             <div className="mt-10 mb-10">
               <div className="bg-white rounded-3xl shadow-sm p-6 flex flex-col gap-6">
                 <h2 className="font-bold text-2xl text-center">
->>>>>>> feature/dashboard-MyComment
                   نظر کاربران درباره این مقاله
                 </h2>
 
@@ -506,25 +383,17 @@ const CoursesPage = () => {
                       as="textarea"
                       name="describe"
                       placeholder="متن کامنت"
-                      className="w-full h-25 text-[16px] rounded-[10px] resize-none dark:bg-custom-gray-6 outline-0 border-2 border-[#cfd8dc] text-gray-400 p-3"
+                      className="w-full h-24 rounded-xl outline-none resize-none border-2 border-[#cfd8dc] text-gray-400 p-3 text-base"
                     />
-                    <ErrorMessage
-                      name="describe"
-                      component="span"
-                      className="text-red-700"
-                    />
-<<<<<<< HEAD
-=======
                     <ErrorMessage
                       name="describe"
                       component="span"
                       className="text-red-600 text-sm"
                     />
->>>>>>> feature/dashboard-MyComment
                     <div className="flex justify-center">
                       <button
                         type="submit"
-                        className="px-6 py-3 rounded-[80px] text-[12px] text-white-100 bg-BlueForSomeicons"
+                        className="px-6 py-3 rounded-full text-xs text-white bg-BlueForSomeicons"
                       >
                         ارسال
                       </button>
@@ -545,40 +414,14 @@ const CoursesPage = () => {
                           key={comment.id}
                           className="flex flex-col gap-2 border-b pb-4"
                         >
-<<<<<<< HEAD
-                          <div className="flex justify-between items-center flex-wrap gap-2">
-=======
                           {/* هدر کامنت */}
                           <div className="flex justify-between items-center">
->>>>>>> feature/dashboard-MyComment
                             <div className="flex items-center gap-3">
                               <img
                                 src={face2}
                                 alt=""
                                 className="w-10 h-10 rounded-full"
                               />
-<<<<<<< HEAD
-                              <span className="text-black dark:text-white-400">
-                                {comment.addUserFullName}
-                              </span>
-                            </div>
-                            <span className="text-Text dark:text-white-400 text-sm">
-                              2 روز پیش
-                            </span>
-                          </div>
-                          <p className="text-Text dark:text-shadow-custom-blue-3-dark text-sm leading-7">
-                            {comment.describe}
-                          </p>
-                          <div className="flex gap-4">
-                            <div className="flex items-center gap-1">
-                              <span className="text-custom-red-1 text-[16px]">
-                                {comment.currentLikeCount}
-                              </span>
-                              <img src={hart} alt="" className="w-4 h-4" />
-                            </div>
-                            <div className="flex items-center gap-1 cursor-pointer">
-                              <span className="text-Text text-[16px] dark:text-white-400">
-=======
                               <span className="font-medium">
                                 {comment.addUserFullName}
                               </span>
@@ -618,7 +461,6 @@ const CoursesPage = () => {
                               className="flex items-center gap-1 cursor-pointer hover:opacity-75 transition-opacity"
                             >
                               <span className="text-sm text-gray-500">
->>>>>>> feature/dashboard-MyComment
                                 پاسخ
                               </span>
                               <img src={message} alt="" className="w-4 h-4" />
@@ -696,10 +538,10 @@ const CoursesPage = () => {
                       ))}
 
                       {visibleCount < BlogComment.length && (
-                        <div className="flex justify-center mt-2 mb-4">
+                        <div className="flex justify-center mt-2">
                           <button
                             onClick={() => setVisibleCount(visibleCount + 3)}
-                            className="px-6 py-2 rounded-[80px] text-[12px] text-white-100 bg-BlueForSomeicons"
+                            className="px-6 py-2 rounded-full text-xs text-white bg-BlueForSomeicons"
                           >
                             نمایش بیشتر
                           </button>
@@ -721,8 +563,4 @@ const CoursesPage = () => {
   );
 };
 
-<<<<<<< HEAD
-export default CoursesPage;
-=======
 export default blogdetail;
->>>>>>> feature/dashboard-MyComment
