@@ -23,7 +23,6 @@ import { getUserProfileInfo } from "../../../core/Interceptor/Services/Dashboard
 import {
   addComment,
   addNewsLike,
-  addNewsDissLike,
   addCommentLike,
   addReplyComment,
 } from "../../../core/Interceptor/Services/BlogDetailsServices/post";
@@ -124,25 +123,7 @@ const blogdetail = () => {
     }
   };
 
-  const handleNewsDissLike = async () => {
-    if (isLikeLoading) return;
-    setIsLikeLoading(true);
-    try {
-      await addNewsDissLike(id);
-      if (newsLikeStatus === "disslike") {
-        setNewsDissLikeCount((prev) => prev - 1);
-        setNewsLikeStatus(null);
-      } else {
-        setNewsDissLikeCount((prev) => prev + 1);
-        if (newsLikeStatus === "like") setNewsLikeCount((prev) => prev - 1);
-        setNewsLikeStatus("disslike");
-      }
-    } catch (error) {
-      console.error("خطا در دیسلایک:", error.response?.data);
-    } finally {
-      setIsLikeLoading(false);
-    }
-  };
+ 
 
   const handleCommentLike = async (commentId) => {
     try {
