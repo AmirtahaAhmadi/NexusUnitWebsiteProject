@@ -23,11 +23,9 @@ import { getUserProfileInfo } from "../../../core/Interceptor/Services/Dashboard
 import {
   addComment,
   addNewsLike,
-  addNewsDissLike,
   addCommentLike,
   addReplyComment,
 } from "../../../core/Interceptor/Services/BlogDetailsServices/post";
-import Disslike from "../../../icons/Dislike";
 import Like1 from "../../../icons/Like";
 import Hearts from "../../../icons/Hearts";
 
@@ -39,7 +37,6 @@ const blogdetail = () => {
   const [BlogComment, setBlogComment] = useState([]);
   const [isLoadingComment, setisLoadingComment] = useState(false);
   const [newsLikeCount, setNewsLikeCount] = useState(0);
-  const [newsDissLikeCount, setNewsDissLikeCount] = useState(0);
   const [newsLikeStatus, setNewsLikeStatus] = useState(null);
   const [isLikeLoading, setIsLikeLoading] = useState(false);
   const [activeReplyId, setActiveReplyId] = useState(null);
@@ -74,7 +71,6 @@ const blogdetail = () => {
       const newsItem = response.data?.news?.find((item) => item.id === Id);
       setBlogDetails(newsItem || null);
       setNewsLikeCount(newsItem?.currentLikeCount || 0);
-      setNewsDissLikeCount(newsItem?.currentDissLikeCount || 0);
     } catch (error) {
       console.error(error);
     } finally {
@@ -104,31 +100,10 @@ const blogdetail = () => {
         setNewsLikeStatus(null);
       } else {
         setNewsLikeCount((prev) => prev + 1);
-        if (newsLikeStatus === "disslike") setNewsDissLikeCount((prev) => prev - 1);
         setNewsLikeStatus("like");
       }
     } catch (error) {
       console.error("خطا در لایک:", error.response?.data);
-    } finally {
-      setIsLikeLoading(false);
-    }
-  };
-
-  const handleNewsDissLike = async () => {
-    if (isLikeLoading) return;
-    setIsLikeLoading(true);
-    try {
-      await addNewsDissLike(id);
-      if (newsLikeStatus === "disslike") {
-        setNewsDissLikeCount((prev) => prev - 1);
-        setNewsLikeStatus(null);
-      } else {
-        setNewsDissLikeCount((prev) => prev + 1);
-        if (newsLikeStatus === "like") setNewsLikeCount((prev) => prev - 1);
-        setNewsLikeStatus("disslike");
-      }
-    } catch (error) {
-      console.error("خطا در دیسلایک:", error.response?.data);
     } finally {
       setIsLikeLoading(false);
     }
@@ -273,24 +248,14 @@ const blogdetail = () => {
                 </div>
                 <div className="flex items-center gap-4 flex-wrap">
                   <span className="font-medium text-[16px] text-Text dark:text-white-400">آیا از این مقاله راضی بودید؟</span>
-                  <div className="flex gap-3">
-                    <button
-                      onClick={handleNewsLike}
-                      disabled={isLikeLoading}
-                      className={`flex items-center gap-1.5 rounded-[50px] px-4 py-2 transition-colors duration-200 ${newsLikeStatus === "like" ? "bg-green-100 text-green-600" : "bg-[#eceff1] text-gray-600"}`}
-                    >
-                      <Like1 />
-                      <span>{newsLikeCount}</span>
-                    </button>
-                    <button
-                      onClick={handleNewsDissLike}
-                      disabled={isLikeLoading}
-                      className={`flex items-center gap-1.5 rounded-[50px] px-4 py-2 transition-colors duration-200 ${newsLikeStatus === "disslike" ? "bg-red-100 text-red-500" : "bg-[#eceff1] text-gray-600"}`}
-                    >
-                      <Disslike />
-                      <span>{newsDissLikeCount}</span>
-                    </button>
-                  </div>
+                  <button
+                    onClick={handleNewsLike}
+                    disabled={isLikeLoading}
+                    className={`flex items-center gap-1.5 rounded-[50px] px-4 py-2 transition-colors duration-200 ${newsLikeStatus === "like" ? "bg-green-100 text-green-600" : "bg-[#eceff1] text-gray-600"}`}
+                  >
+                    <Like1 />
+                    <span>{newsLikeCount}</span>
+                  </button>
                 </div>
               </div>
             </div>
