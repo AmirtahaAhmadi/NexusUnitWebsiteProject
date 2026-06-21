@@ -319,18 +319,7 @@ const blogdetail = () => {
                     <Like1 />
                     <span>{newsLikeCount}</span>
                   </button>
-                  <button
-                    onClick={handleNewsDissLike}
-                    disabled={isLikeLoading}
-                    className={`flex items-center gap-1 rounded-full px-4 py-2 transition-colors duration-200 ${
-                      newsLikeStatus === "disslike"
-                        ? "bg-red-100 text-red-500"
-                        : "bg-[#eceff1] text-gray-600"
-                    }`}
-                  >
-                    <Disslike />
-                    <span>{newsDissLikeCount}</span>
-                  </button>
+               
                 </div>
               </div>
             </div>
