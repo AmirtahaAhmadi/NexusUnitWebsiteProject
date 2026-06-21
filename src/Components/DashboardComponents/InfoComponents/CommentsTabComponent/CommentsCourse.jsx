@@ -27,10 +27,26 @@ const CommentsCourse = ({ userInfo }) => {
     fetchComments();
   }, []);
 
+  const StatusBadge = ({ isAccepted }) => {
+    if (isAccepted) {
+      return (
+        <span className="text-green-500 text-xs font-medium bg-green-50 px-2 py-1 rounded-full">
+          تایید شده
+        </span>
+      );
+    }
+    return (
+      <span className="text-orange-400 text-xs font-medium bg-orange-50 px-2 py-1 rounded-full">
+        در انتظار تایید
+      </span>
+    );
+  };
+
   if (isLoading) return <p className="text-center mt-4">در حال بارگذاری...</p>;
 
   return (
     <div className="w-full">
+      {/* دسکتاپ */}
       <div className="hidden md:block overflow-x-auto rounded-2xl shadow-sm">
         <table className="w-full text-sm text-center text-gray-500">
           <thead className="text-[14px] text-gray-700 bg-gray-100">
@@ -39,13 +55,14 @@ const CommentsCourse = ({ userInfo }) => {
               <th className="px-6 py-4 font-semibold">عنوان دوره</th>
               <th className="px-6 py-4 font-semibold">متن کامنت</th>
               <th className="px-6 py-4 font-semibold">تاریخ</th>
+              <th className="px-6 py-4 font-semibold">وضعیت</th>
               <th className="px-6 py-4 font-semibold">عملیات</th>
             </tr>
           </thead>
           <tbody>
             {comments.length === 0 ? (
               <tr>
-                <td colSpan={5} className="text-center text-gray-400 py-8">
+                <td colSpan={6} className="text-center text-gray-400 py-8">
                   هیچ دیدگاهی ثبت نشده است.
                 </td>
               </tr>
@@ -57,16 +74,23 @@ const CommentsCourse = ({ userInfo }) => {
                 >
                   <td className="px-6 py-4">{comment.userId}</td>
                   <td className="px-6 py-4">{comment.title || "—"}</td>
-                  <td className="px-6 py-4 max-w-[200px] truncate">{comment.describe}</td>
+                  <td className="px-6 py-4 max-w-[200px] truncate">
+                    {comment.describe}
+                  </td>
                   <td className="px-6 py-4 text-gray-400 text-xs">
                     {new Date(comment.inserDate).toLocaleDateString("fa-IR")}
+                  </td>
+                  <td className="px-6 py-4">
+                    <StatusBadge isAccepted={comment.isAccepted} />
                   </td>
                   <td className="px-6 py-4">
                     <img
                       src={vidible}
                       alt="view"
                       className="cursor-pointer w-5 h-5 mx-auto"
-                      onClick={() => navigate("/courseDetail/" + comment.courseId)}
+                      onClick={() =>
+                        navigate("/courseDetail/" + comment.courseId)
+                      }
                     />
                   </td>
                 </tr>
@@ -76,9 +100,12 @@ const CommentsCourse = ({ userInfo }) => {
         </table>
       </div>
 
+      {/* موبایل */}
       <div className="flex flex-col gap-3 md:hidden">
         {comments.length === 0 ? (
-          <p className="text-center mt-4 text-gray-400">هیچ دیدگاهی ثبت نشده است.</p>
+          <p className="text-center mt-4 text-gray-400">
+            هیچ دیدگاهی ثبت نشده است.
+          </p>
         ) : (
           comments.map((comment) => (
             <div
@@ -97,7 +124,8 @@ const CommentsCourse = ({ userInfo }) => {
                 {comment.title || "بدون عنوان"}
               </p>
               <p className="text-sm text-gray-600">{comment.describe}</p>
-              <div className="flex justify-end mt-1">
+              <div className="flex justify-between items-center mt-1">
+                <StatusBadge isAccepted={comment.isAccepted} />
                 <img
                   src={vidible}
                   alt="view"

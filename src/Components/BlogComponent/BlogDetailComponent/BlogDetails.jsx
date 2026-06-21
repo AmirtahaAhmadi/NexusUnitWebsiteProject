@@ -20,7 +20,13 @@ import Footer from "../../Footer/Footer";
 import * as Yup from "yup";
 import { Field, Form, Formik, ErrorMessage } from "formik";
 import { getUserProfileInfo } from "../../../core/Interceptor/Services/DashboardServices/get";
-import { addComment } from "../../../core/Interceptor/Services/BlogDetailsServices/post";
+import {
+  addComment,
+  addNewsLike,
+  addNewsDissLike,
+  addCommentLike,
+  addReplyComment,
+} from "../../../core/Interceptor/Services/BlogDetailsServices/post";
 import Disslike from "../../../icons/Dislike";
 import Like1 from "../../../icons/Like";
 import Hearts from "../../../icons/Hearts";
@@ -34,6 +40,15 @@ const CoursesPage = () => {
   const [BlogComment, setBlogComment] = useState([]);
   const [isLoadingComment, setisLoadingComment] = useState(false);
 
+  // لایک/دیسلایک خبر
+  const [newsLikeCount, setNewsLikeCount] = useState(0);
+  const [newsDissLikeCount, setNewsDissLikeCount] = useState(0);
+  const [newsLikeStatus, setNewsLikeStatus] = useState(null); // "like" | "disslike" | null
+  const [isLikeLoading, setIsLikeLoading] = useState(false);
+
+  // ریپلی
+  const [activeReplyId, setActiveReplyId] = useState(null); // id کامنتی که فرم ریپلی باز است
+
   const { id } = useParams();
 
   const dateToLocal = (a) => {
@@ -43,6 +58,10 @@ const CoursesPage = () => {
 
   const validationSchema = Yup.object({
     describe: Yup.string().required("متن کامنت الزامی است"),
+  });
+
+  const replyValidationSchema = Yup.object({
+    describe: Yup.string().required("متن پاسخ الزامی است"),
   });
 
   const initialValues = { describe: "" };
@@ -65,6 +84,8 @@ const CoursesPage = () => {
       const response = await NewsBlogDetail({ Id: Id });
       const newsItem = response.data.news.find((item) => item.id === Id);
       setBlogDetails(newsItem);
+      setNewsLikeCount(newsItem?.currentLikeCount || 0);
+      setNewsDissLikeCount(newsItem?.currentDissLikeCount || 0);
     } catch (error) {
       console.error(error);
     } finally {
@@ -84,8 +105,69 @@ const CoursesPage = () => {
     }
   };
 
+  // لایک خبر
+  const handleNewsLike = async () => {
+    if (isLikeLoading) return;
+    setIsLikeLoading(true);
+    try {
+      await addNewsLike(id);
+      if (newsLikeStatus === "like") {
+        setNewsLikeCount((prev) => prev - 1);
+        setNewsLikeStatus(null);
+      } else {
+        setNewsLikeCount((prev) => prev + 1);
+        if (newsLikeStatus === "disslike")
+          setNewsDissLikeCount((prev) => prev - 1);
+        setNewsLikeStatus("like");
+      }
+    } catch (error) {
+      console.error("خطا در لایک:", error.response?.data);
+    } finally {
+      setIsLikeLoading(false);
+    }
+  };
+
+  // دیسلایک خبر
+  const handleNewsDissLike = async () => {
+    if (isLikeLoading) return;
+    setIsLikeLoading(true);
+    try {
+      await addNewsDissLike(id);
+      if (newsLikeStatus === "disslike") {
+        setNewsDissLikeCount((prev) => prev - 1);
+        setNewsLikeStatus(null);
+      } else {
+        setNewsDissLikeCount((prev) => prev + 1);
+        if (newsLikeStatus === "like") setNewsLikeCount((prev) => prev - 1);
+        setNewsLikeStatus("disslike");
+      }
+    } catch (error) {
+      console.error("خطا در دیسلایک:", error.response?.data);
+    } finally {
+      setIsLikeLoading(false);
+    }
+  };
+
+  // لایک کامنت
+  const handleCommentLike = async (commentId) => {
+    try {
+      await addCommentLike(commentId, "Like");
+      setBlogComment((prev) =>
+        prev.map((c) =>
+          c.id === commentId
+            ? { ...c, currentLikeCount: (c.currentLikeCount || 0) + 1 }
+            : c,
+        ),
+      );
+    } catch (error) {
+      console.error("خطا در لایک کامنت:", error.response?.data);
+    }
+  };
+
+  // ارسال کامنت اصلی
   const handleSubmitComment = async (values, { resetForm }) => {
     try {
+<<<<<<< HEAD
       const response = await addComment(
         id,
         "",
@@ -93,11 +175,15 @@ const CoursesPage = () => {
         values.describe,
         userInfo.id,
       );
+=======
+      await addComment(id, "", "", values.describe, userInfo.id);
+>>>>>>> feature/dashboard-MyComment
       const newComment = {
         id: Date.now().toString(),
         describe: values.describe,
         addUserFullName: userInfo.userName || "کاربر",
         currentLikeCount: 0,
+        replies: [],
       };
       setBlogComment((prev) => [newComment, ...prev]);
       resetForm();
@@ -106,6 +192,33 @@ const CoursesPage = () => {
     }
   };
 
+<<<<<<< HEAD
+=======
+  // ارسال ریپلی
+  const handleSubmitReply = async (commentId, values, { resetForm }) => {
+    try {
+      await addReplyComment(id, commentId, values.describe, userInfo.id);
+      const newReply = {
+        id: Date.now().toString(),
+        describe: values.describe,
+        addUserFullName: userInfo.userName || "کاربر",
+        currentLikeCount: 0,
+      };
+      setBlogComment((prev) =>
+        prev.map((c) =>
+          c.id === commentId
+            ? { ...c, replies: [...(c.replies || []), newReply] }
+            : c,
+        ),
+      );
+      resetForm();
+      setActiveReplyId(null);
+    } catch (error) {
+      console.error("خطا در ارسال پاسخ:", error.response?.data);
+    }
+  };
+
+>>>>>>> feature/dashboard-MyComment
   useEffect(() => {
     fetchUserInfo();
   }, []);
@@ -134,7 +247,11 @@ const CoursesPage = () => {
                   alt=""
                   className="w-full h-auto rounded-2xl object-cover"
                 />
+<<<<<<< HEAD
                 <div className="absolute flex items-center rounded-3xl right-4 top-4 bg-white py-2 px-3 gap-1">
+=======
+                <div className="absolute flex items-center rounded-3xl right-3 top-3 bg-white py-2 px-3 gap-1">
+>>>>>>> feature/dashboard-MyComment
                   <div className="w-6 select-none">
                     <Hearts />
                   </div>
@@ -143,10 +260,17 @@ const CoursesPage = () => {
               </div>
 
               <div className="flex flex-col gap-4 w-full md:w-1/2">
+<<<<<<< HEAD
                 <h2 className="text-2xl sm:text-3xl xl:text-[32px] font-bold dark:text-white-400">
                   {BlogDetails.title}
                 </h2>
                 <p className="text-base text-gray-600 dark:text-white-300">
+=======
+                <h2 className="text-2xl sm:text-3xl font-bold">
+                  {BlogDetails.title}
+                </h2>
+                <p className="text-base text-gray-600">
+>>>>>>> feature/dashboard-MyComment
                   {BlogDetails.describe}
                 </p>
 
@@ -154,30 +278,45 @@ const CoursesPage = () => {
                   <div className="flex gap-4 flex-wrap">
                     <div className="flex items-center gap-1">
                       <img src={eyes} alt="" className="w-4 h-4" />
+<<<<<<< HEAD
                       <span className="text-custom-blue-1 text-sm">
+=======
+                      <span className="text-sm text-custom-blue-1">
+>>>>>>> feature/dashboard-MyComment
                         {BlogDetails.currentView} بازدید
                       </span>
                     </div>
                     <div className="flex items-center gap-1">
                       <img src={calender} alt="" className="w-4 h-4" />
+<<<<<<< HEAD
                       <span className="text-custom-blue-2 text-sm">
+=======
+                      <span className="text-sm text-custom-blue-2">
+>>>>>>> feature/dashboard-MyComment
                         {dateToLocal(BlogDetails.insertDate)}
                       </span>
                     </div>
                   </div>
                   <div className="flex items-center gap-2 shadow-[0px_0px_50px_0px_#0000000D] rounded-2xl px-3 py-2 dark:bg-custom-gray-6">
                     <img src={face} alt="" className="w-10 h-10 rounded-xl" />
+<<<<<<< HEAD
                     <Link
                       to={`/teacherDetail/${BlogDetails.addUserId}`}
                       className="text-BigText dark:text-AsatidBartar text-[16px] font-bold"
                     >
                       {BlogDetails.addUserFullName}
                     </Link>
+=======
+                    <span className="font-bold text-sm">
+                      {BlogDetails.addUserFullName}
+                    </span>
+>>>>>>> feature/dashboard-MyComment
                   </div>
                 </div>
               </div>
             </div>
 
+<<<<<<< HEAD
             <div className="flex justify-center mt-10">
               <div className="w-full max-w-4xl flex flex-col gap-6">
                 <h1 className="text-BigText text-2xl font-bold dark:text-white-400">
@@ -252,16 +391,111 @@ const CoursesPage = () => {
                       <span>{BlogDetails.currentDissLikeCount}</span>
                     </div>
                   </div>
+=======
+            {/* متن بلاگ */}
+            <div className="mt-10 flex flex-col gap-4">
+              <h1 className="text-xl font-bold">چگونه اموزش ببینیم ؟</h1>
+              <p className="text-base text-gray-600 leading-8">
+                فرض کنید شما در حال خواندن یک کتاب هستید، در صفحه 30 یک چیزی را
+                متوجه نشدین...
+              </p>
+              <p className="text-base text-gray-600 leading-8">
+                افزایش انرژی: کافئین به‌عنوان یک محرک عصبی عمل می‌کند...
+              </p>
+            </div>
+
+            {/* ویدیو */}
+            <div className="mt-8 w-full flex justify-center">
+              <img
+                src={vidio}
+                alt=""
+                className="w-full max-w-3xl rounded-3xl"
+              />
+            </div>
+
+            {/* متن پایانی */}
+            <div className="mt-6 flex flex-col gap-3">
+              <p className="text-base text-gray-600 leading-8">
+                مثال برای آموزش از روی کتاب بود ولی برای ویدئو یا پادکست هم صدق
+                میکند.
+              </p>
+              <p className="text-base text-gray-600">
+                امیدوارم مقاله مفیدی برای شما واقع بوده باشه.
+              </p>
+            </div>
+
+            {/* اشتراک گذاری */}
+            <div className="mt-6 flex justify-between items-center bg-white rounded-2xl px-6 py-4 shadow-sm">
+              <div className="flex items-center gap-2">
+                <img src={share} alt="" className="h-5 w-5" />
+                <span className="font-bold text-base">اشتراک گذاری</span>
+              </div>
+              <div className="flex gap-4">
+                <img src={faceBook} alt="" />
+                <img src={toueter} alt="" />
+                <img src={instagram} alt="" />
+              </div>
+            </div>
+
+            {/* امتیاز و لایک/دیسلایک خبر */}
+            <div className="mt-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+              <div className="flex items-center gap-4 flex-wrap">
+                <img src={star} alt="" className="h-6" />
+                <span className="text-sm">
+                  امتیاز {BlogDetails.currentView} نفر
+                </span>
+                <button className="px-4 py-2 rounded-full text-xs text-white bg-BlueForSomeicons">
+                  ثبت دیدگاه
+                </button>
+              </div>
+              <div className="flex items-center gap-4 flex-wrap">
+                <span className="text-sm">آیا از این مقاله راضی بودید؟</span>
+                <div className="flex gap-3">
+                  {/* دکمه لایک */}
+                  <button
+                    onClick={handleNewsLike}
+                    disabled={isLikeLoading}
+                    className={`flex items-center gap-1 rounded-full px-4 py-2 transition-colors duration-200 ${
+                      newsLikeStatus === "like"
+                        ? "bg-green-100 text-green-600"
+                        : "bg-[#eceff1] text-gray-600"
+                    }`}
+                  >
+                    <Like1 />
+                    <span>{newsLikeCount}</span>
+                  </button>
+                  {/* دکمه دیسلایک */}
+                  <button
+                    onClick={handleNewsDissLike}
+                    disabled={isLikeLoading}
+                    className={`flex items-center gap-1 rounded-full px-4 py-2 transition-colors duration-200 ${
+                      newsLikeStatus === "disslike"
+                        ? "bg-red-100 text-red-500"
+                        : "bg-[#eceff1] text-gray-600"
+                    }`}
+                  >
+                    <Disslike />
+                    <span>{newsDissLikeCount}</span>
+                  </button>
+>>>>>>> feature/dashboard-MyComment
                 </div>
               </div>
             </div>
 
+<<<<<<< HEAD
             <div className="flex justify-center mt-10 mb-10">
               <div className="w-full max-w-4xl shadow-[0px_0px_50px_0px_#0000000D] rounded-3xl p-6 flex flex-col gap-6">
                 <h2 className="font-bold text-2xl text-center dark:text-white-400">
+=======
+            {/* بخش کامنت‌ها */}
+            <div className="mt-10 mb-10">
+              <div className="bg-white rounded-3xl shadow-sm p-6 flex flex-col gap-6">
+                <h2 className="font-bold text-2xl text-center">
+>>>>>>> feature/dashboard-MyComment
                   نظر کاربران درباره این مقاله
                 </h2>
 
+                {/* فرم کامنت اصلی */}
                 <Formik
                   initialValues={initialValues}
                   validationSchema={validationSchema}
@@ -279,6 +513,14 @@ const CoursesPage = () => {
                       component="span"
                       className="text-red-700"
                     />
+<<<<<<< HEAD
+=======
+                    <ErrorMessage
+                      name="describe"
+                      component="span"
+                      className="text-red-600 text-sm"
+                    />
+>>>>>>> feature/dashboard-MyComment
                     <div className="flex justify-center">
                       <button
                         type="submit"
@@ -290,6 +532,7 @@ const CoursesPage = () => {
                   </Form>
                 </Formik>
 
+                {/* لیست کامنت‌ها */}
                 <div className="flex flex-col gap-5">
                   {isLoadingComment ? (
                     <p className="text-green-400 text-center">
@@ -302,13 +545,19 @@ const CoursesPage = () => {
                           key={comment.id}
                           className="flex flex-col gap-2 border-b pb-4"
                         >
+<<<<<<< HEAD
                           <div className="flex justify-between items-center flex-wrap gap-2">
+=======
+                          {/* هدر کامنت */}
+                          <div className="flex justify-between items-center">
+>>>>>>> feature/dashboard-MyComment
                             <div className="flex items-center gap-3">
                               <img
                                 src={face2}
                                 alt=""
                                 className="w-10 h-10 rounded-full"
                               />
+<<<<<<< HEAD
                               <span className="text-black dark:text-white-400">
                                 {comment.addUserFullName}
                               </span>
@@ -329,11 +578,120 @@ const CoursesPage = () => {
                             </div>
                             <div className="flex items-center gap-1 cursor-pointer">
                               <span className="text-Text text-[16px] dark:text-white-400">
+=======
+                              <span className="font-medium">
+                                {comment.addUserFullName}
+                              </span>
+                            </div>
+                            <span className="text-sm text-gray-400">
+                              2 روز پیش
+                            </span>
+                          </div>
+
+                          {/* متن کامنت */}
+                          <p className="text-gray-600 text-sm leading-7">
+                            {comment.describe}
+                          </p>
+
+                          {/* اکشن‌های کامنت */}
+                          <div className="flex gap-4">
+                            {/* لایک کامنت */}
+                            <button
+                              onClick={() => handleCommentLike(comment.id)}
+                              className="flex items-center gap-1 hover:opacity-75 transition-opacity"
+                            >
+                              <span className="text-red-400 text-sm">
+                                {comment.currentLikeCount}
+                              </span>
+                              <img src={hart} alt="" className="w-4 h-4" />
+                            </button>
+
+                            {/* دکمه پاسخ */}
+                            <button
+                              onClick={() =>
+                                setActiveReplyId(
+                                  activeReplyId === comment.id
+                                    ? null
+                                    : comment.id,
+                                )
+                              }
+                              className="flex items-center gap-1 cursor-pointer hover:opacity-75 transition-opacity"
+                            >
+                              <span className="text-sm text-gray-500">
+>>>>>>> feature/dashboard-MyComment
                                 پاسخ
                               </span>
                               <img src={message} alt="" className="w-4 h-4" />
-                            </div>
+                            </button>
                           </div>
+
+                          {/* ریپلی‌های موجود */}
+                          {comment.replies && comment.replies.length > 0 && (
+                            <div className="mr-8 flex flex-col gap-3 mt-2">
+                              {comment.replies.map((reply) => (
+                                <div
+                                  key={reply.id}
+                                  className="bg-gray-50 rounded-xl p-3 flex flex-col gap-1"
+                                >
+                                  <div className="flex items-center gap-2">
+                                    <img
+                                      src={face2}
+                                      alt=""
+                                      className="w-7 h-7 rounded-full"
+                                    />
+                                    <span className="font-medium text-sm">
+                                      {reply.addUserFullName}
+                                    </span>
+                                  </div>
+                                  <p className="text-gray-600 text-sm leading-6 pr-9">
+                                    {reply.describe}
+                                  </p>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+
+                          {/* فرم ریپلی */}
+                          {activeReplyId === comment.id && (
+                            <div className="mr-8 mt-2">
+                              <Formik
+                                initialValues={initialValues}
+                                validationSchema={replyValidationSchema}
+                                onSubmit={(values, helpers) =>
+                                  handleSubmitReply(comment.id, values, helpers)
+                                }
+                              >
+                                <Form className="flex flex-col gap-2">
+                                  <Field
+                                    as="textarea"
+                                    name="describe"
+                                    placeholder="پاسخ خود را بنویسید..."
+                                    className="w-full h-20 rounded-xl outline-none resize-none border-2 border-[#cfd8dc] text-gray-400 p-3 text-sm"
+                                  />
+                                  <ErrorMessage
+                                    name="describe"
+                                    component="span"
+                                    className="text-red-600 text-xs"
+                                  />
+                                  <div className="flex gap-2">
+                                    <button
+                                      type="submit"
+                                      className="px-4 py-2 rounded-full text-xs text-white bg-BlueForSomeicons"
+                                    >
+                                      ارسال پاسخ
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => setActiveReplyId(null)}
+                                      className="px-4 py-2 rounded-full text-xs text-gray-500 bg-gray-100"
+                                    >
+                                      انصراف
+                                    </button>
+                                  </div>
+                                </Form>
+                              </Formik>
+                            </div>
+                          )}
                         </div>
                       ))}
 
@@ -363,4 +721,8 @@ const CoursesPage = () => {
   );
 };
 
+<<<<<<< HEAD
 export default CoursesPage;
+=======
+export default blogdetail;
+>>>>>>> feature/dashboard-MyComment
