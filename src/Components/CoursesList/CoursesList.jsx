@@ -23,7 +23,7 @@ const CoursesList = ({ filters, setTotalPages, itemsInPageView, viewNumber }) =>
         sortType: filters.sortType || 'asc',
         query: filters.query,
         costDown: filters.costDown,
-        costUp: 10000000,
+        costUp: filters.costUp,
         listTech: filters.listTech,
         // courseLvlId: filters.courseLvlId || 1,
         courseTypeId: filters.courseTypeId,

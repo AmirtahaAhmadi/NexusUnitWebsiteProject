@@ -1,16 +1,20 @@
 import React from 'react';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
-import mapImg from '/Images/MapImg.png';
+import { toast, ToastContainer } from 'react-toastify';
 import { putUpdateUserProfileInfo } from '../../../../core/Interceptor/Services/DashboardServices/put';
+import mapImg from '/Images/MapImg.png';
+import useDarkMode from '../../../../Hooks/useDarkMode';
 
 const LocationInfoSection = ({ userInfo, setProfileInfoRender }) => {
+  const { isDarkOn } = useDarkMode();
   const validationSchema2 = Yup.object({
     homeAdderess: Yup.string().required("اینپوت آدرس نمی تواند خالی باشد"),
   });
   return (
     <>
       <div className='w-full flex flex-col items-center gap-7'>
+        <ToastContainer position='top-right' rtl={true} theme={isDarkOn ? 'dark' : 'light'} />
         <Formik
           initialValues={{
             homeAdderess: userInfo.homeAdderess === 'null' || userInfo.homeAdderess === 'undefined' ? '' : userInfo.homeAdderess,
@@ -34,9 +38,10 @@ const LocationInfoSection = ({ userInfo, setProfileInfoRender }) => {
               );
               console.log(response)
               if (response.data.success === true) {
-                // alert(response.data.message)
+                toast.success('پروفایل شما با موفقیت بروز شد')
               }
             } catch (error) {
+              toast.error('متاسفانه مشکلی پیش آمده')
               if (error.response) {
                 console.log('Error Data: ', error.response.data)
                 if (error.response.data.success === false) {

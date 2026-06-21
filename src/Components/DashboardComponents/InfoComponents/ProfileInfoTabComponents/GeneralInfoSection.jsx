@@ -1,13 +1,16 @@
 import React, { useState } from 'react';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
+import { toast, ToastContainer } from 'react-toastify';
+import { putUpdateUserProfileInfo } from '../../../../core/Interceptor/Services/DashboardServices/put';
 import userImg from '/Images/UserImg.png';
 import cameraIcon from '../../../../core/Icons/CameraIcon.svg';
-import { putUpdateUserProfileInfo } from '../../../../core/Interceptor/Services/DashboardServices/put';
 import ProfileImageOption from './ProfileImageOption';
+import useDarkMode from '../../../../Hooks/useDarkMode';
 
 const GeneralInfoSection = ({ userInfo, setProfileInfoRender }) => {
   const [profileImageOptOpenStatus, setProfileImageOptOpenStatus] = useState(false);
+  const { isDarkOn } = useDarkMode();
   const validationSchema1 = Yup.object({
     fName: Yup.string().required("اینپوت نام نمی تواند خالی باشد"),
     lName: Yup.string().required("اینپوت نام خانوادگی نمی تواند خالی باشد"),
@@ -17,6 +20,7 @@ const GeneralInfoSection = ({ userInfo, setProfileInfoRender }) => {
   return (
     <>
       <div className='w-full flex flex-col items-center gap-7'>
+        <ToastContainer position='top-right' rtl={true} theme={isDarkOn ? 'dark' : 'light'} />
         <div className='w-45 max-[500px]:w-35 h-45 max-[500px]:h-35 relative flex justify-center items-center overflow-hidden rounded-full'>
           <img src={userInfo.currentPictureAddress || userImg} alt="userImg" className='w-full h-full shadow-[-2px_2px_8px_0px_#848484] rounded-full' />
           <button type="button" onClick={() => { setProfileImageOptOpenStatus(true) }} className='w-full h-12 absolute bottom-0 flex justify-center items-center bg-custom-black-2 cursor-pointer'><img src={cameraIcon} alt="cameraIcon" className='w-8 max-[500px]:w-7 h-8 max-[500px]:h-7' /></button>
@@ -49,9 +53,10 @@ const GeneralInfoSection = ({ userInfo, setProfileInfoRender }) => {
               );
               console.log(response)
               if (response.data.success === true) {
-                // alert(response.data.message)
+                toast.success('پروفایل شما با موفقیت بروز شد')
               }
             } catch (error) {
+              toast.error('متاسفانه مشکلی پیش آمده')
               if (error.response) {
                 console.log('Error Data: ', error.response.data)
                 if (error.response.data.success === false) {
@@ -107,6 +112,12 @@ const GeneralInfoSection = ({ userInfo, setProfileInfoRender }) => {
               <div className='w-[48%] max-sm:w-full h-22 relative flex flex-col gap-1'>
                 <label htmlFor="userAbout" className='text-[14px] text-custom-gray-1'>درباره من</label>
                 <Field type="text" name="userAbout" id="userAbout" placeholder="توضیحات بیشتر راجب خود را وارد کنید" className='w-full h-11 px-2 text-[14px] text-custom-gray-1 border border-custom-gray-5 rounded-xl focus:outline-1 focus:outline-custom-blue-2' />
+              </div>
+            </div>
+            <div className='w-full h-22 max-sm:h-44 flex max-sm:flex-col items-center'>
+              <div className='w-[48%] max-sm:w-full h-22 relative flex flex-col gap-1'>
+                <label htmlFor="phoneNumber" className='text-[14px] text-custom-gray-1'>شماره تماس</label>
+                <Field type="text" name="phoneNumber" id="phoneNumber" value={userInfo.phoneNumber} disabled placeholder="شماره تماس خود را وارد کنید" className='w-full h-11 px-2 text-[14px] text-custom-gray-1 border border-custom-gray-5 opacity-40 rounded-xl focus:outline-1 focus:outline-custom-blue-2' />
               </div>
             </div>
             <div className='w-full flex items-center'>

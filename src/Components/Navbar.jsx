@@ -48,7 +48,7 @@ const Navbar = () => {
     <>
       <div className={`w-360 max-xl:w-full h-14 ${isPositionFixed ? 'block' : 'hidden'}`}></div>
       <div className={`w-360 max-xl:w-full h-14 lg:px-20 sm:px-8 max-sm:px-3 ${isPositionFixed && 'fixed top-8'} flex justify-between items-center backdrop-blur-sm text-custom-gray-1 dark:text-white-400 transition-all duration-200 rounded-2xl z-150`}>
-        <div onClick={() => { handleNavigation1() }} className='h-7.75 flex items-center gap-3 max-sm:gap-1'>
+        <div onClick={() => { handleNavigation1() }} className='h-7.75 flex items-center gap-3 max-sm:gap-1 cursor-pointer'>
           <div className='w-[43.83px] max-lg:w-9 max-sm:w-7 h-[30.68px] max-lg:h-7 max-sm:h-5'><img src={siteIcon} alt="siteIcon" className='w-full h-full' /></div>
           <p className='text-[20px] max-lg:text-[18px] max-sm:text-[14px] font-bold'>هگزا اسکواد</p>
         </div>

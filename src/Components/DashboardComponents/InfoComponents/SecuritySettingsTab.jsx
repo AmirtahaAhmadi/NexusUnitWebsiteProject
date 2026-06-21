@@ -3,9 +3,11 @@ import { useOutletContext } from 'react-router-dom';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
 import { postChangePassword } from '../../../core/Interceptor/Services/DashboardServices/post';
+import { putEditSecurity } from '../../../core/Interceptor/Services/DashboardServices/put';
 
 const SecuritySettingsTab = () => {
   const { userInfo, setProfileInfoRender } = useOutletContext();
+  // console.log(userInfo)
   const validationSchema1 = Yup.object({
     oldPassword: Yup.string().required("اینپوت رمز فعلی نمی تواند خالی باشد"),
     newPassword: Yup.string().required("اینپوت رمز جدید نمی تواند خالی باشد"),
@@ -43,7 +45,7 @@ const SecuritySettingsTab = () => {
               }
             }
             finally {
-              window.location.reload();
+              // window.location.reload();
             }
           }}
           validationSchema={validationSchema1}
@@ -69,33 +71,33 @@ const SecuritySettingsTab = () => {
         <Formik
           initialValues={{
             currentPassword: '',
-            twoStepLogin: false,
+            twoStepAuth: false,
           }}
-          // onSubmit={async (values) => {
-          //   try {
-          //     const response = await postChangePassword(values.oldPassword);
-          //     console.log(response)
-          //     if (response.data.success === true) {
-          //       alert(response.data.message)
-          //     }
-          //   } catch (error) {
-          //     if (error.response) {
-          //       console.log('Error Data: ', error.response.data)
-          //       if (error.response.data.success === false) {
-          //         console.log(error.response.data.message)
-          //       } else {
-          //         console.log('خطایی رخ داده است')
-          //       }
-          //     } else if (error.request) {
-          //       console.log('خطا در ارتباط با سرور لطفا اینترنت خود را بررسی کنید')
-          //     } else {
-          //       console.error(error)
-          //     }
-          //   }
-          //   finally {
-          //     window.location.reload();
-          //   }
-          // }}
+          onSubmit={async (values) => {
+            try {
+              const response = await putEditSecurity(values.twoStepAuth, userInfo.gmail, userInfo.telegramLink);
+              console.log(response)
+              if (response.data.success === true) {
+                alert(response.data.message)
+              }
+            } catch (error) {
+              if (error.response) {
+                console.log('Error Data: ', error.response.data)
+                if (error.response.data.success === false) {
+                  console.log(error.response.data.message)
+                } else {
+                  console.log('خطایی رخ داده است')
+                }
+              } else if (error.request) {
+                console.log('خطا در ارتباط با سرور لطفا اینترنت خود را بررسی کنید')
+              } else {
+                console.error(error)
+              }
+            }
+            finally {
+              // window.location.reload();
+            }
+          }}
           validationSchema={validationSchema2}
         >
           <Form className='w-full flex flex-col items-center gap-5'>
@@ -106,8 +108,8 @@ const SecuritySettingsTab = () => {
                 <ErrorMessage name="currentPassword" component={'span'} className='absolute bottom-0 right-0 text-custom-red-5 text-[11px]' />
               </div>
               <div className='w-[48%] max-sm:w-full h-22 relative flex items-center gap-2'>
-                <label htmlFor="twoStepLogin" className='text-[14px] text-custom-gray-1'>مایل به ورود دو مرحله ای هستم</label>
-                <Field type="checkbox" name="twoStepLogin" id="twoStepLogin" className='w-5 h-5 appearance-none border border-white-700 bg-white-400 cursor-pointer rounded-lg checked:bg-[url("/Images/checkbox.png")] checked:bg-size-[100%_100%] checked:bg-no-repeat checked:border-0' />
+                <label htmlFor="twoStepAuth" className='text-[14px] text-custom-gray-1'>مایل به ورود دو مرحله ای هستم</label>
+                <Field type="checkbox" name="twoStepAuth" id="twoStepAuth" className='w-5 h-5 appearance-none border border-white-700 bg-white-400 cursor-pointer rounded-lg checked:bg-[url("/Images/checkbox.png")] checked:bg-size-[100%_100%] checked:bg-no-repeat checked:border-0' />
               </div>
             </div>
             <div className='w-full flex items-center'>

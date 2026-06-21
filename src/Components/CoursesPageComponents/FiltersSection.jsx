@@ -27,7 +27,8 @@ const FiltersSection = () => {
   const [FiltersForShow, setFiltersForShow] = useState({
     filteredCategories: '',
     filteredCourseTeachersIds: '',
-    filteredCoursePrice: '',
+    filteredCourseCostDown: '',
+    filteredCourseCostUp: '',
     filteredSortingCol: '',
   });
   const [categoriesOpenStatus, setCategoriesOpenStatus] = useState(true);
@@ -185,7 +186,14 @@ const FiltersSection = () => {
                       max={MAX}
                       step={100000}
                       values={priceValues}
-                      onChange={(v) => setPriceValues(v)}
+                      onChange={(v) => {
+                        setPriceValues(v)
+                        setFiltersForShow(prevState => ({
+                          ...prevState,
+                          filteredCourseCostDown: priceValues[0],
+                          filteredCourseCostUp: priceValues[1],
+                        }))
+                      }}
                       rtl={true}
                       renderTrack={({ props, children }) => (
                         <div {...props} className='w-full h-1.5 rounded-full' style={{

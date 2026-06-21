@@ -1,12 +1,16 @@
 import React from 'react';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
+import { toast, ToastContainer } from 'react-toastify';
 import { putUpdateUserProfileInfo } from '../../../../core/Interceptor/Services/DashboardServices/put';
+import useDarkMode from '../../../../Hooks/useDarkMode';
 
 const SocialMediaInfoSection = ({ userInfo, setProfileInfoRender }) => {
+  const { isDarkOn } = useDarkMode();
   return (
     <>
       <div className='w-full flex flex-col items-center gap-7'>
+        <ToastContainer position='top-right' rtl={true} theme={isDarkOn ? 'dark' : 'light'} />
         <Formik
           initialValues={{
             linkdinProfile: userInfo.linkdinProfile === 'null' || userInfo.linkdinProfile === 'undefined' ? '' : userInfo.linkdinProfile,
@@ -29,9 +33,10 @@ const SocialMediaInfoSection = ({ userInfo, setProfileInfoRender }) => {
               );
               console.log(response)
               if (response.data.success === true) {
-                // alert(response.data.message)
+                toast.success('پروفایل شما با موفقیت بروز شد')
               }
             } catch (error) {
+              toast.error('متاسفانه مشکلی پیش آمده')
               if (error.response) {
                 console.log('Error Data: ', error.response.data)
                 if (error.response.data.success === false) {
@@ -60,8 +65,14 @@ const SocialMediaInfoSection = ({ userInfo, setProfileInfoRender }) => {
               </div>
               <div className='w-[48%] max-sm:w-full h-22 relative flex flex-col gap-1'>
                 <label htmlFor="telegramLink" className='text-[14px] text-custom-gray-1'>تلگرام</label>
-                <Field type="text" name="telegramLink" id="telegramLink" placeholder="t.me/example" className='w-full h-11 px-2 text-[14px] text-custom-gray-1 border border-custom-gray-5 rounded-xl focus:outline-1 focus:outline-custom-blue-2' />
+                <Field type="text" name="telegramLink" id="telegramLink" placeholder="example" className='w-full h-11 px-2 text-[14px] text-custom-gray-1 border border-custom-gray-5 rounded-xl focus:outline-1 focus:outline-custom-blue-2' />
                 <ErrorMessage name="telegramLink" component={'span'} className='absolute bottom-0 right-0 text-custom-red-5 text-[11px]' />
+              </div>
+            </div>
+            <div className='w-full h-22 max-sm:h-44 flex max-sm:flex-col items-center'>
+              <div className='w-[48%] max-sm:w-full h-22 relative flex flex-col gap-1'>
+                <label htmlFor="email" className='text-[14px] text-custom-gray-1'>ایمیل</label>
+                <Field type="text" name="email" id="email" value={userInfo.email} disabled placeholder="ایمیل خود را وارد کنید" className='w-full h-11 px-2 text-[14px] text-custom-gray-1 border border-custom-gray-5 opacity-40 rounded-xl focus:outline-1 focus:outline-custom-blue-2' />
               </div>
             </div>
             <div className='w-full flex items-center'>

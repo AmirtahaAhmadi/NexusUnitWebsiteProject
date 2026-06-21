@@ -19,6 +19,7 @@ const FilteredCoursesSection = ({ filters, resetFiltersStatus, setResetFiltersSt
     sortType: '',
     query: '',
     costDown: '',
+    costUp: '',
     listTech: '',
     courseLvlId: '',
     courseTypeId: '',
@@ -46,6 +47,7 @@ const FilteredCoursesSection = ({ filters, resetFiltersStatus, setResetFiltersSt
         sortType: '',
         query: '',
         costDown: '',
+        costUp: '',
         listTech: '',
         courseLvlId: '',
         courseTypeId: '',
@@ -68,7 +70,8 @@ const FilteredCoursesSection = ({ filters, resetFiltersStatus, setResetFiltersSt
       setFilters2(prevState => ({
         ...prevState,
         // sortingCol: [s, filters.filteredSortingCol].join(','),
-        costDown: filters.filteredCoursePrice,
+        costDown: filters.filteredCourseCostDown,
+        costUp: filters.filteredCourseCostUp,
         listTech: filters.filteredCategories,
         teacherId: filters.filteredCourseTeachersIds,
         pageNumber: currentPage,
@@ -110,20 +113,19 @@ const FilteredCoursesSection = ({ filters, resetFiltersStatus, setResetFiltersSt
           <div className='w-50 max-[1360px]:w-40 max-[1200px]:w-35 max-[1100px]:w-32 max-[1000px]:w-40 max-[900px]:w-32 max-[700px]:w-27 max-[640px]:w-32 max-[580px]:w-28 max-[420px]:w-24 max-[700px]:pb-0.5 h-full px-2 bg-white-100 text-custom-gray-1 text-[16px] max-[1360px]:text-[14px] max-[1100px]:text-[13px] max-[1000px]:text-[14px] max-[900px]:text-[13px] max-[700px]:text-[12px] max-[640px]:text-[13px] max-[420px]:text-[10px] shadow-[0px_0px_5px_0px_#e1e1e1] rounded-2xl'>
             <select name="sorting" id="sorting" value={s} onChange={(e) => {
               setS(e.target.value)
-              if (e.target.value === 'likeCount') {
-                setFilters2(prevState => ({
-                  ...prevState,
-                  sortingCol: e.target.value,
-                  sortType: 'desc',
-                }))
-              } else {
-                setFilters2(prevState => ({
-                  ...prevState,
-                  sortingCol: e.target.value,
-                  sortType: 'asc',
-                }))
-              }
-
+              // if (e.target.value === 'likeCount') {
+              //   setFilters2(prevState => ({
+              //     ...prevState,
+              //     sortingCol: e.target.value,
+              //     sortType: 'desc',
+              //   }))
+              // } else {
+              setFilters2(prevState => ({
+                ...prevState,
+                sortingCol: e.target.value,
+                sortType: 'desc',
+              }))
+              // }
             }} className='w-full h-full px-2 border-0 outline-0 cursor-pointer rounded-2xl'>
               <option value="likeCount">محبوب ترین</option>
               <option value="cost">گران ترین ها</option>

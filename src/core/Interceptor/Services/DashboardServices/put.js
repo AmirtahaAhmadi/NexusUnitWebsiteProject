@@ -32,3 +32,15 @@ export const putUpdateUserProfileInfo = (
     },
   });
 };
+
+export const putEditSecurity = (
+  twoStepAuth,
+  recoveryEmail,
+  telegramUsername,
+) => {
+  return apiClient.put("/SharePanel/EditSecurity", {
+    twoStepAuth: twoStepAuth,
+    recoveryEmail: recoveryEmail,
+    telegramUsername: telegramUsername,
+  });
+};
