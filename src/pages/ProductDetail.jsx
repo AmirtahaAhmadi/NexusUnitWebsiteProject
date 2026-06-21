@@ -34,7 +34,7 @@ import {
 const ProductDetail = () => {
   const { id } = useParams();
   const dateToLocal = (a) => new Date(a).toLocaleDateString("fa-IR");
-
+  const [userVotes, setUserVotes] = useState({});
   const [userInfo, setUserInfo] = useState({});
   const [course, setCourse] = useState([]);
   const [productDetailCategory, setProductDetailCategory] = useState([]);
@@ -93,38 +93,98 @@ const ProductDetail = () => {
       alert("لطفاً ابتدا لاگین کنید");
       return;
     }
-    resetForm();
+
     try {
+      const newComment = {
+        id: Date.now(),
+        describe: values.describe,
+        addUserFullName: userInfo.userName || "کاربر",
+        likeCount: 0,
+        dissLikeCount: 0,
+        insertDate: new Date().toISOString(),
+      };
+
+      setGetComment((prev) => [newComment, ...prev]);
+
       await addCourseComment(id, values.describe, Number(userInfo.id));
-      fetchComments();
+
+      resetForm();
     } catch (error) {
       console.error("خطا:", error.response?.data);
+
+      fetchComments();
     }
   };
-
   const handleLike = async (commentId) => {
     if (!userInfo.id) {
       alert("لطفاً ابتدا لاگین کنید");
       return;
     }
+
+    const currentVote = userVotes[commentId];
+
+    if (currentVote === "like") return;
+
+    setGetComment((prev) =>
+      prev.map((item) =>
+        item.id === commentId
+          ? {
+              ...item,
+              likeCount: (item.likeCount || 0) + 1,
+              dissLikeCount:
+                currentVote === "dislike"
+                  ? Math.max((item.dissLikeCount || 0) - 1, 0)
+                  : item.dissLikeCount,
+            }
+          : item,
+      ),
+    );
+
+    setUserVotes((prev) => ({
+      ...prev,
+      [commentId]: "like",
+    }));
+
     try {
       await addCommentLike(commentId);
-      fetchComments();
     } catch (error) {
-      console.error("خطا لایک:", error.response?.data);
+      fetchComments();
     }
   };
-
   const handleDissLike = async (commentId) => {
     if (!userInfo.id) {
       alert("لطفاً ابتدا لاگین کنید");
       return;
     }
+
+    const currentVote = userVotes[commentId];
+
+    if (currentVote === "dislike") return;
+
+    setGetComment((prev) =>
+      prev.map((item) =>
+        item.id === commentId
+          ? {
+              ...item,
+              dissLikeCount: (item.dissLikeCount || 0) + 1,
+              likeCount:
+                currentVote === "like"
+                  ? Math.max((item.likeCount || 0) - 1, 0)
+                  : item.likeCount,
+            }
+          : item,
+      ),
+    );
+
+    setUserVotes((prev) => ({
+      ...prev,
+      [commentId]: "dislike",
+    }));
+
     try {
       await addCommentDissLike(commentId);
-      fetchComments();
     } catch (error) {
-      console.error("خطا دیسلایک:", error.response?.data);
+      fetchComments();
     }
   };
 
@@ -133,13 +193,19 @@ const ProductDetail = () => {
       alert("لطفاً ابتدا لاگین کنید");
       return;
     }
+
     try {
-      await addReplyComment(commentId, values.reply);
-      setReplyingTo(null);
+      await addReplyComment(commentId, values.reply, Number(userInfo.id));
+
       resetForm();
+      setReplyingTo(null);
+
       fetchComments();
     } catch (error) {
-      console.error("خطا پاسخ:", error.response?.data);
+      console.log("FULL ERROR:", error);
+      console.log("DATA:", error.response?.data);
+      console.log("STATUS:", error.response?.status);
+      console.log("خطا پاسخ:", error.response?.data);
     }
   };
 
@@ -435,7 +501,7 @@ const ProductDetail = () => {
                             initialValues={{ reply: "" }}
                             validationSchema={replyValidationSchema}
                             onSubmit={(values, helpers) =>
-                              handleSubmitReply(values, helpers, el.id)
+                              handleSubmitReply(values, helpers, Number(el.id))
                             }
                           >
                             <Form className="flex flex-col gap-2">
