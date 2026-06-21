@@ -47,10 +47,25 @@ const BlogCourse = () => {
   }, [currentPage, rowsOfPage, searchQValue, sortCol, sortType]);
 
   const filters = [
-    { label: "همه",             col: "Score",            type: "DESC", status: "score" },
-    { label: "محبوب ترین ها",  col: "currentLikeCount", type: "DESC", status: "Favorite" },
-    { label: "پر بازدید ترین", col: "currentView",      type: "DESC", status: "comments" },
-    { label: "جدید ترین ها",  col: "insertDate",       type: "DESC", status: "Trending" },
+    { label: "همه", col: "Score", type: "DESC", status: "score" },
+    {
+      label: "محبوب ترین ها",
+      col: "currentLikeCount",
+      type: "DESC",
+      status: "Favorite",
+    },
+    {
+      label: "پر بازدید ترین",
+      col: "currentView",
+      type: "DESC",
+      status: "comments",
+    },
+    {
+      label: "جدید ترین ها",
+      col: "insertDate",
+      type: "DESC",
+      status: "Trending",
+    },
   ];
 
   return (
