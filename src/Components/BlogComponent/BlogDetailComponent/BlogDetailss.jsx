@@ -5,7 +5,7 @@ import { NewsBlogDetail } from "../../../core/Interceptor/Services/BlogDetailsSe
 import photo2 from "../../../assets/Rectangle 34.png";
 import eyes from "../../../assets/eye.png";
 import calender from "../../../assets/calendar-2.png";
-import face from "../../../assets/Rectangle 16.png";
+import face from "../../../assets/Unsplash-Avatars_0005s_0017_harps-joseph-tAvpDE7fXgY-unsplash(1).png";
 import share from "../../../assets/share.png";
 import vidio from "../../../assets/Frame.png";
 import face2 from "../../../assets/Unsplash-Avatars_0005s_0017_harps-joseph-tAvpDE7fXgY-unsplash(1).png";
