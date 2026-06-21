@@ -41,10 +41,10 @@ const blogdetail = () => {
 
   const [newsLikeCount, setNewsLikeCount] = useState(0);
   const [newsDissLikeCount, setNewsDissLikeCount] = useState(0);
-  const [newsLikeStatus, setNewsLikeStatus] = useState(null); // "like" | "disslike" | null
+  const [newsLikeStatus, setNewsLikeStatus] = useState(null);
   const [isLikeLoading, setIsLikeLoading] = useState(false);
 
-  const [activeReplyId, setActiveReplyId] = useState(null); // id کامنتی که فرم ریپلی باز است
+  const [activeReplyId, setActiveReplyId] = useState(null);
 
   const { id } = useParams();
 
@@ -123,8 +123,6 @@ const blogdetail = () => {
     }
   };
 
- 
-
   const handleCommentLike = async (commentId) => {
     try {
       await addCommentLike(commentId, "Like");
@@ -140,7 +138,6 @@ const blogdetail = () => {
     }
   };
 
- 
   const handleSubmitComment = async (values, { resetForm }) => {
     try {
       await addComment(id, "", "", values.describe, userInfo.id);
@@ -157,7 +154,6 @@ const blogdetail = () => {
       console.error("خطا:", error.response?.data);
     }
   };
-
 
   const handleSubmitReply = async (commentId, values, { resetForm }) => {
     try {
@@ -262,7 +258,6 @@ const blogdetail = () => {
               </p>
             </div>
 
-         
             <div className="mt-8 w-full flex justify-center">
               <img
                 src={vidio}
@@ -271,7 +266,6 @@ const blogdetail = () => {
               />
             </div>
 
-          
             <div className="mt-6 flex flex-col gap-3">
               <p className="text-base text-gray-600 leading-8">
                 مثال برای آموزش از روی کتاب بود ولی برای ویدئو یا پادکست هم صدق
@@ -319,7 +313,6 @@ const blogdetail = () => {
                     <Like1 />
                     <span>{newsLikeCount}</span>
                   </buttmon>
-               
                 </div>
               </div>
             </div>
