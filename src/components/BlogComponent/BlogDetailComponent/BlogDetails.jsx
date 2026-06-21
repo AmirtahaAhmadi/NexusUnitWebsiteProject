@@ -294,33 +294,32 @@ const blogdetail = () => {
               </div>
             </div>
 
-            <div className="flex justify-center mt-6">
-              <div className="w-full max-w-4xl flex justify-between items-center flex-wrap gap-4">
-                <div className="flex items-center gap-4 flex-wrap">
-                  <img src={star} alt="" className="h-6" />
-                  <span className="text-BigText text-[16px] font-medium dark:text-white-400">امتیاز {BlogDetails.currentView} نفر</span>
-                  <button className="px-4 py-2 rounded-[80px] text-[12px] text-white-100 bg-BlueForSomeicons">ثبت دیدگاه</button>
-                </div>
-                <div className="flex items-center gap-4 flex-wrap">
-                  <span className="font-medium text-[16px] text-Text dark:text-white-400">آیا از این مقاله راضی بودید؟</span>
-                  <div className="flex gap-3">
-                    <button
-                      onClick={handleNewsLike}
-                      disabled={isLikeLoading}
-                      className={`flex items-center gap-1.5 rounded-[50px] px-4 py-2 transition-colors duration-200 ${newsLikeStatus === "like" ? "bg-green-100 text-green-600" : "bg-[#eceff1] text-gray-600"}`}
-                    >
-                      <Like1 />
-                      <span>{newsLikeCount}</span>
-                    </button>
-                    <button
-                      onClick={handleNewsDissLike}
-                      disabled={isLikeLoading}
-                      className={`flex items-center gap-1.5 rounded-[50px] px-4 py-2 transition-colors duration-200 ${newsLikeStatus === "disslike" ? "bg-red-100 text-red-500" : "bg-[#eceff1] text-gray-600"}`}
-                    >
-                      <Disslike />
-                      <span>{newsDissLikeCount}</span>
-                    </button>
-                  </div>
+            <div className="mt-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+              <div className="flex items-center gap-4 flex-wrap">
+                <img src={star} alt="" className="h-6" />
+                <span className="text-sm">
+                  امتیاز {BlogDetails.currentView} نفر
+                </span>
+                <button className="px-4 py-2 rounded-full text-xs text-white bg-BlueForSomeicons">
+                  ثبت دیدگاه
+                </button>
+              </div>
+              <div className="flex items-center gap-4 flex-wrap">
+                <span className="text-sm">آیا از این مقاله راضی بودید؟</span>
+                <div className="flex gap-3">
+                  <buttmon
+                    onClick={handleNewsLike}
+                    disabled={isLikeLoading}
+                    className={`flex items-center gap-1 rounded-full px-4 py-2 transition-colors duration-200 ${
+                      newsLikeStatus === "like"
+                        ? "bg-green-100 text-green-600"
+                        : "bg-[#eceff1] text-gray-600"
+                    }`}
+                  >
+                    <Like1 />
+                    <span>{newsLikeCount}</span>
+                  </buttmon>
+               
                 </div>
               </div>
             </div>
