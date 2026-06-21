@@ -14,6 +14,9 @@ export const addNewsLike = (newsId) => {
   return apiClient.post(`/News/NewsLike/${newsId}`);
 };
 
+export const addNewsDissLike = (newsId) => {
+  return apiClient.post(`/News/NewsDissLike/${newsId}`);
+};
 
 export const addCommentLike = (commentId, likeType = "Like") => {
   return apiClient.post(`/News/CommentLike/${commentId}?LikeType=${likeType}`);
