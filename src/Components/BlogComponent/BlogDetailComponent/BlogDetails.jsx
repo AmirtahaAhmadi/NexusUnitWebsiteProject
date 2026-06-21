@@ -307,7 +307,7 @@ const blogdetail = () => {
               <div className="flex items-center gap-4 flex-wrap">
                 <span className="text-sm">آیا از این مقاله راضی بودید؟</span>
                 <div className="flex gap-3">
-                  <button
+                  <buttmon
                     onClick={handleNewsLike}
                     disabled={isLikeLoading}
                     className={`flex items-center gap-1 rounded-full px-4 py-2 transition-colors duration-200 ${
@@ -318,7 +318,7 @@ const blogdetail = () => {
                   >
                     <Like1 />
                     <span>{newsLikeCount}</span>
-                  </button>
+                  </buttmon>
                
                 </div>
               </div>
