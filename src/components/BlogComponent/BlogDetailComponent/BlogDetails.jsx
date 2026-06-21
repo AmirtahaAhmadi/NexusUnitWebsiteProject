@@ -23,7 +23,6 @@ import { getUserProfileInfo } from "../../../core/Interceptor/Services/Dashboard
 import {
   addComment,
   addNewsLike,
-  addNewsDissLike,
   addCommentLike,
   addReplyComment,
 } from "../../../core/Interceptor/Services/BlogDetailsServices/post";
@@ -33,16 +32,19 @@ import Hearts from "../../../icons/Hearts";
 
 const blogdetail = () => {
   const [visibleCount, setVisibleCount] = useState(3);
+  const [isLoadingid, setIsLoadingid] = useState(false);
   const [userInfo, setUserInfo] = useState({});
-  const [BlogDetails, setBlogDetails] = useState(null);
+  const [BlogDetails, setBlogDetails] = useState([]);
   const [isLoadingDetail, setIsLoadingDetail] = useState(false);
   const [BlogComment, setBlogComment] = useState([]);
   const [isLoadingComment, setisLoadingComment] = useState(false);
+
   const [newsLikeCount, setNewsLikeCount] = useState(0);
   const [newsDissLikeCount, setNewsDissLikeCount] = useState(0);
-  const [newsLikeStatus, setNewsLikeStatus] = useState(null);
+  const [newsLikeStatus, setNewsLikeStatus] = useState(null); // "like" | "disslike" | null
   const [isLikeLoading, setIsLikeLoading] = useState(false);
-  const [activeReplyId, setActiveReplyId] = useState(null);
+
+  const [activeReplyId, setActiveReplyId] = useState(null); // id کامنتی که فرم ریپلی باز است
 
   const { id } = useParams();
 
