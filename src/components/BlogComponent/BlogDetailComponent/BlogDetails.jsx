@@ -33,8 +33,9 @@ import Hearts from "../../../icons/Hearts";
 
 const blogdetail = () => {
   const [visibleCount, setVisibleCount] = useState(3);
+  const [isLoadingid, setIsLoadingid] = useState(false);
   const [userInfo, setUserInfo] = useState({});
-  const [BlogDetails, setBlogDetails] = useState(null);
+  const [BlogDetails, setBlogDetails] = useState([]);
   const [isLoadingDetail, setIsLoadingDetail] = useState(false);
   const [BlogComment, setBlogComment] = useState([]);
   const [isLoadingComment, setisLoadingComment] = useState(false);
