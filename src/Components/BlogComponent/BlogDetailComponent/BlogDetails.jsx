@@ -148,7 +148,6 @@ const blogdetail = () => {
     }
   };
 
-  // لایک کامنت
   const handleCommentLike = async (commentId) => {
     try {
       await addCommentLike(commentId, "Like");
@@ -164,7 +163,6 @@ const blogdetail = () => {
     }
   };
 
-  // ارسال کامنت اصلی
   const handleSubmitComment = async (values, { resetForm }) => {
     try {
       await addComment(id, "", "", values.describe, userInfo.id);
@@ -182,7 +180,6 @@ const blogdetail = () => {
     }
   };
 
-  // ارسال ریپلی
   const handleSubmitReply = async (commentId, values, { resetForm }) => {
     try {
       await addReplyComment(id, commentId, values.describe, userInfo.id);
@@ -227,7 +224,6 @@ const blogdetail = () => {
 
         {!isLoadingDetail && BlogDetails ? (
           <>
-            {/* هدر بلاگ */}
             <div className="flex flex-col md:flex-row gap-6 mt-8 items-start">
               <div className="relative w-full md:w-1/2">
                 <img
@@ -276,7 +272,6 @@ const blogdetail = () => {
               </div>
             </div>
 
-            {/* متن بلاگ */}
             <div className="mt-10 flex flex-col gap-4">
               <h1 className="text-xl font-bold">چگونه اموزش ببینیم ؟</h1>
               <p className="text-base text-gray-600 leading-8">
@@ -288,7 +283,6 @@ const blogdetail = () => {
               </p>
             </div>
 
-            {/* ویدیو */}
             <div className="mt-8 w-full flex justify-center">
               <img
                 src={vidio}
@@ -297,7 +291,6 @@ const blogdetail = () => {
               />
             </div>
 
-            {/* متن پایانی */}
             <div className="mt-6 flex flex-col gap-3">
               <p className="text-base text-gray-600 leading-8">
                 مثال برای آموزش از روی کتاب بود ولی برای ویدئو یا پادکست هم صدق
@@ -308,7 +301,6 @@ const blogdetail = () => {
               </p>
             </div>
 
-            {/* اشتراک گذاری */}
             <div className="mt-6 flex justify-between items-center bg-white rounded-2xl px-6 py-4 shadow-sm">
               <div className="flex items-center gap-2">
                 <img src={share} alt="" className="h-5 w-5" />
@@ -321,7 +313,6 @@ const blogdetail = () => {
               </div>
             </div>
 
-            {/* امتیاز و لایک/دیسلایک خبر */}
             <div className="mt-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
               <div className="flex items-center gap-4 flex-wrap">
                 <img src={star} alt="" className="h-6" />
@@ -335,7 +326,6 @@ const blogdetail = () => {
               <div className="flex items-center gap-4 flex-wrap">
                 <span className="text-sm">آیا از این مقاله راضی بودید؟</span>
                 <div className="flex gap-3">
-                  {/* دکمه لایک */}
                   <button
                     onClick={handleNewsLike}
                     disabled={isLikeLoading}
@@ -348,7 +338,6 @@ const blogdetail = () => {
                     <Like1 />
                     <span>{newsLikeCount}</span>
                   </button>
-                  {/* دکمه دیسلایک */}
                   <button
                     onClick={handleNewsDissLike}
                     disabled={isLikeLoading}
@@ -365,14 +354,12 @@ const blogdetail = () => {
               </div>
             </div>
 
-            {/* بخش کامنت‌ها */}
             <div className="mt-10 mb-10">
               <div className="bg-white rounded-3xl shadow-sm p-6 flex flex-col gap-6">
                 <h2 className="font-bold text-2xl text-center">
                   نظر کاربران درباره این مقاله
                 </h2>
 
-                {/* فرم کامنت اصلی */}
                 <Formik
                   initialValues={initialValues}
                   validationSchema={validationSchema}
@@ -449,7 +436,6 @@ const blogdetail = () => {
                               <img src={hart} alt="" className="w-4 h-4" />
                             </button>
 
-                            {/* دکمه پاسخ */}
                             <button
                               onClick={() =>
                                 setActiveReplyId(
@@ -467,7 +453,6 @@ const blogdetail = () => {
                             </button>
                           </div>
 
-                          {/* ریپلی‌های موجود */}
                           {comment.replies && comment.replies.length > 0 && (
                             <div className="mr-8 flex flex-col gap-3 mt-2">
                               {comment.replies.map((reply) => (
@@ -493,7 +478,6 @@ const blogdetail = () => {
                             </div>
                           )}
 
-                          {/* فرم ریپلی */}
                           {activeReplyId === comment.id && (
                             <div className="mr-8 mt-2">
                               <Formik
