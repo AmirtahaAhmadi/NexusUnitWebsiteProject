@@ -116,7 +116,10 @@ const ProductDetail = () => {
   };
 
   const handleDissLike = async (commentId) => {
-    if (!userInfo.id) { alert("لطفاً ابتدا لاگین کنید"); return; }
+    if (!userInfo.id) {
+      alert("لطفاً ابتدا لاگین کنید");
+      return;
+    }
     try {
       await addCommentDissLike(commentId);
       fetchComments();
