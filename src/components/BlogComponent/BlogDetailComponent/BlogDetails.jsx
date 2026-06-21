@@ -48,7 +48,10 @@ const blogdetail = () => {
 
   const { id } = useParams();
 
-  const dateToLocal = (a) => new Date(a).toLocaleDateString("fa-IR");
+  const dateToLocal = (a) => {
+    const d = new Date(a);
+    return d.toLocaleDateString("fa-IR");
+  };
 
   const validationSchema = Yup.object({
     describe: Yup.string().required("متن کامنت الزامی است"),
@@ -61,11 +64,14 @@ const blogdetail = () => {
   const initialValues = { describe: "" };
 
   const fetchUserInfo = async () => {
+    setIsLoadingid(true);
     try {
       const response = await getUserProfileInfo();
       setUserInfo(response.data);
     } catch (error) {
       console.error(error);
+    } finally {
+      setIsLoadingid(false);
     }
   };
 
