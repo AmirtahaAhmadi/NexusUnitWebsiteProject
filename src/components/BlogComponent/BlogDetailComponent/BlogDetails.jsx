@@ -41,10 +41,10 @@ const blogdetail = () => {
 
   const [newsLikeCount, setNewsLikeCount] = useState(0);
   const [newsDissLikeCount, setNewsDissLikeCount] = useState(0);
-  const [newsLikeStatus, setNewsLikeStatus] = useState(null); // "like" | "disslike" | null
+  const [newsLikeStatus, setNewsLikeStatus] = useState(null); 
   const [isLikeLoading, setIsLikeLoading] = useState(false);
 
-  const [activeReplyId, setActiveReplyId] = useState(null);
+  const [activeReplyId, setActiveReplyId] = useState(null); // id کامنتی که فرم ریپلی باز است
 
   const { id } = useParams();
 
