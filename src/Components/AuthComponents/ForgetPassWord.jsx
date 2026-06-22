@@ -197,9 +197,9 @@ const ForgetPassWord = ({ setStatus, Step, setStep, resetCode: urlCode }) => {
                           console.log("خطایی رخ داده است");
                         }
                       } else if (error.request) {
-                        alert(
-                          "خطا در ارتباط با سرور لطفا اینترنت خود را برسی کنید",
-                        );
+                         toast.error(
+                            "خطا در ارتباط با سرور، اینترنت خود را بررسی کنید",
+                          );
                         console.log(
                           "خطا در ارتباط با سرور لطفا اینترنت خود را برسی کنید",
                         );
