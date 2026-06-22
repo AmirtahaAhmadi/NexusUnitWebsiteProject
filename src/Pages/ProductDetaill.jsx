@@ -23,6 +23,8 @@ import { ToRound } from "../assets/MakeRound/MakeRound";
 import Navbar from "../Components/Navbar";
 import Like1 from "../icons/Like";
 import Disslike from "../icons/Dislike";
+import { toast } from "react-toastify";
+
 import { getUserProfileInfo } from "../core/Interceptor/Services/DashboardServices/get";
 import {
   addCourseComment,
@@ -98,7 +100,7 @@ const ProductDetail = () => {
 
   const handleSubmitComment = async (values, { resetForm }) => {
     if (!userInfo.id) {
-      alert("لطفاً ابتدا لاگین کنید");
+      toast("   ابتدا لاگین کنید");
       return;
     }
 
@@ -150,7 +152,7 @@ const ProductDetail = () => {
 
   const handleLike = async (commentId) => {
     if (!userInfo.id) {
-      alert("لطفاً ابتدا لاگین کنید");
+      toast("   ابتدا لاگین کنید");
       return;
     }
 
@@ -183,7 +185,7 @@ const ProductDetail = () => {
 
   const handleDissLike = async (commentId) => {
     if (!userInfo.id) {
-      alert("لطفاً ابتدا لاگین کنید");
+      toast("   ابتدا لاگین کنید");
       return;
     }
 
@@ -216,7 +218,7 @@ const ProductDetail = () => {
 
   const handleSubmitReply = async (values, { resetForm }, commentId) => {
     if (!userInfo.id) {
-      alert("لطفاً ابتدا لاگین کنید");
+      toast("   ابتدا لاگین کنید");
       return;
     }
 
