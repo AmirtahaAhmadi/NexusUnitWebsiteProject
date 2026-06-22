@@ -67,7 +67,7 @@ const Login = ({ setStatus, Step, setStep }) => {
             <h2 className="text-[32px] max-md:text-2xl text-[#161439] font-semibold mt-8 mr-5   ">
               دریافت کد{" "}
             </h2>
-           <div className="flex flex-wrap gap-3 justify-around items-center">
+            <div className="flex flex-wrap gap-3 justify-around items-center">
               {" "}
               <img
                 src={cancele}
