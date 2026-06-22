@@ -30,6 +30,7 @@ import {
   addCommentDissLike,
   addReplyComment,
 } from "../core/Interceptor/Services/CoursesPageServices/postAddCourseFavorite";
+import { putUpdateCourseComment } from "../core/Interceptor/Services/CoursesPageServices/put";
 
 const ProductDetail = () => {
   const { id } = useParams();
@@ -48,6 +49,7 @@ const ProductDetail = () => {
   const [similarLoaded, setsimilarLoaded] = useState(false);
   const [added, setadded] = useState(false);
   const [replyingTo, setReplyingTo] = useState(null);
+  const [editingComment, setEditingComment] = useState(null);
 
   const line = useRef();
   const firstWidth = useRef();
@@ -60,6 +62,11 @@ const ProductDetail = () => {
 
   const replyValidationSchema = Yup.object({
     reply: Yup.string().required("متن پاسخ الزامی است"),
+  });
+
+  const updateValidationSchema = Yup.object({
+    title: Yup.string().required("عنوان الزامی است"),
+    describe: Yup.string().required("متن کامنت الزامی است"),
   });
 
   const fetchUserInfo = async () => {
@@ -78,6 +85,7 @@ const ProductDetail = () => {
   const fetchComments = () => {
     GetCommentsByID(id)
       .then((respond) => {
+        console.log("کامنت اول:", respond.data[0]);
         setGetComment(respond.data);
         setloadedComment(true);
       })
@@ -105,16 +113,41 @@ const ProductDetail = () => {
       };
 
       setGetComment((prev) => [newComment, ...prev]);
-
       await addCourseComment(id, values.describe, Number(userInfo.id));
-
       resetForm();
     } catch (error) {
       console.error("خطا:", error.response?.data);
-
       fetchComments();
     }
   };
+
+  const handleUpdateComment = async (values, { setSubmitting }) => {
+    console.log("commentId:", editingComment.id);
+    console.log("courseId:", id);
+    console.log("title:", values.title);
+    console.log("describe:", values.describe);
+    try {
+      await putUpdateCourseComment(
+        editingComment.id,
+        id,
+        values.title,
+        values.describe,
+      );
+      setGetComment((prev) =>
+        prev.map((c) =>
+          c.id === editingComment.id
+            ? { ...c, title: values.title, describe: values.describe }
+            : c,
+        ),
+      );
+      setEditingComment(null);
+    } catch (error) {
+      console.error("خطا در ویرایش:", error.response?.data);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   const handleLike = async (commentId) => {
     if (!userInfo.id) {
       alert("لطفاً ابتدا لاگین کنید");
@@ -122,7 +155,6 @@ const ProductDetail = () => {
     }
 
     const currentVote = userVotes[commentId];
-
     if (currentVote === "like") return;
 
     setGetComment((prev) =>
@@ -140,10 +172,7 @@ const ProductDetail = () => {
       ),
     );
 
-    setUserVotes((prev) => ({
-      ...prev,
-      [commentId]: "like",
-    }));
+    setUserVotes((prev) => ({ ...prev, [commentId]: "like" }));
 
     try {
       await addCommentLike(commentId);
@@ -151,6 +180,7 @@ const ProductDetail = () => {
       fetchComments();
     }
   };
+
   const handleDissLike = async (commentId) => {
     if (!userInfo.id) {
       alert("لطفاً ابتدا لاگین کنید");
@@ -158,7 +188,6 @@ const ProductDetail = () => {
     }
 
     const currentVote = userVotes[commentId];
-
     if (currentVote === "dislike") return;
 
     setGetComment((prev) =>
@@ -176,10 +205,7 @@ const ProductDetail = () => {
       ),
     );
 
-    setUserVotes((prev) => ({
-      ...prev,
-      [commentId]: "dislike",
-    }));
+    setUserVotes((prev) => ({ ...prev, [commentId]: "dislike" }));
 
     try {
       await addCommentDissLike(commentId);
@@ -196,16 +222,13 @@ const ProductDetail = () => {
 
     try {
       await addReplyComment(commentId, values.reply, Number(userInfo.id));
-
       resetForm();
       setReplyingTo(null);
-
       fetchComments();
     } catch (error) {
       console.log("FULL ERROR:", error);
       console.log("DATA:", error.response?.data);
       console.log("STATUS:", error.response?.status);
-      console.log("خطا پاسخ:", error.response?.data);
     }
   };
 
@@ -297,6 +320,96 @@ const ProductDetail = () => {
   return (
     <div className="max-w-[1900px] flex justify-center mt-5 gap-4 flex-wrap mx-auto">
       <Navbar />
+
+      {/* مودال ویرایش کامنت */}
+      {editingComment && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm"
+          onClick={() => setEditingComment(null)}
+        >
+          <div
+            className="bg-white rounded-2xl shadow-xl w-[90%] max-w-md p-6 flex flex-col gap-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <h2 className="text-[18px] font-bold text-[#263238]">
+                ویرایش نظر
+              </h2>
+              <button
+                onClick={() => setEditingComment(null)}
+                className="text-[#90A4AE] hover:text-[#455A64] transition-colors text-xl leading-none"
+              >
+                ✕
+              </button>
+            </div>
+
+            <Formik
+              initialValues={{
+                title: editingComment.title || "",
+                describe: editingComment.describe || "",
+              }}
+              validationSchema={updateValidationSchema}
+              onSubmit={handleUpdateComment}
+            >
+              {({ isSubmitting }) => (
+                <Form className="flex flex-col gap-3">
+                  <div className="flex flex-col gap-1">
+                    <label className="text-[13px] font-semibold text-[#607D8B]">
+                      عنوان
+                    </label>
+                    <Field
+                      name="title"
+                      type="text"
+                      placeholder="عنوان نظر..."
+                      className="w-full text-[14px] rounded-xl outline-none border-2 border-[#ECEFF1] focus:border-[#2196F3] text-[#455A64] px-4 py-2.5 bg-[#F5F7F8] transition-colors"
+                    />
+                    <ErrorMessage
+                      name="title"
+                      component="span"
+                      className="text-red-500 text-[11px] pr-1"
+                    />
+                  </div>
+
+                  <div className="flex flex-col gap-1">
+                    <label className="text-[13px] font-semibold text-[#607D8B]">
+                      متن نظر
+                    </label>
+                    <Field
+                      as="textarea"
+                      name="describe"
+                      placeholder="نظر خود را بنویسید..."
+                      className="w-full text-[14px] h-28 resize-none rounded-xl outline-none border-2 border-[#ECEFF1] focus:border-[#2196F3] text-[#455A64] p-3 bg-[#F5F7F8] transition-colors"
+                    />
+                    <ErrorMessage
+                      name="describe"
+                      component="span"
+                      className="text-red-500 text-[11px] pr-1"
+                    />
+                  </div>
+
+                  <div className="flex gap-3 justify-end mt-1">
+                    <button
+                      type="button"
+                      onClick={() => setEditingComment(null)}
+                      className="px-5 py-2 text-[13px] text-[#607D8B] bg-[#ECEFF1] rounded-full hover:bg-[#CFD8DC] transition-colors"
+                    >
+                      انصراف
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="px-5 py-2 text-[13px] font-semibold text-white bg-[#2196F3] rounded-full hover:opacity-90 transition-opacity disabled:opacity-60"
+                    >
+                      {isSubmitting ? "در حال ارسال..." : "ذخیره تغییرات"}
+                    </button>
+                  </div>
+                </Form>
+              )}
+            </Formik>
+          </div>
+        </div>
+      )}
+
       <div className="w-[97%] mx-auto xl:mx-0 xl:w-[848px] flex flex-col">
         <div className="w-[100%] relative rounded-[24px] overflow-hidden">
           <img src={img} />
@@ -491,6 +604,15 @@ const ProductDetail = () => {
                           <img src={message} alt="" className="w-4 h-4" />
                           <span className="text-[12px] text-[#607D8B]">
                             پاسخ
+                          </span>
+                        </div>
+                        <div
+                          onClick={() => setEditingComment(el)}
+                          className="flex items-center gap-1 cursor-pointer hover:opacity-70 transition-opacity"
+                        >
+                          <span className="text-[12px]">✏️</span>
+                          <span className="text-[12px] text-[#607D8B]">
+                            ویرایش
                           </span>
                         </div>
                       </div>

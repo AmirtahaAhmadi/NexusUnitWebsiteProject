@@ -1,13 +1,138 @@
-import { GetMyCourses } from '../../../core/Interceptor/Services/DashboardInfoServicess/get';
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { getMyCourses, getMyCoursesReserve, getNews } from "../../../core/Interceptor/Services/DashboardPageServies/get";
 
 const OverviewTab = ({ userInfo }) => {
-  console.log(userInfo);
-   
-  
-  return (
+  const [myCourses, setMyCourses] = useState([]);
+  const [myReserve, setMyReserve] = useState([]);
+  const [news, setNews] = useState([]);
 
-    <div>OverviewTab</div>
-  )
-}
+  useEffect(() => {
+    const fetchMyCourses = async () => {
+      try {
+        const fetchMyCoursesResponse = await getMyCourses();
+        setMyCourses(fetchMyCoursesResponse.data.listOfMyCourses);
+      } catch (fetchMyCoursesError) {
+        console.error("fetchMyCourses error:", fetchMyCoursesError);
+      }
+    };
+    fetchMyCourses();
+  }, []);
+
+  useEffect(() => {
+    const fetchMyReserve = async () => {
+      try {
+        const fetchMyReserveResponse = await getMyCoursesReserve();
+        setMyReserve(fetchMyReserveResponse.data);
+      } catch (fetchMyReserveError) {
+        console.error("fetchMyReserve error:", fetchMyReserveError);
+      }
+    };
+    fetchMyReserve();
+  }, []);
+
+  useEffect(() => {
+    const fetchNews = async () => {
+      try {
+        const fetchNewsResponse = await getNews();
+        setNews(fetchNewsResponse.data.news);
+      } catch (fetchNewsError) {
+        console.error("fetchNews error:", fetchNewsError);
+      }
+    };
+    fetchNews();
+  }, []);
+
+  const profilePercentage = userInfo?.profileCompletionPercentage ?? 0;
+  const radius = 33;
+  const circumference = 2 * Math.PI * radius;
+  const offset = circumference - (profilePercentage / 100) * circumference;
+
+  return (
+    <div className="flex flex-col gap-6 p-6" dir="rtl">
+
+      <div className="flex gap-4">
+        <div className="flex flex-1 flex-col items-center justify-center gap-2 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
+          <span className="text-sm text-gray-500 dark:text-gray-400">دوره‌های من</span>
+          <span className="text-4xl font-bold text-blue-500">{myCourses.length}</span>
+        </div>
+
+        <div className="flex flex-1 flex-col items-center justify-center gap-2 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
+          <span className="text-sm text-gray-500 dark:text-gray-400">پرداخت نشده</span>
+          <span className="text-4xl font-bold text-amber-500">{myReserve.length}</span>
+        </div>
+
+        <div className="flex flex-1 flex-col items-center justify-center gap-2 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
+          <span className="text-sm text-gray-500 dark:text-gray-400">تکمیل پروفایل</span>
+          <div className="relative w-20 h-20">
+            <svg className="-rotate-90" width="80" height="80" viewBox="0 0 80 80">
+              <circle
+                cx="40" cy="40" r={radius} fill="none"
+                className="stroke-gray-100 dark:stroke-gray-700"
+                strokeWidth="7"
+              />
+              <circle
+                cx="40" cy="40" r={radius} fill="none"
+                stroke="#2196F3" strokeWidth="7" strokeLinecap="round"
+                strokeDasharray={circumference}
+                strokeDashoffset={offset}
+              />
+            </svg>
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="text-sm font-bold text-gray-800 dark:text-white">{profilePercentage}%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="flex gap-4">
+        <div className="flex-1 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 dark:border-gray-700">
+            <span className="text-sm font-bold text-gray-700 dark:text-white">دوره‌های رزرو شده</span>
+            <span className="text-xs px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">
+              {myReserve.length} دوره
+            </span>
+          </div>
+          <div className="flex flex-col">
+            {myReserve.map((item) => (
+              <Link
+                to={`/courseDetails/${item.courseId}`}
+                key={item.id}
+                className="flex items-center px-4 py-3 border-b border-gray-100 dark:border-gray-700 last:border-b-0 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
+              >
+                <span className="text-xs font-medium text-gray-800 dark:text-white">
+                  {item.courseTitle ?? item.courseId}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex-1 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 dark:border-gray-700">
+            <span className="text-sm font-bold text-gray-700 dark:text-white">جدیدترین اخبار</span>
+            <span className="text-xs px-2 py-0.5 rounded-full bg-green-50 text-green-700 dark:bg-green-900/30 dark:text-green-300">
+              {news.length} خبر
+            </span>
+          </div>
+          <div className="flex flex-col">
+            {news.map((item) => (
+              <Link
+                to={`/blogDetail/${item.id}`}
+                key={item.id}
+                className="flex items-center px-4 py-3 border-b border-gray-100 dark:border-gray-700 last:border-b-0 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
+              >
+                <span className="text-xs font-medium text-gray-800 dark:text-white line-clamp-1">
+                  {item.title}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+
+    </div>
+  );
+};
 
 export default OverviewTab;

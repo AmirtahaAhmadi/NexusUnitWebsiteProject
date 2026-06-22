@@ -3,7 +3,7 @@ import photo from "../../assets/photo.png";
 import view from "../../assets/eye.png";
 import calende from "../../assets/calendar-2.png";
 import { getNewsWidthPagination } from "../../core/Interceptor/Services/BlogsPageServices/get";
-import { Link, Outlet } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const BlogCourse = () => {
   const topRef = useRef();
@@ -26,6 +26,7 @@ const BlogCourse = () => {
 
   const fetchNews = async (page, rows, col, type, search) => {
     setIsLoading(true);
+
     try {
       const response = await getNewsWidthPagination({
         RowsOfPage: rows,
@@ -35,17 +36,28 @@ const BlogCourse = () => {
         pageNumber: page,
         _t: Date.now(),
       });
-      setNews(response.data.news);
-      setTotalPages(Math.ceil(response.data.totalCount / rows));
+
+      const news = response?.data?.news;
+
+      setNews(Array.isArray(news) ? news : []);
+
+      setTotalPages(
+        response?.data?.totalCount
+          ? Math.ceil(response.data.totalCount / rows)
+          : 1,
+      );
+    } catch (error) {
+      console.error("API ERROR:", error);
+
+      setNews([]);
+      setTotalPages(1);
     } finally {
       setIsLoading(false);
     }
   };
-
   useEffect(() => {
     fetchNews(currentPage, rowsOfPage, sortCol, sortType, searchQValue);
-  }, [currentPage, rowsOfPage, searchQValue, sortCol, sortType]);
-
+  }, [currentPage, searchQValue, sortCol, sortType]);
   const filters = [
     { label: "همه", col: "Score", type: "DESC", status: "score" },
     {
@@ -78,7 +90,6 @@ const BlogCourse = () => {
           className="text-custom-gray-2 w-full lg:w-180 h-14 rounded-2xl dark:bg-custom-gray-6 shadow-[0px_0px_20px_0px_#0000000D] px-5"
           onChange={(e) => setSearchQValue(e.target.value)}
         />
-        <Outlet />
 
         <div className="w-full lg:w-auto flex flex-wrap justify-center gap-2 bg-white dark:bg-custom-gray-6 shadow-[0px_0px_20px_0px_#0000000D] rounded-2xl p-3">
           {filters.map((f) => (

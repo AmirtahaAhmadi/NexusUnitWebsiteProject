@@ -29,7 +29,7 @@ import {
 import Like1 from "../../../icons/Like";
 import Hearts from "../../../icons/Hearts";
 
-const blogdetail = () => {
+const Blogdetail = () => {
   const [visibleCount, setVisibleCount] = useState(3);
   const [userInfo, setUserInfo] = useState({});
   const [BlogDetails, setBlogDetails] = useState(null);
@@ -366,4 +366,4 @@ const blogdetail = () => {
   );
 };
 
-export default blogdetail;
+export default Blogdetail;
