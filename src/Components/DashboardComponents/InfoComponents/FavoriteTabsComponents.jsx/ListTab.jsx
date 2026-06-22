@@ -12,9 +12,11 @@ import { useState, useEffect } from "react";
 import { getmyfavoritecourseCall } from "../../../../core/Interceptor/Services/getMyfavoriteCourse/getmyfavoritecourseCall";
 import { dateToLocal } from "../../../../assets/TolocalDate/TolocalDate";
 import { DeleteCourseFavoritecall } from "../../../../Functions/DeleteCourseFavoritecall";
+import { useNavigate } from "react-router-dom";
 
 export function ListTab({ search }) {
   const [favorites, setfavorites] = useState([]);
+  const nav = useNavigate();
 
   useEffect(() => {
     const run = async () => {
@@ -39,39 +41,69 @@ export function ListTab({ search }) {
   const query = search?.trim().toLowerCase() || "";
 
   const filteredFavorites = favorites.filter((el) =>
-    el.courseTitle?.toLowerCase().includes(query)
+    el.courseTitle.toLowerCase().includes(query)
   );
 
   return (
-    <div dir="rtl" className="overflow-y-auto w-full min-h-[400px]">
-      <Table hoverable className="text-sm border border-red">
-        <TableHead className="bg-gray-50">
-          <TableRow>
-            <TableHeadCell className="text-right">نام دوره</TableHeadCell>
-            <TableHeadCell className="text-right">مدرس</TableHeadCell>
-            <TableHeadCell className="text-center">تاریخ شروع</TableHeadCell>
-            <TableHeadCell className="text-center">تاریخ پایان</TableHeadCell>
-            <TableHeadCell className="text-center">عملیات</TableHeadCell>
+    <div
+      dir="rtl"
+      className="overflow-y-auto w-full min-h-[400px] rounded-[12px] bg-white dark:bg-gray-900 transition-colors"
+    >
+      <Table hoverable className="text-sm text-gray-900 dark:bg-gray-900">
+        <TableHead className="bg-gray-50 dark:bg-gray-900">
+          <TableRow className="border-gray-200 dark:border-gray-700 dark:bg-gray-900">
+            <TableHeadCell className="text-right text-gray-700 dark:text-gray-300 dark:bg-gray-900">
+              نام دوره
+            </TableHeadCell>
+
+            <TableHeadCell className="text-right text-gray-700 dark:text-gray-300 dark:bg-gray-900">
+              مدرس
+            </TableHeadCell>
+
+            <TableHeadCell className="text-center text-gray-700 dark:text-gray-300 dark:bg-gray-900">
+              تاریخ شروع
+            </TableHeadCell>
+
+            <TableHeadCell className="text-center text-gray-700 dark:text-gray-300 dark:bg-gray-900">
+              تاریخ پایان
+            </TableHeadCell>
+
+            <TableHeadCell className="text-center text-gray-700 dark:text-gray-300 dark:bg-gray-900">
+              عملیات
+            </TableHeadCell>
           </TableRow>
         </TableHead>
 
-        <TableBody className="divide-y">
+        <TableBody className="divide-y divide-gray-200 dark:divide-gray-700">
           {filteredFavorites.map((el) => (
-            <TableRow key={el.favoriteId} className="bg-white border-b">
-              <TableCell className="font-medium text-gray-900 text-right">
+            <TableRow
+              onClick={(e) => {
+                e.stopPropagation();
+                nav(`/courseDetails/${el.courseId}`);
+              }}
+              key={el.favoriteId}
+              className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 hover:bg-AsatidBartar dark:hover:bg-gray-800 duration-150 ease-in-out"
+            >
+              <TableCell className="font-medium text-gray-900 dark:text-gray-200 text-right">
                 {el.courseTitle}
               </TableCell>
-              <TableCell className="text-right">{el.teacheName}</TableCell>
-              <TableCell className="text-center">
+
+              <TableCell className="text-right text-gray-700 dark:text-gray-300">
+                {el.teacheName}
+              </TableCell>
+
+              <TableCell className="text-center text-gray-700 dark:text-gray-300">
                 {dateToLocal(el.course?.startTime)}
               </TableCell>
-              <TableCell className="text-center">
+
+              <TableCell className="text-center text-gray-700 dark:text-gray-300">
                 {dateToLocal(el.course?.endTime)}
               </TableCell>
+
               <TableCell className="text-center">
                 <button
                   onClick={() => handledelete(el.favoriteId)}
-                  className="text-red-500 hover:text-red-700 transition-colors"
+                  className="text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-500 transition-colors"
                 >
                   <X size={18} />
                 </button>

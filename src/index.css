@@ -79,3 +79,7 @@
   --color-SmalText: #263238;
   --color-khoshRed: #f44336;
 }
+
+@utility no-scrollbar {
+  @apply [scrollbar-width:none] [&::-webkit-scrollbar]:hidden;
+}

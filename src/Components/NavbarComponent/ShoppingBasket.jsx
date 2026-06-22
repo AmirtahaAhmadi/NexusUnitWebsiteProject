@@ -5,7 +5,8 @@ import { GetMyCoursesReserve } from "../../core/Interceptor/Services/Reserve/Get
 import { X } from "lucide-react";
 import { DeleteReserveCourseCall } from "../../core/Interceptor/Services/Reserve/DeleteReserveCourseCall";
 import { Link } from "react-router-dom";
-
+import isAuthenticated from "../../StatusChecking/AuthenticationStatus";
+import { Check } from "lucide-react";
 const ShoppingBasket = () => {
   const [Rcourses, setRCourses] = useState([]);
   const [open, setOpen] = useState(false);
@@ -42,20 +43,19 @@ const ShoppingBasket = () => {
     };
   }, []);
 
- 
   useEffect(() => {
+    if (!isAuthenticated()) return;
     callmyCourses();
   }, [refresh]);
 
   return (
-    <div className="relative ">
+    <div className="relative  ">
       <div
         onClick={(e) => {
           e.stopPropagation();
           setOpen(!open);
         }}
-        className="w-12 border max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex items-center justify-center bg-white hover:bg-gray-100 rounded-full cursor-pointer transition"
-      >
+        className="w-12  max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex items-center justify-center bg-white hover:bg-gray-100 rounded-full cursor-pointer transition">
         <img
           src={shoppingBagIcon}
           alt="shoppingBagIcon"
@@ -69,7 +69,9 @@ const ShoppingBasket = () => {
 
       {open && (
         <>
-          <div onClick={() => setOpen(false)} className="fixed inset-0 z-40"></div>
+          <div
+            onClick={() => setOpen(false)}
+            className="fixed inset-0 z-40"></div>
 
           <div
             onClick={(e) => e.stopPropagation()}
@@ -84,23 +86,22 @@ const ShoppingBasket = () => {
               w-[95vw]
               max-w-[500px]
               rounded-[12px]
-              bg-[#f1f0f0]
+              bg-[#fcfcfc]
               shadow-2xl
-          
-              p-5
-              border border-gray-100
+     
+              
+              p-5 
+              no-scrollbar         
+             
               md:absolute
               md:top-14
               md:left-0
               md:right-auto
               md:mx-0
               md:w-[500px]
-              dark:bg-[#60b764]
-            "
-          >
-            <div className="flex flex-col overflow-y-auto max-h-[300px]     bg-[#d8d8d8] rounded-[12px]">
-              
-       
+              dark:bg-[#242424]
+            ">
+            <div className="flex flex-col overflow-y-auto max-h-[300px]        no-scrollbar    bg-[#f3f3f3]  dark:bg-[#313131] rounded-[12px]">
               {loaded && Rcourses.length === 0 && (
                 <div className="text-center py-10 text-gray-500">
                   سبد خرید خالی است
@@ -111,46 +112,57 @@ const ShoppingBasket = () => {
                 Rcourses.map((el) => (
                   <div key={el.id} className="w-full relative ">
                     <Link to={`/courseDetails/${el.courseId}`}>
-                      <div className="flex gap-2 items-center w-full h-fit border-b border-[#eceff1] relative hover:bg-[#eceff1] cursor-pointer">
+                      <div className="flex gap-2 items-center w-full h-fit relative  hover:bg-[#ececec] dark:hover:bg-[#3d3d3d] cursor-pointer">
                         <div className="w-[30%] shrink-0 flex justify-center items-center">
-                          <img className="w-full rounded-[8px]" src={im} />
+                          <img className="w-full " src={im} />
                         </div>
 
-                        <div className="flex flex-col justify-center items-start text-sm">
+                        <div className="flex flex-col justify-center items-start text-sm  max-w-[220px] text-[14px]  pt-1">
                           {el.courseName}
 
-                          <div className="my-2 flex gap-1">
+                          <div className="my-1 flex gap-1">
                             <div>نام مدرس:</div>
                             {el.teacher}
                           </div>
+
+                            <div className=" flex gap-1">
+                            <div> قیمت:</div>
+                              <div>  400تومان</div>
+                          </div>
+                         {el.accept ? (<div className="text-green-500  mt-4">قابل پرداخت</div>): (<div className="text-red-500 mt-4">منتظر تایید</div>)}
                         </div>
                       </div>
                     </Link>
-
+          
                     <div
                       onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
                         DeleteHandler(el.id);
                       }}
-                      className="absolute left-4 border p-2 -translate-y-[50%] top-[50%] text-red-500 cursor-pointer"
-                    >
+                      className="absolute left-4  p-2 -translate-y-[50%] top-[20%] text-red-500 cursor-pointer">
                       <X />
+                      
                     </div>
+                   {/* {el.accept ? (<div className="text-green-500"><Check/></div>) 
+                   : (<div className="text-red-500 absolute left-1  p-2 -translate-y-[50%] top-[50%]"><Check/></div>)}  */}
+
+               
                   </div>
                 ))}
             </div>
 
-    
-            <div className="w-full flex justify-between  items-end " >
+            <div className="w-full flex justify-between  items-end ">
               <div className="flex gap-1 justify-center p-2 mt-5">
                 <div>قیمت:</div>
                 <div>1500</div>
               </div>
 
-              <div className="p-2 text-center text-white bg-BlueForSomeicons rounded-[12px] mt-5">
+              <Link
+                to={"/dashboard/reserved-courses"}
+                className="p-2 text-center cursor-pointer text-white bg-BlueForSomeicons rounded-[12px] mt-5">
                 ثبت سفارش
-              </div>
+              </Link>
             </div>
           </div>
         </>

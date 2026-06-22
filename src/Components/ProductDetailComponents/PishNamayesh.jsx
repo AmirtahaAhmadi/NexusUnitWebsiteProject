@@ -8,8 +8,8 @@ const PishNamayesh = () => {
   return (
     <div className='w-full transition-all duration-300 h-fit'>
 
-        <PishNamayeshInFaslHa/>    
-       <PishNamayeshInFaslHa/>    
+          <PishNamayeshInFaslHa/>    
+         <PishNamayeshInFaslHa/>    
          <PishNamayeshInFaslHa/> 
 
     </div>

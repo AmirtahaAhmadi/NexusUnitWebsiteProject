@@ -13,11 +13,14 @@ import Hearts from "../icons/Hearts";
 import { useEffect } from "react";
 import { DeleteCourseFavoritecall } from "../Functions/DeleteCourseFavoritecall";
 import { Togglefavorite } from "../Functions/togglefavorite";
+import isAuthenticated from "../StatusChecking/AuthenticationStatus";
+
 export const Card = ({ course }) => {
   const [favOrNot, setfavOrNot] = useState(false);
   const [loaded, setloaded] = useState(false);
 
     const run = async () => {
+        if(!isAuthenticated()) return
       const result = await callmyFavoriteCourses(course.courseId);
       setfavOrNot(result);
       setloaded(true);
@@ -72,8 +75,8 @@ export const Card = ({ course }) => {
         </div>
         <div className="w-full flex justify-between items-center">
           <button
-            type="button"
-       onClick={(e) =>
+          type="button"
+           onClick={(e) =>
           Togglefavorite(
           e,
            course.courseId,

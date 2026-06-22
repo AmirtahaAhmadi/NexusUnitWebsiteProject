@@ -3,6 +3,7 @@ import { PostReserveCall } from '../../core/Interceptor/Services/Reserve/postRes
 import { GetReserveCourseCall } from '../../core/Interceptor/Services/Reserve/GetReserveCourseCall'
 import { CheckReserve } from '../../core/Interceptor/Services/Reserve/CheckReserve'
 import { DeleteReserveCourseCall } from '../../core/Interceptor/Services/Reserve/DeleteReserveCourseCall'
+import isAuthenticated from '../../StatusChecking/AuthenticationStatus'
 const EzafeKardan = (
     {CourseCost,
         CourseId,
@@ -39,6 +40,7 @@ const EzafeKardan = (
 
   const deleteReserveHandle = async()=>{
           setrefresh(true)
+      
           const result = await DeleteReserveCourseCall(getid);
           if(result)  {
 
@@ -52,6 +54,10 @@ const EzafeKardan = (
 
   const Check = async()=>{
        setrefresh(true)
+       if(!isAuthenticated()) return setrefresh(false)
+      
+      
+     
     const result = await CheckReserve(Courseid)
       
       if(result){
