@@ -42,14 +42,13 @@ const CommentsCourse = ({ userInfo }) => {
     );
   };
 
-  if (isLoading) return <p className="text-center mt-4">در حال بارگذاری...</p>;
+  if (isLoading) return <p className="text-center mt-4  text-gray-700 bg-gray-100  dark:bg-gray-900  dark:text-gray-300">در حال بارگذاری...</p>;
 
   return (
     <div className="w-full">
-      {/* دسکتاپ */}
       <div className="hidden md:block overflow-x-auto rounded-2xl shadow-sm">
         <table className="w-full text-sm text-center text-gray-500">
-          <thead className="text-[14px] text-gray-700 bg-gray-100">
+          <thead className="text-[14px] text-gray-700 bg-gray-100  dark:hover:bg-gray-800 dark:bg-custom-gray-6 dark:text-gray-300 ">
             <tr>
               <th className="px-6 py-4 font-semibold">کاربر</th>
               <th className="px-6 py-4 font-semibold">عنوان دوره</th>
@@ -62,7 +61,7 @@ const CommentsCourse = ({ userInfo }) => {
           <tbody>
             {comments.length === 0 ? (
               <tr>
-                <td colSpan={6} className="text-center text-gray-400 py-8">
+                <td colSpan={6} className="text-center text-gray-400 py-8  dark:hover:bg-gray-800 dark:bg-custom-gray-6 dark:text-gray-300">
                   هیچ دیدگاهی ثبت نشده است.
                 </td>
               </tr>
@@ -70,7 +69,7 @@ const CommentsCourse = ({ userInfo }) => {
               comments.map((comment) => (
                 <tr
                   key={comment.id}
-                  className="bg-white border-b hover:bg-gray-50 transition-colors"
+                  className="bg-white border-b hover:bg-gray-50  dark:hover:bg-gray-800 dark:bg-custom-gray-6 dark:text-gray-300 transition-colors"
                 >
                   <td className="px-6 py-4">{comment.userId}</td>
                   <td className="px-6 py-4">{comment.title || "—"}</td>
@@ -89,7 +88,7 @@ const CommentsCourse = ({ userInfo }) => {
                       alt="view"
                       className="cursor-pointer w-5 h-5 mx-auto"
                       onClick={() =>
-                        navigate("/courseDetail/" + comment.courseId)
+                        navigate("/courseDetails/:id" + comment.courseId)
                       }
                     />
                   </td>
@@ -100,7 +99,6 @@ const CommentsCourse = ({ userInfo }) => {
         </table>
       </div>
 
-      {/* موبایل */}
       <div className="flex flex-col gap-3 md:hidden">
         {comments.length === 0 ? (
           <p className="text-center mt-4 text-gray-400">
