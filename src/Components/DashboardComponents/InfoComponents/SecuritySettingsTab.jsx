@@ -28,7 +28,7 @@ const SecuritySettingsTab = () => {
               const response = await postChangePassword(values.oldPassword, values.newPassword);
               console.log(response)
               if (response.data.success === true) {
-                alert(response.data.message)
+                // alert(response.data.message)
               }
             } catch (error) {
               if (error.response) {

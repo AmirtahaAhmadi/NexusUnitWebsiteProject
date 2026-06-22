@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import CoursesList from '../CoursesList/CoursesList';
 import searchIcon from '../../core/Icons/search-normal.svg';
 import view1Icon from '../../core/Icons/View1Icon.svg';
@@ -7,6 +7,7 @@ import Pagination from '../Pagination/Pagination';
 
 
 const FilteredCoursesSection = ({ filters, resetFiltersStatus, setResetFiltersStatus }) => {
+  const pageRef = useRef(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [s, setS] = useState('likeCount');
   const [currentPage, setCurrentPage] = useState(1);
@@ -101,7 +102,7 @@ const FilteredCoursesSection = ({ filters, resetFiltersStatus, setResetFiltersSt
             }} className={viewOfCourses === 2 ? 'w-10 max-[1360px]:w-8.25 max-[1000px]:w-10 max-[700px]:w-8.25 h-10 max-[1360px]:h-8.25 max-[1000px]:h-10 max-[700px]:h-8.25 flex justify-center items-center bg-white-100 transition-all duration-100 cursor-pointer rounded-2xl max-[1360px]:rounded-[13px] max-[1000px]:rounded-2xl max-[700px]:rounded-[13px]' : 'w-10 max-[1360px]:w-8.25 max-[1000px]:w-10 max-[700px]:w-8.25 h-10 max-[1360px]:h-8.25 max-[1000px]:h-10 max-[700px]:h-8.25 flex justify-center items-center transition-all duration-100 cursor-pointer rounded-2xl max-[1360px]:rounded-[13px] max-[1000px]:rounded-2xl max-[700px]:rounded-[13px] hover:bg-white-500'}><img src={view2Icon} alt="view2Icon" className='w-6 max-[1360px]:w-5.25 max-[1000px]:w-6 max-[700px]:w-5.25 h-6 max-[1360px]:h-5.25 max-[1000px]:h-6 max-[700px]:h-5.25 cursor-pointer' /></div>
           </div>
           <form className='w-155 max-[1360px]:w-130 max-[1200px]:w-115 max-[1100px]:w-100 max-[1000px]:w-120 max-[900px]:w-90 max-[580px]:w-70 max-[480px]:w-50 max-[360px]:w-40 h-full pt-px flex justify-between items-center bg-white-100 shadow-[0px_0px_5px_0px_#e1e1e1] rounded-2xl'>
-            <input type="text" name="courseSearch" id="courseSearch" placeholder='چی می خوای یاد بگیری؟' value={searchQuery} onChange={(e) => {
+            <input type="text" name="courseSearch" id="courseSearch" ref={pageRef} placeholder='چی می خوای یاد بگیری؟' value={searchQuery} onChange={(e) => {
               setSearchQuery(e.target.value)
               setFilters2(prevState => ({
                 ...prevState,
@@ -135,7 +136,7 @@ const FilteredCoursesSection = ({ filters, resetFiltersStatus, setResetFiltersSt
         <div className='w-full [1440px]:h-307.75'>
           <CoursesList filters={filters2} setTotalPages={setTotalPages} itemsInPageView={itemsInPageView} viewNumber={viewOfCourses} />
         </div>
-        <Pagination currentPage={currentPage} totalPage={totalPages} setCurrentPage={setCurrentPage} />
+        <Pagination currentPage={currentPage} totalPages={totalPages} setCurrentPage={setCurrentPage} pageRef={pageRef} />
       </div>
     </>
   )

@@ -9,7 +9,7 @@ import studentsIcon from '../../../../core/Icons/profile-user2.svg';
 import { dateToLocal } from '../../../../assets/TolocalDate/TolocalDate';
 import { AddCardToFavorites } from '../../../../Functions/AddCardToFavorites';
 
-const CourseCardView2 = ({ course, favoriteCourses }) => {
+const CourseCardView2 = ({ course }) => {
   return (
     <>
       <div key={course.courseId} className='w-full [1360px]:h-53 p-4 flex max-[1360px]:flex-col justify-between items-center max-[1360px]:gap-2 bg-white-100 text-custom-gray-1 shadow-[0px_0px_15px_0px_#e1e1e1] transition-all duration-150 rounded-3xl hover:-translate-y-2'>

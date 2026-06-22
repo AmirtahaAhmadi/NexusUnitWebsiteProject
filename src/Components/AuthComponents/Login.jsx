@@ -103,7 +103,8 @@ const Login = ({ setStatus, Step, setStep }) => {
                 }
               : (values) => {
                   if (values.verifyCode == "000000") {
-                    localStorage.setItem("token", token);
+                    console.log(token)
+                    // localStorage.setItem("token", token);
                     navigate1("/");
                   }
                   document.getElementById("verifyCode").value = "";

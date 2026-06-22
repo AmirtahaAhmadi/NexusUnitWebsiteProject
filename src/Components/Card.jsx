@@ -5,7 +5,7 @@ import courseImg from "/Images/CourseImg.png";
 import noteIcon from "../core/Icons/note-2.svg";
 import timeIcon from "../core/Icons/clock-2.svg";
 import calenderIcon from "../core/Icons/calendar-2.svg";
-import likeIcon from "../core/Icons/heart.svg";
+// import likeIcon from "../core/Icons/heart.svg";
 // import like2Icon from '../core/Icons/heart-2.svg';
 import { callmyFavoriteCourses } from "../core/Interceptor/CheckFavorite/CheckFavorite";
 import { AddCardToFavorites } from "../Functions/AddCardToFavorites";
@@ -28,7 +28,7 @@ export const Card = ({ course }) => {
 
   // console.log(favoriteCourses)
   return (
-    <div className="flex justify-center items-center DirectionRightToLeft ">
+    <div className="flex justify-center items-center DirectionRightToLeft">
       <Link
         to={`/courseDetails/${course.courseId}`}
         key={course.courseId}
