@@ -77,28 +77,28 @@ const GeneralInfoSection = ({ userInfo, setProfileInfoRender }) => {
           }}
           validationSchema={validationSchema1}
         >
-          <Form className='w-full flex flex-col items-center gap-4'>
+          <Form className='w-full flex flex-col items-center gap-4 text-custom-gray-1 dark:text-white-400'>
             <div className='w-full h-22 max-sm:h-44 flex max-sm:flex-col justify-between items-center'>
               <div className='w-[48%] max-sm:w-full h-22 relative flex flex-col gap-1'>
-                <label htmlFor="fName" className='text-[14px] text-custom-gray-1'>نام</label>
-                <Field type="text" name="fName" id="fName" placeholder="نام خود را وارد کنید" className='w-full h-11 px-2 text-[14px] text-custom-gray-1 border border-custom-gray-5 rounded-xl focus:outline-1 focus:outline-custom-blue-2' />
-                <ErrorMessage name="fName" component={'span'} className='absolute bottom-0 right-0 text-custom-red-5 text-[11px]' />
+                <label htmlFor="fName" className='text-[14px]'>نام</label>
+                <Field type="text" name="fName" id="fName" placeholder="نام خود را وارد کنید" className='w-full h-11 px-2 text-[14px] border border-custom-gray-5 rounded-xl focus:outline-1 focus:outline-custom-blue-2' />
+                <ErrorMessage name="fName" component={'span'} className='absolute bottom-0 right-0 text-custom-red-5 dark:text-custom-red-1 text-[11px]' />
               </div>
               <div className='w-[48%] max-sm:w-full h-22 relative flex flex-col gap-1'>
-                <label htmlFor="lName" className='text-[14px] text-custom-gray-1'>نام خانوادگی</label>
-                <Field type="text" name="lName" id="lName" placeholder="نام خانوادگی خود را وارد کنید" className='w-full h-11 px-2 text-[14px] text-custom-gray-1 border border-custom-gray-5 rounded-xl focus:outline-1 focus:outline-custom-blue-2' />
-                <ErrorMessage name="lName" component={'span'} className='absolute bottom-0 right-0 text-custom-red-5 text-[11px]' />
+                <label htmlFor="lName" className='text-[14px]'>نام خانوادگی</label>
+                <Field type="text" name="lName" id="lName" placeholder="نام خانوادگی خود را وارد کنید" className='w-full h-11 px-2 text-[14px] border border-custom-gray-5 rounded-xl focus:outline-1 focus:outline-custom-blue-2' />
+                <ErrorMessage name="lName" component={'span'} className='absolute bottom-0 right-0 text-custom-red-5 dark:text-custom-red-1 text-[11px]' />
               </div>
             </div>
             <div className='w-full h-22 max-sm:h-44 flex max-sm:flex-col justify-between items-center'>
               <div className='w-[48%] max-sm:w-full h-22 relative flex flex-col gap-1'>
-                <label htmlFor="nationalCode" className='text-[14px] text-custom-gray-1'>کد ملی</label>
-                <Field type="text" name="nationalCode" id="nationalCode" placeholder="کد ملی 10 رقمی خود را وارد کنید" className='w-full h-11 px-2 text-[14px] text-custom-gray-1 border border-custom-gray-5 rounded-xl focus:outline-1 focus:outline-custom-blue-2' />
-                <ErrorMessage name="nationalCode" component={'span'} className='absolute bottom-0 right-0 text-custom-red-5 text-[11px]' />
+                <label htmlFor="nationalCode" className='text-[14px]'>کد ملی</label>
+                <Field type="text" name="nationalCode" id="nationalCode" placeholder="کد ملی 10 رقمی خود را وارد کنید" className='w-full h-11 px-2 text-[14px] border border-custom-gray-5 rounded-xl focus:outline-1 focus:outline-custom-blue-2' />
+                <ErrorMessage name="nationalCode" component={'span'} className='absolute bottom-0 right-0 text-custom-red-5 dark:text-custom-red-1 text-[11px]' />
               </div>
               <div className='w-[48%] max-sm:w-full h-22 relative flex flex-col gap-1'>
-                <label htmlFor="gender" value={genderInpValue} onChange={(e) => { setGenderInpValue(e.target.value) }} className='text-[14px] text-custom-gray-1'>جنسیت</label>
-                <select name="gender" id="gender" className='w-full h-11 px-2 text-[14px] text-custom-gray-1 border border-custom-gray-5 cursor-pointer rounded-xl focus:outline-1 focus:outline-custom-blue-2'>
+                <label htmlFor="gender" value={genderInpValue} onChange={(e) => { setGenderInpValue(e.target.value) }} className='text-[14px]'>جنسیت</label>
+                <select name="gender" id="gender" className='w-full h-11 px-2 text-[14px] border border-custom-gray-5 cursor-pointer rounded-xl focus:outline-1 focus:outline-custom-blue-2'>
                   <option value={true}>مرد</option>
                   <option value={false}>زن</option>
                 </select>
@@ -106,18 +106,18 @@ const GeneralInfoSection = ({ userInfo, setProfileInfoRender }) => {
             </div>
             <div className='w-full h-22 max-sm:h-44 flex max-sm:flex-col justify-between items-center'>
               <div className='w-[48%] max-sm:w-full h-22 relative flex flex-col gap-1'>
-                <label htmlFor="birthDay" className='text-[14px] text-custom-gray-1'>تاریخ تولد</label>
-                <Field type="date" name="birthDay" id="birthDay" className='w-full h-11 px-2 text-[14px] text-custom-gray-1 border border-custom-gray-5 rounded-xl focus:outline-1 focus:outline-custom-blue-2' />
+                <label htmlFor="birthDay" className='text-[14px]'>تاریخ تولد</label>
+                <Field type="date" name="birthDay" id="birthDay" className='w-full h-11 px-2 text-[14px] border border-custom-gray-5 rounded-xl focus:outline-1 focus:outline-custom-blue-2' />
               </div>
               <div className='w-[48%] max-sm:w-full h-22 relative flex flex-col gap-1'>
-                <label htmlFor="userAbout" className='text-[14px] text-custom-gray-1'>درباره من</label>
-                <Field type="text" name="userAbout" id="userAbout" placeholder="توضیحات بیشتر راجب خود را وارد کنید" className='w-full h-11 px-2 text-[14px] text-custom-gray-1 border border-custom-gray-5 rounded-xl focus:outline-1 focus:outline-custom-blue-2' />
+                <label htmlFor="userAbout" className='text-[14px]'>درباره من</label>
+                <Field type="text" name="userAbout" id="userAbout" placeholder="توضیحات بیشتر راجب خود را وارد کنید" className='w-full h-11 px-2 text-[14px] border border-custom-gray-5 rounded-xl focus:outline-1 focus:outline-custom-blue-2' />
               </div>
             </div>
             <div className='w-full h-22 max-sm:h-44 flex max-sm:flex-col items-center'>
               <div className='w-[48%] max-sm:w-full h-22 relative flex flex-col gap-1'>
-                <label htmlFor="phoneNumber" className='text-[14px] text-custom-gray-1'>شماره تماس</label>
-                <Field type="text" name="phoneNumber" id="phoneNumber" value={userInfo.phoneNumber} disabled placeholder="شماره تماس خود را وارد کنید" className='w-full h-11 px-2 text-[14px] text-custom-gray-1 border border-custom-gray-5 opacity-40 rounded-xl focus:outline-1 focus:outline-custom-blue-2' />
+                <label htmlFor="phoneNumber" className='text-[14px]'>شماره تماس</label>
+                <Field type="text" name="phoneNumber" id="phoneNumber" value={userInfo.phoneNumber} disabled placeholder="شماره تماس خود را وارد کنید" className='w-full h-11 px-2 text-[14px] border border-custom-gray-5 opacity-40 rounded-xl focus:outline-1 focus:outline-custom-blue-2' />
               </div>
             </div>
             <div className='w-full flex items-center'>

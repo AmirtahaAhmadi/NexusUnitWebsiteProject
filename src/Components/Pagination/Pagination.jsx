@@ -24,7 +24,7 @@ const Pagination = ({ currentPage, totalPages, setCurrentPage, pageRef }) => {
             <button key={item} onClick={() => {
               setCurrentPage(item)
               handleScrollForChangingPage()
-            }} className={`w-8 h-8 pt-0.5 flex justify-center items-center ${currentPage === item ? 'text-white-100 bg-custom-blue-1' : 'text-custom-gray-1 hover:bg-white-500'} text-[14px] transition-all duration-100 cursor-pointer rounded-full`}>{item}</button>
+            }} className={`w-8 h-8 pt-0.5 flex justify-center items-center ${currentPage === item ? 'text-white-100 bg-custom-blue-1' : 'text-custom-gray-1 bg-white-200 hover:bg-white-500'} text-[14px] transition-all duration-100 cursor-pointer rounded-full`}>{item}</button>
           )
         })}
         <button disabled={currentPage == totalPages} onClick={() => {

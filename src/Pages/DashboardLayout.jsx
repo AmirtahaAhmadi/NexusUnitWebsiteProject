@@ -38,8 +38,8 @@ const DashboardLayout = () => {
   return (
     <>
       {isLoggedIn ? (
-        <div className='w-full xl:h-225 max-xl:h-screen flex justify-center xl:items-center max-xl:bg-white-100'>
-          <div className='w-360 max-w-400 max-[1440px]:w-full xl:h-225 relative p-5 max-[1440px]:p-0 flex justify-between max-[1440px]:bg-white-100'>
+        <div className='w-full xl:h-225 max-xl:h-screen flex justify-center xl:items-center max-xl:bg-white-100 dark:max-xl:bg-custom-gray-6'>
+          <div className='w-360 max-w-400 max-[1440px]:w-full xl:h-225 relative p-5 max-[1440px]:p-0 flex justify-between max-[1440px]:bg-white-100 dark:max-[1440px]:bg-custom-gray-6'>
             <SideBar userInfo={userInfo} currentTab={currentTab} setCurrentTab={setCurrentTab} />
             {profileInfoRender == 0 ? (
               <>

@@ -2,9 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { Range, getTrackBackground } from 'react-range';
 import { getAllTeachers } from '../../core/Interceptor/Services/CoursesPageServices/get';
 import { getAllTechs } from '../../core/Interceptor/Services/LandingPageServices/get';
+import { ChevronUp, ChevronDown, Filter, ThumbsDown } from 'lucide-react';
 import FilteredCoursesSection from './FilteredCoursesSection';
 import trashIcon from '../../core/Icons/trash.svg';
-import filterIcon from '../../core/Icons/filter.svg';
 import searchIcon from '../../core/Icons/search-normal.svg';
 import arrowDownIcon from '../../core/Icons/arrow-down.svg';
 import arrowUpIcon from '../../core/Icons/arrow-up.svg';
@@ -134,19 +134,27 @@ const FiltersSection = () => {
                 setFiltersBarOpenAbsolute(false)
               }
               setFiltersBarOpen(prev => !prev)
-            }} className={`w-10 h-10 absolute top-1 max-[640px]:top-0.5 right-0 pt-0.5 hidden max-[1000px]:flex justify-center items-center ${!filtersBarOpen ? 'bg-white-100 hover:bg-white-500' : 'bg-white-700 hover:bg-white-800'} transition-all duration-100 cursor-pointer rounded-2xl`}><img src={filterIcon} alt="filterIcon" className='w-5 h-5' /></div>
+            }} className={`w-10 h-10 absolute top-1 max-[640px]:top-0.5 right-0 pt-0.5 hidden max-[1000px]:flex justify-center items-center ${!filtersBarOpen ? 'bg-white-100 dark:bg-custom-gray-6 hover:bg-white-500 dark:hover:bg-custom-gray-4' : 'bg-white-700 dark:bg-custom-gray-1 hover:bg-white-800 dark:hover:bg-custom-gray-6'} transition-all duration-100 cursor-pointer rounded-2xl`}>
+              <Filter className='w-5 h-5 text-custom-gray-1 dark:text-white-400' />
+            </div>
+            <div onClick={() => { setFiltersBarOpen(false) }} className={`w-full h-full fixed top-0 right-0 hidden ${filtersBarOpen ? 'max-[1000px]:flex' : 'hidden'} bg-custom-black-1 z-10`}></div>
             <div className={`w-74 max-[1440px]:w-63 max-h-270 pt-3 ${filtersBarOpen && !filtersBarOpenAbsolute ? 'flex' : filtersBarOpen && filtersBarOpenAbsolute ? 'flex absolute top-15 right-0' : 'hidden'} flex-col items-center gap-5 bg-white-100 dark:bg-custom-gray-6 shadow-[0px_0px_15px_0px_#e1e1e1] dark:shadow-[0px_0px_15px_0px_#3D3D3D] rounded-3xl z-10`}>
               <div className='w-68 max-[1440px]:w-[95%] h-12 px-2 flex justify-between items-center bg-white-400 dark:bg-custom-gray-1 rounded-2xl'>
                 <div className='flex items-center gap-2'>
-                  <img src={filterIcon} alt="filterIcon" className='w-5 h-5 max-[1000px]:hidden' />
+                  <Filter className='w-5 h-5 text-custom-gray-1 dark:text-white-400 max-[1000px]:hidden' />
                   <p className='text-[16px] font-bold'>فیلتر</p>
                 </div>
                 <div onClick={() => { handleResetFilters() }} className='w-8 h-8 pr-px flex justify-center items-center bg-custom-red-1 transition-all duration-100 cursor-pointer rounded-xl hover:bg-custom-red-4'><img src={trashIcon} alt="resetFiltersIcon" className='w-5 h-5 cursor-pointer' /></div>
               </div>
-              <div className='w-full p-2 px-6 flex flex-col gap-3 border-b border-b-white-400'>
+              <div className='w-full p-2 px-6 flex flex-col gap-3 border-b border-b-white-400 dark:border-b-custom-gray-2'>
                 <div onClick={() => { setCategoriesOpenStatus(prev => !prev) }} className='w-full h-6.25 flex justify-between items-center cursor-pointer'>
                   <p className='text-[16px] font-bold'>دسته بندی ها</p>
-                  <img src={categoriesOpenStatus ? arrowUpIcon : arrowDownIcon} alt="categoriesArrowIcon" className='w-4 h-4 cursor-pointer' />
+                  {categoriesOpenStatus ? (
+                    <ChevronUp className='w-5 h-5 text-custom-gray-1 dark:text-white-400 cursor-pointer' />
+                  ) : (
+                    <ChevronDown className='w-5 h-5 text-custom-gray-1 dark:text-white-400 cursor-pointer' />
+                  )}
+                  {/* <img src={categoriesOpenStatus ? arrowUpIcon : arrowDownIcon} alt="categoriesArrowIcon" className='w-4 h-4 cursor-pointer' /> */}
                 </div>
                 <div className={`w-full flex flex-col items-center transition-all duration-200 gap-2 ease-in-out ${categoriesOpenStatus ? `max-h-${filters.length * 10} opacity-100` : 'max-h-0 opacity-0'}`}>
                   {techsToShow.map((tech) => (
@@ -162,7 +170,7 @@ const FiltersSection = () => {
                           filteredCategories: fCategories.join(','),
                         }))
                       }} className='w-5 h-5 appearance-none border border-white-700 bg-white-400 cursor-pointer rounded-lg checked:bg-[url("/Images/checkbox.png")] checked:bg-size-[100%_100%] checked:bg-no-repeat checked:border-0' />
-                      <label htmlFor={tech.id} className='text-[14px] text-gray-500'>{tech.techName}</label>
+                      <label htmlFor={tech.id} className='text-[14px] text-custom-gray-4 dark:text-white-300'>{tech.techName}</label>
                     </div>
                   ))}
                   {showAllTechs ? (<></>) : (
@@ -170,16 +178,21 @@ const FiltersSection = () => {
                   )}
                 </div>
               </div>
-              <div className='w-full p-2 px-6 flex flex-col gap-3 border-b border-b-white-400'>
+              <div className='w-full p-2 px-6 flex flex-col gap-3 border-b border-b-white-400 dark:border-b-custom-gray-2'>
                 <div onClick={() => { setPriceOpenStatus(prev => !prev) }} className='w-full h-6.25 flex justify-between items-center cursor-pointer'>
                   <p className='text-[16px] font-bold'>قیمت</p>
-                  <img src={priceOpenStatus ? arrowUpIcon : arrowDownIcon} alt="priceArrowIcon" className='w-4 h-4 cursor-pointer' />
+                  {priceOpenStatus ? (
+                    <ChevronUp className='w-5 h-5 text-custom-gray-1 dark:text-white-400 cursor-pointer' />
+                  ) : (
+                    <ChevronDown className='w-5 h-5 text-custom-gray-1 dark:text-white-400 cursor-pointer' />
+                  )}
+                  {/* <img src={priceOpenStatus ? arrowUpIcon : arrowDownIcon} alt="priceArrowIcon" className='w-4 h-4 cursor-pointer' /> */}
                 </div>
                 <div className={`w-full flex flex-col items-center transition-all duration-200 gap-5 ease-in-out ${priceOpenStatus ? `max-h-60 opacity-100` : 'max-h-0 opacity-0'}`}>
                   <div className='w-full flex flex-col items-center gap-2'>
                     <div className='w-full flex justify-between items-center'>
-                      <p className='text-[12px] text-gray-500'>از {priceValues[0].toLocaleString('fa-IR')} تومان</p>
-                      <p className='text-[12px] text-gray-500'>تا {priceValues[1].toLocaleString('fa-IR')} تومان</p>
+                      <p className='text-[12px] text-custom-gray-3 dark:text-white-200'>از {priceValues[0].toLocaleString('fa-IR')} تومان</p>
+                      <p className='text-[12px] text-custom-gray-3 dark:text-white-200'>تا {priceValues[1].toLocaleString('fa-IR')} تومان</p>
                     </div>
                     <Range
                       min={MIN}
@@ -222,16 +235,21 @@ const FiltersSection = () => {
                             sortingCostStatus: status.status,
                           }))
                         }} className='w-5 h-5 appearance-none border border-white-700 bg-white-400 cursor-pointer rounded-lg checked:bg-[url("/Images/checkbox.png")] checked:bg-size-[100%_100%] checked:bg-no-repeat checked:border-0' />
-                        <label htmlFor={status.status} className='text-[14px] max-[1440px]:text-[11px] text-gray-500'>{status.statusText}</label>
+                        <label htmlFor={status.status} className='text-[14px] max-[1440px]:text-[11px] text-custom-gray-4 dark:text-white-300'>{status.statusText}</label>
                       </div>
                     ))}
                   </div>
                 </div>
               </div>
-              <div className='w-full p-2 px-6 flex flex-col gap-3 border-b border-b-white-400'>
+              <div className='w-full p-2 px-6 flex flex-col gap-3 border-b border-b-white-400 dark:border-b-custom-gray-2'>
                 <div onClick={() => { setTimeOpenStatus(prev => !prev) }} className='w-full h-6.25 flex justify-between items-center cursor-pointer'>
                   <p className='text-[16px] font-bold'>مدت زمان</p>
-                  <img src={timeOpenStatus ? arrowUpIcon : arrowDownIcon} alt="categoriesArrowIcon" className='w-4 h-4 cursor-pointer' />
+                  {timeOpenStatus ? (
+                    <ChevronUp className='w-5 h-5 text-custom-gray-1 dark:text-white-400 cursor-pointer' />
+                  ) : (
+                    <ChevronDown className='w-5 h-5 text-custom-gray-1 dark:text-white-400 cursor-pointer' />
+                  )}
+                  {/* <img src={timeOpenStatus ? arrowUpIcon : arrowDownIcon} alt="categoriesArrowIcon" className='w-4 h-4 cursor-pointer' /> */}
                 </div>
                 <div className={`w-full flex flex-col items-center transition-all duration-200 gap-2 ease-in-out ${timeOpenStatus ? `max-h-${timeSpans.length * 10} opacity-100` : 'max-h-0 opacity-0'}`}>
                   {timeSpans.map((timeSpan) => (
@@ -242,7 +260,7 @@ const FiltersSection = () => {
                           sortingTimeSpan: timeSpan.timeSpan,
                         }))
                       }} className='w-5 h-5 appearance-none border border-white-700 bg-white-400 cursor-pointer rounded-lg checked:bg-[url("/Images/checkbox.png")] checked:bg-size-[100%_100%] checked:bg-no-repeat checked:border-0' />
-                      <label htmlFor={timeSpan.id} className='text-[14px] text-gray-500'>{timeSpan.timeSpan} روزه</label>
+                      <label htmlFor={timeSpan.id} className='text-[14px] text-custom-gray-4 dark:text-white-300'>{timeSpan.timeSpan} روزه</label>
                     </div>
                   ))}
                 </div>
@@ -250,10 +268,15 @@ const FiltersSection = () => {
               <div className='w-full p-2 px-6 flex flex-col gap-3'>
                 <div onClick={() => { setTeachersOpenStatus(prev => !prev) }} className='w-full h-6.25 flex justify-between items-center cursor-pointer'>
                   <p className='text-[16px] font-bold'>اساتید</p>
-                  <img src={teachersOpenStatus ? arrowUpIcon : arrowDownIcon} alt="teachersArrowIcon" className='w-4 h-4 cursor-pointer' />
+                  {teachersOpenStatus ? (
+                    <ChevronUp className='w-5 h-5 text-custom-gray-1 dark:text-white-400 cursor-pointer' />
+                  ) : (
+                    <ChevronDown className='w-5 h-5 text-custom-gray-1 dark:text-white-400 cursor-pointer' />
+                  )}
+                  {/* <img src={teachersOpenStatus ? arrowUpIcon : arrowDownIcon} alt="teachersArrowIcon" className='w-4 h-4 cursor-pointer' /> */}
                 </div>
                 <div className={`w-full flex flex-col items-center transition-all duration-200 gap-2 ease-in-out ${teachersOpenStatus ? `max-h-${teachers.length * 10 + 40} opacity-100` : 'max-h-0 opacity-0'}`}>
-                  <form className='w-full h-11.5 pt-px flex justify-between items-center bg-white-100 shadow-[0px_0px_5px_0px_#e1e1e1] rounded-2xl'>
+                  <form className='w-full h-11.5 pt-px flex justify-between items-center bg-white-100 dark:bg-custom-gray-6 shadow-[0px_0px_5px_0px_#e1e1e1] dark:shadow-[0px_0px_5px_0px_#263238] rounded-2xl'>
                     <input type="text" name="teacherSearch" id="teacherSearch" value={teacherSearchQ} onChange={(e) => {
                       setTeacherSearchQ(e.target.value)
                     }} placeholder='جستجوی استاد' className='w-56 max-[1440px]:w-[90%] h-full pb-0.75 pr-3 lg:text-[14px] sm:text-[12px] max-sm:text-[11px] outline-0 rounded-r-2xl' />
@@ -272,7 +295,7 @@ const FiltersSection = () => {
                           filteredCourseTeachersIds: fCourseTeachers.join(','),
                         }))
                       }} className='w-5 h-5 appearance-none border border-white-700 bg-white-400 cursor-pointer rounded-lg checked:bg-[url("/Images/checkbox.png")] checked:bg-size-[100%_100%] checked:bg-no-repeat checked:border-0' />
-                      <label htmlFor={teacher.teacherId} className='text-[14px] text-gray-500'>{teacher.fullName}</label>
+                      <label htmlFor={teacher.teacherId} className='text-[14px] text-custom-gray-4 dark:text-white-300'>{teacher.fullName}</label>
                     </div>
                   ))}
                   {showAllTeachers ? (<></>) : (

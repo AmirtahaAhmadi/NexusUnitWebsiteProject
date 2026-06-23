@@ -30,22 +30,21 @@ const Footer = () => {
 
         <form
           onSubmit="#"
-          className="flex flex-row-reverse gap-2 bg-white h-[56px]  transition-all duration-300 
+          className="flex flex-row-reverse gap-2 bg-white-100 dark:bg-custom-gray-6 h-[56px]  transition-all duration-300 
            focus-within:ring-2 focus-within:ring-[#2196F3] justify-between
             items-center rounded-[50px] p-2 mx-auto max-w-[500px] w-[90%]">
           <input
-            className=""
             type="text"
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            className=" rounded px-4 text-black outline-none text-end  focus:outline-none w-[100%] "
+            className=" rounded px-4 text-custom-gray-1 dark:text-white-400 outline-none text-end  focus:outline-none w-full "
             placeholder="Example@gmail.com "
           />
 
           <div
             type="submit"
             className="shrink-0 text-[14px]  text-center 
-            flex items-center justify-center text-white bg-[#2196F3] w-[77px] h-[40px]
+            flex items-center justify-center text-white transition-all duration-100 bg-custom-blue-1 hover:bg-custom-blue-2 w-[77px] h-[40px]
              cursor-pointer rounded-[80px]">
             خبرم کن
           </div>
