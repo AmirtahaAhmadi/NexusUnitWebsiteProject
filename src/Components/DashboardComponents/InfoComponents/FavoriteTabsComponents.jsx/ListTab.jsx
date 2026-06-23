@@ -65,7 +65,7 @@ export function ListTab({ search }) {
             </TableHeadCell>
 
             <TableHeadCell className="text-center text-gray-700 dark:text-gray-300 dark:bg-gray-900 hidden md:table-cell">
-             acascdscsd تاریخ پایان
+            تاریخ پایان
             </TableHeadCell>
 
             <TableHeadCell className="text-center text-gray-700 dark:text-gray-300 dark:bg-gray-900">
