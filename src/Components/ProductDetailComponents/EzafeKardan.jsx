@@ -110,7 +110,7 @@ const EzafeKardan = (
               
               
               className="p-4 bg-BlueForSomeicons cursor-pointer text-white rounded-[80px] font-semibold">
-                اضافه کردن
+                اضافه کردنdasd
               </div>
 
               
