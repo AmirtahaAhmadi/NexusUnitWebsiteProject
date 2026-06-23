@@ -49,16 +49,16 @@ const ShoppingBasket = () => {
   }, [refresh]);
 
   useEffect(() => {
-  const update = () => {
-    setrefresh((p) => !p);
-  };
+    const update = () => {
+      setrefresh((p) => !p);
+    };
 
-  window.addEventListener("basketUpdate", update);
+    window.addEventListener("basketUpdate", update);
 
-  return () => {
-    window.removeEventListener("basketUpdate", update);
-  };
-}, []);
+    return () => {
+      window.removeEventListener("basketUpdate", update);
+    };
+  }, []);
 
 
 
@@ -70,16 +70,13 @@ const ShoppingBasket = () => {
           e.stopPropagation();
           setOpen(!open);
         }}
-        className="w-12  max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex items-center justify-center bg-white hover:bg-gray-100 rounded-full cursor-pointer transition">
+        className="w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 pr-3 max-lg:pr-2.5 max-sm:pr-2 relative flex justify-between items-center bg-white-200 dark:bg-custom-gray-6 transition-all duration-100 cursor-pointer rounded-[100%] hover:bg-white-400 dark:hover:bg-custom-gray-4">
         <img
           src={shoppingBagIcon}
           alt="shoppingBagIcon"
           className="w-6 max-lg:w-5 max-sm:w-4"
         />
-
-        <div className="absolute -top-1 -right-1 bg-blue-500 text-white text-[8px] rounded-full px-1">
-          {itemsCount}
-        </div>
+        <div className='w-4.5 max-sm:w-3.5 h-4.5 max-sm:h-3.5 pt-0.5 max-sm:pt-px max-sm:pb-[0.5px] absolute -top-1 -right-px flex justify-center items-center bg-custom-blue-1 border-3 max-sm:border-2 border-white-200 dark:border-custom-green-1-dark text-white-100 text-[8px] max-sm:text-[6px] rounded-[100%]'>{itemsCount}</div>
       </div>
 
       {open && (
@@ -140,15 +137,15 @@ const ShoppingBasket = () => {
                             {el.teacher}
                           </div>
 
-                            <div className=" flex gap-1">
+                          <div className=" flex gap-1">
                             <div> قیمت:</div>
-                              <div>  400تومان</div>
+                            <div>  400تومان</div>
                           </div>
-                         {el.accept ? (<div className="text-green-500  mt-4">قابل پرداخت</div>): (<div className="text-red-500 mt-4">منتظر تایید</div>)}
+                          {el.accept ? (<div className="text-green-500  mt-4">قابل پرداخت</div>) : (<div className="text-red-500 mt-4">منتظر تایید</div>)}
                         </div>
                       </div>
                     </Link>
-          
+
                     <div
                       onClick={(e) => {
                         e.preventDefault();
@@ -157,12 +154,12 @@ const ShoppingBasket = () => {
                       }}
                       className="absolute left-4  p-2 -translate-y-[50%] top-[20%] text-red-500 cursor-pointer">
                       <X />
-                      
+
                     </div>
-                   {/* {el.accept ? (<div className="text-green-500"><Check/></div>) 
+                    {/* {el.accept ? (<div className="text-green-500"><Check/></div>) 
                    : (<div className="text-red-500 absolute left-1  p-2 -translate-y-[50%] top-[50%]"><Check/></div>)}  */}
 
-               
+
                   </div>
                 ))}
             </div>

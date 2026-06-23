@@ -13,6 +13,10 @@ import likeCat from "../assets/heart.png";
 import message from "../assets/messages-2.png";
 import * as Yup from "yup";
 import { Field, Form, Formik, ErrorMessage } from "formik";
+import Star from "../icons/Star";
+import ProductDetailDislike from "../Components/ProductDetailComponents/ProductDetailDislike";
+import Disslike from "../icons/DislikeFalse";
+import { dateToLocal } from "../assets/TolocalDate/TolocalDate";
 import { useParams } from "react-router-dom";
 import GetCourseByID from "../apiCore/GetCourseById";
 import StarCreator from "../assets/StarCreator/StarCreator";
@@ -22,10 +26,16 @@ import { GetCommentsByID } from "../core/Interceptor/Services/GeCommentsById/Get
 import { ToRound } from "../assets/MakeRound/MakeRound";
 import Navbar from "../Components/Navbar";
 import Like1 from "../icons/Like";
-import Disslike from "../icons/Dislike";
-import { toast } from "react-toastify";
-
+import { Card } from "../Components/Card";
+import CommentSectionSee from "../Components/CommentSectionSee/CommentSectionWrite";
+import Header from "../Components/LandingPage/LandingPageComponents/Header";
+import { GraduationCap } from "lucide-react";
+import { Togglefavorite } from "../Functions/togglefavorite";
 import { getUserProfileInfo } from "../core/Interceptor/Services/DashboardServices/get";
+import { callmyFavoriteCourses } from "../core/Interceptor/CheckFavorite/CheckFavorite";
+import EzafeKardan from "../Components/ProductDetailComponents/EzafeKardan";
+import isAuthenticated from "../StatusChecking/AuthenticationStatus";
+import { toast } from "react-toastify";
 import {
   addCourseComment,
   addCommentLike,
@@ -204,14 +214,14 @@ const ProductDetail = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [id]);
 
-  const AddtoBasket = () => {
-    const Basket = JSON.parse(localStorage.getItem("basketlist")) || [];
-    if (!Basket.find((el) => el === id)) {
-      Basket.push(id);
-      localStorage.setItem("basketlist", JSON.stringify(Basket));
-      setadded(true);
-    }
-  };
+  // const AddtoBasket = () => {
+  //   const Basket = JSON.parse(localStorage.getItem("basketlist")) || [];
+  //   if (!Basket.find((el) => el === id)) {
+  //     Basket.push(id);
+  //     localStorage.setItem("basketlist", JSON.stringify(Basket));
+  //     setadded(true);
+  //   }
+  // };
 
   useEffect(() => {
     const basket = JSON.parse(localStorage.getItem("basketlist")) || [];

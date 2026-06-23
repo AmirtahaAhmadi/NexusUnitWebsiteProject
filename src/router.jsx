@@ -3,7 +3,7 @@ import MainLayout from "./layout/MainLayout";
 import CoursesPageMain from "./Pages/CoursesPageMain";
 import AuthLayout from "./pages/AuthLayout";
 import MainPage from "./Pages/MainPage";
-import ProductDetail from "./pages/ProductDetaill";
+import ProductDetail from "./pages/ProductDetail";
 import BlogsLayout from "./Pages/BlogsLayout";
 import BlogDetails from "./Components/BlogComponent/BlogDetailComponent/BlogDetailss";
 import DashboardLayout from "./Pages/DashboardLayout";

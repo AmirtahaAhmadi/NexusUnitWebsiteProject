@@ -29,7 +29,7 @@ import {
   addCommentLike,
   addReplyComment,
 } from "../../../core/Interceptor/Services/BlogDetailsServices/post";
-import Like1 from "../../../icons/Like";
+// import Like1 from "../../../icons/Like";
 import Hearts from "../../../icons/Hearts";
 
 const Blogdetail = () => {

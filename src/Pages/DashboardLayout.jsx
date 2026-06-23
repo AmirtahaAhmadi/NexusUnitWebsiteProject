@@ -56,7 +56,7 @@ const DashboardLayout = () => {
             {profileInfoRender == 0 ? (
               <>
                 {isLoading ? (
-                  <p className='text-sm'>درحال فراخوانی دیتا...</p>
+                  <p className='text-sm text-custom-gray-1 dark:text-white-400'>درحال فراخوانی دیتا...</p>
                 ) : (
                   <ShowInfo userInfo={userInfo} currentTab={currentTab} setProfileInfoRender={setProfileInfoRender} />
                 )}
