@@ -4,6 +4,7 @@ import { getUserProfileInfo } from '../core/Interceptor/Services/DashboardServic
 import isAuthenticated from '../StatusChecking/AuthenticationStatus';
 import SideBar from '../Components/DashboardComponents/SideBar';
 import ShowInfo from '../Components/DashboardComponents/ShowInfo';
+import { useLocation } from 'react-router-dom';
 
 const DashboardLayout = () => {
   const isLoggedIn = isAuthenticated();
@@ -35,6 +36,17 @@ const DashboardLayout = () => {
       navigate1('/auth')
     }, [])
   }
+
+  useEffect(() => {
+  const path = location.pathname.split('/').pop();
+  if (location.pathname === '/dashboard') {
+    setCurrentTab('overview');
+  } else {
+    setCurrentTab(path);
+  }
+}, [location.pathname]);
+
+
   return (
     <>
       {isLoggedIn ? (

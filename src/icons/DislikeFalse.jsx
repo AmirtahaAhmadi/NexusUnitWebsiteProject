@@ -1,6 +1,6 @@
 import React from 'react'
 import { ThumbsDown } from 'lucide-react'
-const Disslike = ({state}) => {
+const DisslikeFalse = ({state}) => {
   return (
     <div>
         {!state ?     <div className='w-full'><ThumbsDown size={24}/></div> :     <div className='w-full'><ThumbsDown size={18}/></div>}
@@ -11,4 +11,4 @@ const Disslike = ({state}) => {
   )
 }
 
-export default Disslike
+export default DisslikeFalse

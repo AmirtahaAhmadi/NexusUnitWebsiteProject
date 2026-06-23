@@ -1,10 +1,11 @@
 import React from 'react'
-import Clock3 from './svg/clock.svg'
+
+import { Clock3 } from 'lucide-react'
 const Clock = () => {
   return (
     <div className='w-full h-full'>
         <div className='w-full h-full '>
-            <img className='w-full' src={Clock3}/>
+            <Clock3/>
 
         </div>
 

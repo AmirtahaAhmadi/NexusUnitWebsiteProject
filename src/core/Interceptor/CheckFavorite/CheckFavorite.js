@@ -8,7 +8,7 @@ export async function callmyFavoriteCourses(id) {
       const favoritecourses = value.data.favoriteCourseDto;
       const checkfav = favoritecourses.find((el) => el.courseId === id);
       if (checkfav) {
-        console.log("checkfav true", checkfav);
+        // console.log("checkfav true", checkfav);
         return checkfav;
       } else {
         // console.log("checkFavorite false");

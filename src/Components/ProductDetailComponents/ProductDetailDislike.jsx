@@ -1,46 +1,139 @@
-import React, { useState } from 'react'
-import Disslike from '../../icons/Dislike'
-import { addCourseDislike } from '../../core/Interceptor/Services/AddCourseDissLinke.js/AddCourseDissLike'
+import React, { useEffect, useState } from "react";
+import DisslikeFalse from "../../icons/DislikeFalse";
+import DisslikeTrue from "../../icons/DisslikeTrue";
+import LikeFalse from "../../icons/LikeFalse";
+import LikeTrue from "../../icons/LikeTrue";
+import { AddCourseDissLikeCall } from "../../core/Interceptor/Services/AddCourseDissLinke/AddCourseDissLikeCall";
+import { DeleteCourseDissLikeCall } from "../../core/Interceptor/Services/AddCourseDissLinke/DeleteCourseDissLikeCall";
+import { AddCourseLikeCall } from "../../core/Interceptor/Services/AddCourseLike/AddCourseLikeCall";
+import { deleteCourseLikeCall } from "../../core/Interceptor/Services/AddCourseLike/DeleteCourseLikeCall";
+import GetCourseByID from "../../apiCore/GetCourseById";
+import { useNavigate } from "react-router-dom";
+import isAuthenticated from "../../StatusChecking/AuthenticationStatus";
+const ProductDetailDislike = ({ courseId }) => {
 
-const ProductDetailDislike = ({loaded,disslikecount,courseId}) => {
-    const [userDissLiked,setuserDissLiked] = useState(false)
-
-   const handleLike = ()=>{
-
-        addCourseDislike(courseId).then((repond)=>{
-                console.log("respond",repond)
-      
-        }).catch((err)=>{
-                console.error('error',err)
-                   console.log( courseId)
-        })
+  const nav = useNavigate()
+  const [course, setCourse] = useState(false);
+  const [loading, setLoading] = useState(false);
 
 
+  const fetchCourse = async () => {
+    try {
+      setLoading(true);
+      const res = await GetCourseByID(courseId);
+      setCourse(res.data);
+    } catch (err) {
 
+      console.log("fetch error:", err);
+
+
+    } finally {
+      setLoading(false);
     }
+  };
+
+  useEffect(() => {
+    fetchCourse();
+  }, [courseId]);
+
+
+  const handleLike = async () => {
+    if (loading) return; 
+
+    setLoading(true);
+
+    try {
+      if (course.userIsLiked) {
+
+        await deleteCourseLikeCall(course.userLikeId);
+
+ 
+
+      } else {
+
+        const res =   await AddCourseLikeCall(courseId);
+        // console.log('res hey this is res',res)
+  
+          if (res.success == false && !isAuthenticated()) {
+            nav("/auth");
+            return;
+          }
+      }
+
+      await fetchCourse(); 
+    } catch (err) {
+      console.log("error for like:", err);
+      setLoading(false);
+    }
+  };
+
+ 
+  const handleDislike = async () => {
+    if (loading) return;
+
+    setLoading(true);
+
+    try {
+      if (course.userIsDissLike) {
+
+        await DeleteCourseDissLikeCall(course.userDissLikeId);
 
 
 
+      } else {
 
+      const res =  await AddCourseDissLikeCall(courseId);
+          
+          if (res.success == false && !isAuthenticated()) {
+            nav("/auth");
+            return;
+          }
 
+      }
 
+      await fetchCourse(); 
+    } catch (err) {
+      console.log("dislike error:", err);
+      setLoading(false);
+    }
+  };
 
 
 
   return (
-       <div
+    <div className="flex gap-2">
+
+ 
+      <div
         onClick={()=>{
-                handleLike();
+
+          handleLike()
 
         }}
-       
-       className="flex  p-1 bg-[#ECEFF1] gap-1.5 pt-2 justify-center group items-center  cursor-pointer  rounded-[50px] w-[83px]">
-                <div className="group-hover:-translate-y-1 pt-1 group-hover:rotate-20 transition-all">
-                  <Disslike />
-                </div>
-                <div className="">{loaded && disslikecount}</div>
-        </div>
-  )
-}
+        className='flex p-1 justify-center items-center gap-1.5 pt-2 
+        bg-[#ECEFF1] rounded-[50px] dark:bg-[#3f3f3f] w-[83px] '>
+        {course.userIsLiked ? <LikeTrue /> 
+        : <LikeFalse />}
+        <div>{course.likeCount}</div>
+      </div>
 
-export default ProductDetailDislike
+
+      <div
+        onClick={()=>{
+
+          handleDislike()
+
+
+
+        }}
+        className='flex p-1 bg-[#ECEFF1] dark:bg-[#3f3f3f] gap-1.5 pt-2 justify-center
+         items-center rounded-[50px] w-[83px]'>
+        {course.userIsDissLike ? <DisslikeTrue /> : <DisslikeFalse />}
+        <div>{course.dissLikeCount}</div>
+      </div>
+
+    </div>
+  );
+};
+
+export default ProductDetailDislike;

@@ -2,12 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import isAuthenticated from '../StatusChecking/AuthenticationStatus';
 import useDarkMode from '../Hooks/useDarkMode';
-import shoppingBagIcon from '../core/Icons/shopping-bag.svg';
+
 import siteIcon from '/SiteIcon.svg';
 import userIcon from '../core/Icons/User.svg';
 import moonIcon from '../core/Icons/MoonIcon.svg';
 import sunImg from '/Images/SunImg.png';
-
+import ShoppingBasket from './NavbarComponent/ShoppingBasket';
 const Navbar = () => {
   const isLoggedIn = isAuthenticated();
   const [menuBarStatus, setMenuBarStatus] = useState(false);
@@ -67,14 +67,14 @@ const Navbar = () => {
           <button type='button' onClick={() => { handleNavigation5() }} className='h-8 xl:text-[16px] lg:text-[15px] transition-all duration-100 cursor-pointer hover:text-custom-gray-2'>اخبار و مقالات</button>
         </div>
         <div className='lg:w-49.75 h-12.5 flex justify-between items-center max-lg:gap-3 max-sm:gap-2'>
-          <div className='flex items-center gap-3 max-sm:gap-2'>
+          <div className='flex items-center gap-3 max-sm:gap-2 '>
             <div onClick={() => { toggle() }} className={`w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex justify-center items-center ${isDarkOn ? 'bg-custom-gray-6 hover:bg-custom-gray-4' : 'bg-white-100 hover:bg-white-600'} transition-all duration-100 cursor-pointer rounded-full`}>
               <img src={isDarkOn ? moonIcon : sunImg} alt="themeIcon" className='w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4' />
             </div>
-            <div className='w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 pr-3 max-lg:pr-2.5 max-sm:pr-2 relative flex justify-between items-center bg-white-100 dark:bg-custom-gray-6 transition-all duration-100 cursor-pointer rounded-[100%] hover:bg-white-600 dark:hover:bg-custom-gray-4'>
-              <img src={shoppingBagIcon} alt="shoppingBagIcon" className='w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4' />
-              <div className='w-4.5 max-sm:w-3.5 h-4.5 max-sm:h-3.5 pt-0.5 max-sm:pt-px max-sm:pb-[0.5px] pl-px absolute -top-1 -right-px flex justify-center items-center bg-custom-blue-1 border-3 max-sm:border-2 border-custom-green-1 dark:border-custom-green-1-dark text-white-100 text-[8px] max-sm:text-[6px] rounded-[100%]'>0</div>
-            </div>
+         
+            <ShoppingBasket/>
+              
+    
             {isLoggedIn ? (
               <>
                 <button onClick={() => { handleNavigation4() }} className='w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 p-2 bg-custom-blue-1 cursor-pointer transition-all duration-100 rounded-[100%] hover:bg-custom-blue-2'><img src={userIcon} alt="userIcon" className='w-full h-full cursor-pointer rounded-[100%]' /></button>

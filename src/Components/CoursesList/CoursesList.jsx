@@ -8,11 +8,12 @@ const CoursesList = ({ filters, setTotalPages, itemsInPageView, viewNumber }) =>
   const [isLoading, setIsLoading] = useState(false);
   const fetchCourses = async (filters, setTotalPages, itemsInPageView) => {
     setIsLoading(true);
+
     try {
       const response = await getCourseWithPagination({
         rowOfPage: filters.rowOfPage,
         sortingCol: filters.sortingCol,
-        sortType: filters.sortType || 'asc',
+        sortType: filters.sortType || "asc",
         query: filters.query,
         costDown: filters.costDown,
         costUp: filters.costUp,
@@ -26,10 +27,9 @@ const CoursesList = ({ filters, setTotalPages, itemsInPageView, viewNumber }) =>
       // console.log(response.data.courseFilterDtos)
       setTotalPages(Math.ceil(response.data.totalCount / itemsInPageView)) || ''
     } catch (error) {
-      console.error(error)
-    }
-    finally {
-      setIsLoading(false)
+      console.error(error);
+    } finally {
+      setIsLoading(false);
     }
   }
   useEffect(() => {
@@ -41,7 +41,9 @@ const CoursesList = ({ filters, setTotalPages, itemsInPageView, viewNumber }) =>
   return (
     <>
       {isLoading ? (
-        <p className='text-sm text-custom-gray-1 dark:text-white-400'>درحال فراخوانی دیتا...</p>
+        <p className="text-sm text-custom-gray-1 dark:text-white-400">
+          درحال فراخوانی دیتا...
+        </p>
       ) : (
         <>
           {viewNumber === 1 ? (
@@ -52,7 +54,7 @@ const CoursesList = ({ filters, setTotalPages, itemsInPageView, viewNumber }) =>
         </>
       )}
     </>
-  )
-}
+  );
+};
 
 export default CoursesList;

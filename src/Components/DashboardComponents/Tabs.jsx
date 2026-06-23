@@ -31,6 +31,7 @@ const Tabs = ({ userInfo, currentTab, setCurrentTab, setSideBarOpen }) => {
       setSideBarOpen(false)
     }
   }
+
   return (
     <>
       <div className='w-full flex flex-col items-center text-[16px] gap-1'>

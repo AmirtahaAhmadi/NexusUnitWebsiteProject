@@ -6,6 +6,7 @@ import Calendar from "../icons/Calendar";
 import teacher from "../pictures/photo.png";
 import GetNews from "../apiCore/GetNews";
 import newsImg from '/Images/NewsImg.png';
+import { Link } from "react-router-dom";
 
 const NewsAndjournal = () => {
   const [news, setnews] = useState([]);
@@ -48,9 +49,9 @@ const NewsAndjournal = () => {
         <div class="absolute bottom-3 left-0 w-full h-[4px] bg-gradient-to-r from-BlueForSomeicons/10 via-BlueForSomeicons to-BlueForSomeicons/10"></div>
       </div>
 
-      <div className="xl:flex mx-auto justify-between  gap-0 my-10">
+      <div className="xl:flex mx-auto justify-between  gap-0 my-10 border border-BigText">
         {isLoading ? (<div>در حال اتصال به سرور</div>) : loaded ? (<div className="xl:w-fit  mx-auto   flex flex-col ">
-          <div className="w-[90%] mx-auto  my-4 gap-4    ">
+          <div className="w-[90%] mx-auto  my-4 gap-4  border  ">
             <div className="w-[100%] mx-auto  rounded-[24px] overflow-hidden  ">
               <img className="w-[100%]" src={teacher} />
             </div>

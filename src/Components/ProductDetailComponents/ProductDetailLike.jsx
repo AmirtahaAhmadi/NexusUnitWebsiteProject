@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react'
-import Like1 from '../../icons/Like'
+import Like1 from '../../icons/LikeFalse'
 
 const ProductDetailLike = ({loaded,likecount,courseId}) => {
-
+    
 
 
   return (
