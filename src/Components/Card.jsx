@@ -77,7 +77,10 @@ export const Card = ({ course }) => {
           <button
           type="button"
            onClick={(e) =>{
+              e.preventDefault()
+            e.stopPropagation()
             if(!isAuthenticated()){
+        
              return nav("/auth")
             }
 
@@ -89,6 +92,7 @@ export const Card = ({ course }) => {
            setfavOrNot,
            setloaded
           )
+    
           }
            }
             
