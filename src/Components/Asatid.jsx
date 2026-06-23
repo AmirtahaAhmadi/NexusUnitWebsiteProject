@@ -90,10 +90,10 @@ const Asatid = () => {
 
                       />
                     </div>
-                    <div className="text-[24px] font-bold text-[#263238] mt-4">
+                    <div className="text-[24px] font-bold text-custom-gray-1 dark:text-white-400 mt-4">
                       {el.fullName}
                     </div>
-                    <div className="text-gray-600 mb-8">ریکت و انگولار</div>
+                    <div className="text-custom-gray-4 dark:text-white-300 mb-8">ریکت و انگولار</div>
                   </div>
                 </div>
               </SwiperSlide>

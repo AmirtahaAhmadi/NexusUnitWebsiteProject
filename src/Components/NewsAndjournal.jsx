@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
-import example from "../ExamplePics/images.jpg";
+import { useNavigate } from "react-router-dom";
+import { dateToLocal } from "../assets/TolocalDate/TolocalDate";
 import Eye from "../icons/Eye";
 import Calendar from "../icons/Calendar";
 import teacher from "../pictures/photo.png";
 import GetNews from "../apiCore/GetNews";
-import { dateToLocal } from "../assets/TolocalDate/TolocalDate";
-import { useNavigate } from "react-router-dom";
+import newsImg from '/Images/NewsImg.png';
+
 const NewsAndjournal = () => {
   const [news, setnews] = useState([]);
   const [PageNumber, setPageNumber] = useState(1);
@@ -56,7 +57,7 @@ const NewsAndjournal = () => {
 
             <div className="flex   gap-2 items-center   my-2 ">
               <div className="flex items-center gap-1  bg-[#DAEEFF] px-4 py-2 rounded-[80px]">
-                <div className="text-[14px] text-BlueForSomeicons flex ">
+                <div className="text-[14px] text-BlueForSomeicons flex gap-1">
                   <div className="pt-0.5"> {loaded && <div>{news[0].currentView}</div>}</div>
                   <div className="pt-0.5">بازدید</div>
 
@@ -79,10 +80,10 @@ const NewsAndjournal = () => {
             </div>
 
             <div className="     w-[100%]    mx-auto ">
-              <div className="text-[20px] font-bold text-BigText ">
+              <div className="text-[20px] font-bold text-BigText dark:text-white-400">
                 {loaded && <div>{news[0].title}</div>}
               </div>
-              <div className="text-[14px] my-2">
+              <div className="text-custom-gray-4 dark:text-white-300 text-[14px] my-2">
                 {loaded && <div>{news[0].describe}</div>}{" "}
               </div>
             </div>
@@ -92,14 +93,14 @@ const NewsAndjournal = () => {
 
         <div className="w-[100%] xl:w-[50%] xl:flex xl:flex-col xl:items-center shrink-0   mx-auto    ">
           {isLoading ? (
-            <div className="text-center  ">در حال اتصال به سرور</div>
+            <div className="text-center">در حال اتصال به سرور</div>
           ) : loaded ? (
             news?.map((el, index) => (
               <div className="w-[90%] mx-auto    md:flex  shrink-0  xl:mx-0    gap-4 ">
                 {index > 0 && (
                   <div className="w-[90%] mx-auto  md:flex  shrink-0  xl:mx-0   my-4 gap-2    ">
                     <div className="md:w-[300px]  w-[100%] h-fit shrink-0  rounded-[24px] overflow-hidden   ">
-                      <img className="w-[100%]" src={example} />
+                      <img className="w-[100%]" src={newsImg} alt="newsImg"/>
                     </div>
 
                     <div className="flex   gap-2 items-center my-2  ">
@@ -124,10 +125,10 @@ const NewsAndjournal = () => {
                     </div>
 
                     <div className="flex flex-col  overflow-hidden  justify-center">
-                      <div className="text-[20px] font-bold text-BigText max-w-[500] ">
+                      <div className="text-[20px] font-bold text-BigText dark:text-white-400 max-w-[500] ">
                         {el.title}
                       </div>
-                      <div className="text-[14px] my-2 max-w-[500]">
+                      <div className="text-custom-gray-4 dark:text-white-300 text-[14px] my-2 max-w-[500]">
                         {el.describe}
                       </div>
 

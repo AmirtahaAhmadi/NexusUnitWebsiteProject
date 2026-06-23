@@ -58,7 +58,7 @@ const SideBar = ({ userInfo, currentTab, setCurrentTab }) => {
               <hr className='w-full text-white-900' />
             </div>
           </div>
-          <Tabs currentTab={currentTab} setCurrentTab={setCurrentTab} setSideBarOpen={setSideBarOpen} />
+          <Tabs userInfo={userInfo} currentTab={currentTab} setCurrentTab={setCurrentTab} setSideBarOpen={setSideBarOpen} />
         </div>
         <div onClick={() => {
           localStorage.removeItem('token')

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getMyCourses, getMyCoursesReserve, getNews } from "../../../core/Interceptor/Services/DashboardPageServies/get";
 
-const OverviewTab = ({ userInfo }) => {
+const OverviewTab = ({ userInfo, setProfileInfoRender }) => {
   const [myCourses, setMyCourses] = useState([]);
   const [myReserve, setMyReserve] = useState([]);
   const [news, setNews] = useState([]);

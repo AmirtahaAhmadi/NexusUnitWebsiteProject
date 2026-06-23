@@ -140,6 +140,7 @@ const Login = ({ setStatus, Step, setStep }) => {
                 }
               : (values) => {
                   if (values.verifyCode == "000000") {
+                    console.log(token)
                     localStorage.setItem("token", token);
 
                     navigate1("/");

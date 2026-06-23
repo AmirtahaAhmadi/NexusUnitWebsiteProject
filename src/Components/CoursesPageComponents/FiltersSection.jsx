@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
+import { Range, getTrackBackground } from 'react-range';
 import { getAllTeachers } from '../../core/Interceptor/Services/CoursesPageServices/get';
 import { getAllTechs } from '../../core/Interceptor/Services/LandingPageServices/get';
+import { ChevronUp, ChevronDown, Filter, ThumbsDown } from 'lucide-react';
 import FilteredCoursesSection from './FilteredCoursesSection';
 import trashIcon from '../../core/Icons/trash.svg';
-import filterIcon from '../../core/Icons/filter.svg';
 import searchIcon from '../../core/Icons/search-normal.svg';
 import arrowDownIcon from '../../core/Icons/arrow-down.svg';
 import arrowUpIcon from '../../core/Icons/arrow-up.svg';
@@ -16,7 +17,7 @@ const FiltersSection = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [filters, setFilters] = useState([]);
   const [teachers, setTeachers] = useState([]);
-  const [v4, setV4] = useState(0);
+  const [priceValues, setPriceValues] = useState([0, 10000000]);
   const [teacherSearchQ, setTeacherSearchQ] = useState('');
   const [resetFiltersStatus, setResetFiltersStatus] = useState(false);
   const [fSorting, setFSorting] = useState({
@@ -26,7 +27,8 @@ const FiltersSection = () => {
   const [FiltersForShow, setFiltersForShow] = useState({
     filteredCategories: '',
     filteredCourseTeachersIds: '',
-    filteredCoursePrice: '',
+    filteredCourseCostDown: '',
+    filteredCourseCostUp: '',
     filteredSortingCol: '',
   });
   const [categoriesOpenStatus, setCategoriesOpenStatus] = useState(true);
@@ -35,6 +37,8 @@ const FiltersSection = () => {
   const [teachersOpenStatus, setTeachersOpenStatus] = useState(true);
   const [filtersBarOpen, setFiltersBarOpen] = useState(true);
   const [filtersBarOpenAbsolute, setFiltersBarOpenAbsolute] = useState(false);
+  const [showAllTechs, setShowAllTechs] = useState(false);
+  const [showAllTeachers, setShowAllTeachers] = useState(false);
   const costStatus = [
     { id: 1, status: 'free', statusText: 'فقط رایگان' },
     { id: 2, status: 'cost', statusText: 'فقط پولی' },
@@ -66,7 +70,7 @@ const FiltersSection = () => {
         filteredCoursePrice: '',
         filteredSortingCol: '',
       }))
-      setV4(0)
+      setPriceValues([0, 10000000])
       setTeacherSearchQ('')
       setFSorting(() => ({
         sortingCostStatus: '',
@@ -103,6 +107,10 @@ const FiltersSection = () => {
       setIsLoading(false)
     }
   }
+  const techsToShow = showAllTechs ? filters : filters.slice(0, 6);
+  const teachersToShow = showAllTeachers ? teachers : teachers.slice(0, 3);
+  const MIN = 0;
+  const MAX = 10000000;
   useEffect(() => {
     setFiltersForShow(() => ({
       filteredSortingCol: [fSorting.sortingCostStatus, fSorting.sortingTimeSpan].join(','),
@@ -116,7 +124,7 @@ const FiltersSection = () => {
   }, [])
   return (
     <>
-      <div className='w-[90%] max-[720px]:w-[97%] max-w-360 relative flex max-[1000px]:flex-col justify-between max-[1000px]:items-center text-custom-gray-1 m-auto mt-20'>
+      <div className='w-[90%] max-[720px]:w-[97%] max-w-360 relative flex max-[1000px]:flex-col justify-between max-[1000px]:items-center text-custom-gray-1 dark:text-white-400 m-auto mt-20'>
         {isLoading ? (<p className='text-sm'>درحال فراخوانی دیتا...</p>) : (
           <>
             <div onClick={() => {
@@ -126,22 +134,30 @@ const FiltersSection = () => {
                 setFiltersBarOpenAbsolute(false)
               }
               setFiltersBarOpen(prev => !prev)
-            }} className={`w-10 h-10 absolute top-1 max-[640px]:top-0.5 right-0 pt-0.5 hidden max-[1000px]:flex justify-center items-center ${!filtersBarOpen ? 'bg-white-100 hover:bg-white-500' : 'bg-white-700 hover:bg-white-800'} transition-all duration-100 cursor-pointer rounded-2xl`}><img src={filterIcon} alt="filterIcon" className='w-5 h-5' /></div>
-            <div className={`w-74 max-[1440px]:w-63 max-h-270 pt-3 ${filtersBarOpen && !filtersBarOpenAbsolute ? 'flex' : filtersBarOpen && filtersBarOpenAbsolute ? 'flex absolute top-15 right-0' : 'hidden'} flex-col items-center gap-5 bg-white-100 shadow-[0px_0px_15px_0px_#e1e1e1] rounded-3xl z-10`}>
-              <div className='w-68 max-[1440px]:w-[95%] h-12 px-2 flex justify-between items-center bg-white-400 rounded-2xl'>
+            }} className={`w-10 h-10 absolute top-1 max-[640px]:top-0.5 right-0 pt-0.5 hidden max-[1000px]:flex justify-center items-center ${!filtersBarOpen ? 'bg-white-100 dark:bg-custom-gray-6 hover:bg-white-500 dark:hover:bg-custom-gray-4' : 'bg-white-700 dark:bg-custom-gray-1 hover:bg-white-800 dark:hover:bg-custom-gray-6'} transition-all duration-100 cursor-pointer rounded-2xl`}>
+              <Filter className='w-5 h-5 text-custom-gray-1 dark:text-white-400' />
+            </div>
+            <div onClick={() => { setFiltersBarOpen(false) }} className={`w-full h-full fixed top-0 right-0 hidden ${filtersBarOpen ? 'max-[1000px]:flex' : 'hidden'} bg-custom-black-1 z-10`}></div>
+            <div className={`w-74 max-[1440px]:w-63 max-h-270 pt-3 ${filtersBarOpen && !filtersBarOpenAbsolute ? 'flex' : filtersBarOpen && filtersBarOpenAbsolute ? 'flex absolute top-15 right-0' : 'hidden'} flex-col items-center gap-5 bg-white-100 dark:bg-custom-gray-6 shadow-[0px_0px_15px_0px_#e1e1e1] dark:shadow-[0px_0px_15px_0px_#3D3D3D] rounded-3xl z-10`}>
+              <div className='w-68 max-[1440px]:w-[95%] h-12 px-2 flex justify-between items-center bg-white-400 dark:bg-custom-gray-1 rounded-2xl'>
                 <div className='flex items-center gap-2'>
-                  <img src={filterIcon} alt="filterIcon" className='w-5 h-5 max-[1000px]:hidden' />
+                  <Filter className='w-5 h-5 text-custom-gray-1 dark:text-white-400 max-[1000px]:hidden' />
                   <p className='text-[16px] font-bold'>فیلتر</p>
                 </div>
-                <div onClick={() => { handleResetFilters() }} className='w-8 h-8 flex justify-center items-center bg-custom-red-1 transition-all duration-100 cursor-pointer rounded-xl hover:bg-custom-red-4'><img src={trashIcon} alt="resetFiltersIcon" className='w-5 h-5 cursor-pointer' /></div>
+                <div onClick={() => { handleResetFilters() }} className='w-8 h-8 pr-px flex justify-center items-center bg-custom-red-1 transition-all duration-100 cursor-pointer rounded-xl hover:bg-custom-red-4'><img src={trashIcon} alt="resetFiltersIcon" className='w-5 h-5 cursor-pointer' /></div>
               </div>
-              <div className='w-full p-2 px-6 flex flex-col gap-3 border-b border-b-white-400'>
+              <div className='w-full p-2 px-6 flex flex-col gap-3 border-b border-b-white-400 dark:border-b-custom-gray-2'>
                 <div onClick={() => { setCategoriesOpenStatus(prev => !prev) }} className='w-full h-6.25 flex justify-between items-center cursor-pointer'>
                   <p className='text-[16px] font-bold'>دسته بندی ها</p>
-                  <img src={categoriesOpenStatus ? arrowUpIcon : arrowDownIcon} alt="categoriesArrowIcon" className='w-4 h-4 cursor-pointer' />
+                  {categoriesOpenStatus ? (
+                    <ChevronUp className='w-5 h-5 text-custom-gray-1 dark:text-white-400 cursor-pointer' />
+                  ) : (
+                    <ChevronDown className='w-5 h-5 text-custom-gray-1 dark:text-white-400 cursor-pointer' />
+                  )}
+                  {/* <img src={categoriesOpenStatus ? arrowUpIcon : arrowDownIcon} alt="categoriesArrowIcon" className='w-4 h-4 cursor-pointer' /> */}
                 </div>
                 <div className={`w-full flex flex-col items-center transition-all duration-200 gap-2 ease-in-out ${categoriesOpenStatus ? `max-h-${filters.length * 10} opacity-100` : 'max-h-0 opacity-0'}`}>
-                  {filters.map((tech) => (
+                  {techsToShow.map((tech) => (
                     <div key={tech.id} className='w-full flex items-center gap-2'>
                       <input type="checkbox" name={tech.id} id={tech.id} onChange={(e) => {
                         if (fCategories.includes(e.target.id)) {
@@ -154,29 +170,61 @@ const FiltersSection = () => {
                           filteredCategories: fCategories.join(','),
                         }))
                       }} className='w-5 h-5 appearance-none border border-white-700 bg-white-400 cursor-pointer rounded-lg checked:bg-[url("/Images/checkbox.png")] checked:bg-size-[100%_100%] checked:bg-no-repeat checked:border-0' />
-                      <label htmlFor={tech.id} className='text-[14px] text-gray-500'>{tech.techName}</label>
+                      <label htmlFor={tech.id} className='text-[14px] text-custom-gray-4 dark:text-white-300'>{tech.techName}</label>
                     </div>
                   ))}
+                  {showAllTechs ? (<></>) : (
+                    <div onClick={() => { setShowAllTechs(true) }} className='w-full text-custom-blue-1 text-[14px] transition-all duration-100 cursor-pointer hover:text-custom-blue-2'>مشاهده بیشتر</div>
+                  )}
                 </div>
               </div>
-              <div className='w-full p-2 px-6 flex flex-col gap-3 border-b border-b-white-400'>
+              <div className='w-full p-2 px-6 flex flex-col gap-3 border-b border-b-white-400 dark:border-b-custom-gray-2'>
                 <div onClick={() => { setPriceOpenStatus(prev => !prev) }} className='w-full h-6.25 flex justify-between items-center cursor-pointer'>
                   <p className='text-[16px] font-bold'>قیمت</p>
-                  <img src={priceOpenStatus ? arrowUpIcon : arrowDownIcon} alt="priceArrowIcon" className='w-4 h-4 cursor-pointer' />
+                  {priceOpenStatus ? (
+                    <ChevronUp className='w-5 h-5 text-custom-gray-1 dark:text-white-400 cursor-pointer' />
+                  ) : (
+                    <ChevronDown className='w-5 h-5 text-custom-gray-1 dark:text-white-400 cursor-pointer' />
+                  )}
+                  {/* <img src={priceOpenStatus ? arrowUpIcon : arrowDownIcon} alt="priceArrowIcon" className='w-4 h-4 cursor-pointer' /> */}
                 </div>
                 <div className={`w-full flex flex-col items-center transition-all duration-200 gap-5 ease-in-out ${priceOpenStatus ? `max-h-60 opacity-100` : 'max-h-0 opacity-0'}`}>
-                  <div className='w-full flex flex-col items-center gap-1'>
+                  <div className='w-full flex flex-col items-center gap-2'>
                     <div className='w-full flex justify-between items-center'>
-                      <p className='text-[12px] text-gray-500'>از {v4} تومان</p>
-                      <p className='text-[12px] text-gray-500'>تا 10,000,000 تومان</p>
+                      <p className='text-[12px] text-custom-gray-3 dark:text-white-200'>از {priceValues[0].toLocaleString('fa-IR')} تومان</p>
+                      <p className='text-[12px] text-custom-gray-3 dark:text-white-200'>تا {priceValues[1].toLocaleString('fa-IR')} تومان</p>
                     </div>
-                    <input type="range" name="price" id="price" min={0} max={10000000} step={50000} value={v4} onChange={(e) => {
-                      setV4(e.target.value)
-                      setFiltersForShow(prevState => ({
-                        ...prevState,
-                        filteredCoursePrice: e.target.value,
-                      }))
-                    }} className='w-full' />
+                    <Range
+                      min={MIN}
+                      max={MAX}
+                      step={100000}
+                      values={priceValues}
+                      onChange={(v) => {
+                        setPriceValues(v)
+                        setFiltersForShow(prevState => ({
+                          ...prevState,
+                          filteredCourseCostDown: priceValues[0],
+                          filteredCourseCostUp: priceValues[1],
+                        }))
+                      }}
+                      rtl={true}
+                      renderTrack={({ props, children }) => (
+                        <div {...props} className='w-full h-1.5 rounded-full' style={{
+                          background: priceValues.length === 2 ? getTrackBackground({
+                            values: priceValues,
+                            colors: ['#e1e1e1', '#1f8be4', '#e1e1e1'],
+                            min: MIN,
+                            max: MAX,
+                            rtl: true,
+                          }) : '#e1e1e1',
+                        }}>
+                          {children}
+                        </div>
+                      )}
+                      renderThumb={({ props }) => (
+                        <div {...props} key={props.key} className='w-4.5 h-4.5 bg-custom-blue-1 border-2 border-white-400 outline-0 rounded-full' />
+                      )}
+                    />
                   </div>
                   <div className='w-full flex justify-between items-center'>
                     {costStatus.map((status) => (
@@ -187,16 +235,21 @@ const FiltersSection = () => {
                             sortingCostStatus: status.status,
                           }))
                         }} className='w-5 h-5 appearance-none border border-white-700 bg-white-400 cursor-pointer rounded-lg checked:bg-[url("/Images/checkbox.png")] checked:bg-size-[100%_100%] checked:bg-no-repeat checked:border-0' />
-                        <label htmlFor={status.status} className='text-[14px] max-[1440px]:text-[11px] text-gray-500'>{status.statusText}</label>
+                        <label htmlFor={status.status} className='text-[14px] max-[1440px]:text-[11px] text-custom-gray-4 dark:text-white-300'>{status.statusText}</label>
                       </div>
                     ))}
                   </div>
                 </div>
               </div>
-              <div className='w-full p-2 px-6 flex flex-col gap-3 border-b border-b-white-400'>
+              <div className='w-full p-2 px-6 flex flex-col gap-3 border-b border-b-white-400 dark:border-b-custom-gray-2'>
                 <div onClick={() => { setTimeOpenStatus(prev => !prev) }} className='w-full h-6.25 flex justify-between items-center cursor-pointer'>
                   <p className='text-[16px] font-bold'>مدت زمان</p>
-                  <img src={timeOpenStatus ? arrowUpIcon : arrowDownIcon} alt="categoriesArrowIcon" className='w-4 h-4 cursor-pointer' />
+                  {timeOpenStatus ? (
+                    <ChevronUp className='w-5 h-5 text-custom-gray-1 dark:text-white-400 cursor-pointer' />
+                  ) : (
+                    <ChevronDown className='w-5 h-5 text-custom-gray-1 dark:text-white-400 cursor-pointer' />
+                  )}
+                  {/* <img src={timeOpenStatus ? arrowUpIcon : arrowDownIcon} alt="categoriesArrowIcon" className='w-4 h-4 cursor-pointer' /> */}
                 </div>
                 <div className={`w-full flex flex-col items-center transition-all duration-200 gap-2 ease-in-out ${timeOpenStatus ? `max-h-${timeSpans.length * 10} opacity-100` : 'max-h-0 opacity-0'}`}>
                   {timeSpans.map((timeSpan) => (
@@ -207,24 +260,29 @@ const FiltersSection = () => {
                           sortingTimeSpan: timeSpan.timeSpan,
                         }))
                       }} className='w-5 h-5 appearance-none border border-white-700 bg-white-400 cursor-pointer rounded-lg checked:bg-[url("/Images/checkbox.png")] checked:bg-size-[100%_100%] checked:bg-no-repeat checked:border-0' />
-                      <label htmlFor={timeSpan.id} className='text-[14px] text-gray-500'>{timeSpan.timeSpan} روزه</label>
+                      <label htmlFor={timeSpan.id} className='text-[14px] text-custom-gray-4 dark:text-white-300'>{timeSpan.timeSpan} روزه</label>
                     </div>
                   ))}
                 </div>
               </div>
-              <div className='w-full p-2 px-6 flex flex-col gap-3 border-b border-b-white-400'>
+              <div className='w-full p-2 px-6 flex flex-col gap-3'>
                 <div onClick={() => { setTeachersOpenStatus(prev => !prev) }} className='w-full h-6.25 flex justify-between items-center cursor-pointer'>
                   <p className='text-[16px] font-bold'>اساتید</p>
-                  <img src={teachersOpenStatus ? arrowUpIcon : arrowDownIcon} alt="teachersArrowIcon" className='w-4 h-4 cursor-pointer' />
+                  {teachersOpenStatus ? (
+                    <ChevronUp className='w-5 h-5 text-custom-gray-1 dark:text-white-400 cursor-pointer' />
+                  ) : (
+                    <ChevronDown className='w-5 h-5 text-custom-gray-1 dark:text-white-400 cursor-pointer' />
+                  )}
+                  {/* <img src={teachersOpenStatus ? arrowUpIcon : arrowDownIcon} alt="teachersArrowIcon" className='w-4 h-4 cursor-pointer' /> */}
                 </div>
                 <div className={`w-full flex flex-col items-center transition-all duration-200 gap-2 ease-in-out ${teachersOpenStatus ? `max-h-${teachers.length * 10 + 40} opacity-100` : 'max-h-0 opacity-0'}`}>
-                  <form className='w-full h-11.5 pt-px flex justify-between items-center bg-white-100 shadow-[0px_0px_5px_0px_#e1e1e1] rounded-2xl'>
+                  <form className='w-full h-11.5 pt-px flex justify-between items-center bg-white-100 dark:bg-custom-gray-6 shadow-[0px_0px_5px_0px_#e1e1e1] dark:shadow-[0px_0px_5px_0px_#263238] rounded-2xl'>
                     <input type="text" name="teacherSearch" id="teacherSearch" value={teacherSearchQ} onChange={(e) => {
                       setTeacherSearchQ(e.target.value)
                     }} placeholder='جستجوی استاد' className='w-56 max-[1440px]:w-[90%] h-full pb-0.75 pr-3 lg:text-[14px] sm:text-[12px] max-sm:text-[11px] outline-0 rounded-r-2xl' />
                     <label htmlFor="teacherSearch" className='w-11 max-[1440px]:w-[10%] h-full max-[1440px]:pb-0.5 pl-1 max-[1440px]:pl-2 flex justify-center items-center rounded-l-2xl'><img src={searchIcon} alt="searchIcon" className='w-4 h-4' /></label>
                   </form>
-                  {teachers.map((teacher) => (
+                  {teachersToShow.map((teacher) => (
                     <div key={teacher.id} className='w-full flex items-center gap-2'>
                       <input type="checkbox" name={teacher.teacherId} id={teacher.teacherId} onChange={(e) => {
                         if (fCourseTeachers.includes(e.target.id)) {
@@ -237,10 +295,12 @@ const FiltersSection = () => {
                           filteredCourseTeachersIds: fCourseTeachers.join(','),
                         }))
                       }} className='w-5 h-5 appearance-none border border-white-700 bg-white-400 cursor-pointer rounded-lg checked:bg-[url("/Images/checkbox.png")] checked:bg-size-[100%_100%] checked:bg-no-repeat checked:border-0' />
-                      <label htmlFor={teacher.teacherId} className='text-[14px] text-gray-500'>{teacher.teacherId}</label>
+                      <label htmlFor={teacher.teacherId} className='text-[14px] text-custom-gray-4 dark:text-white-300'>{teacher.fullName}</label>
                     </div>
                   ))}
-                  <div className='w-full text-custom-blue-1 text-[14px]'>مشاهده بیشتر</div>
+                  {showAllTeachers ? (<></>) : (
+                    <div onClick={() => { setShowAllTeachers(true) }} className='w-full text-custom-blue-1 text-[14px] transition-all duration-100 cursor-pointer hover:text-custom-blue-2'>مشاهده بیشتر</div>
+                  )}
                 </div>
               </div>
             </div>

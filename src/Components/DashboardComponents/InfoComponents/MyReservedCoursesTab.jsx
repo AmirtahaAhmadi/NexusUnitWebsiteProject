@@ -3,7 +3,7 @@ import { useOutletContext } from "react-router-dom";
 
 const MyReservedCoursesTab = () => {
  
-  const userInfo = useOutletContext();
+  const { userInfo, setProfileInfoRender } = useOutletContext();
   return(
  <div> MyReservedCoursesTab</div>
   );

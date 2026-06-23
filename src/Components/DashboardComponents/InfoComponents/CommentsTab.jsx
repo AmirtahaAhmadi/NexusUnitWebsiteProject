@@ -4,7 +4,7 @@ import CommentsBlog from "./CommentsTabComponent/CommentsBlog";
 import CommentsCourse from "./CommentsTabComponent/CommentsCourse";
 
 const CommentsTab = () => {
-  const userInfo = useOutletContext();
+  const { userInfo, setProfileInfoRender } = useOutletContext();
   const [infoTabSectionStatus, setInfoTabSectionStatus] =
     useState("CommentBlog");
 

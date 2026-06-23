@@ -9,7 +9,8 @@ import myCommentsTabIcon from '../../core/Icons/MyCommentsTabIcon.svg';
 import myPaymentsTabIcon from '../../core/Icons/MyPaymentsTabIcon.svg';
 import securitySettingsTabIcon from '/Images/SecuritySettingsTabIcon.png';
 
-const Tabs = ({ currentTab, setCurrentTab, setSideBarOpen }) => {
+const Tabs = ({ userInfo, currentTab, setCurrentTab, setSideBarOpen }) => {
+  console.log(userInfo)
   const tabs = [
     { id: 1, tabName: '', cTabName: 'overview', tabText: 'داشبورد', imageName: dashboardTabIcon },
     { id: 2, tabName: 'profile-info', cTabName: 'profile-info', tabText: 'اطلاعات کاربری', imageName: userProfileTabIcon },
@@ -34,12 +35,14 @@ const Tabs = ({ currentTab, setCurrentTab, setSideBarOpen }) => {
     <>
       <div className='w-full flex flex-col items-center text-[16px] gap-1'>
         {tabs.map((tab) => (
-          <Link to={tab.tabName != '' ? '/dashboard/' + tab.tabName : '/dashboard'} key={tab.id} className='w-full'>
-            <div key={tab.id} onClick={() => { handleClickedTabEvent(tab.cTabName) }} className={`w-full h-14 p-2 flex items-center gap-2 ${currentTab === tab.cTabName ? 'bg-custom-black-2' : 'hover:bg-custom-black-1'} transition-all duration-100 cursor-pointer rounded-[10px]`}>
-              <img src={tab.imageName} alt={tab.imageName} className='w-6 h-6' />
-              <p>{tab.tabText}</p>
-            </div>
-          </Link>
+          // <div disabled={userInfo.profileCompletionPrecetage < 90 ? true : false} className='w-full'>
+            <Link to={tab.tabName != '' ? '/dashboard/' + tab.tabName : '/dashboard'} key={tab.id} className='w-full'>
+              <div key={tab.id} onClick={() => { handleClickedTabEvent(tab.cTabName) }} className={`w-full h-14 p-2 flex items-center gap-2 ${currentTab === tab.cTabName ? 'bg-custom-black-2' : 'hover:bg-custom-black-1'} transition-all duration-100 cursor-pointer rounded-[10px]`}>
+                <img src={tab.imageName} alt={tab.imageName} className='w-6 h-6' />
+                <p>{tab.tabText}</p>
+              </div>
+            </Link>
+          // </div>
         ))}
       </div>
     </>
