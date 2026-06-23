@@ -48,6 +48,21 @@ const ShoppingBasket = () => {
     callmyCourses();
   }, [refresh]);
 
+  useEffect(() => {
+  const update = () => {
+    setrefresh((p) => !p);
+  };
+
+  window.addEventListener("basketUpdate", update);
+
+  return () => {
+    window.removeEventListener("basketUpdate", update);
+  };
+}, []);
+
+
+
+
   return (
     <div className="relative  ">
       <div

@@ -8,7 +8,8 @@ import myFavoritesTabIcon from '../../core/Icons/MyFavoritesTabIcon.svg';
 import myCommentsTabIcon from '../../core/Icons/MyCommentsTabIcon.svg';
 import myPaymentsTabIcon from '../../core/Icons/MyPaymentsTabIcon.svg';
 import securitySettingsTabIcon from '/Images/SecuritySettingsTabIcon.png';
-
+import { useNavigate, Outlet, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
 const Tabs = ({ currentTab, setCurrentTab, setSideBarOpen }) => {
   const tabs = [
     { id: 1, tabName: '', cTabName: 'overview', tabText: 'داشبورد', imageName: dashboardTabIcon },
@@ -30,6 +31,11 @@ const Tabs = ({ currentTab, setCurrentTab, setSideBarOpen }) => {
       setSideBarOpen(false)
     }
   }
+
+
+
+
+
   return (
     <>
       <div className='w-full flex flex-col items-center text-[16px] gap-1'>

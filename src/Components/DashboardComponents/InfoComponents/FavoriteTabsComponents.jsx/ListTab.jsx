@@ -49,22 +49,22 @@ export function ListTab({ search }) {
       dir="rtl"
       className="overflow-y-auto w-full min-h-[400px] rounded-[12px] bg-white dark:bg-gray-900 transition-colors"
     >
-      <Table hoverable className="text-sm text-gray-900 dark:bg-gray-900">
+      <Table hoverable className="text-sm text-gray-900 dark:bg-gray-900 text-[12px] xl:text-[14px]">
         <TableHead className="bg-gray-50 dark:bg-gray-900">
           <TableRow className="border-gray-200 dark:border-gray-700 dark:bg-gray-900">
             <TableHeadCell className="text-right text-gray-700 dark:text-gray-300 dark:bg-gray-900">
               نام دوره
             </TableHeadCell>
 
-            <TableHeadCell className="text-right text-gray-700 dark:text-gray-300 dark:bg-gray-900">
+            <TableHeadCell className="text-right text-gray-700 dark:text-gray-300 dark:bg-gray-900 hidden md:table-cell">
               مدرس
             </TableHeadCell>
 
-            <TableHeadCell className="text-center text-gray-700 dark:text-gray-300 dark:bg-gray-900">
+            <TableHeadCell className="text-center text-gray-700 dark:text-gray-300 dark:bg-gray-900 hidden sm:table-cell">
               تاریخ شروع
             </TableHeadCell>
 
-            <TableHeadCell className="text-center text-gray-700 dark:text-gray-300 dark:bg-gray-900">
+            <TableHeadCell className="text-center text-gray-700 dark:text-gray-300 dark:bg-gray-900 hidden md:table-cell">
               تاریخ پایان
             </TableHeadCell>
 
@@ -88,15 +88,15 @@ export function ListTab({ search }) {
                 {el.courseTitle}
               </TableCell>
 
-              <TableCell className="text-right text-gray-700 dark:text-gray-300">
+              <TableCell className="text-right text-gray-700 dark:text-gray-300 hidden md:table-cell">
                 {el.teacheName}
               </TableCell>
 
-              <TableCell className="text-center text-gray-700 dark:text-gray-300">
+              <TableCell className="text-center text-gray-700 dark:text-gray-300 hidden sm:table-cell">
                 {dateToLocal(el.course?.startTime)}
               </TableCell>
 
-              <TableCell className="text-center text-gray-700 dark:text-gray-300">
+              <TableCell className="text-center text-gray-700 dark:text-gray-300 hidden md:table-cell">
                 {dateToLocal(el.course?.endTime)}
               </TableCell>
 
