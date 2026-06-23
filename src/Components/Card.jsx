@@ -14,11 +14,11 @@ import { useEffect } from "react";
 import { DeleteCourseFavoritecall } from "../Functions/DeleteCourseFavoritecall";
 import { Togglefavorite } from "../Functions/togglefavorite";
 import isAuthenticated from "../StatusChecking/AuthenticationStatus";
-
+import { useNavigate } from "react-router-dom";
 export const Card = ({ course }) => {
   const [favOrNot, setfavOrNot] = useState(false);
   const [loaded, setloaded] = useState(false);
-
+  const nav = useNavigate()
     const run = async () => {
         if(!isAuthenticated()) return
       const result = await callmyFavoriteCourses(course.courseId);
@@ -76,8 +76,12 @@ export const Card = ({ course }) => {
         <div className="w-full flex justify-between items-center">
           <button
           type="button"
-           onClick={(e) =>
-          Togglefavorite(
+           onClick={(e) =>{
+            if(!isAuthenticated()){
+             return nav("/auth")
+            }
+
+              Togglefavorite(
           e,
            course.courseId,
            favOrNot,
@@ -86,6 +90,9 @@ export const Card = ({ course }) => {
            setloaded
           )
           }
+           }
+            
+        
             className="w-12.75 h-8 px-1 flex justify-center items-center gap-1 bg-custom-red-2 text-custom-red-1 transition-all duration-100 cursor-pointer rounded-3xl hover:bg-custom-red-3">
             <div className="w-[18px]">
               <Hearts state={favOrNot} />

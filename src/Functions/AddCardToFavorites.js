@@ -12,12 +12,12 @@ export const AddCardToFavorites = async (courseId) => {
     if (error.response) {
       console.log("Error Data: ", error.response.data);
       if (error.response.data.success === false) {
-        alert(error.response.data.message);
+        return error.response.data;
       } else {
         console.log("خطایی رخ داده است");
       }
     } else if (error.request) {
-      alert("خطا در ارتباط با سرور لطفا اینترنت خود را بررسی کنید");
+      // alert("خطا در ارتباط با سرور لطفا اینترنت خود را بررسی کنید");
       console.log("خطا در ارتباط با سرور لطفا اینترنت خود را بررسی کنید");
     } else {
       console.error(error);

@@ -10,7 +10,7 @@ export const PostReserveCall = async (courseId) => {
     if (error.response) {
       console.log("Error Data: ", error.response.data);
       if (error.response.data.success === false) {
-        alert(error.response.data.message);
+        return error.response.data.success;
       } else {
         console.log("خطایی رخ داده است");
       }

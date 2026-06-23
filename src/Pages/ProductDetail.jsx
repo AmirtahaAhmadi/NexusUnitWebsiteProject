@@ -35,8 +35,11 @@ import { addCourseComment } from "../core/Interceptor/Services/CoursesPageServic
 import { callmyFavoriteCourses } from "../core/Interceptor/CheckFavorite/CheckFavorite";
 import EzafeKardan from "../Components/ProductDetailComponents/EzafeKardan";
 import isAuthenticated from "../StatusChecking/AuthenticationStatus";
+import { useNavigate } from "react-router-dom";
+
 const ProductDetail = () => {
   const { id } = useParams();
+  const nav = useNavigate()
   const dateToLocal = (a) => {
     const d = new Date(a);
     return d.toLocaleDateString("fa-IR");
@@ -175,7 +178,7 @@ const fetchUserInfo = async () => {
       return;
     }
 
-    setpos(215);
+    setpos(202);
     setDivWith(ThirdWidth.current.getBoundingClientRect().width);
     setONline(2);
 ;
@@ -278,7 +281,11 @@ const fetchUserInfo = async () => {
         <img src={img} />
 
         <div
-          onClick={(e) =>
+          onClick={(e) =>{
+               if (!isAuthenticated()) {
+             nav("/auth");
+            return;
+             }
             Togglefavorite(
               e,
               course.courseId,
@@ -286,8 +293,9 @@ const fetchUserInfo = async () => {
               loaded1,
               setfavOrNot,
               setloaded1,
+              nav
             )
-          }
+          }}
           className="absolute flex w-fit items-center cursor-pointer rounded-[24px] right-4 top-4 bg-[#FFFFFF] dark:bg-[#242424] py-2 px-3 gap-1"
         >
           <div className="w-[24px] select-none">
@@ -363,7 +371,7 @@ const fetchUserInfo = async () => {
             </div>
 
             <div ref={SecondWidth} className="cursor-pointer" onClick={SecondIcon}>
-              پیش‌نمایش‌ها
+             پیش نمایش
             </div>
 
             <div ref={ThirdWidth} className="cursor-pointer" onClick={thirdIcon}>

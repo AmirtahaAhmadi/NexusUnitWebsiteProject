@@ -8,10 +8,11 @@ import { DeleteCourseDissLikeCall } from "../../core/Interceptor/Services/AddCou
 import { AddCourseLikeCall } from "../../core/Interceptor/Services/AddCourseLike/AddCourseLikeCall";
 import { deleteCourseLikeCall } from "../../core/Interceptor/Services/AddCourseLike/DeleteCourseLikeCall";
 import GetCourseByID from "../../apiCore/GetCourseById";
-
+import { useNavigate } from "react-router-dom";
+import isAuthenticated from "../../StatusChecking/AuthenticationStatus";
 const ProductDetailDislike = ({ courseId }) => {
 
-  
+  const nav = useNavigate()
   const [course, setCourse] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -24,6 +25,8 @@ const ProductDetailDislike = ({ courseId }) => {
     } catch (err) {
 
       console.log("fetch error:", err);
+
+
     } finally {
       setLoading(false);
     }
@@ -44,11 +47,17 @@ const ProductDetailDislike = ({ courseId }) => {
 
         await deleteCourseLikeCall(course.userLikeId);
 
+ 
 
       } else {
 
-        await AddCourseLikeCall(courseId);
-
+        const res =   await AddCourseLikeCall(courseId);
+        // console.log('res hey this is res',res)
+  
+          if (res.success == false && !isAuthenticated()) {
+            nav("/auth");
+            return;
+          }
       }
 
       await fetchCourse(); 
@@ -67,15 +76,18 @@ const ProductDetailDislike = ({ courseId }) => {
     try {
       if (course.userIsDissLike) {
 
-
         await DeleteCourseDissLikeCall(course.userDissLikeId);
 
 
 
       } else {
 
-        await AddCourseDissLikeCall(courseId);
-
+      const res =  await AddCourseDissLikeCall(courseId);
+          
+          if (res.success == false && !isAuthenticated()) {
+            nav("/auth");
+            return;
+          }
 
       }
 

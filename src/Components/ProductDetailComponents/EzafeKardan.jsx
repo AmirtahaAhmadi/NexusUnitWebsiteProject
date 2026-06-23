@@ -4,6 +4,7 @@ import { GetReserveCourseCall } from '../../core/Interceptor/Services/Reserve/Ge
 import { CheckReserve } from '../../core/Interceptor/Services/Reserve/CheckReserve'
 import { DeleteReserveCourseCall } from '../../core/Interceptor/Services/Reserve/DeleteReserveCourseCall'
 import isAuthenticated from '../../StatusChecking/AuthenticationStatus'
+import { useNavigate } from 'react-router-dom'
 const EzafeKardan = (
     {CourseCost,
         CourseId,
@@ -11,6 +12,7 @@ const EzafeKardan = (
     }
 ) => {
 
+    const nav = useNavigate();
      const [Courseid,setCourseid] = useState()
     const [courseCost,setCourseCost] = useState()
     const [resOrNot,setresOrNot] = useState(true)
@@ -31,6 +33,11 @@ const EzafeKardan = (
  const ReserveHandler = async () => {
     setrefresh(true)
         const result = await PostReserveCall(Courseid);
+        if(result == false){
+            nav('/auth')
+        }
+
+
         if(result){
                   setresOrNot(false)
             setrefresh(false)
