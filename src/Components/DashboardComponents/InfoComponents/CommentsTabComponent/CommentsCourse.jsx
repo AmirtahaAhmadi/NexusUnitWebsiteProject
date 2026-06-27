@@ -1,9 +1,19 @@
 import React, { useEffect, useState } from "react";
 import { getMyCoursesComments } from "../../../../core/Interceptor/Services/DashboardServices/get";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import vidible from "../../../../assets/eye.png";
+import * as Yup from "yup";
+import { Field, Form, Formik, ErrorMessage } from "formik";
+import { putUpdateCourseComment } from "../../../../core/Interceptor/Services/CoursesPageServices/put";
 
 const CommentsCourse = ({ userInfo }) => {
+
+  const [editingComment, setEditingComment] = useState(null);
+
+  const updateValidationSchema = Yup.object({
+    title: Yup.string().required("عنوان الزامی است"),
+    describe: Yup.string().required("متن کامنت الزامی است"),
+  });
   const navigate = useNavigate();
   const [comments, setComments] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -44,9 +54,117 @@ const CommentsCourse = ({ userInfo }) => {
 
   if (isLoading) return <p className="text-center mt-4">در حال بارگذاری...</p>;
 
+ const handleUpdateComment = async (values, { setSubmitting }) => {
+  try {
+    await putUpdateCourseComment(
+      editingComment.id,
+      editingComment.courseId,  
+      values.title,
+      values.describe,
+    );
+    setComments((prev) =>
+      prev.map((c) =>
+        c.id === editingComment.id
+          ? { ...c, title: values.title, describe: values.describe }
+          : c,
+      ),
+    );
+    setEditingComment(null);
+  } catch (error) {
+    console.error("خطا در ویرایش:", error.response?.data);
+  } finally {
+    setSubmitting(false);
+  }
+};
   return (
     <div className="w-full">
-      {/* دسکتاپ */}
+      {editingComment && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm"
+          onClick={() => setEditingComment(null)}
+        >
+          <div
+            className="bg-white rounded-2xl shadow-xl w-[90%] max-w-md p-6 flex flex-col gap-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <h2 className="text-[18px] font-bold text-[#263238]">
+                ویرایش نظر
+              </h2>
+              <button
+                onClick={() => setEditingComment(null)}
+                className="text-[#90A4AE] hover:text-[#455A64] transition-colors text-xl leading-none"
+              >
+                ✕
+              </button>
+            </div>
+
+            <Formik
+              initialValues={{
+                title: editingComment.title || "",
+                describe: editingComment.describe || "",
+              }}
+              validationSchema={updateValidationSchema}
+              onSubmit={handleUpdateComment}
+            >
+              {({ isSubmitting }) => (
+                <Form className="flex flex-col gap-3">
+                  <div className="flex flex-col gap-1">
+                    <label className="text-[13px] font-semibold text-[#607D8B]">
+                      عنوان
+                    </label>
+                    <Field
+                      name="title"
+                      type="text"
+                      placeholder="عنوان نظر..."
+                      className="w-full text-[14px] rounded-xl outline-none border-2 border-[#ECEFF1] focus:border-[#2196F3] text-[#455A64] px-4 py-2.5 bg-[#F5F7F8] transition-colors"
+                    />
+                    <ErrorMessage
+                      name="title"
+                      component="span"
+                      className="text-red-500 text-[11px] pr-1"
+                    />
+                  </div>
+
+                  <div className="flex flex-col gap-1">
+                    <label className="text-[13px] font-semibold text-[#607D8B]">
+                      متن نظر
+                    </label>
+                    <Field
+                      as="textarea"
+                      name="describe"
+                      placeholder="نظر خود را بنویسید..."
+                      className="w-full text-[14px] h-28 resize-none rounded-xl outline-none border-2 border-[#ECEFF1] focus:border-[#2196F3] text-[#455A64] p-3 bg-[#F5F7F8] transition-colors"
+                    />
+                    <ErrorMessage
+                      name="describe"
+                      component="span"
+                      className="text-red-500 text-[11px] pr-1"
+                    />
+                  </div>
+
+                  <div className="flex gap-3 justify-end mt-1">
+                    <button
+                      type="button"
+                      onClick={() => setEditingComment(null)}
+                      className="px-5 py-2 text-[13px] text-[#607D8B] bg-[#ECEFF1] rounded-full hover:bg-[#CFD8DC] transition-colors"
+                    >
+                      انصراف
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="px-5 py-2 text-[13px] font-semibold text-white bg-[#2196F3] rounded-full hover:opacity-90 transition-opacity disabled:opacity-60"
+                    >
+                      {isSubmitting ? "در حال ارسال..." : "ذخیره تغییرات"}
+                    </button>
+                  </div>
+                </Form>
+              )}
+            </Formik>
+          </div>
+        </div>
+      )}
       <div className="hidden md:block overflow-x-auto rounded-2xl shadow-sm">
         <table className="w-full text-sm text-center text-gray-500">
           <thead className="text-[14px] text-gray-700 bg-gray-100">
@@ -83,7 +201,7 @@ const CommentsCourse = ({ userInfo }) => {
                   <td className="px-6 py-4">
                     <StatusBadge isAccepted={comment.isAccepted} />
                   </td>
-                  <td className="px-6 py-4">
+                  <td className="px-6 py-4 flex  flex-wrap gap-2.5">
                     <img
                       src={vidible}
                       alt="view"
@@ -92,6 +210,12 @@ const CommentsCourse = ({ userInfo }) => {
                         navigate("/courseDetail/" + comment.courseId)
                       }
                     />
+                    <div
+                      onClick={() => setEditingComment(comment)}
+                      className="flex items-center gap-1 cursor-pointer hover:opacity-70 transition-opacity"
+                    >
+                      <span className="text-[12px]">✏️</span>
+                    </div>{" "}
                   </td>
                 </tr>
               ))
@@ -100,7 +224,6 @@ const CommentsCourse = ({ userInfo }) => {
         </table>
       </div>
 
-      {/* موبایل */}
       <div className="flex flex-col gap-3 md:hidden">
         {comments.length === 0 ? (
           <p className="text-center mt-4 text-gray-400">
@@ -126,12 +249,17 @@ const CommentsCourse = ({ userInfo }) => {
               <p className="text-sm text-gray-600">{comment.describe}</p>
               <div className="flex justify-between items-center mt-1">
                 <StatusBadge isAccepted={comment.isAccepted} />
-                <img
-                  src={vidible}
-                  alt="view"
-                  className="cursor-pointer w-5 h-5"
-                  onClick={() => navigate("/courseDetail/" + comment.courseId)}
-                />
+                <div className="items-center flex flex-wrap gap-2">
+                  <img
+                    src={vidible}
+                    alt="view"
+                    className="cursor-pointer w-5 h-5"
+                    onClick={() =>
+                      navigate("/courseDetail/" + comment.courseId)
+                    }
+                  />
+                  <div className="cursor-pointer w-5 h-5 mx-auto ">📝</div>
+                </div>
               </div>
             </div>
           ))
