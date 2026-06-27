@@ -323,7 +323,6 @@ const ProductDetail = () => {
     <div className="max-w-[1900px] flex justify-center mt-5 gap-4 flex-wrap mx-auto">
       <Navbar />
 
-      {/* مودال ویرایش کامنت */}
       {editingComment && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm"
