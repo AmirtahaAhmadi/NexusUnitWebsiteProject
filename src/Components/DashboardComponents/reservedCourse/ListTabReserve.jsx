@@ -16,7 +16,8 @@ import { GetReserveCourseCall } from "../../../core/Interceptor/Services/Reserve
 import { dateToLocal } from "../../../assets/TolocalDate/TolocalDate";
 import getCoursePaymentCall from "../../../core/Interceptor/Services/payments/getCoursePaymentCall";
 import getStudentUserPayListCall from "../../../core/Interceptor/Services/payments/getStudentUserPayListCall";
-
+import acceptReserveCourseCall from "../../../core/Interceptor/Services/patch/acceptReserveCourseCall";
+import step1Call from "../../../core/Interceptor/Services/patch/step1Call";
 export function ListTabReserve({ search }) {
   const [favorites, setfavorites] = useState([]);
   const nav = useNavigate();
@@ -57,6 +58,36 @@ export function ListTabReserve({ search }) {
   const filteredFavorites = favorites.filter((el) =>
     el.courseName?.toLowerCase()?.includes(query)
   );
+
+
+//     const  acc = {
+//   "courseId": "c16",
+//   "courseGroupId": "3004a6c1-8228-44fe-b47b-771e00ba9ac8",
+//   "studentId": "15"
+// }
+//  useEffect(() => {
+//     const run = async () => {
+//       const result = await acceptReserveCourseCall(acc);
+ 
+//     };
+
+//     run();
+//   }, []);
+
+    const handleSendReserveToCourse = async(id)=>{
+    const result =  await step1Call(id)
+    if(result.success){
+      window.location.replace(
+      result.link
+      );
+
+    }
+
+
+  }
+
+
+
 
   return (
     <div
@@ -120,17 +151,28 @@ export function ListTabReserve({ search }) {
               <TableCell className="text-center">
                 <div className="flex gap-2 justify-center items-center">
                   <button
-                    onClick={() => handledelete(el.id)}
-                    className="text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-500 transition-colors"
+                    onClick={(e) =>{   e.stopPropagation()
+                      handledelete(el.id)}
+                   }
+                    className="p-2 text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-500 transition-colors"
                   >
                     <X size={18} />
                   </button>
                   {el.accept ? (
-                    <div className="text-green-500 dark:text-green-400">
-                      <Check size={18} />
-                    </div>
+                             <button 
+                      onClick={(e)=>{
+                          e.stopPropagation();
+                          handleSendReserveToCourse(el.id)
+
+
+
+                      }}
+                      
+                      className="text-green-500 dark:text-green-400 p-2 ">
+                        <Check />
+                      </button>
                   ) : (
-                    <div className="text-red-500 dark:text-red-400">
+                    <div className="text-red-500 dark:text-red-400 p-2">
                       <Check size={18} />
                     </div>
                   )}

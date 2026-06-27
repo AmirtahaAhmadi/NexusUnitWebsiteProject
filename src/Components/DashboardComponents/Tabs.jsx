@@ -14,7 +14,7 @@ const Tabs = ({ currentTab, setCurrentTab, setSideBarOpen }) => {
   const tabs = [
     { id: 1, tabName: '', cTabName: 'overview', tabText: 'داشبورد', imageName: dashboardTabIcon },
     { id: 2, tabName: 'profile-info', cTabName: 'profile-info', tabText: 'اطلاعات کاربری', imageName: userProfileTabIcon },
-    { id: 3, tabName: 'courses', cTabName: 'courses', tabText: 'دوره های من', imageName: myCoursesTabIcon },
+    { id: 3, tabName: 'courses', cTabName: 'courses', tabText: 'دوره های من', imageName: myCoursesTabIcon }, 
     { id: 4, tabName: 'reserved-courses', cTabName: 'reserved-courses', tabText: 'دوره های رزرو شده', imageName: myReseredCoursesTabIcon },
     { id: 5, tabName: 'favorites', cTabName: 'favorites', tabText: 'علاقه مندی ها', imageName: myFavoritesTabIcon },
     { id: 6, tabName: 'comments', cTabName: 'comments', tabText: 'دیدگاه های من', imageName: myCommentsTabIcon },

@@ -9,6 +9,13 @@ const MyReservedCoursesTab = () => {
   const userInfo = useOutletContext();
   const [search, setsearch] = useState("");
   const [typeOfFavorite,setTypeofFavorite] = useState(false)
+
+  const acceptedCourse = {
+  "courseId": "",
+  "courseGroupId": "<long>",
+  "studentId": "<long>"
+}
+
   return (
     <div className="flex flex-col">
 

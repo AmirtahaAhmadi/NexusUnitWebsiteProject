@@ -36,8 +36,11 @@ import { callmyFavoriteCourses } from "../core/Interceptor/CheckFavorite/CheckFa
 import EzafeKardan from "../Components/ProductDetailComponents/EzafeKardan";
 import isAuthenticated from "../StatusChecking/AuthenticationStatus";
 import { useNavigate } from "react-router-dom";
-
+import PishNamayeshInFaslHa from "../Components/ProductDetailComponents/PishNamayeshInFaslHa";
+import teacherpic from './teacherpic.jpg'
+import { Link } from "react-router-dom";
 const ProductDetail = () => {
+  
   const { id } = useParams();
   const nav = useNavigate()
   const dateToLocal = (a) => {
@@ -219,13 +222,13 @@ const fetchUserInfo = async () => {
   }, [id]);
 
   // تایتل بالا نشون داده میشه
-  useEffect(() => {
-    if (loaded) {
-      document.title = course?.googleTitle;
-      console.log("course", course);
-      // console.log("this one",productDetailCategory)
-    }
-  }, [course]);
+  // useEffect(() => {
+  //   if (loaded) {
+  //     document.title = course?.googleTitle;
+  //     console.log("course", course);
+  //     // console.log("this one",productDetailCategory)
+  //   }
+  // }, [course]);
 
   //دوره هایه مشابه گرفته میشه
   useEffect(() => {
@@ -472,11 +475,10 @@ const fetchUserInfo = async () => {
               ))}
           </div>
 
-          <div className={`${online == 1 ? "flex col" : "hidden"}`}>
-            <div className="mt-4 w-full">
-              <div className="w-[90%] bg-[#2196F3] dark:bg-[#1f8be4] h-[56px] rounded-[12px] mx-auto my-2"></div>
-              <div className="w-[90%] bg-[#2196F3] dark:bg-[#1f8be4] h-[56px] rounded-[12px] mx-auto my-2"></div>
-            </div>
+          <div className={`${online == 1 ? " flex flex-col py-2 w-[100%] " : "hidden"}`}>
+              <PishNamayeshInFaslHa />
+                   <PishNamayeshInFaslHa/>
+                        <PishNamayeshInFaslHa/>
           </div>
 
         </div>
@@ -577,9 +579,16 @@ const fetchUserInfo = async () => {
         </div>
       </div>
 
-      <div className="p-6 flex gap-2 items-center w-full my-8 rounded-[24px] shadow-[0px_10px_1px_rgba(221,_221,_221,_1),_0_10px_20px_rgba(204,_204,_204,_1)] dark:shadow-[0px_10px_1px_rgba(0,0,0,0.35),_0px_10px_20px_rgba(0,0,0,0.6)] dark:bg-[#242424]">
-        <div className="w-[64px]">
-          <img className="w-full" src="#" />
+      <div
+        onClick={()=>{
+          nav(`/teacherDetail/${course.teacherId}`)
+
+
+        }}  
+      
+      className="p-6 flex gap-2 items-center w-full my-8 rounded-[24px] shadow-[0px_10px_1px_rgba(221,_221,_221,_1),_0_10px_20px_rgba(204,_204,_204,_1)] dark:shadow-[0px_10px_1px_rgba(0,0,0,0.35),_0px_10px_20px_rgba(0,0,0,0.6)] dark:bg-[#242424]">
+        <div className="w-[64px] rounded-[12px] overflow-hidden">
+          <img className="w-full" src={teacherpic} />
         </div>
 
         <div className="font-normal">
@@ -588,7 +597,7 @@ const fetchUserInfo = async () => {
               <GraduationCap/>
             </div>
 
-            <div className="pt-1"> دکتر بحرالعلوم</div>
+            <div className="pt-1"> {course.teacherName}</div>
           </div>
 
           <div>برنامه نویسی تحت فرانت و بکند</div>

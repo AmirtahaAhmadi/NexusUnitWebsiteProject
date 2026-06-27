@@ -18,7 +18,7 @@ const FavoritesTab = () => {
     <div className="flex flex-col">
 
       <div className="font-bold text-[24px] my-3 dark:text-gray-100">
-        بلاگ های موردعلاقه
+    مورد علاقه ها
       </div>
 
       <div className="flex gap-4 flex-wrap">
