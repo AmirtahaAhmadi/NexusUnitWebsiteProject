@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { getMyCourses, getMyCoursesReserve, getNews } from "../../../core/Interceptor/Services/DashboardPageServies/get";
+import {
+  getMyCourses,
+  getMyCoursesReserve,
+  getNews,
+} from "../../../core/Interceptor/Services/DashboardPageServies/get";
 
 const OverviewTab = ({ userInfo, setProfileInfoRender }) => {
   const [myCourses, setMyCourses] = useState([]);
@@ -49,47 +53,75 @@ const OverviewTab = ({ userInfo, setProfileInfoRender }) => {
   const offset = circumference - (profilePercentage / 100) * circumference;
 
   return (
-    <div className="flex flex-col gap-6 p-6" dir="rtl">
-
-      <div className="flex gap-4">
-        <div className="flex flex-1 flex-col items-center justify-center gap-2 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
-          <span className="text-sm text-gray-500 dark:text-gray-400">دوره‌های من</span>
-          <span className="text-4xl font-bold text-blue-500">{myCourses.length}</span>
+    <div className="flex flex-col gap-4 p-3 sm:p-6" dir="rtl">
+      {/* Stats row — 3 cards, tight on 320px */}
+      <div className="flex gap-2 sm:gap-4">
+        <div className="flex flex-1 flex-col items-center justify-center gap-1 bg-white dark:bg-gray-800 rounded-2xl py-4 px-2 shadow-sm border border-gray-100 dark:border-gray-700">
+          <span className="text-[11px] sm:text-sm text-gray-500 dark:text-gray-400 text-center">
+            دوره‌های من
+          </span>
+          <span className="text-2xl sm:text-4xl font-bold text-blue-500">
+            {myCourses.length}
+          </span>
         </div>
 
-        <div className="flex flex-1 flex-col items-center justify-center gap-2 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
-          <span className="text-sm text-gray-500 dark:text-gray-400">پرداخت نشده</span>
-          <span className="text-4xl font-bold text-amber-500">{myReserve.length}</span>
+        <div className="flex flex-1 flex-col items-center justify-center gap-1 bg-white dark:bg-gray-800 rounded-2xl py-4 px-2 shadow-sm border border-gray-100 dark:border-gray-700">
+          <span className="text-[11px] sm:text-sm text-gray-500 dark:text-gray-400 text-center">
+            پرداخت نشده
+          </span>
+          <span className="text-2xl sm:text-4xl font-bold text-amber-500">
+            {myReserve.length}
+          </span>
         </div>
 
-        <div className="flex flex-1 flex-col items-center justify-center gap-2 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
-          <span className="text-sm text-gray-500 dark:text-gray-400">تکمیل پروفایل</span>
-          <div className="relative w-20 h-20">
-            <svg className="-rotate-90" width="80" height="80" viewBox="0 0 80 80">
+        <div className="flex flex-1 flex-col items-center justify-center gap-1 bg-white dark:bg-gray-800 rounded-2xl py-4 px-2 shadow-sm border border-gray-100 dark:border-gray-700">
+          <span className="text-[11px] sm:text-sm text-gray-500 dark:text-gray-400 text-center">
+            تکمیل پروفایل
+          </span>
+          <div className="relative w-14 h-14 sm:w-20 sm:h-20">
+            <svg
+              className="-rotate-90"
+              width="100%"
+              height="100%"
+              viewBox="0 0 80 80"
+            >
               <circle
-                cx="40" cy="40" r={radius} fill="none"
+                cx="40"
+                cy="40"
+                r={radius}
+                fill="none"
                 className="stroke-gray-100 dark:stroke-gray-700"
                 strokeWidth="7"
               />
               <circle
-                cx="40" cy="40" r={radius} fill="none"
-                stroke="#2196F3" strokeWidth="7" strokeLinecap="round"
+                cx="40"
+                cy="40"
+                r={radius}
+                fill="none"
+                stroke="#2196F3"
+                strokeWidth="7"
+                strokeLinecap="round"
                 strokeDasharray={circumference}
                 strokeDashoffset={offset}
               />
             </svg>
             <div className="absolute inset-0 flex items-center justify-center">
-              <span className="text-sm font-bold text-gray-800 dark:text-white">{profilePercentage}%</span>
+              <span className="text-[11px] sm:text-sm font-bold text-gray-800 dark:text-white">
+                {profilePercentage}%
+              </span>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="flex gap-4">
+      {/* Lists — stacked on 320px, side by side on sm+ */}
+      <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
         <div className="flex-1 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
-          <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 dark:border-gray-700">
-            <span className="text-sm font-bold text-gray-700 dark:text-white">دوره‌های رزرو شده</span>
-            <span className="text-xs px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">
+          <div className="flex items-center justify-between px-3 py-2.5 border-b border-gray-100 dark:border-gray-700">
+            <span className="text-[12px] sm:text-sm font-bold text-gray-700 dark:text-white">
+              دوره‌های رزرو شده
+            </span>
+            <span className="text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 whitespace-nowrap">
               {myReserve.length} دوره
             </span>
           </div>
@@ -98,9 +130,9 @@ const OverviewTab = ({ userInfo, setProfileInfoRender }) => {
               <Link
                 to={`/courseDetails/${item.courseId}`}
                 key={item.id}
-                className="flex items-center px-4 py-3 border-b border-gray-100 dark:border-gray-700 last:border-b-0 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
+                className="flex items-center px-3 py-2.5 border-b border-gray-100 dark:border-gray-700 last:border-b-0 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
               >
-                <span className="text-xs font-medium text-gray-800 dark:text-white">
+                <span className="text-[11px] sm:text-xs font-medium text-gray-800 dark:text-white line-clamp-1">
                   {item.courseTitle ?? item.courseId}
                 </span>
               </Link>
@@ -109,9 +141,11 @@ const OverviewTab = ({ userInfo, setProfileInfoRender }) => {
         </div>
 
         <div className="flex-1 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
-          <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 dark:border-gray-700">
-            <span className="text-sm font-bold text-gray-700 dark:text-white">جدیدترین اخبار</span>
-            <span className="text-xs px-2 py-0.5 rounded-full bg-green-50 text-green-700 dark:bg-green-900/30 dark:text-green-300">
+          <div className="flex items-center justify-between px-3 py-2.5 border-b border-gray-100 dark:border-gray-700">
+            <span className="text-[12px] sm:text-sm font-bold text-gray-700 dark:text-white">
+              جدیدترین اخبار
+            </span>
+            <span className="text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-green-50 text-green-700 dark:bg-green-900/30 dark:text-green-300 whitespace-nowrap">
               {news.length} خبر
             </span>
           </div>
@@ -120,9 +154,9 @@ const OverviewTab = ({ userInfo, setProfileInfoRender }) => {
               <Link
                 to={`/blogDetail/${item.id}`}
                 key={item.id}
-                className="flex items-center px-4 py-3 border-b border-gray-100 dark:border-gray-700 last:border-b-0 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
+                className="flex items-center px-3 py-2.5 border-b border-gray-100 dark:border-gray-700 last:border-b-0 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
               >
-                <span className="text-xs font-medium text-gray-800 dark:text-white line-clamp-1">
+                <span className="text-[11px] sm:text-xs font-medium text-gray-800 dark:text-white line-clamp-1">
                   {item.title}
                 </span>
               </Link>
@@ -130,7 +164,6 @@ const OverviewTab = ({ userInfo, setProfileInfoRender }) => {
           </div>
         </div>
       </div>
-
     </div>
   );
 };
