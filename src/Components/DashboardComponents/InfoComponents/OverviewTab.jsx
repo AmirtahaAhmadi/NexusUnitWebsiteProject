@@ -18,7 +18,6 @@ const OverviewTab = ({ userInfo, setProfileInfoRender }) => {
     };
     fetchMyCourses();
   }, []);
-
   useEffect(() => {
     const fetchMyReserve = async () => {
       try {
@@ -30,7 +29,6 @@ const OverviewTab = ({ userInfo, setProfileInfoRender }) => {
     };
     fetchMyReserve();
   }, []);
-
   useEffect(() => {
     const fetchNews = async () => {
       try {
@@ -42,7 +40,6 @@ const OverviewTab = ({ userInfo, setProfileInfoRender }) => {
     };
     fetchNews();
   }, []);
-
   const profilePercentage = userInfo?.profileCompletionPercentage ?? 0;
   const radius = 33;
   const circumference = 2 * Math.PI * radius;
@@ -50,18 +47,15 @@ const OverviewTab = ({ userInfo, setProfileInfoRender }) => {
 
   return (
     <div className="flex flex-col gap-6 p-6" dir="rtl">
-
       <div className="flex gap-4">
         <div className="flex flex-1 flex-col items-center justify-center gap-2 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
           <span className="text-sm text-gray-500 dark:text-gray-400">دوره‌های من</span>
           <span className="text-4xl font-bold text-blue-500">{myCourses.length}</span>
         </div>
-
         <div className="flex flex-1 flex-col items-center justify-center gap-2 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
           <span className="text-sm text-gray-500 dark:text-gray-400">پرداخت نشده</span>
           <span className="text-4xl font-bold text-amber-500">{myReserve.length}</span>
         </div>
-
         <div className="flex flex-1 flex-col items-center justify-center gap-2 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
           <span className="text-sm text-gray-500 dark:text-gray-400">تکمیل پروفایل</span>
           <div className="relative w-20 h-20">
@@ -84,7 +78,6 @@ const OverviewTab = ({ userInfo, setProfileInfoRender }) => {
           </div>
         </div>
       </div>
-
       <div className="flex gap-4">
         <div className="flex-1 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
           <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 dark:border-gray-700">
@@ -107,7 +100,6 @@ const OverviewTab = ({ userInfo, setProfileInfoRender }) => {
             ))}
           </div>
         </div>
-
         <div className="flex-1 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
           <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 dark:border-gray-700">
             <span className="text-sm font-bold text-gray-700 dark:text-white">جدیدترین اخبار</span>
@@ -130,7 +122,6 @@ const OverviewTab = ({ userInfo, setProfileInfoRender }) => {
           </div>
         </div>
       </div>
-
     </div>
   );
 };

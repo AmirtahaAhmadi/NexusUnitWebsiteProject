@@ -3,30 +3,27 @@ import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-// import axios from 'axios';
 import { toast, ToastContainer } from 'react-toastify';
 import { putUpdateUserProfileInfo } from '../../../../core/Interceptor/Services/DashboardServices/put';
 // import mapImg from '/Images/MapImg.png';
-import useDarkMode from '../../../../Hooks/useDarkMode';
 
 const LocationInfoSection = ({ userInfo, setProfileInfoRender }) => {
-  const { isDarkOn } = useDarkMode();
   // const [location, setLocation] = useState({
   //   lat: userInfo.latitude,
   //   long: userInfo.longitude,
   //   fullAddress: '',
   // });
-  const [lat, setLat] = useState(userInfo.latitude);
-  const [long, setLong] = useState(userInfo.longitude);
+  const [lat, setLat] = useState(userInfo.latitude === 'null' || userInfo.latitude === 'undefined' ? '' : userInfo.latitude);
+  const [long, setLong] = useState(userInfo.longitude === 'null' || userInfo.longitude === 'undefined' ? '' : userInfo.longitude);
   const mapRef = useRef(null);
   const markerRef = useRef(null);
   // const handleLocationChange = (a, b) => {
   //   setLocation({ ...location, a: b });
   // };
   useEffect(() => {
-    const map = L.map(mapRef.current).setView([35.6892, 51.389], 12);
+    const map = L.map(mapRef.current).setView([userInfo.latitude || 35.6892, userInfo.longitude || 51.389], 12);
     L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png').addTo(map);
-    markerRef.current = L.marker([35.6892, 51.389]).addTo(map);
+    markerRef.current = L.marker([userInfo.latitude || 35.6892, userInfo.longitude || 51.389]).addTo(map);
     map.on('click', (e) => {
       const { lat, lng } = e.latlng;
       // const addressRes = await axios.get('https://nominatim.openstreetmap.org/reverse', {
@@ -59,14 +56,11 @@ const LocationInfoSection = ({ userInfo, setProfileInfoRender }) => {
   return (
     <>
       <div className='w-full flex flex-col items-center gap-7'>
-        <ToastContainer position='top-right' rtl={true} theme={isDarkOn ? 'dark' : 'light'} />
         <Formik
           initialValues={{
             homeAdderess: userInfo.homeAdderess === 'null' || userInfo.homeAdderess === 'undefined' ? '' : userInfo.homeAdderess,
-            longitude: userInfo.longitude === 'null' || userInfo.longitude === 'undefined' ? '' : userInfo.longitude,
-            latitude: userInfo.latitude === 'null' || userInfo.latitude === 'undefined' ? '' : userInfo.latitude,
           }}
-          onSubmit={async (values) => {
+          onSubmit={async (values, { resetForm }) => {
             try {
               const response = await putUpdateUserProfileInfo(
                 userInfo.lName,
@@ -84,25 +78,26 @@ const LocationInfoSection = ({ userInfo, setProfileInfoRender }) => {
               // console.log(response)
               if (response.data.success === true) {
                 toast.success('پروفایل شما با موفقیت بروز شد')
+                resetForm();
               }
             } catch (error) {
-              toast.error('متاسفانه مشکلی پیش آمده')
-              if (error.response) {
-                console.log('Error Data: ', error.response.data)
-                if (error.response.data.success === false) {
-                  console.log(error.response.data.message)
-                } else {
-                  console.log('خطایی رخ داده است')
-                }
-              } else if (error.request) {
-                console.log('خطا در ارتباط با سرور لطفا اینترنت خود را بررسی کنید')
-              } else {
-                console.error(error)
-              }
+              const message = error.response.data.message ?? 'متاسفانه مشکلی پیش آمده';
+              toast.error(message)
+              // if (error.response) {
+              //   console.log('Error Data: ', error.response.data)
+              //   if (error.response.data.success === false) {
+              //     console.log(error.response.data.message)
+              //   } else {
+              //     console.log('خطایی رخ داده است')
+              //   }
+              // } else if (error.request) {
+              //   console.log('خطا در ارتباط با سرور لطفا اینترنت خود را بررسی کنید')
+              // } else {
+              //   console.error(error)
+              // }
             }
             finally {
               setProfileInfoRender(prev => prev + 1)
-              // console.log('');
             }
           }}
           validationSchema={validationSchema2}
@@ -116,13 +111,13 @@ const LocationInfoSection = ({ userInfo, setProfileInfoRender }) => {
             <div className='w-full h-22 max-sm:h-44 flex max-sm:flex-col justify-between items-center'>
               <div className='w-[48%] max-sm:w-full h-22 relative flex flex-col gap-1'>
                 <label htmlFor="longitude" className='text-[14px]'>طول جغرافیایی</label>
-                <Field type="text" name="longitude" id="longitude" value={long} placeholder="طول جغرافیایی را وارد کنید" className='w-full h-11 px-2 text-[14px] border border-custom-gray-5 rounded-xl focus:outline-1 focus:outline-custom-blue-2' />
-                {/* <ErrorMessage name="longitude" component={'span'} className='absolute bottom-0 right-0 text-custom-red-5 dark:text-custom-red-1 text-[11px]' /> */}
+                <div id="longitude" className='w-full h-11 px-2 flex items-center text-[14px] border border-custom-gray-5 rounded-xl'>{long}</div>
+                {/* <Field type="text" name="longitude" id="longitude" value={long} placeholder="طول جغرافیایی را وارد کنید" className='w-full h-11 px-2 text-[14px] border border-custom-gray-5 rounded-xl focus:outline-1 focus:outline-custom-blue-2' /> */}
               </div>
               <div className='w-[48%] max-sm:w-full h-22 relative flex flex-col gap-1'>
                 <label htmlFor="latitude" className='text-[14px]'>عرض جغرافیایی</label>
-                <Field type="text" name="latitude" id="latitude" value={lat} placeholder="عرض جغرافیایی خود را وارد کنید" className='w-full h-11 px-2 text-[14px] border border-custom-gray-5 rounded-xl focus:outline-1 focus:outline-custom-blue-2' />
-                {/* <ErrorMessage name="latitude" component={'span'} className='absolute bottom-0 right-0 text-custom-red-5 dark:text-custom-red-1 text-[11px]' /> */}
+                <div id="latitude" className='w-full h-11 px-2 flex items-center text-[14px] border border-custom-gray-5 rounded-xl'>{lat}</div>
+                {/* <Field type="text" name="latitude" id="latitude" value={lat} placeholder="عرض جغرافیایی خود را وارد کنید" className='w-full h-11 px-2 text-[14px] border border-custom-gray-5 rounded-xl focus:outline-1 focus:outline-custom-blue-2' /> */}
               </div>
             </div>
             <div ref={mapRef} className='w-full h-67.5 max-[1000px]:h-55 max-[860px]:h-45 max-[550px]:h-35 max-[450px]:h-30 max-[380px]:h-25 border border-white-200 rounded-2xl'>

@@ -41,7 +41,6 @@ const CommentsCourse = ({ userInfo }) => {
       </span>
     );
   };
-
   if (isLoading) return <p className="text-center mt-4  text-gray-700 bg-gray-100  dark:bg-gray-900  dark:text-gray-300">در حال بارگذاری...</p>;
 
   return (
@@ -98,7 +97,6 @@ const CommentsCourse = ({ userInfo }) => {
           </tbody>
         </table>
       </div>
-
       <div className="flex flex-col gap-3 md:hidden">
         {comments.length === 0 ? (
           <p className="text-center mt-4 text-gray-400">

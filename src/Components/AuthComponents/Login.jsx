@@ -1,17 +1,17 @@
 import { Field, Form, Formik, ErrorMessage } from "formik";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import * as Yup from "yup";
 import cancele from "../../assets/close-circle.svg";
 import OtpInput from "react-otp-input";
 import OtpTimer from "./Timer";
-import { postLogin } from "../../core/Interceptor/Services/AuthPageServices/post";
+import { postLogin, postTwoStepAuth } from "../../core/Interceptor/Services/AuthPageServices/post";
 import moonIcon from "../../core/Icons/MoonIcon.svg";
 import sunImg from "../../assets/SunImg.png";
 import useDarkMode from "../../Hooks/useDarkMode";
 import { toast } from "react-toastify";
 
-const Login = ({ setStatus, Step, setStep }) => {
+const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrGmail, setPhoneOrGmail, password, setPassword }) => {
   const { isDarkOn, toggle } = useDarkMode();
 
   const navigate2 = useNavigate();
@@ -29,6 +29,27 @@ const Login = ({ setStatus, Step, setStep }) => {
     verifyCode: Yup.string().required("کد نمی تواند خالی باشد"),
   });
   const isMobile = window.innerWidth < 640;
+
+  const postLoginForTwoStepAuth = async () => {
+    try {
+      const response = await postLogin(
+        phoneOrGmail,
+        password,
+        true,
+      );
+      if (response.data.success === true) {
+        console.log(response.data.message)
+      }
+    } catch (error) {
+      console.log(error.response.data.message)
+    }
+  }
+
+  useEffect(() => {
+    if (twoStepAuth) {
+      postLoginForTwoStepAuth()
+    }
+  }, [])
 
   const navigate1 = useNavigate();
 
@@ -99,67 +120,84 @@ const Login = ({ setStatus, Step, setStep }) => {
         <Formik
           onSubmit={
             Step === 1
-              ? async (values) => {
-                  try {
-                    const response = await postLogin(
-                      values.phoneOrGmail,
-                      values.password,
-                      values.rememberMe,
+              ? async (values, { resetForm }) => {
+                try {
+                  const response = await postLogin(
+                    values.phoneOrGmail,
+                    values.password,
+                    values.rememberMe,
+                  );
+                  console.log(response);
+                  if (response.data.success === true) {
+                    setToken(response.data.token);
+                    // console.log(response.data);
+                    console.log(response.data.token);
+                    setStep(2);
+                    toast.success("کد تایید ارسال شد");
+                  }
+                } catch (error) {
+                  if (error.response) {
+                    console.log("Error Data :", error.response.data);
+                    if (error.response.data.success === false) {
+                      toast.error(error.response.data.message);
+                    } else {
+                      console.log("خطایی رخ داده است");
+                    }
+                  } else if (error.request) {
+                    toast.error(
+                      "خطا در ارتباط با سرور، اینترنت خود را بررسی کنید",
                     );
-                    console.log(response);
+                    console.log(
+                      "خطا در ارتباط با سرور لطفا اینترنت خود را برسی کنید",
+                    );
+                  } else {
+                    console.log(error);
+                  }
+                } finally {
+                  resetForm()
+                  console.log(values);
+                }
+              }
+              : async (values) => {
+                if (twoStepAuth) {
+                  try {
+                    const response = await postTwoStepAuth(values.verifyCode, phoneOrGmail);
+                    // console.log(response)
                     if (response.data.success === true) {
-                      setToken(response.data.token);
-                      console.log(response.data);
-                      console.log(response.data.token);
-                      setStep(2);
-                      toast.success("کد تایید ارسال شد");
+                      toast.success(response.data.message)
+                      setStep(1)
+                      setTwoStepAuth(false)
+                      setPhoneOrGmail('')
+                      setPassword(0)
+                      navigate1("/");
                     }
                   } catch (error) {
-                    if (error.response) {
-                      console.log("Error Data :", error.response.data);
-                      if (error.response.data.success === false) {
-                        toast.error(error.response.data.message);
-                      } else {
-                        console.log("خطایی رخ داده است");
-                      }
-                    } else if (error.request) {
-                      toast.error(
-                        "خطا در ارتباط با سرور، اینترنت خود را بررسی کنید",
-                      );
-                      console.log(
-                        "خطا در ارتباط با سرور لطفا اینترنت خود را برسی کنید",
-                      );
-                    } else {
-                      console.log(error);
-                    }
-                  } finally {
-                    document.getElementById("phoneOrGmail").value = "";
-                    document.getElementById("password").value = "";
-                    console.log(values);
+                    const message = error.response.data.message ?? 'متاسفانه مشکلی پیش آمده';
+                    toast.error(message)
                   }
-                }
-              : (values) => {
+                } else {
+                  await new Promise((response) => setTimeout(response, 200));
                   if (values.verifyCode == "000000") {
                     console.log(token)
                     localStorage.setItem("token", token);
-
                     navigate1("/");
-                    toast.success("ورود موفق بود");
+                    // toast.success("ورود موفق بود");
                   } else {
                     toast.error("کد اشتباه است");
                   }
                 }
+              }
           }
           initialValues={
             Step === 1
               ? {
-                  phoneOrGmail: "",
-                  password: "",
-                  rememberMe: false,
-                }
+                phoneOrGmail: "",
+                password: "",
+                rememberMe: false,
+              }
               : {
-                  verifyCode: "",
-                }
+                verifyCode: "",
+              }
           }
           validationSchema={Step === 1 ? validationSchema1 : validationSchema2}
         >

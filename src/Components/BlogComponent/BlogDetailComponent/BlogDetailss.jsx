@@ -129,13 +129,13 @@ const Blogdetail = () => {
       prev.map((c) =>
         c.id === commentId
           ? {
-              ...c,
-              currentLikeCount: Math.max(
-                (c.currentLikeCount || 0) + countChange,
-                0,
-              ),
-              isLiked: !alreadyLiked,
-            }
+            ...c,
+            currentLikeCount: Math.max(
+              (c.currentLikeCount || 0) + countChange,
+              0,
+            ),
+            isLiked: !alreadyLiked,
+          }
           : c,
       ),
     );
@@ -150,13 +150,13 @@ const Blogdetail = () => {
         prev.map((c) =>
           c.id === commentId
             ? {
-                ...c,
-                currentLikeCount: Math.max(
-                  (c.currentLikeCount || 0) - countChange,
-                  0,
-                ),
-                isLiked: alreadyLiked,
-              }
+              ...c,
+              currentLikeCount: Math.max(
+                (c.currentLikeCount || 0) - countChange,
+                0,
+              ),
+              isLiked: alreadyLiked,
+            }
             : c,
         ),
       );
@@ -345,7 +345,7 @@ const Blogdetail = () => {
                     disabled={isLikeLoading}
                     className={`flex items-center gap-1.5 rounded-[50px] px-4 py-2 transition-colors duration-200 ${newsLikeStatus === "like" ? "bg-green-100 text-green-600" : "bg-[#eceff1] text-gray-600"}`}
                   >
-                    <Like1 />
+                    {/* <Like1 /> */}
                     <span>{newsLikeCount}</span>
                   </button>
                 </div>
@@ -538,8 +538,9 @@ const Blogdetail = () => {
           <p className="text-center mt-10">دیتایی برای نمایش وجود ندارد.</p>
         )}
       </div>
-
-      <Footer />
+      <div className="overflow-hidden">
+        <Footer />
+      </div>
     </>
   );
 };

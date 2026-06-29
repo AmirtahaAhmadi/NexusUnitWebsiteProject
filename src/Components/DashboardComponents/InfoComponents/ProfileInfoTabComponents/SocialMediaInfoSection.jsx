@@ -3,20 +3,17 @@ import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
 import { toast, ToastContainer } from 'react-toastify';
 import { putUpdateUserProfileInfo } from '../../../../core/Interceptor/Services/DashboardServices/put';
-import useDarkMode from '../../../../Hooks/useDarkMode';
 
 const SocialMediaInfoSection = ({ userInfo, setProfileInfoRender }) => {
-  const { isDarkOn } = useDarkMode();
   return (
     <>
       <div className='w-full flex flex-col items-center gap-7'>
-        <ToastContainer position='top-right' rtl={true} theme={isDarkOn ? 'dark' : 'light'} />
         <Formik
           initialValues={{
             linkdinProfile: userInfo.linkdinProfile === 'null' || userInfo.linkdinProfile === 'undefined' ? '' : userInfo.linkdinProfile,
             telegramLink: userInfo.telegramLink === 'null' || userInfo.telegramLink === 'undefined' ? '' : userInfo.telegramLink,
           }}
-          onSubmit={async (values) => {
+          onSubmit={async (values, { resetForm }) => {
             try {
               const response = await putUpdateUserProfileInfo(
                 userInfo.lName,
@@ -34,25 +31,26 @@ const SocialMediaInfoSection = ({ userInfo, setProfileInfoRender }) => {
               console.log(response)
               if (response.data.success === true) {
                 toast.success('پروفایل شما با موفقیت بروز شد')
+                resetForm();
               }
             } catch (error) {
-              toast.error('متاسفانه مشکلی پیش آمده')
-              if (error.response) {
-                console.log('Error Data: ', error.response.data)
-                if (error.response.data.success === false) {
-                  console.log(error.response.data.message)
-                } else {
-                  console.log('خطایی رخ داده است')
-                }
-              } else if (error.request) {
-                console.log('خطا در ارتباط با سرور لطفا اینترنت خود را بررسی کنید')
-              } else {
-                console.error(error)
-              }
+              const message = error.response.data.message ?? 'متاسفانه مشکلی پیش آمده';
+              toast.error(message)
+              // if (error.response) {
+              //   console.log('Error Data: ', error.response.data)
+              //   if (error.response.data.success === false) {
+              //     console.log(error.response.data.message)
+              //   } else {
+              //     console.log('خطایی رخ داده است')
+              //   }
+              // } else if (error.request) {
+              //   console.log('خطا در ارتباط با سرور لطفا اینترنت خود را بررسی کنید')
+              // } else {
+              //   console.error(error)
+              // }
             }
             finally {
               setProfileInfoRender(prev => prev + 1)
-              // console.log('');
             }
           }}
         >

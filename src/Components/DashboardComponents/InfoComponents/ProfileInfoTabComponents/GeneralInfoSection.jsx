@@ -6,11 +6,9 @@ import { putUpdateUserProfileInfo } from '../../../../core/Interceptor/Services/
 import userImg from '/Images/UserImg.png';
 import cameraIcon from '../../../../core/Icons/CameraIcon.svg';
 import ProfileImageOption from './ProfileImageOption';
-import useDarkMode from '../../../../Hooks/useDarkMode';
 
 const GeneralInfoSection = ({ userInfo, setProfileInfoRender }) => {
   const [profileImageOptOpenStatus, setProfileImageOptOpenStatus] = useState(false);
-  const { isDarkOn } = useDarkMode();
   const validationSchema1 = Yup.object({
     fName: Yup.string().required("اینپوت نام نمی تواند خالی باشد"),
     lName: Yup.string().required("اینپوت نام خانوادگی نمی تواند خالی باشد"),
@@ -20,7 +18,6 @@ const GeneralInfoSection = ({ userInfo, setProfileInfoRender }) => {
   return (
     <>
       <div className='w-full flex flex-col items-center gap-7'>
-        <ToastContainer position='top-right' rtl={true} theme={isDarkOn ? 'dark' : 'light'} />
         <div className='w-45 max-[500px]:w-35 h-45 max-[500px]:h-35 relative flex justify-center items-center overflow-hidden rounded-full'>
           <img src={userInfo.currentPictureAddress || userImg} alt="userImg" className='w-full h-full shadow-[-2px_2px_8px_0px_#848484] rounded-full' />
           <button type="button" onClick={() => { setProfileImageOptOpenStatus(true) }} className='w-full h-12 absolute bottom-0 flex justify-center items-center bg-custom-black-2 cursor-pointer'><img src={cameraIcon} alt="cameraIcon" className='w-8 max-[500px]:w-7 h-8 max-[500px]:h-7' /></button>
@@ -36,7 +33,7 @@ const GeneralInfoSection = ({ userInfo, setProfileInfoRender }) => {
             birthDay: userInfo.birthDay === 'null' || userInfo.birthDay === 'undefined' ? '' : userInfo.birthDay,
             userAbout: userInfo.userAbout === 'null' || userInfo.userAbout === 'undefined' ? '' : userInfo.userAbout,
           }}
-          onSubmit={async (values) => {
+          onSubmit={async (values, { resetForm }) => {
             try {
               const response = await putUpdateUserProfileInfo(
                 values.lName,
@@ -54,25 +51,26 @@ const GeneralInfoSection = ({ userInfo, setProfileInfoRender }) => {
               console.log(response)
               if (response.data.success === true) {
                 toast.success('پروفایل شما با موفقیت بروز شد')
+                resetForm();
               }
             } catch (error) {
-              toast.error('متاسفانه مشکلی پیش آمده')
-              if (error.response) {
-                console.log('Error Data: ', error.response.data)
-                if (error.response.data.success === false) {
-                  console.log(error.response.data.message)
-                } else {
-                  console.log('خطایی رخ داده است')
-                }
-              } else if (error.request) {
-                console.log('خطا در ارتباط با سرور لطفا اینترنت خود را بررسی کنید')
-              } else {
-                console.error(error)
-              }
+              const message = error.response.data.message ?? 'متاسفانه مشکلی پیش آمده';
+              toast.error(message)
+              // if (error.response) {
+              //   console.log('Error Data: ', error.response.data)
+              //   if (error.response.data.success === false) {
+              //     console.log(error.response.data.message)
+              //   } else {
+              //     console.log('خطایی رخ داده است')
+              //   }
+              // } else if (error.request) {
+              //   console.log('خطا در ارتباط با سرور لطفا اینترنت خود را بررسی کنید')
+              // } else {
+              //   console.error(error)
+              // }
             }
             finally {
               setProfileInfoRender(prev => prev + 1)
-              // console.log('');
             }
           }}
           validationSchema={validationSchema1}

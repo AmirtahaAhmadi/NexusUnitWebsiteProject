@@ -16,30 +16,58 @@ const Navbar = () => {
   const navigate1 = useNavigate();
   const handleNavigation1 = () => {
     navigate1("/");
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    })
   };
   const navigate2 = useNavigate();
   const handleNavigation2 = () => {
     navigate2("/courses");
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    })
   };
   const navigate3 = useNavigate();
   const handleNavigation3 = () => {
     navigate3("/auth");
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    })
   };
   const navigate4 = useNavigate();
   const handleNavigation4 = () => {
     navigate4("/dashboard");
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    })
   };
   const navigate5 = useNavigate();
   const handleNavigation5 = () => {
     navigate5('/blog')
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    })
   }
   const navigate6 = useNavigate();
   const handleNavigation6 = () => {
     navigate6('/teacher');
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    })
   };
   const navigate7 = useNavigate();
   const handleNavigation7 = () => {
     navigate7('/contactUs');
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    })
   };
   useEffect(() => {
     const handleNavbarPosition = () => {
@@ -71,10 +99,7 @@ const Navbar = () => {
             <div onClick={() => { toggle() }} className={`w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex justify-center items-center ${isDarkOn ? 'bg-custom-gray-6 hover:bg-custom-gray-4' : 'bg-white-100 hover:bg-white-600'} transition-all duration-100 cursor-pointer rounded-full`}>
               <img src={isDarkOn ? moonIcon : sunImg} alt="themeIcon" className='w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4' />
             </div>
-         
-            <ShoppingBasket/>
-              
-    
+            <ShoppingBasket />
             {isLoggedIn ? (
               <>
                 <button onClick={() => { handleNavigation4() }} className='w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 p-2 bg-custom-blue-1 cursor-pointer transition-all duration-100 rounded-[100%] hover:bg-custom-blue-2'><img src={userIcon} alt="userIcon" className='w-full h-full cursor-pointer rounded-[100%]' /></button>
