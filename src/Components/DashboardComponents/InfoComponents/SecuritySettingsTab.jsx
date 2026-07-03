@@ -47,18 +47,6 @@ const SecuritySettingsTab = () => {
               const message = error.response.data.message ?? 'متاسفانه مشکلی پیش آمده';
               toast.error(message)
               resetForm();
-              // if (error.response) {
-              //   console.log('Error Data: ', error.response.data)
-              //   if (error.response.data.success === false) {
-              //     console.log(error.response.data.message)
-              //   } else {
-              //     console.log('خطایی رخ داده است')
-              //   }
-              // } else if (error.request) {
-              //   console.log('خطا در ارتباط با سرور لطفا اینترنت خود را بررسی کنید')
-              // } else {
-              //   console.error(error)
-              // }
             }
             finally {
               setProfileInfoRender(prev => prev + 1)
@@ -118,24 +106,13 @@ const SecuritySettingsTab = () => {
                 setTwoStepAuth(true);
                 setPhoneOrGmail(userInfo.gmail)
                 setPassword(userInfo.password)
-                // navigateToAuth('/auth')
+                localStorage.removeItem('token')
+                navigateToAuth('/auth')
               }
             } catch (error) {
               const message = error.response.data.message ?? 'متاسفانه مشکلی پیش آمده';
               toast.error(message)
               resetForm();
-              // if (error.response) {
-              //   console.log('Error Data: ', error.response.data)
-              //   if (error.response.data.success === false) {
-              //     console.log(error.response.data.message)
-              //   } else {
-              //     console.log('خطایی رخ داده است')
-              //   }
-              // } else if (error.request) {
-              //   console.log('خطا در ارتباط با سرور لطفا اینترنت خود را بررسی کنید')
-              // } else {
-              //   console.error(error)
-              // }
             }
             finally {
               setProfileInfoRender(prev => prev + 1)

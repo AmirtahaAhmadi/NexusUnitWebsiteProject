@@ -129,9 +129,15 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                   );
                   console.log(response);
                   if (response.data.success === true) {
-                    setToken(response.data.token);
+                    if (response.data.token == null) {
+                      setTwoStepAuth(true)
+                      setPhoneOrGmail(values.phoneOrGmail)
+                    }
+                    if (response.data.token !== null && response.data.token !== undefined) {
+                      setToken(response.data.token);
+                      console.log(response.data.token);
+                    }
                     // console.log(response.data);
-                    console.log(response.data.token);
                     setStep(2);
                     toast.success("کد تایید ارسال شد");
                   }
@@ -162,13 +168,17 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                 if (twoStepAuth) {
                   try {
                     const response = await postTwoStepAuth(values.verifyCode, phoneOrGmail);
-                    // console.log(response)
-                    if (response.data.success === true) {
+                    // console.log(values.verifyCode)
+                    // console.log(response.data)
+                    if (response.data.success == true) {
                       toast.success(response.data.message)
-                      setStep(1)
+                      setToken(response.data.token)
+                      // console.log(response.data.token)
+                      localStorage.setItem("token", response.data.token);
                       setTwoStepAuth(false)
-                      setPhoneOrGmail('')
+                      setPhoneOrGmail(0)
                       setPassword(0)
+                      setStep(1)
                       navigate1("/");
                     }
                   } catch (error) {
@@ -186,6 +196,7 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                     toast.error("کد اشتباه است");
                   }
                 }
+                console.log(phoneOrGmail)
               }
           }
           initialValues={

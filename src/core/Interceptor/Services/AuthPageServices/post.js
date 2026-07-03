@@ -9,7 +9,7 @@ export const postLogin = (phoneOrGmail, password, rememberMe) => {
 };
 
 export const postTwoStepAuth = (code, phoneOrGmail) => {
-  return apiClient.post("/Sign/LoginTelegram" + code + "/" + phoneOrGmail, {
+  return apiClient.post("/Sign/LoginTelegram/" + code + "/" + phoneOrGmail, {
     code: code,
     phoneOrGmail: phoneOrGmail,
   });
