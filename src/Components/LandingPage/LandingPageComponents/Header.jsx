@@ -17,19 +17,6 @@ import { Card } from '../../Card';
 
 const Header = () => {
   const [searchQuery, setSearchQuery] = useState('');
-  // const filters = {
-  //   rowOfPage: 2,
-  //   sortingCol: '',
-  //   sortType: '',
-  //   query: searchQuery,
-  //   costDown: '',
-  //   costUp: 10000000,
-  //   listTech: '',
-  //   // courseLvlId: '',
-  //   courseTypeId: '',
-  //   teacherId: '',
-  //   pageNumber: 1,
-  // }
   const [searchedCourses, setSearchedCourses] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const fetchCourses = async () => {

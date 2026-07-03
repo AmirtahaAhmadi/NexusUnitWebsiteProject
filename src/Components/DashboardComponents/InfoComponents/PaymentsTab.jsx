@@ -3,7 +3,9 @@ import { useOutletContext } from "react-router-dom";
 import { Search } from "lucide-react";
 import { ListTab } from "./FavoriteTabsComponents.jsx/ListTab";
 import { ListTabReserve } from "../reservedCourse/ListTabReserve";
-
+import getCoursePaymentCall from "../../../core/Interceptor/Services/payments/getCoursePaymentCall";
+import getStudentUserPayListCall from "../../../core/Interceptor/Services/payments/getStudentUserPayListCall";
+import { ListTabPayments } from "./paymentTabs/ListTabPayments";
 const PaymentsTab = () => {
   const { userInfo, setProfileInfoRender } = useOutletContext();
   const [search, setsearch] = useState("");
@@ -12,7 +14,7 @@ const PaymentsTab = () => {
     <div className="flex flex-col">
 
       <div className="font-bold text-[24px] my-3">
-      دوره هایه رزو شده
+     پرداخت ها
       </div>
 
       <div className="flex gap-4 flex-wrap">
@@ -56,7 +58,7 @@ const PaymentsTab = () => {
         max-h-[500px]
         "
       >
-            <ListTabReserve search={search}/>
+            <ListTabPayments search={search}/>
       </div>
  
     </div>

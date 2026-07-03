@@ -19,6 +19,8 @@ import NotFoundPage from "./Pages/NotFoundPage";
 import TeacherPage from "./pages/TeacherPage";
 import ContactUs from "./pages/ContactUs ";
 import TeacherDetail from "./pages/TeacherDetail";
+import AcceptCourse from "./Components/DashboardComponents/InfoComponents/AcceptCourse";
+import PaymentCallBack from "./Pages/PaymentCallBack";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -35,7 +37,6 @@ const router = createBrowserRouter([
       { path: "/teacher", element: <TeacherPage /> },
       { path: "/ContactUs", element: <ContactUs /> },
       { path: "/teacherDetail/:id", element: <TeacherDetail /> },
-
       {
         path: "/dashboard",
         element: <DashboardLayout />,
@@ -48,9 +49,11 @@ const router = createBrowserRouter([
           { path: "comments", element: <CommentsTab /> },
           { path: "payments", element: <PaymentsTab /> },
           { path: "security-settings", element: <SecuritySettingsTab /> },
+          { path: "accept-courses", element: <AcceptCourse /> },
+
         ],
       },
-
+      { path: "/step1/callback/:reserveId", element: <PaymentCallBack /> },
       { path: "*", element: <NotFoundPage /> },
     ],
   },

@@ -103,7 +103,9 @@ export function ListTabNews({ search }) {
 
               <TableCell className="text-center">
                 <button
-                  onClick={() => handledelete(el.favoriteId)}
+                  onClick={(e) =>{   e.stopPropagation()
+                    handledelete(el.favoriteId)}
+                 }
                   className="text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-500 transition-colors"
                 >
                   <X size={18} />

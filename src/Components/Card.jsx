@@ -16,19 +16,16 @@ import { useNavigate } from "react-router-dom";
 export const Card = ({ course }) => {
   const [favOrNot, setfavOrNot] = useState(false);
   const [loaded, setloaded] = useState(false);
-  const nav = useNavigate()
-    const run = async () => {
-        if(!isAuthenticated()) return
-      const result = await callmyFavoriteCourses(course.courseId);
-      setfavOrNot(result);
-      setloaded(true);
-    };
+  const nav = useNavigate();
 
-
+  const run = async () => {
+    if (!isAuthenticated()) return
+    const result = await callmyFavoriteCourses(course.courseId);
+    setfavOrNot(result);
+    setloaded(true);
+  };
 
   useEffect(() => {
-  
-
     run();
   }, [course.courseId, loaded]);
 
@@ -75,25 +72,25 @@ export const Card = ({ course }) => {
           <div className="bg-white-100 dark:bg-custom-black-2 rounded-3xl">
             <button
               type="button"
-              onClick={(e) =>{
-              e.preventDefault()
-            e.stopPropagation()
-            if(!isAuthenticated()){
-        
-             return nav("/auth")
-            }
+              onClick={(e) => {
+                e.preventDefault()
+                e.stopPropagation()
+                if (!isAuthenticated()) {
 
-              Togglefavorite(
-          e,
-           course.courseId,
-           favOrNot,
-           loaded,
-           setfavOrNot,
-           setloaded
-          )
-    
-          }
-           }
+                  return nav("/auth")
+                }
+
+                Togglefavorite(
+                  e,
+                  course.courseId,
+                  favOrNot,
+                  loaded,
+                  setfavOrNot,
+                  setloaded
+                )
+
+              }
+              }
               className="w-9 h-9 pl-px pt-px flex justify-center items-center gap-1 bg-custom-red-2 text-custom-red-1 transition-all duration-100 cursor-pointer rounded-full hover:bg-custom-red-3">
               <div className="w-4.5">
                 <Hearts state={favOrNot} />

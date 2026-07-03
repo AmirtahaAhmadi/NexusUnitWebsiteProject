@@ -45,8 +45,13 @@ import {
   addCommentDissLike,
   addReplyComment,
 } from "../core/Interceptor/Services/CoursesPageServices/postAddCourseFavorite";
+import PishNamayeshInFaslHa from "../Components/ProductDetailComponents/PishNamayeshInFaslHa";
+import teacherpic from './teacherpic.jpg';
+import { Link } from "react-router-dom";
+import Footer from "../Components/Footer/Footer";
 
 const ProductDetail = () => {
+
   const { id } = useParams();
   const [userVotes, setUserVotes] = useState({});
   const [userInfo, setUserInfo] = useState({});
@@ -360,13 +365,13 @@ const ProductDetail = () => {
   }, [id]);
 
   // تایتل بالا نشون داده میشه 
-  useEffect(() => {
-    if (loaded) {
-      document.title = course?.googleTitle;
-      // console.log("course", course)
-      // console.log("this one",productDetailCategory)
-    }
-  }, [course]);
+  // useEffect(() => {
+  //   if (loaded) {
+  //     document.title = course?.googleTitle;
+  //     console.log("course", course)
+  //     console.log("this one", productDetailCategory)
+  //   }
+  // }, [course]);
 
 
 
@@ -451,12 +456,11 @@ const ProductDetail = () => {
                 nav
               )
             }}
-            className="absolute flex w-fit items-center cursor-pointer rounded-[24px] right-4 top-4 bg-[#FFFFFF] dark:bg-[#242424] py-2 px-3 gap-1"
+            className="w-11 h-11 absolute flex items-center cursor-pointer rounded-[24px] right-4 top-4 bg-[#FFFFFF] dark:bg-[#242424] py-2 px-3 gap-1"
           >
-            <div className="w-[24px] select-none">
+            <div className="w-6 select-none">
               <Hearts state={favOrNot} />
             </div>
-            <div className="text-khoshRed">12</div>
           </div>
 
           <div className="absolute flex w-fit items-center rounded-[24px] left-4 bottom-4 bg-[#FFFFFF] dark:bg-[#cccccc] text-[#000000] py-2 px-3 gap-1">
@@ -566,7 +570,7 @@ const ProductDetail = () => {
                     as="textarea"
                     name="describe"
                     placeholder="نظر خود را بنویسید..."
-                    className="w-full text-[14px] h-32 resize-none rounded-2xl   focus:border-[#2196F3] dark:bg-custom-gray-6 outline-0 text-[#455A64] p-4 bg-[#F5F7F8] transition-colors"
+                    className="w-full text-[14px] h-32 resize-none rounded-2xl focus:border-[#2196F3] dark:bg-custom-gray-6 outline-0 text-[#455A64] dark:text-white-300 p-4 bg-[#F5F7F8] transition-colors"
                   />
                   <ErrorMessage
                     name="describe"
@@ -589,7 +593,7 @@ const ProductDetail = () => {
                   {getComments.map((el, index) => (
                     <div
                       key={el.id || index}
-                      className="bg-[#F5F7F8] rounded-2xl dark:bg-custom-gray-6 p-4" 
+                      className="bg-[#F5F7F8] rounded-2xl dark:bg-custom-gray-6 p-4"
                     >
                       <div className="flex items-center gap-3 mb-3">
                         <div className="rounded-full overflow-hidden shrink-0 w-[42px] h-[42px] bg-gray-200">
@@ -697,11 +701,16 @@ const ProductDetail = () => {
               ) : null}
             </div>
 
-            <div className={`${online == 1 ? "flex col" : "hidden"}`}>
+            {/* <div className={`${online == 1 ? "flex col" : "hidden"}`}>
               <div className="mt-4 w-full">
                 <div className="w-[90%] bg-[#2196F3] dark:bg-[#1f8be4] h-[56px] rounded-[12px] mx-auto my-2"></div>
                 <div className="w-[90%] bg-[#2196F3] dark:bg-[#1f8be4] h-[56px] rounded-[12px] mx-auto my-2"></div>
               </div>
+            </div> */}
+            <div className={`${online == 1 ? " flex flex-col py-2 w-[100%] " : "hidden"}`}>
+              <PishNamayeshInFaslHa />
+              <PishNamayeshInFaslHa />
+              <PishNamayeshInFaslHa />
             </div>
 
           </div>
@@ -802,7 +811,7 @@ const ProductDetail = () => {
           </div>
         </div>
 
-        <div className="p-6 flex gap-2 items-center w-full my-8 rounded-[24px] shadow-[0px_10px_1px_rgba(221,_221,_221,_1),_0_10px_20px_rgba(204,_204,_204,_1)] dark:shadow-[0px_10px_1px_rgba(0,0,0,0.35),_0px_10px_20px_rgba(0,0,0,0.6)] dark:bg-[#242424]">
+        {/* <div className="p-6 flex gap-2 items-center w-full my-8 rounded-[24px] shadow-[0px_10px_1px_rgba(221,_221,_221,_1),_0_10px_20px_rgba(204,_204,_204,_1)] dark:shadow-[0px_10px_1px_rgba(0,0,0,0.35),_0px_10px_20px_rgba(0,0,0,0.6)] dark:bg-[#242424]">
           <div className="w-[64px]">
             <img className="w-full" src="#" />
           </div>
@@ -818,6 +827,28 @@ const ProductDetail = () => {
 
             <div>برنامه نویسی تحت فرانت و بکند</div>
           </div>
+        </div> */}
+        <div
+          onClick={() => {
+            nav(`/teacherDetail/${course.teacherId}`)
+          }}
+
+          className="p-6 flex gap-2 items-center w-full my-8 rounded-[24px] shadow-[0px_10px_1px_rgba(221,_221,_221,_1),_0_10px_20px_rgba(204,_204,_204,_1)] dark:shadow-[0px_10px_1px_rgba(0,0,0,0.35),_0px_10px_20px_rgba(0,0,0,0.6)] dark:bg-[#242424]">
+          <div className="w-[64px] rounded-[12px] overflow-hidden">
+            <img className="w-full" src={teacherpic} />
+          </div>
+
+          <div className="font-normal">
+            <div className="flex gap-3">
+              <div className="w-[17px] ">
+                <GraduationCap />
+              </div>
+
+              <div className="pt-1"> {course.teacherName}</div>
+            </div>
+
+            <div>برنامه نویسی تحت فرانت و بکند</div>
+          </div>
         </div>
 
       </div>
@@ -826,6 +857,9 @@ const ProductDetail = () => {
         {similarLoaded && <DoreHayeMoshabeh courses={similarCourses} />}
       </div>
 
+      <div className="overflow-hidden">
+        <Footer />
+      </div>
     </div>
   )
 };

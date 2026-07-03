@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import courseImg from '/Images/CourseImg.png'
 import noteIcon from '../../../../core/Icons/note-2.svg';
 import timeIcon from '../../../../core/Icons/clock-2.svg';
@@ -11,17 +11,21 @@ import { AddCardToFavorites } from '../../../../Functions/AddCardToFavorites';
 import { callmyFavoriteCourses } from '../../../../core/Interceptor/CheckFavorite/CheckFavorite';
 import { Togglefavorite } from '../../../../Functions/togglefavorite';
 import Hearts from '../../../../icons/Hearts';
+import isAuthenticated from '../../../../StatusChecking/AuthenticationStatus';
 
 const CourseCardView2 = ({ course }) => {
   const [favOrNot, setfavOrNot] = useState(false);
   const [loaded, setloaded] = useState(false);
-  useEffect(() => {
-    const run = async () => {
-      const result = await callmyFavoriteCourses(course.courseId);
-      setfavOrNot(result);
-      setloaded(true);
-    };
+  const nav = useNavigate();
 
+  const run = async () => {
+    if (!isAuthenticated()) return
+    const result = await callmyFavoriteCourses(course.courseId);
+    setfavOrNot(result);
+    setloaded(true);
+  };
+
+  useEffect(() => {
     run();
   }, [course.courseId, loaded]);
   return (
@@ -33,7 +37,14 @@ const CourseCardView2 = ({ course }) => {
             <div className='absolute top-2 right-2 bg-white-100 dark:bg-custom-black-2 rounded-3xl'>
               <button
                 type="button"
-                onClick={(e) =>
+                onClick={(e) => {
+                  e.preventDefault()
+                  e.stopPropagation()
+                  if (!isAuthenticated()) {
+
+                    return nav("/auth")
+                  }
+
                   Togglefavorite(
                     e,
                     course.courseId,
@@ -42,7 +53,8 @@ const CourseCardView2 = ({ course }) => {
                     setfavOrNot,
                     setloaded
                   )
-                }
+
+                }}
                 className="w-9 h-9 pl-px pt-px flex justify-center items-center gap-1 bg-custom-red-2 text-custom-red-1 transition-all duration-100 cursor-pointer rounded-full hover:bg-custom-red-3">
                 <div className="w-4.5">
                   <Hearts state={favOrNot} />

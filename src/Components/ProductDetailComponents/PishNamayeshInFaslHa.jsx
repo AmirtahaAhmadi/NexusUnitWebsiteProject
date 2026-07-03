@@ -5,10 +5,10 @@ const PishNamayeshInFaslHa = () => {
   const [rotate, setRotate] = useState(false);
 
   return (
-    <div className="flex flex-col gap-2  transition-all duration-300 ">
+    <div className="flex flex-col gap-1  transition-all duration-300 w-full ">
       <div
         onClick={() => setRotate(!rotate)}
-        className=" w-[100%] sm:w-[90%] bg-[#2196F3] h-[56px] rounded-[12px] z-10 relative mx-auto my-2 flex items-center cursor-pointer text-white justify-between p-4">
+        className=" w-[100%] sm:w-[90%] bg-[#2196F3] h-[56px] rounded-[12px] z-10 relative mx-auto my-1 flex items-center cursor-pointer text-white justify-between p-4">
         <div className="flex gap-2 items-center">
           <div
             className={`${

@@ -15,7 +15,7 @@ const AuthLayout = () => {
       document.body.style.overflow = '';
     };
   }, [])
-  // const [Step, setStep] = useState(1);
+
   const { Step, twoStepAuth, phoneOrGmail, password, setStep, setTwoStepAuth, setPhoneOrGmail, setPassword } = AuthStepStore();
   useEffect(() => {
     if (!twoStepAuth) {

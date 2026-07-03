@@ -18,26 +18,28 @@ import getStudentUserPayListCall from "../../../core/Interceptor/Services/paymen
 import { getStudentUserPayList } from "../../../core/Interceptor/Services/payments/getStudentUserPayList";
 import { Check } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-
+import step1Call from "../../../core/Interceptor/Services/patch/step1Call";
+import { CheckCircle2Icon } from "lucide-react";
+import { Navigate } from "react-router-dom";
 export function ListTabReserveAccepted({ search }) {
   const [favorites, setfavorites] = useState([]);
   const nav = useNavigate();
 
-  const paylist = async (CourseId) => {
-    const reslut = getStudentUserPayListCall("c11");
-    console.log("reslut33", reslut);
-  };
+  // const paylist = async (CourseId) => {
+  //   const reslut = getStudentUserPayListCall("c11");
+  //   console.log("reslut33", reslut);
+  // };
 
-  const CoursePayment = async () => {
-    const result = getCoursePaymentCall(
-      "1cc45274-0125-4417-88b2-5a2c5fa49ca1"
-    );
-  };
+  // const CoursePayment = async () => {
+  //   const result = getCoursePaymentCall(
+  //     "1cc45274-0125-4417-88b2-5a2c5fa49ca1"
+  //   );
+  // };
 
-  useEffect(() => {
-    paylist();
-    CoursePayment();
-  }, []);
+  // useEffect(() => {
+  
+ 
+  // }, []);
 
   useEffect(() => {
     const run = async () => {
@@ -61,6 +63,23 @@ export function ListTabReserveAccepted({ search }) {
   const filteredFavorites = favorites.filter((el) =>
     el.courseName?.toLowerCase()?.includes(query)
   );
+  const handleSendReserveToCourse = async(id)=>{
+    const result =  await step1Call(id)
+    if(result.success){
+      window.location.replace(
+      result.link
+      );
+
+    }
+
+
+  }
+
+// useEffect(()=>{
+//   handleSendReserveToCourse()
+
+
+// },[])
 
   return (
     <>
@@ -122,18 +141,29 @@ export function ListTabReserveAccepted({ search }) {
 
                   <TableCell className="text-center flex gap-2 justify-center">
                     <button
-                      onClick={() => handledelete(el.id)}
-                      className="text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-500 transition-colors"
+                      onClick={(e) => 
+                       { e.stopPropagation()
+                        handledelete(el.id)}}
+                      className="p-2 text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-500 transition-colors"
                     >
                       <X size={18} />
                     </button>
 
                     {el.accept ? (
-                      <div className="text-green-500 dark:text-green-400">
+                      <button 
+                      onClick={(e)=>{
+                          e.stopPropagation();
+                          handleSendReserveToCourse(el.id)
+
+
+
+                      }}
+                      
+                      className="text-green-500 dark:text-green-400 p-2  ">
                         <Check />
-                      </div>
+                      </button>
                     ) : (
-                      <div className="text-red-300">
+                      <div className="text-red-300 p-2 ">
                         <Check />
                       </div>
                     )}

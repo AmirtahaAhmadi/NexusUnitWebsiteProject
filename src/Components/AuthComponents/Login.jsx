@@ -118,6 +118,17 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
         )}
 
         <Formik
+          initialValues={
+            Step === 1
+              ? {
+                phoneOrGmail: "",
+                password: "",
+                rememberMe: false,
+              }
+              : {
+                verifyCode: "",
+              }
+          }
           onSubmit={
             Step === 1
               ? async (values, { resetForm }) => {
@@ -197,17 +208,6 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                   }
                 }
                 console.log(phoneOrGmail)
-              }
-          }
-          initialValues={
-            Step === 1
-              ? {
-                phoneOrGmail: "",
-                password: "",
-                rememberMe: false,
-              }
-              : {
-                verifyCode: "",
               }
           }
           validationSchema={Step === 1 ? validationSchema1 : validationSchema2}
