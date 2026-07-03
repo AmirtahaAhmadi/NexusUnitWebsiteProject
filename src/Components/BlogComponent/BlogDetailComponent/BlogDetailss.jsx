@@ -27,10 +27,12 @@ import {
   addComment,
   addNewsLike,
   addCommentLike,
+  addCommentDissLike,
   addReplyComment,
+  deleteCommentLike,
 } from "../../../core/Interceptor/Services/BlogDetailsServices/post";
-// import Like1 from "../../../icons/Like";
 import Hearts from "../../../icons/Hearts";
+import { Heart, ThumbsDown } from "lucide-react";
 
 const Blogdetail = () => {
   const [visibleCount, setVisibleCount] = useState(3);
@@ -117,49 +119,88 @@ const Blogdetail = () => {
     }
   };
 
-  const handleCommentLike = async (commentId) => {
+  const handleCommentLike = async (commentId, type) => {
     const isOptimistic = String(commentId).length === 13;
     if (isOptimistic) return;
 
     const comment = BlogComment.find((c) => c.id === commentId);
-    const alreadyLiked = comment?.isLiked;
-    const countChange = alreadyLiked ? -1 : 1;
 
-    setBlogComment((prev) =>
-      prev.map((c) =>
-        c.id === commentId
-          ? {
-            ...c,
-            currentLikeCount: Math.max(
-              (c.currentLikeCount || 0) + countChange,
-              0,
-            ),
-            isLiked: !alreadyLiked,
-          }
-          : c,
-      ),
-    );
-
-    try {
-      await addCommentLike(commentId, "Like");
-    } catch (error) {
-      const msg = error.response?.data?.message || "";
-      if (msg.includes("قبلا ثبت شده")) return;
-
+    if (type === "like") {
+      const alreadyLiked = comment?.currentUserIsLike;
       setBlogComment((prev) =>
         prev.map((c) =>
           c.id === commentId
             ? {
-              ...c,
-              currentLikeCount: Math.max(
-                (c.currentLikeCount || 0) - countChange,
-                0,
-              ),
-              isLiked: alreadyLiked,
-            }
+                ...c,
+                likeCount: Math.max(
+                  (c.likeCount || 0) + (alreadyLiked ? -1 : 1),
+                  0,
+                ),
+                currentUserIsLike: !alreadyLiked,
+              }
             : c,
         ),
       );
+      try {
+        if (alreadyLiked) {
+          await deleteCommentLike(comment.currentUserLikeId);
+        } else {
+          await addCommentLike(commentId, "Like");
+        }
+      } catch (error) {
+        const msg = error.response?.data?.message || "";
+        if (msg.includes("قبلا ثبت شده")) return;
+        setBlogComment((prev) =>
+          prev.map((c) =>
+            c.id === commentId
+              ? {
+                  ...c,
+                  likeCount: Math.max(
+                    (c.likeCount || 0) + (alreadyLiked ? 1 : -1),
+                    0,
+                  ),
+                  currentUserIsLike: alreadyLiked,
+                }
+              : c,
+          ),
+        );
+      }
+    } else {
+      const alreadyDissLiked = comment?.currentUserIsDissLike;
+      setBlogComment((prev) =>
+        prev.map((c) =>
+          c.id === commentId
+            ? {
+                ...c,
+                dissLikeCount: Math.max(
+                  (c.dissLikeCount || 0) + (alreadyDissLiked ? -1 : 1),
+                  0,
+                ),
+                currentUserIsDissLike: !alreadyDissLiked,
+              }
+            : c,
+        ),
+      );
+      try {
+        await addCommentDissLike(commentId);
+      } catch (error) {
+        const msg = error.response?.data?.message || "";
+        if (msg.includes("قبلا ثبت شده")) return;
+        setBlogComment((prev) =>
+          prev.map((c) =>
+            c.id === commentId
+              ? {
+                  ...c,
+                  dissLikeCount: Math.max(
+                    (c.dissLikeCount || 0) + (alreadyDissLiked ? 1 : -1),
+                    0,
+                  ),
+                  currentUserIsDissLike: alreadyDissLiked,
+                }
+              : c,
+          ),
+        );
+      }
     }
   };
 
@@ -168,13 +209,12 @@ const Blogdetail = () => {
       id: Date.now().toString(),
       describe: values.describe,
       addUserFullName: userInfo.fullName || userInfo.userName || "کاربر",
-      currentLikeCount: 0,
+      likeCount: 0,
+      dissLikeCount: 0,
       replies: [],
     };
-
     setBlogComment((prev) => [newComment, ...prev]);
     resetForm();
-
     try {
       await addComment(id, "", "", values.describe, userInfo.id);
     } catch (error) {
@@ -190,7 +230,7 @@ const Blogdetail = () => {
         id: Date.now().toString(),
         describe: values.describe,
         addUserFullName: userInfo.userName || "کاربر",
-        currentLikeCount: 0,
+        likeCount: 0,
       };
       setBlogComment((prev) =>
         prev.map((c) =>
@@ -345,7 +385,13 @@ const Blogdetail = () => {
                     disabled={isLikeLoading}
                     className={`flex items-center gap-1.5 rounded-[50px] px-4 py-2 transition-colors duration-200 ${newsLikeStatus === "like" ? "bg-green-100 text-green-600" : "bg-[#eceff1] text-gray-600"}`}
                   >
-                    {/* <Like1 /> */}
+                    <Heart
+                      className={`w-5 h-5 transition-colors ${
+                        BlogDetails.currentUserIsLike
+                          ? "text-red-500 fill-red-500"
+                          : "text-gray-400 fill-none"
+                      }`}
+                    />{" "}
                     <span>{newsLikeCount}</span>
                   </button>
                 </div>
@@ -410,11 +456,14 @@ const Blogdetail = () => {
                                 className="w-10 h-10 rounded-full"
                               />
                               <span className="text-black dark:text-white-400">
-                                {comment.addUserFullName}
+                                {comment.userFullName ||
+                                  comment.addUserFullName}
                               </span>
                             </div>
                             <span className="text-Text dark:text-white-400 text-sm">
-                              2 روز پیش
+                              {comment.inserDate
+                                ? dateToLocal(comment.inserDate)
+                                : "2 روز پیش"}
                             </span>
                           </div>
 
@@ -424,14 +473,28 @@ const Blogdetail = () => {
 
                           <div className="flex gap-4">
                             <button
-                              onClick={() => handleCommentLike(comment.id)}
-                              disabled={comment.isLiked}
-                              className={`flex items-center gap-1 transition-opacity ${comment.isLiked ? "opacity-50 cursor-not-allowed" : "hover:opacity-75"}`}
+                              onClick={() =>
+                                handleCommentLike(comment.id, "like")
+                              }
+                              className={`flex items-center gap-1 transition-opacity ${comment.currentUserIsLike ? "opacity-50" : "hover:opacity-75"}`}
                             >
                               <span className="text-custom-red-1 text-[16px]">
-                                {comment.currentLikeCount || 0}
+                                {comment.likeCount || 0}
                               </span>
                               <img src={hart} alt="" className="w-4 h-4" />
+                            </button>
+                            <button
+                              onClick={() =>
+                                handleCommentLike(comment.id, "dislike")
+                              }
+                              className={`flex items-center gap-1 transition-opacity ${comment.currentUserIsDissLike ? "opacity-50" : "hover:opacity-75"}`}
+                            >
+                              <span className="text-Text text-[16px]">
+                                {comment.dissLikeCount || 0}
+                              </span>
+                              <span className="text-[14px]">
+                                <ThumbsDown className="w-4 h-4 text-red-500" />
+                              </span>
                             </button>
                             <button
                               onClick={() =>
@@ -464,7 +527,8 @@ const Blogdetail = () => {
                                       className="w-7 h-7 rounded-full"
                                     />
                                     <span className="font-medium text-sm dark:text-white-400">
-                                      {reply.addUserFullName}
+                                      {reply.userFullName ||
+                                        reply.addUserFullName}
                                     </span>
                                   </div>
                                   <p className="text-gray-600 dark:text-white-300 text-sm leading-6 pr-9">

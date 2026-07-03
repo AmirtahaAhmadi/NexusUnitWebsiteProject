@@ -72,7 +72,7 @@ const ProductDetail = () => {
   const firstWidth = useRef();
   const SecondWidth = useRef();
   const ThirdWidth = useRef();
-  const nav = useNavigate()
+  const nav = useNavigate();
   const dateToLocal = (a) => {
     const d = new Date(a);
     return d.toLocaleDateString("fa-IR");
@@ -105,7 +105,6 @@ const ProductDetail = () => {
     }
   };
   useEffect(() => {
-
     fetchUserInfo();
   }, []);
   const fetchComments = () => {
@@ -120,7 +119,7 @@ const ProductDetail = () => {
     fetchComments();
   }, [id]);
   const handleSubmitComment = async (values, { resetForm }) => {
-    if (!isAuthenticated()) return
+    if (!isAuthenticated()) return;
     if (!userInfo.id) {
       toast("ابتدا لاگین کنید");
       return;
@@ -147,11 +146,9 @@ const ProductDetail = () => {
     }
   };
 
-
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [id]);
-
 
   const handleLike = async (commentId) => {
     if (!userInfo.id) {
@@ -166,13 +163,13 @@ const ProductDetail = () => {
       prev.map((item) =>
         item.id === commentId
           ? {
-            ...item,
-            likeCount: (item.likeCount || 0) + 1,
-            dissLikeCount:
-              currentVote === "dislike"
-                ? Math.max((item.dissLikeCount || 0) - 1, 0)
-                : item.dissLikeCount,
-          }
+              ...item,
+              likeCount: (item.likeCount || 0) + 1,
+              dissLikeCount:
+                currentVote === "dislike"
+                  ? Math.max((item.dissLikeCount || 0) - 1, 0)
+                  : item.dissLikeCount,
+            }
           : item,
       ),
     );
@@ -199,13 +196,13 @@ const ProductDetail = () => {
       prev.map((item) =>
         item.id === commentId
           ? {
-            ...item,
-            dissLikeCount: (item.dissLikeCount || 0) + 1,
-            likeCount:
-              currentVote === "like"
-                ? Math.max((item.likeCount || 0) - 1, 0)
-                : item.likeCount,
-          }
+              ...item,
+              dissLikeCount: (item.dissLikeCount || 0) + 1,
+              likeCount:
+                currentVote === "like"
+                  ? Math.max((item.likeCount || 0) - 1, 0)
+                  : item.likeCount,
+            }
           : item,
       ),
     );
@@ -238,8 +235,6 @@ const ProductDetail = () => {
   //تو سکت هست یا نه
   // const [added, setadded] = useState(false)
 
-
-
   // درحال لود
   const [isLoading, setisLoading] = useState(false);
 
@@ -255,14 +250,10 @@ const ProductDetail = () => {
   // const SecondWidth = useRef();
   // const ThirdWidth = useRef();
 
-
   //ای دی از لینک گرفته میشه
-
-
 
   //کورس میره این داخل
   // const [course, setCourse] = useState([]);
-
 
   //لیست تکنولوژی اینجا میره
   // const [productDetailCategory, setProductDetailCategory] = useState([]);
@@ -273,55 +264,44 @@ const ProductDetail = () => {
   // ویت دیو
   // const [DivWidth, setDivWith] = useState(65);
 
-
   // رو کدوم خطه
   // const [online, setONline] = useState(0);
 
   // کورس هایه مشابه میره این داخل
   // const [similarCourses, setsimilarCourses] = useState([]);
 
-
   //برایه دریافت کامنت ها
   // const [getComments, setGetComment] = useState([]);
   // const [loadedComment, setloadedComment] = useState(false);
 
-
   // ایکن دوم
   const SecondIcon = () => {
-
     if (online == 1) {
-
-      return
+      return;
     }
 
-    setDivWith(SecondWidth.current.getBoundingClientRect().width)
+    setDivWith(SecondWidth.current.getBoundingClientRect().width);
     setpos(100);
-    setONline(1)
+    setONline(1);
   };
   //ایکن اول
   const firstIcon = () => {
     if (online == 0) {
-
-      return
+      return;
     }
-    setONline(0)
+    setONline(0);
     setpos(15);
     setDivWith(firstWidth.current.getBoundingClientRect().width);
-
   };
   //ایکن سوم
   const thirdIcon = () => {
     if (online == 2) {
-
-      return
+      return;
     }
-
-
 
     setpos(202);
     setDivWith(ThirdWidth.current.getBoundingClientRect().width);
     setONline(2);
-    ;
   };
 
   // اینجا موقعیت داده میشه
@@ -329,28 +309,23 @@ const ProductDetail = () => {
     //  console.log('pos',pos)
     //  console.log('pos',pos)
     // console.log('id',id)
-    line.current.style.right = pos + 'px';
-    line.current.style.width = DivWidth + 'px';
-
-
-  }, [pos, DivWidth])
+    line.current.style.right = pos + "px";
+    line.current.style.width = DivWidth + "px";
+  }, [pos, DivWidth]);
 
   //اینجا کورس کال میشه و گرفته میشه و کتگوریش گرفته میشه
   useEffect(() => {
     GetCourseByID(id)
       .then((respond) => {
         if (respond?.data) {
-          console.log('need Response here', respond)
+          console.log("need Response here", respond);
           setCourse(respond?.data);
 
           const techString = respond?.data?.courseTech
-            .map((item) => item?.tech?.techName).join(",");
+            .map((item) => item?.tech?.techName)
+            .join(",");
 
           setProductDetailCategory(techString);
-
-
-
-
 
           setLoaded(true);
         }
@@ -360,7 +335,6 @@ const ProductDetail = () => {
       })
       .finally(() => {
         setisLoading(false);
-
       });
   }, [id]);
 
@@ -379,40 +353,30 @@ const ProductDetail = () => {
 
   //دوره هایه مشابه گرفته میشه
   useEffect(() => {
-
-
     getCourseWithPagination({
       pageNumber: 1,
       rowOfPage: 6,
-      listTech: productDetailCategory
+      listTech: productDetailCategory,
     })
       .then((res) => {
         // console.log("afte filter", res.data);
-        setsimilarCourses(res.data.courseFilterDtos)
-        setsimilarLoaded(true)
+        setsimilarCourses(res.data.courseFilterDtos);
+        setsimilarLoaded(true);
       })
       .catch((err) => {
         console.log(err);
       });
-
   }, [productDetailCategory]);
 
-
   useEffect(() => {
-
-
     //گرفتن کامنتا
     GetCommentsByID(id)
       .then((respond) => {
-
-
         setGetComment(respond.data);
         // console.log("respond", respond);
         setloadedComment(true);
       })
       .catch((err) => {
-
-
         console.error("error", err);
       });
   }, [id]);
@@ -423,7 +387,7 @@ const ProductDetail = () => {
   //چک کردن فیوریت کورس و تشخیص فیوریت بودن یا نه
   useEffect(() => {
     const run = async () => {
-      if (!isAuthenticated()) return
+      if (!isAuthenticated()) return;
       const result = await callmyFavoriteCourses(id);
       setfavOrNot(result);
       setloaded1(true);
@@ -453,8 +417,8 @@ const ProductDetail = () => {
                 loaded1,
                 setfavOrNot,
                 setloaded1,
-                nav
-              )
+                nav,
+              );
             }}
             className="w-11 h-11 absolute flex items-center cursor-pointer rounded-[24px] right-4 top-4 bg-[#FFFFFF] dark:bg-[#242424] py-2 px-3 gap-1"
           >
@@ -484,9 +448,7 @@ const ProductDetail = () => {
           {loaded && course?.title}
         </div>
 
-        <div className="dark:text-gray-300">
-          {loaded && course?.describe}
-        </div>
+        <div className="dark:text-gray-300">{loaded && course?.describe}</div>
 
         <div className="flex justify-between flex-wrap">
           <div className="flex gap-3 my-5 justify-between items-center w-full flex-wrap">
@@ -524,19 +486,29 @@ const ProductDetail = () => {
         <div className="border rounded-[24px] border-[#ECEFF1] dark:border-[#3d3d3d] bg-white dark:bg-[#242424]">
           <div className="w-full">
             <div className="w-full pt-5 px-5 flex mb-2 gap-5 font-bold text-[#607D8B] dark:text-[#cfd8dc] select-none">
-
-              <div ref={firstWidth} className="cursor-pointer" onClick={firstIcon}>
+              <div
+                ref={firstWidth}
+                className="cursor-pointer"
+                onClick={firstIcon}
+              >
                 توضیحات
               </div>
 
-              <div ref={SecondWidth} className="cursor-pointer" onClick={SecondIcon}>
+              <div
+                ref={SecondWidth}
+                className="cursor-pointer"
+                onClick={SecondIcon}
+              >
                 پیش نمایش
               </div>
 
-              <div ref={ThirdWidth} className="cursor-pointer" onClick={thirdIcon}>
+              <div
+                ref={ThirdWidth}
+                className="cursor-pointer"
+                onClick={thirdIcon}
+              >
                 نظرات کاربران
               </div>
-
             </div>
 
             <div className="w-[100%] mx-auto h-[1px] mt-1 bg-[#ECEFF1] dark:bg-[#3d3d3d] relative">
@@ -548,7 +520,6 @@ const ProductDetail = () => {
           </div>
 
           <div className="min-h-[200px]">
-
             <div className={`${online == 0 ? "flex flex-col" : "hidden"}`}>
               <div className="mt-4 px-4 font-bold text-[20px] color-[#263238] dark:text-white">
                 {loaded && course.miniDescribe}
@@ -712,20 +683,17 @@ const ProductDetail = () => {
               <PishNamayeshInFaslHa />
               <PishNamayeshInFaslHa />
             </div>
-
           </div>
         </div>
       </div>
 
       <div className="w-[97%] mx-auto xl:w-[405px] xl:mx-0">
-
         <div className="flex flex-col justify-center items-center w-full rounded-[24px] shadow-[0px_10px_1px_rgba(221,_221,_221,_1),_0_10px_20px_rgba(204,_204,_204,_1)] dark:shadow-[0px_10px_1px_rgba(0,0,0,0.35),_0px_10px_20px_rgba(0,0,0,0.6)] dark:bg-[#242424]">
           <div className="text-center font-semibold text-[24px] p-5 my-4">
             مشخصات دوره
           </div>
 
           <div className="w-[90%] mx-auto">
-
             <div className="p-2 border-y border-[#ECEFF1] dark:border-[#3d3d3d] flex justify-between">
               <div className="flex gap-2">
                 <div className="flex justify-center items-center w-[40px] h-[40px] bg-BlueForSomeicons dark:bg-[#1f8be4] rounded-full">
@@ -807,7 +775,6 @@ const ProductDetail = () => {
                 CourseId={course.courseId}
               />
             )}
-
           </div>
         </div>
 
@@ -850,7 +817,6 @@ const ProductDetail = () => {
             <div>برنامه نویسی تحت فرانت و بکند</div>
           </div>
         </div>
-
       </div>
 
       <div className="overflow-hidden py-8 dark:bg-[#242424]">
@@ -861,7 +827,7 @@ const ProductDetail = () => {
         <Footer />
       </div>
     </div>
-  )
+  );
 };
 
 export default ProductDetail;

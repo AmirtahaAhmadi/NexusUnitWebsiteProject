@@ -14,9 +14,12 @@ export const addNewsLike = (newsId) => {
   return apiClient.post(`/News/NewsLike/${newsId}`);
 };
 
-
 export const addCommentLike = (commentId, likeType = "Like") => {
   return apiClient.post(`/News/CommentLike/${commentId}?LikeType=${likeType}`);
+};
+
+export const addCommentDissLike = (commentId) => {
+  return apiClient.post(`/News/CommentLike/${commentId}?LikeType=DisLike`);
 };
 
 export const addReplyComment = (newsId, parentId, describe, userId) => {
@@ -27,5 +30,11 @@ export const addReplyComment = (newsId, parentId, describe, userId) => {
     describe: describe,
     userId: userId,
     parentId: parentId,
+  });
+};
+
+export const deleteCommentLike = (commentId) => {
+  return apiClient.delete("/News/DeleteCommentLikeNews", {
+    data: { deleteEntityId: commentId },
   });
 };
