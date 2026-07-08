@@ -25,6 +25,7 @@ const CommentsCourse = ({ userInfo }) => {
         ? response.data.myCommentsDtos
         : [];
       setComments(data);
+      console.log(response.data.myCommentsDtos);
     } catch (error) {
       console.error(error);
     } finally {
@@ -36,20 +37,17 @@ const CommentsCourse = ({ userInfo }) => {
     fetchComments();
   }, []);
 
-  const StatusBadge = ({ isAccepted }) => {
-    if (isAccepted) {
-      return (
-        <span className="text-green-500 text-[10px] font-medium bg-green-50 px-2 py-0.5 rounded-full whitespace-nowrap">
-          تایید شده
-        </span>
-      );
-    }
-    return (
-      <span className="text-orange-400 text-[10px] font-medium bg-orange-50 px-2 py-0.5 rounded-full whitespace-nowrap">
-        در انتظار تایید
-      </span>
-    );
-  };
+  const StatusBadge = ({ accept }) => (
+    <span
+      className={`text-[10px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap ${
+        accept
+? "text-green-500 bg-green-50 dark:bg-green-900/30"
+: "text-orange-400 bg-orange-50 dark:bg-orange-900/30"
+      }`}
+    >
+      {accept ? "تایید شده" : "در انتظار تایید"}
+    </span>
+  );
 
   if (isLoading) return <p className="text-center mt-4">در حال بارگذاری...</p>;
 
@@ -77,14 +75,14 @@ const CommentsCourse = ({ userInfo }) => {
   };
 
   return (
-    <div className="w-full">
+    <div className="w-full text-gray-900 dark:text-gray-200">
       {editingComment && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm"
           onClick={() => setEditingComment(null)}
         >
           <div
-            className="bg-white rounded-2xl shadow-xl w-[92%] max-w-md p-4 flex flex-col gap-3"
+            className="bg-white dark:bg-gray-900 rounded-2xl shadow-xl w-[92%] max-w-md p-4 flex flex-col gap-3"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
@@ -110,14 +108,14 @@ const CommentsCourse = ({ userInfo }) => {
               {({ isSubmitting }) => (
                 <Form className="flex flex-col gap-3">
                   <div className="flex flex-col gap-1">
-                    <label className="text-[12px] font-semibold text-[#607D8B]">
+                    <label className="text-[12px] font-semibold text-[#607D8B] dark:text-gray-400">
                       عنوان
                     </label>
                     <Field
                       name="title"
                       type="text"
                       placeholder="عنوان نظر..."
-                      className="w-full text-[13px] rounded-xl outline-none border-2 border-[#ECEFF1] focus:border-[#2196F3] text-[#455A64] px-3 py-2 bg-[#F5F7F8] transition-colors"
+                      className="w-full text-[13px] rounded-xl outline-none border-2 border-[#ECEFF1] dark:border-gray-700 focus:border-[#2196F3] text-[#455A64] dark:text-gray-200 px-3 py-2 bg-[#F5F7F8] dark:bg-gray-800 transition-colors"
                     />
                     <ErrorMessage
                       name="title"
@@ -127,14 +125,14 @@ const CommentsCourse = ({ userInfo }) => {
                   </div>
 
                   <div className="flex flex-col gap-1">
-                    <label className="text-[12px] font-semibold text-[#607D8B]">
+                    <label className="text-[12px] font-semibold text-[#607D8B] dark:text-gray-400">
                       متن نظر
                     </label>
                     <Field
                       as="textarea"
                       name="describe"
                       placeholder="نظر خود را بنویسید..."
-                      className="w-full text-[13px] h-24 resize-none rounded-xl outline-none border-2 border-[#ECEFF1] focus:border-[#2196F3] text-[#455A64] p-3 bg-[#F5F7F8] transition-colors"
+                      className="w-full text-[13px] rounded-xl outline-none border-2 border-[#ECEFF1] dark:border-gray-700 focus:border-[#2196F3] text-[#455A64] dark:text-gray-200 px-3 py-2 bg-[#F5F7F8] dark:bg-gray-800 transition-colors"
                     />
                     <ErrorMessage
                       name="describe"
@@ -167,8 +165,8 @@ const CommentsCourse = ({ userInfo }) => {
       )}
 
       <div className="hidden md:block overflow-x-auto rounded-2xl shadow-sm">
-        <table className="w-full text-sm text-center text-gray-500">
-          <thead className="text-[14px] text-gray-700 bg-gray-100">
+        <table className="w-full text-sm text-center text-gray-500 dark:text-gray-400 dark:text-gray-300">
+          <thead className="text-[14px] text-gray-700 dark:text-gray-300 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 dark:bg-gray-900">
             <tr>
               <th className="px-6 py-4 font-semibold">کاربر</th>
               <th className="px-6 py-4 font-semibold">عنوان دوره</th>
@@ -189,18 +187,18 @@ const CommentsCourse = ({ userInfo }) => {
               comments.map((comment) => (
                 <tr
                   key={comment.id}
-                  className="bg-white border-b hover:bg-gray-50 transition-colors"
+                  className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
                 >
-                  <td className="px-6 py-4">{comment.userId}</td>
-                  <td className="px-6 py-4">{comment.title || "—"}</td>
+                  <td className="px-6 py-4 text-gray-700 dark:text-gray-300 dark:text-gray-300">{comment.userId}</td>
+                  <td className="px-6 py-4 text-gray-700 dark:text-gray-300 dark:text-gray-300">{comment.title || "—"}</td>
                   <td className="px-6 py-4 max-w-[200px] truncate">
                     {comment.describe}
                   </td>
                   <td className="px-6 py-4 text-gray-400 text-xs">
                     {new Date(comment.inserDate).toLocaleDateString("fa-IR")}
                   </td>
-                  <td className="px-6 py-4">
-                    <StatusBadge isAccepted={comment.isAccepted} />
+                  <td className="px-6 py-4 text-gray-700 dark:text-gray-300">
+                    <StatusBadge accept={comment.accept} />{" "}
                   </td>
                   <td className="px-6 py-4 flex flex-wrap gap-2.5">
                     <img
@@ -208,7 +206,7 @@ const CommentsCourse = ({ userInfo }) => {
                       alt="view"
                       className="cursor-pointer w-5 h-5 mx-auto"
                       onClick={() =>
-                        navigate("/courseDetail/" + comment.courseId)
+                        navigate("/courseDetails/" + comment.courseId)
                       }
                     />
                     <div
@@ -235,37 +233,37 @@ const CommentsCourse = ({ userInfo }) => {
           comments.map((comment) => (
             <div
               key={comment.id}
-              className="bg-white rounded-xl shadow-sm p-3 flex flex-col gap-2 text-right"
+              className="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-3 flex flex-col gap-2 text-right"
             >
               <div className="flex justify-between items-center gap-1 flex-wrap">
                 <span className="text-[10px] text-gray-400">
                   {new Date(comment.inserDate).toLocaleDateString("fa-IR")}
                 </span>
-                <span className="text-[12px] font-semibold text-gray-700 truncate max-w-[160px]">
+                <span className="text-[12px] font-semibold text-gray-700 dark:text-gray-300 truncate max-w-[160px]">
                   کاربر: {comment.userId}
                 </span>
               </div>
-              <p className="text-[12px] text-gray-500 font-medium truncate">
+              <p className="text-[12px] text-gray-500 dark:text-gray-400 font-medium truncate">
                 {comment.title || "بدون عنوان"}
               </p>
-              <p className="text-[12px] text-gray-600 line-clamp-2 leading-5">
+              <p className="text-[12px] text-gray-600 dark:text-gray-400 line-clamp-2 leading-5">
                 {comment.describe}
               </p>
               <div className="flex justify-between items-center mt-1">
-                <StatusBadge isAccepted={comment.isAccepted} />
+                <StatusBadge accept={comment.accept} />{" "}
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() =>
-                      navigate("/courseDetail/" + comment.courseId)
+                      navigate("/courseDetails/" + comment.courseId)
                     }
-                    className="flex items-center gap-1 text-[11px] text-blue-500 bg-blue-50 rounded-lg px-3 py-1.5 active:opacity-70"
+                    className="flex items-center gap-1 text-[11px] text-blue-500 bg-blue-50 dark:bg-blue-900/30 rounded-lg px-3 py-1.5 active:opacity-70"
                   >
                     <img src={vidible} alt="view" className="w-3.5 h-3.5" />
                     مشاهده
                   </button>
                   <button
                     onClick={() => setEditingComment(comment)}
-                    className="flex items-center gap-1 text-[11px] text-gray-500 bg-gray-100 rounded-lg px-3 py-1.5 active:opacity-70"
+                    className="flex items-center gap-1 text-[11px] text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 rounded-lg px-3 py-1.5 active:opacity-70"
                   >
                     <span className="text-[11px]">✏️</span>
                     ویرایش

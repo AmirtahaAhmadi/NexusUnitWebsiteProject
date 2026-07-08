@@ -23,6 +23,7 @@ const CommentsBlog = ({ userInfo }) => {
       const response = await getMyNewsComments();
       const data = response.data?.myNewsCommetDtos ?? [];
       setComments(data);
+      console.log("دیتای دریافتی", data);
     } catch (error) {
       console.error(error);
     } finally {
@@ -36,11 +37,19 @@ const CommentsBlog = ({ userInfo }) => {
 
   const handleUpdateComment = async (values, { setSubmitting }) => {
     try {
+      console.log("update payload", {
+        id: editingComment.id,
+        newsId: editingComment.newsId,
+        title: values.title,
+        describe: values.describe,
+        accept: editingComment.accept ?? true,
+      });
       await putUpdateNewsComment(
         editingComment.id,
         editingComment.newsId,
         values.title,
         values.describe,
+        editingComment.accept ?? true,
       );
       setComments((prev) =>
         prev.map((c) =>
@@ -60,18 +69,19 @@ const CommentsBlog = ({ userInfo }) => {
   if (isLoading) return <p className="text-center mt-4">در حال بارگذاری...</p>;
 
   return (
-    <div className="w-full">
+    <div className="w-full text-gray-900 dark:text-gray-200">
+      {" "}
       {editingComment && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm"
           onClick={() => setEditingComment(null)}
         >
           <div
-            className="bg-white rounded-2xl shadow-xl w-[92%] max-w-md p-4 flex flex-col gap-3"
+            className="bg-white dark:bg-gray-900 rounded-2xl shadow-xl w-[92%] max-w-md p-4 flex flex-col gap-3"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-[16px] font-bold text-[#263238]">
+              <h2 className="text-[16px] font-bold text-[#263238] dark:text-gray-200">
                 ویرایش نظر
               </h2>
               <button
@@ -100,7 +110,7 @@ const CommentsBlog = ({ userInfo }) => {
                       name="title"
                       type="text"
                       placeholder="عنوان نظر..."
-                      className="w-full text-[13px] rounded-xl outline-none border-2 border-[#ECEFF1] focus:border-[#2196F3] text-[#455A64] px-3 py-2 bg-[#F5F7F8] transition-colors"
+                      className="w-full text-[13px] rounded-xl outline-none border-2 border-[#ECEFF1] dark:border-gray-700 focus:border-[#2196F3] text-[#455A64] dark:text-gray-200 px-3 py-2 bg-[#F5F7F8] dark:bg-gray-800 transition-colors"
                     />
                     <ErrorMessage
                       name="title"
@@ -117,8 +127,9 @@ const CommentsBlog = ({ userInfo }) => {
                       as="textarea"
                       name="describe"
                       placeholder="نظر خود را بنویسید..."
-                      className="w-full text-[13px] h-24 resize-none rounded-xl outline-none border-2 border-[#ECEFF1] focus:border-[#2196F3] text-[#455A64] p-3 bg-[#F5F7F8] transition-colors"
+                      className="w-full text-[13px] rounded-xl outline-none border-2 border-[#ECEFF1] dark:border-gray-700 focus:border-[#2196F3] text-[#455A64] dark:text-gray-200 px-3 py-2 bg-[#F5F7F8] dark:bg-gray-800 transition-colors"
                     />
+
                     <ErrorMessage
                       name="describe"
                       component="span"
@@ -148,10 +159,9 @@ const CommentsBlog = ({ userInfo }) => {
           </div>
         </div>
       )}
-
       <div className="hidden md:block overflow-x-auto rounded-2xl shadow-sm">
-        <table className="w-full text-sm text-center text-gray-500">
-          <thead className="text-[14px] text-gray-700 bg-gray-100">
+        <table className="w-full text-sm text-center text-gray-500 dark:text-gray-300">
+          <thead className="text-[14px] text-gray-700 dark:text-gray-300 dark:text-gray-300 dark:text-gray-300 dark:text-gray-300 dark:text-gray-300 dark:text-gray-300 dark:text-gray-300 dark:text-gray-300 bg-gray-100 dark:bg-gray-900">
             <tr>
               <th className="px-6 py-4 font-semibold">کاربر</th>
               <th className="px-6 py-4 font-semibold">عنوان دیدگاه</th>
@@ -171,10 +181,19 @@ const CommentsBlog = ({ userInfo }) => {
               comments.map((comment) => (
                 <tr
                   key={comment.id}
-                  className="bg-white border-b hover:bg-gray-50 transition-colors"
+                  className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
                 >
-                  <td className="px-6 py-4">{comment.userId}</td>
-                  <td className="px-6 py-4">{comment.title || "—"}</td>
+                  <td className="px-6 py-4 
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  dark:text-gray-300 dark:text-gray-300 dark:text-gray-300 dark:text-gray-300">{comment.userId}</td>
+                  <td className="px-6 py-4 text-gray-700 dark:text-gray-300 dark:text-gray-300 dark:text-gray-300 dark:text-gray-300 dark:text-gray-300 dark:text-gray-300 dark:text-gray-300 dark:text-gray-300">{comment.title || "—"}</td>
                   <td className="px-6 py-4 max-w-[200px] truncate">
                     {comment.describe}
                   </td>
@@ -201,7 +220,6 @@ const CommentsBlog = ({ userInfo }) => {
           </tbody>
         </table>
       </div>
-
       {/* Mobile cards — optimized for 320px */}
       <div className="flex flex-col gap-2 md:hidden px-1">
         {comments.length === 0 ? (
@@ -212,20 +230,20 @@ const CommentsBlog = ({ userInfo }) => {
           comments.map((comment) => (
             <div
               key={comment.id}
-              className="bg-white rounded-xl shadow-sm p-3 flex flex-col gap-2 text-right"
+              className="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-3 flex flex-col gap-2 text-right"
             >
               <div className="flex justify-between items-center gap-1 flex-wrap">
                 <span className="text-[10px] text-gray-400">
                   {new Date(comment.inserDate).toLocaleDateString("fa-IR")}
                 </span>
-                <span className="text-[12px] font-semibold text-gray-700 truncate max-w-[160px]">
+                <span className="text-[12px] font-semibold text-gray-700 dark:text-gray-300 dark:text-gray-300 dark:text-gray-300 dark:text-gray-300 dark:text-gray-300 dark:text-gray-300 dark:text-gray-300 dark:text-gray-300 truncate max-w-[160px]">
                   کاربر: {comment.userId}
                 </span>
               </div>
               <p className="text-[12px] text-gray-500 font-medium truncate">
                 {comment.title || "بدون عنوان"}
               </p>
-              <p className="text-[12px] text-gray-600 line-clamp-2 leading-5">
+              <p className="text-[12px] text-gray-700 dark:text-gray-300 line-clamp-2 leading-5">
                 {comment.describe}
               </p>
               <div className="flex justify-end items-center gap-2 mt-1">

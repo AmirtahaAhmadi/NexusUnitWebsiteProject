@@ -51,6 +51,7 @@ const Blogdetail = () => {
   const dateToLocal = (a) => new Date(a).toLocaleDateString("fa-IR");
 
   const validationSchema = Yup.object({
+    title: Yup.string().required("عنوان الزامی است"),
     describe: Yup.string().required("متن کامنت الزامی است"),
   });
 
@@ -58,8 +59,10 @@ const Blogdetail = () => {
     describe: Yup.string().required("متن پاسخ الزامی است"),
   });
 
-  const initialValues = { describe: "" };
-
+  const initialValues = {
+    title: "",
+    describe: "",
+  };
   const fetchUserInfo = async () => {
     try {
       const response = await getUserProfileInfo();
@@ -205,20 +208,13 @@ const Blogdetail = () => {
   };
 
   const handleSubmitComment = async (values, { resetForm }) => {
-    const newComment = {
-      id: Date.now().toString(),
-      describe: values.describe,
-      addUserFullName: userInfo.fullName || userInfo.userName || "کاربر",
-      likeCount: 0,
-      dissLikeCount: 0,
-      replies: [],
-    };
-    setBlogComment((prev) => [newComment, ...prev]);
-    resetForm();
     try {
-      await addComment(id, "", "", values.describe, userInfo.id);
+      await addComment(id, "", values.title, values.describe, userInfo.id);
+
+      await fetchBlogComment(id);
+
+      resetForm();
     } catch (error) {
-      setBlogComment((prev) => prev.filter((c) => c.id !== newComment.id));
       console.error("خطا:", error.response?.data);
     }
   };
@@ -411,6 +407,18 @@ const Blogdetail = () => {
                 >
                   <Form className="flex flex-col gap-4">
                     <Field
+                      type="text"
+                      name="title"
+                      placeholder="عنوان دیدگاه"
+                      className="w-full rounded-[10px] border-2 border-[#cfd8dc] p-3 outline-none dark:bg-custom-gray-6"
+                    />
+
+                    <ErrorMessage
+                      name="title"
+                      component="span"
+                      className="text-red-700"
+                    />
+                    <Field
                       as="textarea"
                       name="describe"
                       placeholder="متن کامنت"
@@ -467,10 +475,15 @@ const Blogdetail = () => {
                             </span>
                           </div>
 
+                          {comment.title && (
+                            <h3 className="font-bold text-lg dark:text-white-400">
+                              {comment.title}
+                            </h3>
+                          )}
+
                           <p className="text-Text dark:text-shadow-custom-blue-3-dark text-sm leading-7">
                             {comment.describe}
                           </p>
-
                           <div className="flex gap-4">
                             <button
                               onClick={() =>
