@@ -33,6 +33,7 @@ import {
   addCommentLike,
   addCommentDissLike,
   addReplyComment,
+  getCourseReplyComments,
 } from "../core/Interceptor/Services/CoursesPageServices/postAddCourseFavorite";
 
 const ProductDetail = () => {
@@ -55,6 +56,8 @@ const ProductDetail = () => {
   const [favOrNot, setfavOrNot] = useState(false);
   const [loaded1, setloaded1] = useState(false);
 
+  const [commentReplies, setCommentReplies] = useState({});
+
   const line = useRef();
   const firstWidth = useRef();
   const SecondWidth = useRef();
@@ -71,6 +74,7 @@ const ProductDetail = () => {
   });
 
   const replyValidationSchema = Yup.object({
+    replyTitle: Yup.string().required("عنوان پاسخ الزامی است"),
     reply: Yup.string().required("متن پاسخ الزامی است"),
   });
 
@@ -181,6 +185,7 @@ const ProductDetail = () => {
         ),
       );
       setUserVotes((prev) => ({ ...prev, [commentId]: prevVote }));
+      toast("خطا در ثبت لایک، بعداً دوباره امتحان کنید");
     }
   };
 
@@ -228,6 +233,31 @@ const ProductDetail = () => {
         ),
       );
       setUserVotes((prev) => ({ ...prev, [commentId]: prevVote }));
+      toast("خطا در ثبت دیسلایک، بعداً دوباره امتحان کنید");
+    }
+  };
+
+  const fetchReplies = async (commentId) => {
+    try {
+      const res = await getCourseReplyComments(id, commentId);
+      setCommentReplies((prev) => ({
+        ...prev,
+        [commentId]: { items: res.data || [], loaded: true },
+      }));
+    } catch (err) {
+      console.log("خطا در گرفتن پاسخ‌ها:", err.response);
+      setCommentReplies((prev) => ({
+        ...prev,
+        [commentId]: { items: prev[commentId]?.items || [], loaded: true },
+      }));
+    }
+  };
+
+  const handleToggleReplyBox = (commentId) => {
+    const willOpen = replyingTo !== commentId;
+    setReplyingTo(willOpen ? commentId : null);
+    if (willOpen) {
+      fetchReplies(commentId);
     }
   };
 
@@ -238,10 +268,10 @@ const ProductDetail = () => {
     }
 
     try {
-      await addReplyComment(commentId, values.reply);
+      await addReplyComment(id, commentId, values.replyTitle, values.reply);
       resetForm();
-      setReplyingTo(null);
-      toast("پاسخ شما ثبت شد");
+      toast("پاسخ شما ثبت شد و پس از تایید ادمین نمایش داده می‌شود");
+      fetchReplies(commentId);
     } catch (error) {
       console.log("FULL ERROR:", error);
       console.log("DATA:", error.response?.data);
@@ -452,7 +482,6 @@ const ProductDetail = () => {
           </div>
 
           <div className="min-h-[200px]">
-            {/* --- توضیحات --- */}
             <div className={`${online === 0 ? "flex flex-col" : "hidden"}`}>
               <div className="mt-4 px-4 font-bold text-[20px] color-[#263238] dark:text-white">
                 {loaded && course.miniDescribe}
@@ -594,7 +623,7 @@ const ProductDetail = () => {
                               toast("این نظر هنوز تایید نشده است");
                               return;
                             }
-                            setReplyingTo(replyingTo === el.id ? null : el.id);
+                            handleToggleReplyBox(el.id);
                           }}
                           className={`flex items-center gap-1 transition-opacity ${
                             el.isPending
@@ -606,19 +635,35 @@ const ProductDetail = () => {
                           <span className="text-[12px] text-[#607D8B] dark:text-white-300">
                             پاسخ
                           </span>
+                          {commentReplies[el.id]?.items?.length > 0 && (
+                            <span className="text-[11px] text-[#90A4AE]">
+                              ({commentReplies[el.id].items.length})
+                            </span>
+                          )}
                         </div>
                       </div>
 
                       {replyingTo === el.id && !el.isPending && (
                         <div className="mt-3">
                           <Formik
-                            initialValues={{ reply: "" }}
+                            initialValues={{ replyTitle: "", reply: "" }}
                             validationSchema={replyValidationSchema}
                             onSubmit={(values, helpers) =>
                               handleSubmitReply(values, helpers, el.id)
                             }
                           >
                             <Form className="flex flex-col gap-2">
+                              <Field
+                                name="replyTitle"
+                                placeholder="عنوان پاسخ..."
+                                className="w-full text-[13px] rounded-xl outline-none border-2 border-[#ECEFF1] focus:border-[#2196F3] text-[#455A64] p-3 bg-white transition-colors"
+                              />
+                              <ErrorMessage
+                                name="replyTitle"
+                                component="span"
+                                className="text-red-500 text-[11px]"
+                              />
+
                               <Field
                                 as="textarea"
                                 name="reply"
@@ -647,6 +692,48 @@ const ProductDetail = () => {
                               </div>
                             </Form>
                           </Formik>
+
+                          {commentReplies[el.id]?.loaded &&
+                          commentReplies[el.id]?.items?.length > 0 ? (
+                            <div className="mt-3 pr-6 flex flex-col gap-2 border-r-2 border-[#ECEFF1] dark:border-[#3d3d3d]">
+                              {commentReplies[el.id].items.map((reply, i) => (
+                                <div
+                                  key={reply.id || i}
+                                  className="bg-white dark:bg-[#2d2d2d] rounded-xl p-3"
+                                >
+                                  <div className="flex justify-between items-center mb-1">
+                                    <span className="text-[12px] font-semibold text-[#263238] dark:text-white">
+                                      {reply.addUserFullName ||
+                                        reply.author ||
+                                        "کاربر"}
+                                    </span>
+                                    {reply.insertDate && (
+                                      <span className="text-[10px] text-[#90A4AE]">
+                                        {dateToLocal(reply.insertDate)}
+                                      </span>
+                                    )}
+                                  </div>
+                                  {reply.title && (
+                                    <p className="text-[12px] font-bold text-[#263238] dark:text-white">
+                                      {reply.title}
+                                    </p>
+                                  )}
+                                  <p className="text-[12px] text-[#455A64] dark:text-white-300">
+                                    {reply.describe}
+                                  </p>
+                                  {reply.isAccept === false && (
+                                    <span className="inline-block text-[10px] text-orange-500 mt-1">
+                                      در انتظار تایید ادمین
+                                    </span>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          ) : commentReplies[el.id]?.loaded ? (
+                            <div className="mt-3 pr-2 text-[12px] text-[#90A4AE]">
+                              هنوز پاسخی ثبت نشده
+                            </div>
+                          ) : null}
                         </div>
                       )}
                     </div>
@@ -659,7 +746,6 @@ const ProductDetail = () => {
               ) : null}
             </div>
 
-            {/* --- پیش‌نمایش --- */}
             <div className={`${online === 1 ? "flex flex-col" : "hidden"}`}>
               <div className="mt-4 w-full">
                 <div className="w-[90%] bg-[#2196F3] dark:bg-[#1f8be4] h-[56px] rounded-[12px] mx-auto my-2"></div>
