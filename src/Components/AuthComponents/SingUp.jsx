@@ -14,17 +14,22 @@ import { useState } from "react";
 import moonIcon from "../../core/Icons/MoonIcon.svg";
 import sunImg from "../../assets/SunImg.png";
 import useDarkMode from "../../Hooks/useDarkMode";
+import AddAccountStore from '../../StateManagement/AddAccountStore';
+import { postAddAccount } from "../../core/Interceptor/Services/MultiAccountServices/post";
 
 
 
 const SingUp = ({ setStatus, Step, setStep }) => {
   const { isDarkOn, toggle } = useDarkMode();
 
+  const { addAccountStatus, setAddAccountStatus } = AddAccountStore();
+
   const [userGmail, setUserGmail] = useState("");
   const navigate1 = useNavigate();
   const handelNavigate = () => {
     navigate1("/");
   };
+  const navigateToDashBoard = useNavigate();
   const isMobile = window.innerWidth < 640;
 
   const ValidationSchema1 = Yup.object({
@@ -189,17 +194,23 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                 }
                 : async (values, { resetForm }) => {
                   try {
-                    const response = await postRegister(
-                      values.password,
-                      userGmail,
-                      values.phoneNumber,
-                    );
-                    if (response.data.success == true) {
-                      setStatus("login");
-                      setStep(1);
-                      toast.success("ثبت نام با موفقیت انجام شد");
+                    if (addAccountStatus) {
+                      const response = await postAddAccount(userGmail, values.password);
+                      console.log(response.data)
+                      navigateToDashBoard('/dashboard')
+                    } else {
+                      const response = await postRegister(
+                        values.password,
+                        userGmail,
+                        values.phoneNumber,
+                      );
+                      if (response.data.success == true) {
+                        setStatus("login");
+                        setStep(1);
+                        toast.success("ثبت نام با موفقیت انجام شد");
+                      }
+                      console.log(response);
                     }
-                    console.log(response);
                   } catch (error) {
                     if (error.response) {
                       console.log("Error Data:", error.response.data);
@@ -216,6 +227,9 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                       console.error(error);
                     }
                   } finally {
+                    if (addAccountStatus) {
+                      setAddAccountStatus(false)
+                    }
                     resetForm();
                   }
                 }
@@ -333,7 +347,7 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                     type="text"
                     name="phoneNumber"
                     id="phoneNumber"
-                    placeholder=" ایمیل    "
+                    placeholder=" شماره تماس"
                     className="w-91.25 outline-0 h-14 rounded-[50px] max-w-82.5 md:w-92.5 max-md: text-gray-400 border-2 border-[#cfd8dc]   flex justify-center mr-3.5 pr-2 max-2xl:w-70 "
                   />
                   <ErrorMessage

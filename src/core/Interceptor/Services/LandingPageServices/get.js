@@ -37,3 +37,12 @@ export const getCourseWithPagination = ({
 export const getAllTechs = () => {
   return apiClient.get("/Home/GetTechnologies");
 };
+
+export const getNews = (PageNumber, RowsOfPage) => {
+  return apiClient.get("/News", {
+    params: {
+      PageNumber: PageNumber,
+      RowsOfPage: RowsOfPage,
+    },
+  });
+};

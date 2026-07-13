@@ -254,7 +254,7 @@ const Blogdetail = () => {
 
   return (
     <>
-      <div className="flex justify-center">
+      <div className="w-full max-w-400 pt-8 flex justify-center items-center m-auto">
         <Navbar />
       </div>
 

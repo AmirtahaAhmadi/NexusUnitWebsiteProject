@@ -27,7 +27,7 @@ const FormStatus = ({ Status, setStatus, Step, setStep, resetCode, twoStepAuth, 
             resetCode={resetCode}
           />
         )}{" "}
-        {Status === "SingUp" && (
+        {Status === "SignUp" && (
           <SingUp setStatus={setStatus} Step={Step} setStep={setStep} />
         )}{" "}
       </div>
