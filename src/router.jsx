@@ -21,6 +21,7 @@ import ContactUs from "./pages/ContactUs ";
 import TeacherDetail from "./pages/TeacherDetail";
 import AcceptCourse from "./Components/DashboardComponents/InfoComponents/AcceptCourse";
 import PaymentCallBack from "./Pages/PaymentCallBack";
+import TicketTab from "./Components/DashboardComponents/InfoComponents/TicketTab";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -49,8 +50,8 @@ const router = createBrowserRouter([
           { path: "comments", element: <CommentsTab /> },
           { path: "payments", element: <PaymentsTab /> },
           { path: "security-settings", element: <SecuritySettingsTab /> },
+          { path: "ticket", element: <TicketTab /> },
           { path: "accept-courses", element: <AcceptCourse /> },
-
         ],
       },
       { path: "/step1/callback/:reserveId", element: <PaymentCallBack /> },

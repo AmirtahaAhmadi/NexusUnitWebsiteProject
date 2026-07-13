@@ -1,28 +1,29 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { dateToLocal } from "../assets/TolocalDate/TolocalDate";
+import { getNews } from "../core/Interceptor/Services/LandingPageServices/get";
 import Eye from "../icons/Eye";
 import Calendar from "../icons/Calendar";
 import teacher from "../pictures/photo.png";
-import GetNews from "../apiCore/GetNews";
 import newsImg from '/Images/NewsImg.png';
 import { Link } from "react-router-dom";
 
 const NewsAndjournal = () => {
   const [news, setnews] = useState([]);
-  const [PageNumber, setPageNumber] = useState(1);
-  const [RowsOfPage, setRowsOfPage] = useState(4);
-  const [totalCount, setTotalCount] = useState(0);
-  const [isLoading, setisLoading] = useState(false);
+  // const [PageNumber, setPageNumber] = useState(1);
+  // const [RowsOfPage, setRowsOfPage] = useState(4);
+  // const [totalCount, setTotalCount] = useState(0);
+  const [isLoading, setIsLoading] = useState(false);
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
-    setisLoading(true);
+    setIsLoading(true);
     setLoaded(false);
-    GetNews(PageNumber, RowsOfPage)
+    getNews(1, 4)
       .then((respond) => {
         if (respond?.data) {
           setnews(respond.data.news);
-          setTotalCount(respond.data.totalCount);
+          // console.log(news)
+          // setTotalCount(respond.data.totalCount);
           setLoaded(true);
         }
       })
@@ -30,7 +31,7 @@ const NewsAndjournal = () => {
         console.log(err.message);
       })
       .finally(() => {
-        setisLoading(false);
+        setIsLoading(false);
 
       });
   }, []);
@@ -50,7 +51,7 @@ const NewsAndjournal = () => {
       </div>
 
       <div className="xl:flex mx-auto justify-between  gap-0 my-10">
-        {isLoading ? (<div>در حال اتصال به سرور</div>) : loaded ? (<div className="xl:w-fit  mx-auto   flex flex-col ">
+        {isLoading ? (<div>در حال اتصال به سرور</div>) : news.length > 0 ? (<div className="xl:w-fit  mx-auto   flex flex-col ">
           <div className="w-[90%] mx-auto my-4 gap-4">
             <div className="w-full mx-auto  rounded-3xl overflow-hidden  ">
               <img className="w-full" src={teacher} />
@@ -59,7 +60,7 @@ const NewsAndjournal = () => {
             <div className="flex   gap-2 items-center   my-2 ">
               <div className="flex items-center gap-1  bg-[#DAEEFF] px-4 py-2 rounded-[80px]">
                 <div className="text-[14px] text-BlueForSomeicons flex gap-1">
-                  <div className="pt-0.5"> {loaded && <div>{news[0].currentView}</div>}</div>
+                  <div className="pt-0.5"> {<div>{news[0]?.currentView}</div>}</div>
                   <div className="pt-0.5">بازدید</div>
 
                 </div>
@@ -68,13 +69,13 @@ const NewsAndjournal = () => {
 
               <div className="flex items-center gap-1 bg-[#DAEEFF] px-4 py-2 rounded-[80px]">
                 <div className="text-[14px] text-BlueForSomeicons  ">
-                  {loaded && <div className="pt-1">{dateToLocal(news[0].insertDate)}</div>}
+                  {<div className="pt-1">{dateToLocal(news[0]?.insertDate)}</div>}
                 </div>
                 <Calendar />
               </div>
               {/* <div className="flex items-center gap-1 bg-[#DAEEFF] px-4 py-2 rounded-[80px]">
                 <div className="text-[14px] text-BlueForSomeicons  ">
-            {loaded && (<div>{news[0].keyword}</div>)}
+            {(<div>{news[0].keyword}</div>)}
                 </div>
                 <Calendar />
               </div> */}
@@ -82,14 +83,14 @@ const NewsAndjournal = () => {
 
             <div className="     w-[100%]    mx-auto ">
               <div className="text-[20px] font-bold text-BigText dark:text-white-400">
-                {loaded && <div>{news[0].title}</div>}
+                {<div>{news[0]?.title}</div>}
               </div>
               <div className="text-custom-gray-4 dark:text-white-300 text-[14px] my-2">
-                {loaded && <div>{news[0].describe}</div>}{" "}
+                {<div>{news[0]?.describe}</div>}{" "}
               </div>
             </div>
           </div>
-        </div>) : (<div className="text-red text-center mx-auto">failed to load the Data</div>)}
+        </div>) : (<div className="text-red text-center mx-auto">خبری وجود ندارد</div>)}
 
 
         <div className="w-[100%] xl:w-[50%] xl:flex xl:flex-col xl:items-center shrink-0   mx-auto    ">
@@ -101,7 +102,7 @@ const NewsAndjournal = () => {
                 {index > 0 && (
                   <div className="w-[90%] mx-auto  md:flex  shrink-0  xl:mx-0   my-4 gap-2    ">
                     <div className="md:w-[300px]  w-[100%] h-fit shrink-0  rounded-[24px] overflow-hidden   ">
-                      <img className="w-[100%]" src={newsImg} alt="newsImg"/>
+                      <img className="w-[100%]" src={newsImg} alt="newsImg" />
                     </div>
 
                     <div className="flex   gap-2 items-center my-2  ">

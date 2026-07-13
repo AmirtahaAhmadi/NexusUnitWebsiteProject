@@ -4,22 +4,37 @@ import { SelectProfileImage } from '../../../../Functions/DashboardFunctions/Sel
 import { DeleteProfileImage } from '../../../../Functions/DashboardFunctions/DeleteProfileImage';
 import userImg from '/Images/UserImg.png';
 import closeIcon from '../../../../core/Icons/close-circle.svg';
+import { Plus, X } from 'lucide-react';
+import { ClipLoader } from 'react-spinners';
 
 const ProfileImageOption = ({ userInfo, setProfileImageOptOpenStatus, setProfileInfoRender }) => {
   const [deleteCurrentImgVerificationStatus, setDeleteCurrentImgVerificationStatus] = useState(false);
   const [profileImages, setProfileImages] = useState([]);
   const [selectedProfileImage, setSelectedProfileImage] = useState(userInfo.userImage.find(item => item.puctureAddress === userInfo.currentPictureAddress)?.id || null)
-  // console.log(selectedProfileImage)
   const inpRef = useRef(null);
+
+  const [createImgWithAIModalStatus, setCreateImgWithAIModalStatus] = useState(false);
+  const [isImageLoading, setIsImageLoading] = useState(false);
+  const [imageUrl, setImageUrl] = useState();
+  const [imgPrompt, setImgPrompt] = useState('');
+
   useEffect(() => {
     const timeoutForUserImages = setTimeout(() => {
       setProfileImages(userInfo.userImage)
     }, 100)
     return () => clearTimeout(timeoutForUserImages)
   }, [userInfo])
+
+  const createImageWithAI = (prompt) => {
+    setIsImageLoading(true);
+    const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=120&height=120&nologo=true`;
+    setImageUrl(url);
+    setIsImageLoading(false);
+  }
+
   return (
     <>
-      <div className='w-full h-full pt-40 fixed top-0 right-0 flex justify-center bg-custom-black-2 backdrop-blur-[2px] z-50'>
+      <div className='w-full h-full pt-35 fixed top-0 right-0 flex justify-center bg-custom-black-2 backdrop-blur-[2px] z-50'>
         <div className='w-200 max-[900px]:w-full h-120 p-5 flex flex-col justify-between items-center bg-white-100 dark:bg-custom-gray-6 shadow-[-2px_2px_8px_0px_#848484] dark:shadow-[-2px_2px_8px_0px_#3D3D3D] rounded-3xl'>
           <div className='w-45 max-[600px]:w-35 h-45 max-[600px]:h-35 relative rounded-3xl'>
             <img src={userInfo.userImage.find(item => item.id === selectedProfileImage)?.puctureAddress || userImg} alt="userImg" className='w-full h-full rounded-3xl' />
@@ -54,7 +69,42 @@ const ProfileImageOption = ({ userInfo, setProfileImageOptOpenStatus, setProfile
                 <img src={image.puctureAddress} alt={image.puctureAddress} className='w-full h-full rounded-2xl' />
               </button>
             ))}
-            <button type='button' onClick={() => { inpRef.current.click() }} className='w-22 max-[600px]:w-17 h-22 max-[600px]:h-17 flex justify-center items-center bg-white-100 dark:bg-custom-gray-6 text-[70px] max-[600px]:text-[50px] text-custom-gray-5 dark:text-white-300  border border-custom-gray-5 dark:border-white-300 transition-all duration-100 cursor-pointer rounded-2xl hover:bg-white-200 dark:hover:bg-custom-gray-1'>+</button>
+            <button type='button' onClick={() => { inpRef.current.click() }} className='w-22 max-[600px]:w-17 h-22 max-[600px]:h-17 flex justify-center items-center bg-white-100 dark:bg-custom-gray-6 text-[70px] max-[600px]:text-[50px] text-custom-gray-5 dark:text-white-300  border border-custom-gray-5 dark:border-white-300 transition-all duration-100 cursor-pointer rounded-2xl hover:bg-white-200 dark:hover:bg-custom-gray-1'><Plus className='w-8 h-8' /></button>
+          </div>
+          <div className='w-full flex justify-center items-center'>
+            <button type='button' onClick={() => { setCreateImgWithAIModalStatus(true) }} className='h-11 px-3 text-[15px] text-white-100 font-medium bg-custom-blue-1 transition-all duration-100 cursor-pointer rounded-2xl hover:bg-custom-blue-2 hover:text-white-200'>تولید عکس با AI</button>
+            {createImgWithAIModalStatus ? (
+              <div className='w-full h-full pt-38 fixed top-0 right-0 flex justify-center z-50'>
+                <div className='w-170 max-[900px]:w-full h-110 p-5 flex flex-col items-center gap-8 bg-white-100 dark:bg-custom-gray-6 border border-custom-blue-1 shadow-[0px_0px_8px_0px_#848484] dark:shadow-[0px_0px_8px_0px_#3D3D3D] rounded-3xl z-60'>
+                  <div className='w-full flex justify-between items-center'>
+                    <div className='text-[18px] text-custom-gray-1 dark:text-white-400'>تولید عکس با AI</div>
+                    <X onClick={() => {
+                      setCreateImgWithAIModalStatus(false)
+                      setImgPrompt('')
+                      setImageUrl(null)
+                    }} className='w-6 h-6 text-black dark:text-white-400 cursor-pointer' />
+                  </div>
+                  <div className='w-full flex justify-center items-center'>
+                    <input type="text" name="imagePromptInp" id="imagePromptInp" placeholder="متن خود را وارد کنید" onChange={(e) => { setImgPrompt(e.target.value) }} className='w-full h-12 pr-2 border border-custom-gray-1 dark:border-white-400 text-custom-gray-6 dark:text-white-400 rounded-xl focus:outline-1 focus:outline-custom-blue-2' />
+                  </div>
+                  <div className='w-full flex justify-center items-center'>
+                    {imageUrl && (
+                      <>
+                        {isImageLoading ? (
+                          <ClipLoader className='border-2 border-red-600! border-b-transparent!' size={50} />
+                        ) : (
+                          <img src={imageUrl} alt="imgCreatedByAI" onLoad={() => { setIsImageLoading(false) }} className='w-30 h-30 rounded-2xl' />
+                        )}
+                      </>
+                    )}
+                  </div>
+                  <div className='w-full flex justify-center items-center gap-8'>
+                    <button type='button' onClick={() => { createImageWithAI(imgPrompt) }} disabled={imgPrompt == ''} className={`h-11 px-3 text-[15px] text-white-100 font-medium bg-custom-blue-1 transition-all duration-100 cursor-pointer rounded-2xl ${imgPrompt == '' && 'opacity-40'} hover:bg-custom-blue-2 hover:text-white-200`}>تولید عکس</button>
+                    <button type='button' onClick={() => { }} disabled={!imageUrl} className={`h-11 px-3 text-[15px] text-white-100 font-medium bg-custom-blue-1 transition-all duration-100 cursor-pointer rounded-2xl ${!imageUrl && 'opacity-40'} hover:bg-custom-blue-2 hover:text-white-200`}>آپلود عکس</button>
+                  </div>
+                </div>
+              </div>
+            ) : null}
           </div>
           <div className='w-full flex justify-between items-center'>
             <button type='button' onClick={() => {

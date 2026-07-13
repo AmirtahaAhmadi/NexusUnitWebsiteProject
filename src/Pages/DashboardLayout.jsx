@@ -4,13 +4,13 @@ import { getUserProfileInfo } from '../core/Interceptor/Services/DashboardServic
 import isAuthenticated from '../StatusChecking/AuthenticationStatus';
 import SideBar from '../Components/DashboardComponents/SideBar';
 import ShowInfo from '../Components/DashboardComponents/ShowInfo';
-import { useLocation } from 'react-router-dom';
+import UserInfoRenderCountStore from '../StateManagement/UserInfoRenderCountStore';
 
 const DashboardLayout = () => {
   const isLoggedIn = isAuthenticated();
   const [isLoading, setIsLoading] = useState(false);
   const [currentTab, setCurrentTab] = useState('overview');
-  const [profileInfoRender, setProfileInfoRender] = useState(0);
+  const { renderCount, setRenderCount } = UserInfoRenderCountStore();
   const [userInfo, setUserInfo] = useState([]);
   const fetchUserInfo = async () => {
     setIsLoading(true);
@@ -29,7 +29,7 @@ const DashboardLayout = () => {
       fetchUserInfo();
     }, 100)
     return () => clearTimeout(timeoutForUserInfo)
-  }, [profileInfoRender])
+  }, [renderCount])
   const navigate1 = useNavigate();
   const HandleIsNotLoggedIn = () => {
     useEffect(() => {
@@ -38,13 +38,13 @@ const DashboardLayout = () => {
   }
 
   useEffect(() => {
-  const path = location.pathname.split('/').pop();
-  if (location.pathname === '/dashboard') {
-    setCurrentTab('overview');
-  } else {
-    setCurrentTab(path);
-  }
-}, [location.pathname]);
+    const path = location.pathname.split('/').pop();
+    if (location.pathname === '/dashboard') {
+      setCurrentTab('overview');
+    } else {
+      setCurrentTab(path);
+    }
+  }, [location.pathname]);
 
 
   return (
@@ -53,16 +53,16 @@ const DashboardLayout = () => {
         <div className='w-full xl:h-225 max-xl:h-screen flex justify-center xl:items-center max-xl:bg-white-100 dark:max-xl:bg-custom-gray-6'>
           <div className='w-360 max-w-400 max-[1440px]:w-full xl:h-225 relative p-5 max-[1440px]:p-0 flex justify-between max-[1440px]:bg-white-100 dark:max-[1440px]:bg-custom-gray-6'>
             <SideBar userInfo={userInfo} currentTab={currentTab} setCurrentTab={setCurrentTab} />
-            {profileInfoRender == 0 ? (
+            {renderCount == 0 ? (
               <>
                 {isLoading ? (
                   <p className='text-sm text-custom-gray-1 dark:text-white-400'>درحال فراخوانی دیتا...</p>
                 ) : (
-                  <ShowInfo userInfo={userInfo} currentTab={currentTab} setProfileInfoRender={setProfileInfoRender} />
+                  <ShowInfo userInfo={userInfo} currentTab={currentTab} setProfileInfoRender={setRenderCount} />
                 )}
               </>
             ) : (
-              <ShowInfo userInfo={userInfo} currentTab={currentTab} setProfileInfoRender={setProfileInfoRender} />
+              <ShowInfo userInfo={userInfo} currentTab={currentTab} setProfileInfoRender={setRenderCount} />
             )}
           </div>
         </div>

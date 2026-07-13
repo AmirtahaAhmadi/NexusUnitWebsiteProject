@@ -284,7 +284,7 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                     حساب کاربری دارید؟{" "}
                     <span
                       onClick={() => {
-                        setStatus("SingUp");
+                        setStatus("SignUp");
                         setStep(1);
                       }}
                       className=" text-[14px]  max-md:text-[14px]  cursor-pointer text-[#1BCBE3]"

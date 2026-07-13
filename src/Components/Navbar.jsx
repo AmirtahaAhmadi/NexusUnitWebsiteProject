@@ -99,10 +99,10 @@ const Navbar = () => {
             <div onClick={() => { toggle() }} className={`w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex justify-center items-center ${isDarkOn ? 'bg-custom-gray-6 hover:bg-custom-gray-4' : 'bg-white-100 hover:bg-white-600'} transition-all duration-100 cursor-pointer rounded-full`}>
               <img src={isDarkOn ? moonIcon : sunImg} alt="themeIcon" className='w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4' />
             </div>
-            <ShoppingBasket />
+            <ShoppingBasket view={1} />
             {isLoggedIn ? (
               <>
-                <button onClick={() => { handleNavigation4() }} className='w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 p-2 bg-custom-blue-1 cursor-pointer transition-all duration-100 rounded-[100%] hover:bg-custom-blue-2'><img src={userIcon} alt="userIcon" className='w-full h-full cursor-pointer rounded-[100%]' /></button>
+                <button onClick={() => { handleNavigation4() }} className='w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 p-2.25 bg-custom-blue-1 cursor-pointer transition-all duration-100 rounded-[100%] hover:bg-custom-blue-2'><img src={userIcon} alt="userIcon" className='w-full h-full cursor-pointer rounded-[100%]' /></button>
               </>
             ) : (
               <>
