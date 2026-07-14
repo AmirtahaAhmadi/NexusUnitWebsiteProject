@@ -1,11 +1,10 @@
 import React from 'react';
-import notificationIcon from '../../core/Icons/notification.svg';
 import useDarkMode from '../../Hooks/useDarkMode';
-import shoppingBagIcon from '../../core/Icons/shopping-bag.svg';
 import moonIcon from '../../core/Icons/MoonIcon.svg';
 import sunImg from '/Images/SunImg.png';
 import ShoppingBasket from '../NavbarComponent/ShoppingBasket';
 import MultiAccount from '../MultiAccountComponents/MultiAccount';
+import Notification from '../../NotificationComponents/Notification';
 
 const InfoTabsTitle = ({ currentTab }) => {
   const { isDarkOn, toggle } = useDarkMode();
@@ -36,7 +35,7 @@ const InfoTabsTitle = ({ currentTab }) => {
             <div onClick={() => { toggle() }} className={`w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex justify-center items-center ${isDarkOn ? 'bg-custom-gray-1 hover:bg-custom-gray-4' : 'bg-white-200 hover:bg-white-400'} transition-all duration-100 cursor-pointer rounded-full`}>
               <img src={isDarkOn ? moonIcon : sunImg} alt="themeIcon" className='w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4' />
             </div>
-            <ShoppingBasket view={2} />
+            <Notification />
             <MultiAccount />
           </div>
         </div>
