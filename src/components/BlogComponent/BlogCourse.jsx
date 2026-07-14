@@ -4,6 +4,8 @@ import view from "../../assets/eye.png";
 import calende from "../../assets/calendar-2.png";
 import { getNewsWidthPagination } from "../../core/Interceptor/Services/BlogsPageServices/get";
 import { Link } from "react-router-dom";
+import searchIcon from '../../core/Icons/search-normal.svg';
+import { ClipLoader } from "react-spinners";
 
 const BlogCourse = () => {
   const topRef = useRef();
@@ -20,7 +22,7 @@ const BlogCourse = () => {
   const getBtnClass = (status) =>
     overViewStatus === status
       ? "bg-[#2196f3] text-white"
-      : "bg-white dark:bg-custom-gray-6 text-[#526a80] dark:text-gray-300";
+      : "text-[#526a80] dark:text-gray-300";
 
   const dateToLocal = (a) => new Date(a).toLocaleDateString("fa-IR");
 
@@ -36,6 +38,7 @@ const BlogCourse = () => {
         pageNumber: page,
         _t: Date.now(),
       });
+      console.log(response.data)
 
       const news = response?.data?.news;
 
@@ -82,20 +85,25 @@ const BlogCourse = () => {
 
   return (
     <>
-      <div className="w-full flex flex-col lg:flex-row items-center justify-center gap-4 mb-10 mt-10 px-4">
-        <input
+      <div className="w-full flex max-[1050px]:flex-col items-center justify-center gap-4 mb-10 mt-10 px-4">
+        <form className='w-197 max-[1260px]:w-177 max-[1170px]:w-147 max-[1050px]:w-200 max-[870px]:w-[95%] h-14 max-[1320px]:h-13 pt-px flex justify-between items-center bg-white-100 dark:bg-custom-gray-6 text-custom-gray-1 dark:text-white-400 rounded-2xl z-50'>
+          <input type="text" name="mainSearch" id="mainSearch" ref={topRef} placeholder='دنبال چی می گردی...' value={searchQValue} onChange={(e) => { setSearchQValue(e.target.value) }}
+            className='w-186 max-[1260px]:w-166 max-[1170px]:w-136 max-[1050px]:w-[90%] h-full pb-0.75 pr-3 lg:text-[16px] sm:text-[14px] max-sm:text-[13px] outline-0 rounded-r-2xl' />
+          <label htmlFor="mainSearch" className='w-11 max-[1050px]:w-[10%] h-full pl-1 flex justify-center items-center rounded-l-2xl'><img src={searchIcon} alt="searchIcon" className='w-6 max-sm:w-5 h-6 max-sm:h-5' /></label>
+        </form>
+        {/* <input
           type="text"
           value={searchQValue}
-          placeholder="دنبال چی میگردی"
-          className="text-custom-gray-2 w-full lg:w-180 h-14 rounded-2xl dark:bg-custom-gray-6 shadow-[0px_0px_20px_0px_#0000000D] px-5"
+          placeholder="دنبال چی میگردی..."
+          className="text-custom-gray-1 dark:text-white-400 w-full lg:w-200 h-14 rounded-2xl bg-white-100 dark:bg-custom-gray-6 shadow-[0px_0px_20px_0px_#0000000D] px-5"
           onChange={(e) => setSearchQValue(e.target.value)}
-        />
+        /> */}
 
-        <div className="w-full lg:w-auto flex flex-wrap justify-center gap-2 bg-white dark:bg-custom-gray-6 shadow-[0px_0px_20px_0px_#0000000D] rounded-2xl p-3">
+        <div className="w-120 max-[1320px]:w-100 max-[460px]:w-[95%] h-14 max-[1320px]:h-13 p-2 flex flex-wrap justify-around items-center gap-1 bg-white dark:bg-custom-gray-6 shadow-[0px_0px_20px_0px_#0000000D] rounded-2xl">
           {filters.map((f) => (
             <button
               key={f.status}
-              className={`px-4 py-2 font-bold text-sm rounded-xl transition-colors ${getBtnClass(f.status)}`}
+              className={`h-full px-4 pb-0.5 font-medium text-[16px] max-[1320px]:text-[12px] rounded-xl transition-colors cursor-pointer ${getBtnClass(f.status)}`}
               onClick={() => {
                 setoverViewStatus(f.status);
                 setSortCol(f.col);
@@ -109,20 +117,20 @@ const BlogCourse = () => {
         </div>
       </div>
 
-      <div className="flex w-full justify-center px-4" ref={topRef}>
+      <div className="flex w-full justify-center px-4">
         {isLoading ? (
-          <p className="text-green-500">درحال فراخوانی دیتا</p>
+          <div className='w-full flex justify-center items-center'>
+            <ClipLoader className='border-2 border-custom-gray-1! dark:border-white-400! border-b-transparent! dark:border-b-transparent!' size={50} />
+          </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-7xl">
             {News.map((item) => (
-              <Link
-                key={item.id}
-                to={"/blogDetail/" + item.id}
-                className="flex flex-col gap-3"
+              <Link key={item.id} to={"/blogDetail/" + item.id}
+                className="w-101.5 h-111.75 p-3 flex flex-col gap-3 bg-white-100 dark:bg-custom-gray-6 text-custom-gray-1 dark:text-white-400 shadow-[0px_0px_15px_0px_#e1e1e1] dark:shadow-[0px_0px_15px_0px_#3D3D3D] transition-all duration-150 rounded-3xl hover:-translate-y-2"
               >
                 <img
-                  src={photo}
-                  alt=""
+                  src={item.currentImageAddress || photo}
+                  alt="newsImg"
                   className="w-full h-56 object-cover rounded-2xl"
                 />
                 <h2 className="text-custom-gray-1 dark:text-white-400 text-lg font-bold line-clamp-2">
@@ -155,11 +163,10 @@ const BlogCourse = () => {
               setCurrentPage(index + 1);
               topRef.current?.scrollIntoView({ behavior: "smooth" });
             }}
-            className={`w-10 h-10 rounded-full text-sm font-medium transition-colors ${
-              currentPage === index + 1
-                ? "bg-blue-500 text-white"
-                : "bg-gray-200 dark:bg-custom-gray-6 dark:text-gray-300 text-black"
-            }`}
+            className={`w-10 h-10 rounded-full text-sm font-medium transition-colors cursor-pointer ${currentPage === index + 1
+              ? "bg-blue-500 text-white"
+              : "bg-gray-200 dark:bg-custom-gray-6 dark:text-gray-300 text-black"
+              }`}
           >
             {index + 1}
           </button>

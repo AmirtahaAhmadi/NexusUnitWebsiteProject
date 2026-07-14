@@ -3,7 +3,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../Components/Footer/Footer";
 import Slid from "../components/BlogComponent/Slid";
 const BlogsLayout = () => {
-  
+
   return (
     <>
       <div className="w-full max-w-400 pt-8 flex justify-center items-center m-auto">
@@ -13,7 +13,9 @@ const BlogsLayout = () => {
         <Slid />
       </div>
       <BlogCourse />
-      <Footer />
+      <div className="overflow-hidden">
+        <Footer />
+      </div>
     </>
   );
 };

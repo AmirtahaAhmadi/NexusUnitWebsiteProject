@@ -3,7 +3,7 @@ import MainLayout from "./layout/MainLayout";
 import CoursesPageMain from "./Pages/CoursesPageMain";
 import AuthLayout from "./pages/AuthLayout";
 import MainPage from "./Pages/MainPage";
-import ProductDetail from "./pages/ProductDetail";
+import CourseDetail from "./pages/ProductDetail";
 import BlogsLayout from "./Pages/BlogsLayout";
 import BlogDetails from "./Components/BlogComponent/BlogDetailComponent/BlogDetailss";
 import DashboardLayout from "./Pages/DashboardLayout";
@@ -32,7 +32,7 @@ const router = createBrowserRouter([
       { path: "/auth/:code", element: <AuthLayout /> },
       { path: "/Auth/:code", element: <AuthLayout /> },
       { path: "/courses", element: <CoursesPageMain /> },
-      { path: "/courseDetails/:id", element: <ProductDetail /> },
+      { path: "/courseDetails/:id", element: <CourseDetail /> },
       { path: "/blog", element: <BlogsLayout /> },
       { path: "/blogDetail/:id", element: <BlogDetails /> },
       { path: "/teacher", element: <TeacherPage /> },

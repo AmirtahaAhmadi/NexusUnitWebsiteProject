@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { getCourseWithPagination } from '../../core/Interceptor/Services/LandingPageServices/get';
 import CoursesListView1 from './CoursesListViews/CoursesListView1';
 import CoursesListView2 from './CoursesListViews/CoursesListView2';
+import { ClipLoader } from 'react-spinners';
 
 const CoursesList = ({ filters, setTotalPages, itemsInPageView, viewNumber }) => {
   const [courses, setCourses] = useState([]);
@@ -41,9 +42,9 @@ const CoursesList = ({ filters, setTotalPages, itemsInPageView, viewNumber }) =>
   return (
     <>
       {isLoading ? (
-        <p className="text-sm text-custom-gray-1 dark:text-white-400">
-          درحال فراخوانی دیتا...
-        </p>
+        <div className='w-full flex justify-center items-center'>
+          <ClipLoader className='border-2 border-custom-gray-1! dark:border-white-400! border-b-transparent! dark:border-b-transparent!' size={50} />
+        </div>
       ) : (
         <>
           {viewNumber === 1 ? (

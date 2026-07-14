@@ -12,13 +12,17 @@ import reactImg from '/Images/react-original 1.png';
 import angularImg from '/Images/angular-original 1.png';
 import cssImg from '/Images/css3-original 1.png';
 import htmlImg from '/Images/html5-original 1.png';
-import { getCourseWithPagination } from '../../../core/Interceptor/Services/LandingPageServices/get';
+import { getAllUsers, getCourseWithPagination } from '../../../core/Interceptor/Services/LandingPageServices/get';
 import { Card } from '../../Card';
+import CountUp from 'react-countup';
 
 const Header = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchedCourses, setSearchedCourses] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
+
+  const [counts, setCounts] = useState([]);
+
   const fetchCourses = async () => {
     setIsLoading(true);
     try {
@@ -50,6 +54,32 @@ const Header = () => {
     }, 200)
     return () => clearTimeout(timeoutForCourses)
   }, [searchQuery])
+
+  const paramValues = [
+    {},
+    {
+      roleId: 2,
+    },
+    {
+      roleId: 3,
+    },
+  ];
+  const fetchGetAllUser = async () => {
+    try {
+      const requests = paramValues.map((vals) => getAllUsers(vals));
+      const responses = await Promise.all(requests);
+      setCounts(responses.map((r) => (JSON.stringify(r.data.totalCount))));
+      // console.log(response.data.listUser);
+    } catch (error) {
+      console.error("userList error:", error);
+    }
+  };
+  useEffect(() => {
+    const timeoutForUsers = setTimeout(() => {
+      fetchGetAllUser();
+    }, 100);
+    return () => clearTimeout(timeoutForUsers);
+  }, []);
   return (
     <>
       <div className='w-full max-w-450 lg:h-225 sm:h-170 max-sm:h-220 relative py-5 pt-8 pb-30 max-sm:pb-10 flex flex-col justify-between items-center bg-custom-green-1 dark:bg-custom-green-1-dark text-custom-gray-1 dark:text-white-400 overflow-hidden rounded-b-[35%] max-lg:rounded-b-[25%] m-auto'>
@@ -81,23 +111,29 @@ const Header = () => {
         ) : (<></>)}
         <div className='w-181 max-lg:w-160 max-md:w-130 max-sm:w-45 h-52.75 max-lg:h-45 max-md:h-37 max-sm:h-140 flex max-sm:flex-col justify-between items-center z-48'>
           <div className='w-55 max-lg:w-48 max-md:w-40 max-sm:w-full h-52.75 max-lg:h-full max-sm:h-42 flex flex-col justify-around items-center bg-custom-green-2 dark:bg-custom-green-2-dark border-3 backdrop-blur-sm border-white-100 dark:border-custom-gray-6 rounded-2xl'>
-            <div className='w-16 max-lg:w-12 max-md:w-11 h-16 max-lg:h-12 max-md:h-11 flex justify-center items-center bg-custom-blue-1 rounded-2xl'><img src={teacherIcon} alt="teacherIcon" className='w-10 max-lg:w-8 max-md:w-7 h-10 max-lg:h-8 max-md:h-7' /></div>
+            <div className='w-16 max-lg:w-12 max-md:w-11 h-16 max-lg:h-12 max-md:h-11 flex justify-center items-center bg-custom-blue-1 rounded-2xl'><img src={clockIcon} alt="clockIcon" className='w-10 max-lg:w-8 max-md:w-7 h-10 max-lg:h-8 max-md:h-7' /></div>
             <div className='h-20.75 max-lg:h-17 flex flex-col justify-between items-center'>
-              <p className='text-[36px] max-lg:text-[33px] max-md:text-[29px] text-custom-gray-1 dark:text-white-400 font-bold'>167</p>
-              <p className='text-[20px] max-lg:text-[18px] max-md:text-[16px] text-custom-gray-4 dark:text-white-300'>مدرس مجرب</p>
+              <p className='text-[36px] max-lg:text-[33px] max-md:text-[29px] text-custom-gray-1 dark:text-white-400 font-bold'>
+                <CountUp end={counts[0]} duration={2} />
+              </p>
+              <p className='text-[20px] max-lg:text-[18px] max-md:text-[16px] text-custom-gray-4 dark:text-white-300'>کل کاربران</p>
             </div>
           </div>
           <div className='w-55 max-lg:w-48 max-md:w-40 max-sm:w-full h-52.75 max-lg:h-full max-sm:h-42 flex flex-col justify-around items-center bg-custom-green-2 dark:bg-custom-green-2-dark border-3 backdrop-blur-sm border-white-100 dark:border-custom-gray-6 rounded-2xl'>
-            <div className='w-16 max-lg:w-12 max-md:w-11 h-16 max-lg:h-12 max-md:h-11 flex justify-center items-center bg-custom-blue-1 rounded-2xl'><img src={clockIcon} alt="clockIcon" className='w-10 max-lg:w-8 max-md:w-7 h-10 max-lg:h-8 max-md:h-7' /></div>
+            <div className='w-16 max-lg:w-12 max-md:w-11 h-16 max-lg:h-12 max-md:h-11 flex justify-center items-center bg-custom-blue-1 rounded-2xl'><img src={teacherIcon} alt="teacherIcon" className='w-10 max-lg:w-8 max-md:w-7 h-10 max-lg:h-8 max-md:h-7' /></div>
             <div className='h-20.75 max-lg:h-17 flex flex-col justify-between items-center'>
-              <p className='text-[36px] max-lg:text-[33px] max-md:text-[29px] text-custom-gray-1 dark:text-white-400 font-bold'>408,228</p>
-              <p className='text-[20px] max-lg:text-[18px] max-md:text-[16px] text-custom-gray-4 dark:text-white-300'>دقیقه اموزش</p>
+              <p className='text-[36px] max-lg:text-[33px] max-md:text-[29px] text-custom-gray-1 dark:text-white-400 font-bold'>
+                <CountUp end={counts[1]} duration={2} />
+              </p>
+              <p className='text-[20px] max-lg:text-[18px] max-md:text-[16px] text-custom-gray-4 dark:text-white-300'>مدرس مجرب</p>
             </div>
           </div>
           <div className='w-55 max-lg:w-48 max-md:w-40 max-sm:w-full h-52.75 max-lg:h-full max-sm:h-42 flex flex-col justify-around items-center bg-custom-green-2 dark:bg-custom-green-2-dark border-3 backdrop-blur-sm border-white-100 dark:border-custom-gray-6 rounded-2xl'>
             <div className='w-16 max-lg:w-12 max-md:w-11 h-16 max-lg:h-12 max-md:h-11 flex justify-center items-center bg-custom-blue-1 rounded-2xl'><img src={peopleIcon} alt="peopleIcon" className='w-10 max-lg:w-8 max-md:w-7 h-10 max-lg:h-8 max-md:h-7' /></div>
             <div className='h-20.75 max-lg:h-17 flex flex-col justify-between items-center'>
-              <p className='text-[36px] max-lg:text-[33px] max-md:text-[29px] text-custom-gray-1 dark:text-white-400 font-bold'>460,789</p>
+              <p className='text-[36px] max-lg:text-[33px] max-md:text-[29px] text-custom-gray-1 dark:text-white-400 font-bold'>
+                <CountUp end={counts[2]} duration={2} />
+              </p>
               <p className='text-[20px] max-lg:text-[18px] max-md:text-[16px] text-custom-gray-4 dark:text-white-300'>نفر دانشجو</p>
             </div>
           </div>

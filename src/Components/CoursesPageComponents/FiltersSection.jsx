@@ -6,8 +6,9 @@ import { ChevronUp, ChevronDown, Filter, ThumbsDown } from 'lucide-react';
 import FilteredCoursesSection from './FilteredCoursesSection';
 import trashIcon from '../../core/Icons/trash.svg';
 import searchIcon from '../../core/Icons/search-normal.svg';
-import arrowDownIcon from '../../core/Icons/arrow-down.svg';
-import arrowUpIcon from '../../core/Icons/arrow-up.svg';
+// import arrowDownIcon from '../../core/Icons/arrow-down.svg';
+// import arrowUpIcon from '../../core/Icons/arrow-up.svg';
+import { ClipLoader } from 'react-spinners';
 
 
 let fCategories = [];
@@ -125,7 +126,11 @@ const FiltersSection = () => {
   return (
     <>
       <div className='w-[90%] max-[720px]:w-[97%] max-w-360 relative flex max-[1000px]:flex-col justify-between max-[1000px]:items-center text-custom-gray-1 dark:text-white-400 m-auto mt-20'>
-        {isLoading ? (<p className='text-sm'>درحال فراخوانی دیتا...</p>) : (
+        {isLoading ? (
+          <div className='w-full flex justify-center items-center'>
+            <ClipLoader className='border-2 border-custom-gray-1! dark:border-white-400! border-b-transparent! dark:border-b-transparent!' size={50} />
+          </div>
+        ) : (
           <>
             <div onClick={() => {
               if (!filtersBarOpen) {

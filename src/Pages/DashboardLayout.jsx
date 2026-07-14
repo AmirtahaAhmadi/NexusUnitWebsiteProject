@@ -5,6 +5,7 @@ import isAuthenticated from '../StatusChecking/AuthenticationStatus';
 import SideBar from '../Components/DashboardComponents/SideBar';
 import ShowInfo from '../Components/DashboardComponents/ShowInfo';
 import UserInfoRenderCountStore from '../StateManagement/UserInfoRenderCountStore';
+import { ClipLoader } from 'react-spinners';
 
 const DashboardLayout = () => {
   const isLoggedIn = isAuthenticated();
@@ -56,7 +57,9 @@ const DashboardLayout = () => {
             {renderCount == 0 ? (
               <>
                 {isLoading ? (
-                  <p className='text-sm text-custom-gray-1 dark:text-white-400'>درحال فراخوانی دیتا...</p>
+                  <div className='w-full flex justify-center items-center'>
+                    <ClipLoader className='border-2 border-custom-gray-1! dark:border-white-400! border-b-transparent! dark:border-b-transparent!' size={50} />
+                  </div>
                 ) : (
                   <ShowInfo userInfo={userInfo} currentTab={currentTab} setProfileInfoRender={setRenderCount} />
                 )}

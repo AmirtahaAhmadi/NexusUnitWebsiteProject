@@ -5,6 +5,7 @@ import AddAccountStore from '../../StateManagement/AddAccountStore';
 import AuthStepStore from '../../StateManagement/AuthStepStore';
 import { getUserAccounts } from '../../core/Interceptor/Services/MultiAccountServices/get';
 import { dateToLocal } from '../../assets/TolocalDate/TolocalDate';
+import { ClipLoader } from 'react-spinners';
 
 const MultiAccountModal = ({ userInfo, setRenderCount, setMultiAccountModalOpen }) => {
   const setAddAccountStatus = AddAccountStore((state) => state.setAddAccountStatus);
@@ -39,7 +40,7 @@ const MultiAccountModal = ({ userInfo, setRenderCount, setMultiAccountModalOpen 
             <X onClick={() => { setMultiAccountModalOpen(false) }} className='w-6 h-6 text-black dark:text-white-400 cursor-pointer' />
           </div>
           {isLoading ? (
-            <div>Loading...</div>
+            <ClipLoader className='border-2 border-custom-gray-1! dark:border-white-400! border-b-transparent! dark:border-b-transparent!' size={50} />
           ) : (
             <div className='w-full flex flex-col items-center gap-3'>
               {userAccounts.map((account) => (

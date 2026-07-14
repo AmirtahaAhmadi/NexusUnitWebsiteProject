@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { getAllTechs } from '../../../core/Interceptor/Services/LandingPageServices/get';
 import categoryImg from '/Images/CategoryImg.png';
 import dotsImg from '/Images/Group 70.png';
+import { ClipLoader } from 'react-spinners';
 
 const CategoriesSection = () => {
   const [isLoading, setIsLoading] = useState(false);
@@ -34,7 +35,9 @@ const CategoriesSection = () => {
         </div>
         <div className='w-172 max-lg:w-150 max-md:w-[98%] xl:h-full max-xl:h-160 max-md:h-300 flex max-md:flex-col justify-between max-md:gap-5 z-100'>
           {isLoading ? (
-            <p className='text-sm text-custom-gray-1'>درحال فراخوانی دیتا...</p>
+            <div className='w-full flex justify-center items-center'>
+              <ClipLoader className='border-2 border-custom-gray-1! dark:border-white-400! border-b-transparent! dark:border-b-transparent!' size={50} />
+            </div>
           ) : (
             <>
               <div className='w-82 max-[1440px]:w-78 max-lg:w-70 max-md:w-full md:h-full pb-15 max-md:pb-0 flex flex-col justify-between items-center max-xl:gap-5'>
