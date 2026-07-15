@@ -10,16 +10,12 @@ const FavoritesTab = () => {
 
   const { userInfo, setProfileInfoRender } = useOutletContext();
 
-  const [typeOfFavorite,setTypeofFavorite] = useState(false)
-  
-  const [search,setsearch] = useState('')
+  const [typeOfFavorite, setTypeofFavorite] = useState(false)
+
+  const [search, setsearch] = useState('')
 
   return (
     <div className="flex flex-col">
-
-      <div className="font-bold text-[24px] my-3 dark:text-gray-100">
-    مورد علاقه ها
-      </div>
 
       <div className="flex gap-4 flex-wrap">
 
@@ -34,8 +30,8 @@ const FavoritesTab = () => {
             <input
               type="text"
               value={search}
-              onChange={(e)=>{
-                setsearch(e.target.value) 
+              onChange={(e) => {
+                setsearch(e.target.value)
               }}
               placeholder="دوره مورد نظر را جست و جو کنید"
               className="flex-1 bg-transparent outline-none placeholder:text-gray-500 dark:text-gray-100 dark:placeholder:text-gray-100 p-4 text-[12px]"
@@ -47,7 +43,7 @@ const FavoritesTab = () => {
 
           </form>
         </div>
-      
+
         <div>
           <div className="flex gap-2 mr-1 dark:text-gray-100">
             <LucideNotebookText size={24} />
@@ -55,21 +51,19 @@ const FavoritesTab = () => {
           </div>
 
           <div className="bg-[#F1F1F1] dark:bg-[#101828] p-2 rounded-[16px] my-2 flex gap-2">
-  
+
             <div
               onClick={() => setTypeofFavorite(false)}
-              className={`text-[14px] px-4 py-2 rounded-[12px] cursor-pointer dark:text-gray-100 ${
-                !typeOfFavorite ? "bg-white shadow dark:bg-Text" : ""
-              }`}
+              className={`text-[14px] px-4 py-2 rounded-[12px] cursor-pointer dark:text-gray-100 ${!typeOfFavorite ? "bg-white shadow dark:bg-Text" : ""
+                }`}
             >
               دوره ها
             </div>
 
             <div
               onClick={() => setTypeofFavorite(true)}
-              className={`text-[14px] px-4 py-2 rounded-[12px] cursor-pointer dark:text-gray-100 ${
-                typeOfFavorite ? "bg-white shadow dark:bg-Text" : ""
-              }`}
+              className={`text-[14px] px-4 py-2 rounded-[12px] cursor-pointer dark:text-gray-100 ${typeOfFavorite ? "bg-white shadow dark:bg-Text" : ""
+                }`}
             >
               بلاگ ها
             </div>
@@ -90,7 +84,7 @@ const FavoritesTab = () => {
         max-h-[500px]
         "
       >
-        {!typeOfFavorite ? <ListTab search={search}/> : <ListTabNews search={search}/>}
+        {!typeOfFavorite ? <ListTab search={search} /> : <ListTabNews search={search} />}
       </div>
 
     </div>

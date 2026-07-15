@@ -21,19 +21,23 @@ import {
 } from "../../../core/Interceptor/Services/AddTicketTab/post";
 import userAvatar from "../../../assets/Rectangle 39(3).png";
 import adminAvatar from "../../../assets/Rectangle 58.png";
+import nextPageIcon from '../../../core/Icons/arrow-right.svg';
+import previousPageIcon from '../../../core/Icons/arrow-down.svg';
+import { ClipLoader } from "react-spinners";
+
 const getTicketStatus = (ticket) => {
   const done =
     ticket?.isDone === true || ticket?.isDone === 1 || !!ticket?.supporterId;
 
   return done
     ? {
-        label: "تایید شد",
-        color: "green",
-      }
+      label: "تایید شد",
+      color: "green",
+    }
     : {
-        label: "در انتظار تایید",
-        color: "yellow",
-      };
+      label: "در انتظار تایید",
+      color: "yellow",
+    };
 };
 const statusClasses = {
   yellow:
@@ -378,9 +382,9 @@ const TicketDetailModal = ({ ticketId, open, onClose, onAccepted }) => {
 
         <div className="px-4 py-3 flex flex-col gap-3">
           {isLoading && (
-            <p className="text-center text-[12px] text-custom-gray-5 dark:text-gray-400">
-              در حال بارگذاری...
-            </p>
+            <div className='w-full flex justify-center items-center'>
+              <ClipLoader className='border-2 border-custom-gray-1! dark:border-white-400! border-b-transparent! dark:border-b-transparent!' size={50} />
+            </div>
           )}
           {!isLoading && messages.length === 0 && (
             <p className="text-center text-[12px] text-custom-gray-5 dark:text-gray-400">
@@ -394,9 +398,8 @@ const TicketDetailModal = ({ ticketId, open, onClose, onAccepted }) => {
             return (
               <div
                 key={msg.id ?? idx}
-                className={`flex w-full ${
-                  isUser ? "justify-end" : "justify-start"
-                }`}
+                className={`flex w-full ${isUser ? "justify-end" : "justify-start"
+                  }`}
               >
                 <div className="flex items-start gap-2 max-w-[75%]">
                   <img
@@ -406,11 +409,10 @@ const TicketDetailModal = ({ ticketId, open, onClose, onAccepted }) => {
                   />
 
                   <div
-                    className={`rounded-2xl px-3 py-2 text-[12px] ${
-                      isUser
-                        ? "bg-[#DCF8C6] text-black rounded-br-none"
-                        : "bg-[#F6F6F6] dark:bg-[#1e2939] text-custom-gray-5 dark:text-gray-300 rounded-bl-none"
-                    }`}
+                    className={`rounded-2xl px-3 py-2 text-[12px] ${isUser
+                      ? "bg-[#DCF8C6] text-black rounded-br-none"
+                      : "bg-[#F6F6F6] dark:bg-[#1e2939] text-custom-gray-5 dark:text-gray-300 rounded-bl-none"
+                      }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-1">
                       <span className="font-semibold">
@@ -516,11 +518,16 @@ const TicketTab = () => {
 
   const totalPages = Math.ceil(totalCount / perPage);
 
-  const handlePageChange = (newPage) => {
-    if (newPage < 1 || newPage > totalPages) return;
+  const handlePagination = (newPage) => {
+    setPage(newPage.selected + 1)
+    fetchTickets(search, newPage)
+  }
 
-    fetchTickets(search, newPage);
-  };
+  // const handlePageChange = (newPage) => {
+  //   if (newPage < 1 || newPage > totalPages) return;
+
+  //   fetchTickets(search, newPage);
+  // };
 
   const handleSearchChange = (e) => {
     const value = e.target.value;
@@ -577,9 +584,9 @@ const TicketTab = () => {
       </div>
 
       {isLoading && (
-        <p className="text-center mt-4 text-[13px] text-custom-gray-5 dark:text-gray-400">
-          در حال بارگذاری...
-        </p>
+        <div className='w-full flex justify-center items-center'>
+          <ClipLoader className='border-2 border-custom-gray-1! dark:border-white-400! border-b-transparent! dark:border-b-transparent!' size={50} />
+        </div>
       )}
 
       {!isLoading && (
@@ -701,12 +708,11 @@ const TicketTab = () => {
         </div>
       )}
 
-      {!isLoading && totalPages > 1 && (
+      {tickets.length != 0 && totalPages > 1 && (
         <div
-          dir="rtl"
           className="flex flex-wrap items-center justify-center gap-2 mt-4 w-full"
         >
-          {page > 1 && (
+          {/* {page > 1 && (
             <button
               onClick={() => handlePageChange(1)}
               className="flex items-center gap-1 h-9 px-3 rounded-full bg-white dark:bg-[#1e2939] text-custom-gray-5 dark:text-gray-300 text-[12px] font-medium hover:opacity-80 transition-opacity whitespace-nowrap flex-shrink-0"
@@ -714,9 +720,31 @@ const TicketTab = () => {
               <ChevronRight size={14} />
               صفحه اول
             </button>
-          )}
+          )} */}
 
           <ReactPaginate
+            pageCount={totalPages}
+            forcePage={page !== 0 ? page - 1 : 0}
+            onPageChange={handlePagination}
+            previousLabel={<img src={previousPageIcon} alt="previousPageIcon" className='w-4 h-4 rotate-90' />}
+            nextLabel={<img src={nextPageIcon} alt="nextPageIcon" className='w-4 h-4' />}
+            breakLabel={"..."}
+            marginPagesDisplayed={1}
+            pageRangeDisplayed={3}
+            containerClassName={"flex flex-row-reverse justify-center items-center gap-2 mt-2"}
+            pageClassName={"flex justify-center items-center"}
+            pageLinkClassName={"w-8 h-8 pt-px flex items-center justify-center font-medium text-custom-gray-1 bg-white-200 hover:bg-white-500 cursor-pointer rounded-full"}
+            activeClassName={""}
+            activeLinkClassName={"text-white-100! bg-custom-blue-1!"}
+            previousClassName={"flex justify-center items-center"}
+            previousLinkClassName={"w-8 h-8 flex justify-center items-center bg-white-400 cursor-pointer transition-all duration-100 rounded-full hover:bg-white-500"}
+            nextClassName={"flex justify-center items-center"}
+            nextLinkClassName={"w-8 h-8 flex justify-center items-center bg-custom-blue-1 cursor-pointer transition-all duration-100 rounded-full hover:bg-custom-blue-2"}
+            breakClassName={"flex justify-center items-center"}
+            breakLinkClassName={"w-8 h-8 flex justify-center items-center text-custom-gray-1 cursor-pointer"}
+            disabledClassName={"opacity-40"}
+          />
+          {/* <ReactPaginate
             previousLabel={<ChevronRight size={16} />}
             nextLabel={<ChevronLeft size={16} />}
             breakLabel="..."
@@ -736,7 +764,7 @@ const TicketTab = () => {
             disabledClassName="opacity-40 pointer-events-none"
             breakClassName="m-0"
             breakLinkClassName="w-9 h-9 flex items-center justify-center text-custom-gray-5 dark:text-gray-300"
-          />
+          /> */}
         </div>
       )}
     </div>

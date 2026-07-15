@@ -14,7 +14,7 @@ const CoursesList = ({ filters, setTotalPages, itemsInPageView, viewNumber }) =>
       const response = await getCourseWithPagination({
         rowOfPage: filters.rowOfPage,
         sortingCol: filters.sortingCol,
-        sortType: filters.sortType || "asc",
+        sortType: filters.sortType || "desc",
         query: filters.query,
         costDown: filters.costDown,
         costUp: filters.costUp,

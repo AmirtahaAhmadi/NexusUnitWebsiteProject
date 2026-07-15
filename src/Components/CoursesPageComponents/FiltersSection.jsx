@@ -143,7 +143,7 @@ const FiltersSection = () => {
               <Filter className='w-5 h-5 text-custom-gray-1 dark:text-white-400' />
             </div>
             <div onClick={() => { setFiltersBarOpen(false) }} className={`w-full h-full fixed top-0 right-0 hidden ${filtersBarOpen ? 'max-[1000px]:flex' : 'hidden'} bg-custom-black-1 z-10`}></div>
-            <div className={`w-74 max-[1440px]:w-63 max-h-270 pt-3 ${filtersBarOpen && !filtersBarOpenAbsolute ? 'flex' : filtersBarOpen && filtersBarOpenAbsolute ? 'flex absolute top-15 right-0' : 'hidden'} flex-col items-center gap-5 bg-white-100 dark:bg-custom-gray-6 shadow-[0px_0px_15px_0px_#e1e1e1] dark:shadow-[0px_0px_15px_0px_#3D3D3D] rounded-3xl z-10`}>
+            <div className={`w-74 max-[1440px]:w-63 h-fit pt-3 ${filtersBarOpen && !filtersBarOpenAbsolute ? 'flex' : filtersBarOpen && filtersBarOpenAbsolute ? 'flex absolute top-15 right-0' : 'hidden'} flex-col items-center gap-5 bg-white-100 dark:bg-custom-gray-6 shadow-[0px_0px_15px_0px_#e1e1e1] dark:shadow-[0px_0px_15px_0px_#3D3D3D] rounded-3xl z-10`}>
               <div className='w-68 max-[1440px]:w-[95%] h-12 px-2 flex justify-between items-center bg-white-400 dark:bg-custom-gray-1 rounded-2xl'>
                 <div className='flex items-center gap-2'>
                   <Filter className='w-5 h-5 text-custom-gray-1 dark:text-white-400 max-[1000px]:hidden' />
@@ -159,7 +159,6 @@ const FiltersSection = () => {
                   ) : (
                     <ChevronDown className='w-5 h-5 text-custom-gray-1 dark:text-white-400 cursor-pointer' />
                   )}
-                  {/* <img src={categoriesOpenStatus ? arrowUpIcon : arrowDownIcon} alt="categoriesArrowIcon" className='w-4 h-4 cursor-pointer' /> */}
                 </div>
                 <div className={`w-full flex flex-col items-center transition-all duration-200 gap-2 ease-in-out ${categoriesOpenStatus ? `max-h-${filters.length * 10} opacity-100` : 'max-h-0 opacity-0'}`}>
                   {techsToShow.map((tech) => (
@@ -191,7 +190,6 @@ const FiltersSection = () => {
                   ) : (
                     <ChevronDown className='w-5 h-5 text-custom-gray-1 dark:text-white-400 cursor-pointer' />
                   )}
-                  {/* <img src={priceOpenStatus ? arrowUpIcon : arrowDownIcon} alt="priceArrowIcon" className='w-4 h-4 cursor-pointer' /> */}
                 </div>
                 <div className={`w-full flex flex-col items-center transition-all duration-200 gap-5 ease-in-out ${priceOpenStatus ? `max-h-60 opacity-100` : 'max-h-0 opacity-0'}`}>
                   <div className='w-full flex flex-col items-center gap-2'>
@@ -254,7 +252,6 @@ const FiltersSection = () => {
                   ) : (
                     <ChevronDown className='w-5 h-5 text-custom-gray-1 dark:text-white-400 cursor-pointer' />
                   )}
-                  {/* <img src={timeOpenStatus ? arrowUpIcon : arrowDownIcon} alt="categoriesArrowIcon" className='w-4 h-4 cursor-pointer' /> */}
                 </div>
                 <div className={`w-full flex flex-col items-center transition-all duration-200 gap-2 ease-in-out ${timeOpenStatus ? `max-h-${timeSpans.length * 10} opacity-100` : 'max-h-0 opacity-0'}`}>
                   {timeSpans.map((timeSpan) => (
@@ -278,7 +275,6 @@ const FiltersSection = () => {
                   ) : (
                     <ChevronDown className='w-5 h-5 text-custom-gray-1 dark:text-white-400 cursor-pointer' />
                   )}
-                  {/* <img src={teachersOpenStatus ? arrowUpIcon : arrowDownIcon} alt="teachersArrowIcon" className='w-4 h-4 cursor-pointer' /> */}
                 </div>
                 <div className={`w-full flex flex-col items-center transition-all duration-200 gap-2 ease-in-out ${teachersOpenStatus ? `max-h-${teachers.length * 10 + 40} opacity-100` : 'max-h-0 opacity-0'}`}>
                   <form className='w-full h-11.5 pt-px flex justify-between items-center bg-white-100 dark:bg-custom-gray-6 shadow-[0px_0px_5px_0px_#e1e1e1] dark:shadow-[0px_0px_5px_0px_#263238] rounded-2xl'>

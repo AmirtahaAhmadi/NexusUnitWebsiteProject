@@ -33,7 +33,7 @@ const CourseCardView2 = ({ course }) => {
       <div className='w-full'>
         <Link to={`/courseDetails/${course.courseId}`} key={course.courseId} className='w-full [1360px]:h-53 p-4 flex max-[1360px]:flex-col justify-between items-center max-[1360px]:gap-2 bg-white-100 dark:bg-custom-gray-6 text-custom-gray-1 dark:text-white-400 shadow-[0px_0px_15px_0px_#e1e1e1] dark:shadow-[0px_0px_15px_0px_#3D3D3D] transition-all duration-150 rounded-3xl hover:-translate-y-2'>
           <div className='w-66 max-[1360px]:w-80 h-45 max-[1360px]:h-55 relative rounded-[20px]'>
-            <img src={courseImg} alt="courseImg" className='w-full h-full cursor-pointer rounded-[20px]' />
+            <img src={course.imageAddress || courseImg} alt="courseImg" className='w-full h-full cursor-pointer rounded-[20px]' />
             <div className='absolute top-2 right-2 bg-white-100 dark:bg-custom-black-2 rounded-3xl'>
               <button
                 type="button"
@@ -59,17 +59,13 @@ const CourseCardView2 = ({ course }) => {
                 <div className="w-4.5">
                   <Hearts state={favOrNot} />
                 </div>
-                {/* <p className="pt-px text-[14px]">{course.likeCount}</p> */}
               </button>
             </div>
           </div>
           <div className='w-157 max-[1360px]:w-full [1360px]:h-full flex flex-col justify-between items-center gap-2'>
             <p className='w-full text-[16px] font-bold'>{course.title}</p>
             <p className='w-full text-custom-gray-4 dark:text-white-300 text-[13px]'>
-              محبوب ترین کتابخانه ی جاوااسکریپت حل مساله به روش کدنویسی پیشرفته و تمیز؛
-              برای مسائل واقعی دنیای نرم افزار  محبوب ترین کتابخانه ی جاوااسکریپت
-              محبوب ترین کتابخانه ی جاوااسکریپت حل مساله به روش کدنویسی پیشرفته و تمیز؛
-              محبوب ترین کتابخانه ی جاوااسکریپت حل مساله به روش کدنویسی پیشرفته و تمیز.
+              {course.miniDescribe}
             </p>
             <div className='w-full h-11 flex justify-between items-center'>
               <div className='w-123.25 max-[700px]:w-[78%] h-11 px-1 flex justify-around items-center bg-white-400 dark:bg-custom-gray-2 rounded-3xl'>

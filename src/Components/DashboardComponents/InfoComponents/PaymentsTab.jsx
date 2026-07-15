@@ -13,31 +13,27 @@ const PaymentsTab = () => {
   return (
     <div className="flex flex-col">
 
-      <div className="font-bold text-[24px] my-3">
-     پرداخت ها
-      </div>
-
-      <div className="flex gap-4 flex-wrap">
+      <div className="flex gap-4 flex-wrap mt-3">
 
         <div>
-          <div className="flex gap-2 mr-1 items-center">
+          <div className="flex gap-2 mr-1 items-center text-custom-gray-1 dark:text-white-400">
             <Search size={24} />
             <div>جست و جو</div>
           </div>
 
-          <form className="flex items-center w-[260px] bg-[#F1F1F1] rounded-[16px] px-2 py-1 mr-1 my-2 focus-within:ring-2 focus-within:ring-custom-blue-1 transition">
+          <form className="flex items-center w-[260px] bg-[#F1F1F1] dark:bg-Text rounded-[16px] px-2 py-1 mr-1 my-2 focus-within:ring-2 focus-within:ring-custom-blue-1 transition">
 
             <input
               type="text"
               value={search}
               onChange={(e) => setsearch(e.target.value)}
               placeholder="دوره مورد نظر را جست و جو کنید"
-              className="flex-1 bg-transparent outline-none placeholder:text-gray-500 p-4 text-[12px]"
+              className="flex-1 bg-transparent outline-none placeholder:text-gray-500 dark:text-gray-100 dark:placeholder:text-gray-100 p-4 text-[12px]"
             />
 
             <button
-              type="submit"
-              className="bg-custom-blue-1 p-3 rounded-[12px] text-white flex items-center justify-center"
+              type="button"
+              className="bg-custom-blue-1 dark:bg-[#1e2939] p-3 rounded-[12px] text-white flex items-center justify-center"
             >
               <Search size={24} />
             </button>

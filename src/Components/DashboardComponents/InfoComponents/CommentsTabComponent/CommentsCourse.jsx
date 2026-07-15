@@ -5,6 +5,7 @@ import vidible from "../../../../assets/eye.png";
 import * as Yup from "yup";
 import { Field, Form, Formik, ErrorMessage } from "formik";
 import { putUpdateCourseComment } from "../../../../core/Interceptor/Services/CoursesPageServices/put";
+import { ClipLoader } from "react-spinners";
 
 const CommentsCourse = ({ userInfo }) => {
   const [editingComment, setEditingComment] = useState(null);
@@ -39,17 +40,18 @@ const CommentsCourse = ({ userInfo }) => {
 
   const StatusBadge = ({ accept }) => (
     <span
-      className={`text-[10px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap ${
-        accept
-? "text-green-500 bg-green-50 dark:bg-green-900/30"
-: "text-orange-400 bg-orange-50 dark:bg-orange-900/30"
-      }`}
+      className={`text-[10px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap ${accept
+          ? "text-green-500 bg-green-50 dark:bg-green-900/30"
+          : "text-orange-400 bg-orange-50 dark:bg-orange-900/30"
+        }`}
     >
       {accept ? "تایید شده" : "در انتظار تایید"}
     </span>
   );
 
-  if (isLoading) return <p className="text-center mt-4">در حال بارگذاری...</p>;
+  if (isLoading) return <div className='w-full flex justify-center items-center'>
+    <ClipLoader className='border-2 border-custom-gray-1! dark:border-white-400! border-b-transparent! dark:border-b-transparent!' size={50} />
+  </div>;
 
   const handleUpdateComment = async (values, { setSubmitting }) => {
     try {
