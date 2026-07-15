@@ -21,6 +21,7 @@ import {
 } from "../../../core/Interceptor/Services/AddTicketTab/post";
 import userAvatar from "../../../assets/Rectangle 39(3).png";
 import adminAvatar from "../../../assets/Rectangle 58.png";
+
 const getTicketStatus = (ticket) => {
   const done =
     ticket?.isDone === true || ticket?.isDone === 1 || !!ticket?.supporterId;
@@ -29,12 +30,15 @@ const getTicketStatus = (ticket) => {
     ? {
         label: "تایید شد",
         color: "green",
+        accepted: true,
       }
     : {
         label: "در انتظار تایید",
         color: "yellow",
+        accepted: false,
       };
 };
+
 const statusClasses = {
   yellow:
     "bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300",
@@ -265,6 +269,7 @@ const TicketDetailModal = ({ ticketId, open, onClose, onAccepted }) => {
   useEffect(() => {
     if (open) fetchDetail();
   }, [open, ticketId]);
+
   const handleSend = async () => {
     if (!messageText.trim()) return;
 
@@ -281,6 +286,7 @@ const TicketDetailModal = ({ ticketId, open, onClose, onAccepted }) => {
       const success = result?.data?.success ?? result?.success ?? false;
 
       if (success) {
+        setMessageText("");
         await fetchDetail();
         onAccepted?.();
       }
@@ -301,7 +307,13 @@ const TicketDetailModal = ({ ticketId, open, onClose, onAccepted }) => {
         ticketId,
       });
 
-      if (result) {
+      const success = result?.data?.success ?? result?.success ?? !!result;
+
+      if (success) {
+        setDetail((prev) =>
+          prev ? { ...prev, isDone: true, supporterId: prev.supporterId ?? true } : prev
+        );
+
         await fetchDetail();
         onAccepted?.();
       }
@@ -358,7 +370,7 @@ const TicketDetailModal = ({ ticketId, open, onClose, onAccepted }) => {
               {status.label}
             </span>
 
-            {!detail?.isDone && (
+            {!status.accepted && (
               <button
                 onClick={handleAccept}
                 disabled={accepting}
