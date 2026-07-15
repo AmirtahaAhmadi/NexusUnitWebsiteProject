@@ -25,7 +25,7 @@ const MultiAccount = () => {
 
   return (
     <>
-      <div onClick={() => { setMultiAccountModalOpen(true) }} className='w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 relative flex justify-center items-center bg-custom-blue-1 shadow-[0px_0px_15px_0px_#e1e1e1] dark:shadow-[0px_0px_15px_0px_#3D3D3D] transition-all duration-100 cursor-pointer rounded-full'>
+      <div onClick={() => { setMultiAccountModalOpen(true) }} className='w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 relative flex justify-center items-center shadow-[0px_0px_15px_0px_#e1e1e1] dark:shadow-[0px_0px_15px_0px_#3D3D3D] transition-all duration-100 cursor-pointer rounded-full'>
         <img src={userInfo.currentPictureAddress || userImg} alt="userPicture" className='w-full h-full cursor-pointer rounded-full' />
       </div>
       {multiAccountModalOpen ? (

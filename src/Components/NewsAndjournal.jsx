@@ -35,6 +35,10 @@ const NewsAndjournal = () => {
   const navigateToNewsPage = useNavigate();
   const handleNavigationN = () => {
     navigateToNewsPage('/blog')
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    })
   }
   return (
     <div className="max-w-[1800px] mx-auto overflow-x-hidden mt-10">

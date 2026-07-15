@@ -6,6 +6,10 @@ const CoursesSection = () => {
   const navigate1 = useNavigate();
   const handleNavigation1 = () => {
     navigate1('/courses')
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    })
   }
   const filters = {
     rowOfPage: 4,
