@@ -1,13 +1,19 @@
 import { Field, Form, Formik, ErrorMessage } from "formik";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import * as Yup from "yup";
 import cancele from "../../assets/close-circle.svg";
 import OtpInput from "react-otp-input";
 import OtpTimer from "./Timer";
-import { postLogin } from "../../core/Interceptor/Services/AuthPageServices/post";
+import { postLogin, postTwoStepAuth } from "../../core/Interceptor/Services/AuthPageServices/post";
+import moonIcon from "../../core/Icons/MoonIcon.svg";
+import sunImg from "../../assets/SunImg.png";
+import useDarkMode from "../../Hooks/useDarkMode";
+import { toast } from "react-toastify";
 
-const Login = ({ setStatus, Step, setStep }) => {
+const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrGmail, setPhoneOrGmail, password, setPassword }) => {
+  const { isDarkOn, toggle } = useDarkMode();
+
   const navigate2 = useNavigate();
   const handelNavigate2 = () => {
     navigate2("/");
@@ -24,6 +30,27 @@ const Login = ({ setStatus, Step, setStep }) => {
   });
   const isMobile = window.innerWidth < 640;
 
+  const postLoginForTwoStepAuth = async () => {
+    try {
+      const response = await postLogin(
+        phoneOrGmail,
+        password,
+        true,
+      );
+      if (response.data.success === true) {
+        console.log(response.data.message)
+      }
+    } catch (error) {
+      console.log(error.response.data.message)
+    }
+  }
+
+  useEffect(() => {
+    if (twoStepAuth) {
+      postLoginForTwoStepAuth()
+    }
+  }, [])
+
   const navigate1 = useNavigate();
 
   return (
@@ -35,24 +62,54 @@ const Login = ({ setStatus, Step, setStep }) => {
             <h2 className="text-[32px] max-md:text-2xl text-[#161439] font-semibold mt-5  md:text-[28px] ">
               ورود به حساب{" "}
             </h2>
-            <img
-              src={cancele}
-              alt=""
-              className="ml-3"
-              onClick={handelNavigate2}
-            />
+            <div className="flex flex-wrap gap-3 justify-around items-center">
+              {" "}
+              <img
+                src={cancele}
+                alt=""
+                className="ml-3"
+                onClick={handelNavigate2}
+              />
+              <div
+                onClick={() => {
+                  toggle();
+                }}
+                className={`w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex justify-center items-center ${isDarkOn ? "bg-custom-gray-6 hover:bg-custom-gray-4" : "bg-white-100 hover:bg-white-600"} transition-all duration-100 cursor-pointer rounded-full`}
+              >
+                <img
+                  src={isDarkOn ? moonIcon : sunImg}
+                  alt="themeIcon"
+                  className="w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4"
+                />
+              </div>
+            </div>
           </div>
         ) : (
           <div className="flex flex-wrap justify-between  md:max-w-97.5 max-md:max-w-75">
             <h2 className="text-[32px] max-md:text-2xl text-[#161439] font-semibold mt-8 mr-5   ">
               دریافت کد{" "}
             </h2>
-            <img
-              src={cancele}
-              alt=""
-              className=" ml-3  mt-3.5"
-              onClick={handelNavigate2}
-            />
+            <div className="flex flex-wrap gap-3 justify-around items-center">
+              {" "}
+              <img
+                src={cancele}
+                alt=""
+                className="ml-3"
+                onClick={handelNavigate2}
+              />
+              <div
+                onClick={() => {
+                  toggle();
+                }}
+                className={`w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex justify-center items-center ${isDarkOn ? "bg-custom-gray-6 hover:bg-custom-gray-4" : "bg-white-100 hover:bg-white-600"} transition-all duration-100 cursor-pointer rounded-full`}
+              >
+                <img
+                  src={isDarkOn ? moonIcon : sunImg}
+                  alt="themeIcon"
+                  className="w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4"
+                />
+              </div>
+            </div>
 
             <h3 className="text-[14px] max-md:text-[16px] text-[#6d6c80]  mt-5 mr-5">
               کدی که برای شما ارسال شده را اینجا قرار دهید{" "}
@@ -61,65 +118,97 @@ const Login = ({ setStatus, Step, setStep }) => {
         )}
 
         <Formik
-          onSubmit={
-            Step === 1
-              ? async (values) => {
-                  try {
-                    const response = await postLogin(
-                      values.phoneOrGmail,
-                      values.password,
-                      values.rememberMe,
-                    );
-                    console.log(response);
-                    if (response.data.success === true) {
-                      setToken(response.data.token);
-                      console.log(response.data);
-                      console.log(response.data.token);
-                      setStep(2);
-                    }
-                  } catch (error) {
-                    if (error.response) {
-                      console.log("Error Data :", error.response.data);
-                      if (error.response.data.success === false) {
-                        alert(error.response.data.message);
-                      } else {
-                        console.log("خطایی رخ داده است");
-                      }
-                    } else if (error.request) {
-                      alert(
-                        "خطا در ارتباط با سرور لطفا اینترنت خود را برسی کنید",
-                      );
-                      console.log(
-                        "خطا در ارتباط با سرور لطفا اینترنت خود را برسی کنید",
-                      );
-                    } else {
-                      console.log(error);
-                    }
-                  } finally {
-                    document.getElementById("phoneOrGmail").value = "";
-                    document.getElementById("password").value = "";
-                    console.log(values);
-                  }
-                }
-              : (values) => {
-                  if (values.verifyCode == "000000") {
-                    localStorage.setItem("token", token);
-                    navigate1("/");
-                  } else {
-                    alert("کد اشتباه است"); 
-                  }
-                }
-          }
           initialValues={
             Step === 1
               ? {
-                  phoneOrGmail: "",
-                  password: "",
-                  rememberMe: false,
-                }
+                phoneOrGmail: "",
+                password: "",
+                rememberMe: false,
+              }
               : {
-                  verifyCode: "",
+                verifyCode: "",
+              }
+          }
+          onSubmit={
+            Step === 1
+              ? async (values, { resetForm }) => {
+                try {
+                  const response = await postLogin(
+                    values.phoneOrGmail,
+                    values.password,
+                    values.rememberMe,
+                  );
+                  console.log(response);
+                  if (response.data.success === true) {
+                    if (response.data.token == null) {
+                      setTwoStepAuth(true)
+                      setPhoneOrGmail(values.phoneOrGmail)
+                    }
+                    if (response.data.token !== null && response.data.token !== undefined) {
+                      setToken(response.data.token);
+                      console.log(response.data.token);
+                    }
+                    // console.log(response.data);
+                    setStep(2);
+                    toast.success("کد تایید ارسال شد");
+                  }
+                } catch (error) {
+                  if (error.response) {
+                    console.log("Error Data :", error.response.data);
+                    if (error.response.data.success === false) {
+                      toast.error(error.response.data.message);
+                    } else {
+                      console.log("خطایی رخ داده است");
+                    }
+                  } else if (error.request) {
+                    toast.error(
+                      "خطا در ارتباط با سرور، اینترنت خود را بررسی کنید",
+                    );
+                    console.log(
+                      "خطا در ارتباط با سرور لطفا اینترنت خود را برسی کنید",
+                    );
+                  } else {
+                    console.log(error);
+                  }
+                } finally {
+                  resetForm()
+                  console.log(values);
                 }
+              }
+              : async (values) => {
+                if (twoStepAuth) {
+                  try {
+                    const response = await postTwoStepAuth(values.verifyCode, phoneOrGmail);
+                    // console.log(values.verifyCode)
+                    // console.log(response.data)
+                    if (response.data.success == true) {
+                      toast.success(response.data.message)
+                      setToken(response.data.token)
+                      // console.log(response.data.token)
+                      localStorage.setItem("token", response.data.token);
+                      setTwoStepAuth(false)
+                      setPhoneOrGmail(0)
+                      setPassword(0)
+                      setStep(1)
+                      navigate1("/");
+                    }
+                  } catch (error) {
+                    const message = error.response.data.message ?? 'متاسفانه مشکلی پیش آمده';
+                    toast.error(message)
+                  }
+                } else {
+                  await new Promise((response) => setTimeout(response, 200));
+                  if (values.verifyCode == "000000") {
+                    console.log(token)
+                    localStorage.setItem("token", token);
+                    navigate1("/");
+                    // toast.success("ورود موفق بود");
+                  } else {
+                    toast.error("کد اشتباه است");
+                  }
+                }
+                console.log(phoneOrGmail)
+              }
           }
           validationSchema={Step === 1 ? validationSchema1 : validationSchema2}
         >
@@ -139,7 +228,7 @@ const Login = ({ setStatus, Step, setStep }) => {
                       name="phoneOrGmail"
                       id="phoneOrGmail"
                       placeholder="    ایمیل یا شماره موبایل"
-                      className="w-91.25 text-[16px]  h-14 rounded-[50px] max-w-82.5 border-2 border-[#cfd8dc]  max-md:max-w-67.5  text-gray-400  flex justify-center mr-3.5 pr-2"
+                      className="w-91.25 text-[16px]  h-14 rounded-[50px] outline-0 max-w-82.5 border-2 border-[#cfd8dc]  max-md:max-w-67.5  text-gray-400  flex justify-center mr-3.5 pr-2"
                     />
                     <ErrorMessage
                       name="phoneOrGmail"
@@ -153,7 +242,7 @@ const Login = ({ setStatus, Step, setStep }) => {
                       name="password"
                       id="password"
                       placeholder="رمز عبور"
-                      className="w-91.25  text-[16px] h-14 rounded-[50px] max-w-82.5 max-md:max-w-67.5 border-2 border-[#cfd8dc]  text-gray-400  flex justify-center mr-3.5 pr-2"
+                      className="w-91.25  text-[16px] h-14 rounded-[50px] outline-0 max-w-82.5 max-md:max-w-67.5 border-2 border-[#cfd8dc]  text-gray-400  flex justify-center mr-3.5 pr-2"
                     />
                     <ErrorMessage
                       name="password"
@@ -195,7 +284,7 @@ const Login = ({ setStatus, Step, setStep }) => {
                     حساب کاربری دارید؟{" "}
                     <span
                       onClick={() => {
-                        setStatus("SingUp");
+                        setStatus("SignUp");
                         setStep(1);
                       }}
                       className=" text-[14px]  max-md:text-[14px]  cursor-pointer text-[#1BCBE3]"

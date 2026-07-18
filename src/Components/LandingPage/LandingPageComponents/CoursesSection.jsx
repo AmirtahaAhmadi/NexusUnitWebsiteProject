@@ -6,6 +6,10 @@ const CoursesSection = () => {
   const navigate1 = useNavigate();
   const handleNavigation1 = () => {
     navigate1('/courses')
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    })
   }
   const filters = {
     rowOfPage: 4,
@@ -13,8 +17,9 @@ const CoursesSection = () => {
     sortType: '',
     query: '',
     costDown: '',
+    costUp: 10000000,
     listTech: '',
-    courseLvlId: '',
+    // courseLvlId: '',
     courseTypeId: '',
     teacherId: '',
     pageNumber: 1,

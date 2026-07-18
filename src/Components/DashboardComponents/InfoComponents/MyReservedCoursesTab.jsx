@@ -6,31 +6,27 @@ import { ListTabReserve } from "../reservedCourse/ListTabReserve";
 import { ListTabReserveAccepted } from "../reservedCourse/ListTabReserveAccepted";
 
 const MyReservedCoursesTab = () => {
-  const userInfo = useOutletContext();
+  const { userInfo, setProfileInfoRender } = useOutletContext();
   const [search, setsearch] = useState("");
-  const [typeOfFavorite,setTypeofFavorite] = useState(false)
+  const [typeOfFavorite, setTypeofFavorite] = useState(false)
 
   const acceptedCourse = {
-  "courseId": "",
-  "courseGroupId": "<long>",
-  "studentId": "<long>"
-}
+    "courseId": "",
+    "courseGroupId": "<long>",
+    "studentId": "<long>"
+  }
 
   return (
     <div className="flex flex-col">
-
-      <div className="font-bold text-[24px] my-3 dark:text-gray-100">
-      دوره هایه رزو شده
+      <div className="flex gap-2 mr-1 items-center dark:text-gray-100">
+        <Search size={24} />
+        <div>جست و جو</div>
       </div>
-            <div className="flex gap-2 mr-1 items-center dark:text-gray-100">
-            <Search size={24} />
-            <div>جست و جو</div>
-          </div>
 
       <div className="flex gap-4 flex-wrap">
 
         <div>
-      
+
           <form className="flex 
            items-center w-[260px]
             bg-[#F1F1F1]
@@ -54,7 +50,7 @@ const MyReservedCoursesTab = () => {
             />
 
             <div
-      
+
               className="bg-custom-blue-1  dark:bg-[#1e2939] p-3 rounded-[12px]   text-white flex items-center justify-center"
             >
               <Search size={24} />
@@ -64,33 +60,31 @@ const MyReservedCoursesTab = () => {
         </div>
 
 
-             <div className="bg-[#F1F1F1] dark:bg-[#101828] p-2 rounded-[16px] my-2 flex gap-2 w-fit">
-  
-  <div
-    onClick={() =>
-      
-      setTypeofFavorite(false)
-    
-    }
-    className={`text-[14px] px-4 pt-2  py-2 rounded-[12px] cursor-pointer  dark:text-gray-100 ${
-      !typeOfFavorite ? "bg-white shadow dark:bg-Text" : ""
-    }`}
-  >
-    تمام دوره ها
-  </div>
+        <div className="bg-[#F1F1F1] dark:bg-[#101828] p-2 rounded-[16px] my-2 flex gap-2 w-fit">
 
-  <div
-    onClick={() => 
-      setTypeofFavorite(true)
-    }
-    className={` text-[14px] px-4  pt-2 py-2 rounded-[12px] cursor-pointer dark:text-gray-100 ${
-      typeOfFavorite ? "bg-white shadow dark:bg-Text dark:text-gray-100" : ""
-    }`}
-  >
-    قابل پرداخت ها
-  </div>
+          <div
+            onClick={() =>
 
-</div>
+              setTypeofFavorite(false)
+
+            }
+            className={`text-[14px] px-4 pt-2  py-2 rounded-[12px] cursor-pointer  dark:text-gray-100 ${!typeOfFavorite ? "bg-white shadow dark:bg-Text" : ""
+              }`}
+          >
+            تمام دوره ها
+          </div>
+
+          <div
+            onClick={() =>
+              setTypeofFavorite(true)
+            }
+            className={` text-[14px] px-4  pt-2 py-2 rounded-[12px] cursor-pointer dark:text-gray-100 ${typeOfFavorite ? "bg-white shadow dark:bg-Text dark:text-gray-100" : ""
+              }`}
+          >
+            قابل پرداخت ها
+          </div>
+
+        </div>
 
 
 
@@ -98,7 +92,7 @@ const MyReservedCoursesTab = () => {
 
 
       </div>
-      
+
       <div
         className="
         my-2
@@ -114,11 +108,11 @@ const MyReservedCoursesTab = () => {
       >
 
 
-          {typeOfFavorite ? (<ListTabReserveAccepted search={search}/>) : (<ListTabReserve search={search}/>) }  
+        {typeOfFavorite ? (<ListTabReserveAccepted search={search} />) : (<ListTabReserve search={search} />)}
 
       </div>
 
-  
+
     </div>
   );
 };

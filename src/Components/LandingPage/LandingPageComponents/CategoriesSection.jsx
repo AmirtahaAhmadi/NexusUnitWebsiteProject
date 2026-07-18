@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { getAllTechs } from '../../../core/Interceptor/Services/LandingPageServices/get';
 import categoryImg from '/Images/CategoryImg.png';
 import dotsImg from '/Images/Group 70.png';
+import { ClipLoader } from 'react-spinners';
 
 const CategoriesSection = () => {
   const [isLoading, setIsLoading] = useState(false);
@@ -34,17 +35,19 @@ const CategoriesSection = () => {
         </div>
         <div className='w-172 max-lg:w-150 max-md:w-[98%] xl:h-full max-xl:h-160 max-md:h-300 flex max-md:flex-col justify-between max-md:gap-5 z-100'>
           {isLoading ? (
-            <p className='text-sm text-custom-gray-1'>درحال فراخوانی دیتا...</p>
+            <div className='w-full flex justify-center items-center'>
+              <ClipLoader className='border-2 border-custom-gray-1! dark:border-white-400! border-b-transparent! dark:border-b-transparent!' size={50} />
+            </div>
           ) : (
             <>
               <div className='w-82 max-[1440px]:w-78 max-lg:w-70 max-md:w-full md:h-full pb-15 max-md:pb-0 flex flex-col justify-between items-center max-xl:gap-5'>
                 {techs1.map((tech1) => (
-                  <div key={tech1.id} className='w-full h-82 max-xl:h-78 max-lg:h-70 px-5 flex flex-col justify-around items-center bg-white-200 shadow-[0px_0px_15px_0px_#e1e1e1] rounded-4xl z-50'>
+                  <div key={tech1.id} className='w-full h-82 max-xl:h-78 max-lg:h-70 px-5 flex flex-col justify-around items-center bg-white-100 dark:bg-custom-gray-6 shadow-[0px_0px_15px_0px_#e1e1e1] dark:shadow-[0px_0px_15px_0px_#3D3D3D] rounded-4xl z-50'>
                     <div className='w-26 max-lg:w-20 h-26 max-lg:h-20 rounded-3xl'><img src={categoryImg} alt="categoryImg" className='w-full h-full rounded-3xl' /></div>
                     <div className='flex flex-col items-center gap-3'>
-                      <p className='text-custom-gray-1 text-[27px] max-lg:text-[24px] font-bold'>{tech1.techName}</p>
-                      <p className='text-custom-gray-4 text-[16px] max-lg:text-[13px] max-sm:text-[12px] text-center leading-7'>
-                        لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ  و با استفاده از طراحان گرافیک است
+                      <p className='text-custom-gray-1 dark:text-white-400 text-[27px] max-lg:text-[24px] font-bold'>{tech1.techName}</p>
+                      <p className='text-custom-gray-4 dark:text-white-300 text-[16px] max-lg:text-[13px] max-sm:text-[12px] text-center leading-7'>
+                        {tech1.describe}
                       </p>
                     </div>
                   </div>
@@ -52,12 +55,12 @@ const CategoriesSection = () => {
               </div>
               <div className='w-82 max-[1440px]:w-78 max-lg:w-70 max-md:w-full md:h-full pt-15 max-md:pt-0 flex flex-col justify-between items-center max-xl:gap-5'>
                 {techs2.map((tech2) => (
-                  <div key={tech2.id} className='w-full h-82 max-2xl:h-78 max-lg:h-70 px-5 flex flex-col justify-around items-center bg-white-200 shadow-[0px_0px_15px_0px_#e1e1e1] rounded-4xl z-50'>
+                  <div key={tech2.id} className='w-full h-82 max-2xl:h-78 max-lg:h-70 px-5 flex flex-col justify-around items-center bg-white-100 dark:bg-custom-gray-6 shadow-[0px_0px_15px_0px_#e1e1e1] dark:shadow-[0px_0px_15px_0px_#3D3D3D] rounded-4xl z-50'>
                     <div className='w-26 max-lg:w-20 h-26 max-lg:h-20 rounded-3xl'><img src={categoryImg} alt="categoryImg" className='w-full h-full rounded-3xl' /></div>
                     <div className='flex flex-col items-center gap-3'>
-                      <p className='text-custom-gray-1 text-[27px] max-lg:text-[24px] font-bold'>{tech2.techName}</p>
-                      <p className='text-custom-gray-4 text-[16px] max-lg:text-[13px] max-sm:text-[12px] text-center leading-7'>
-                        لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ  و با استفاده از طراحان گرافیک است
+                      <p className='text-custom-gray-1 dark:text-white-400 text-[27px] max-lg:text-[24px] font-bold'>{tech2.techName}</p>
+                      <p className='text-custom-gray-4 dark:text-white-300 text-[16px] max-lg:text-[13px] max-sm:text-[12px] text-center leading-7'>
+                        {tech2.describe}
                       </p>
                     </div>
                   </div>

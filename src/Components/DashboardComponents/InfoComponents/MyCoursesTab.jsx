@@ -8,32 +8,28 @@ import { ListTabNews } from "./FavoriteTabsComponents.jsx/ListTabNews";
 import getCoursePaymentCall from "../../../core/Interceptor/Services/payments/getCoursePaymentCall";
 import getStudentUserPayListCall from "../../../core/Interceptor/Services/payments/getStudentUserPayListCall";
 import { ListTabMyCourses } from "../MycoursesTab/ListTabMyCourses";
-  const MyCoursesTab = () => {
+const MyCoursesTab = () => {
 
-  const userInfo = useOutletContext();
+  const { userInfo, setProfileInfoRender } = useOutletContext();
 
-  const [typeOfFavorite,setTypeofFavorite] = useState(false)
-  
-  const [search,setsearch] = useState('')
+  const [typeOfFavorite, setTypeofFavorite] = useState(false)
+
+  const [search, setsearch] = useState('')
 
   const Allpayments = async () => {
-     await getStudentUserPayListCall()
+    await getStudentUserPayListCall()
   }
 
 
-// useEffect(()=>{
-//   payment()
+  // useEffect(()=>{
+  //   payment()
 
 
-// },[])
+  // },[])
 
 
   return (
     <div className="flex flex-col">
-
-      <div className="font-bold text-[24px] my-3 dark:text-gray-100">
-      دوره هایه من
-      </div>
 
       <div className="flex gap-4 flex-wrap">
 
@@ -48,8 +44,8 @@ import { ListTabMyCourses } from "../MycoursesTab/ListTabMyCourses";
             <input
               type="text"
               value={search}
-              onChange={(e)=>{
-                setsearch(e.target.value) 
+              onChange={(e) => {
+                setsearch(e.target.value)
               }}
               placeholder="دوره مورد نظر را جست و جو کنید"
               className="flex-1 bg-transparent outline-none placeholder:text-gray-500 dark:text-gray-100 dark:placeholder:text-gray-100 p-4 text-[12px]"
@@ -61,8 +57,8 @@ import { ListTabMyCourses } from "../MycoursesTab/ListTabMyCourses";
 
           </form>
         </div>
-      
-     
+
+
 
       </div>
 
@@ -77,7 +73,7 @@ import { ListTabMyCourses } from "../MycoursesTab/ListTabMyCourses";
         max-h-[500px]
         "
       >
-            <ListTabMyCourses search={search}/>
+        <ListTabMyCourses search={search} />
       </div>
 
     </div>

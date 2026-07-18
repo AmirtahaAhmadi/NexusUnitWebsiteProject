@@ -8,18 +8,20 @@ import myFavoritesTabIcon from '../../core/Icons/MyFavoritesTabIcon.svg';
 import myCommentsTabIcon from '../../core/Icons/MyCommentsTabIcon.svg';
 import myPaymentsTabIcon from '../../core/Icons/MyPaymentsTabIcon.svg';
 import securitySettingsTabIcon from '/Images/SecuritySettingsTabIcon.png';
-import { useNavigate, Outlet, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
-const Tabs = ({ currentTab, setCurrentTab, setSideBarOpen }) => {
+import ticketTabIcon from '/Images/TicketTabIcon.png';
+
+const Tabs = ({ userInfo, currentTab, setCurrentTab, setSideBarOpen }) => {
+  console.log(userInfo)
   const tabs = [
     { id: 1, tabName: '', cTabName: 'overview', tabText: 'داشبورد', imageName: dashboardTabIcon },
     { id: 2, tabName: 'profile-info', cTabName: 'profile-info', tabText: 'اطلاعات کاربری', imageName: userProfileTabIcon },
-    { id: 3, tabName: 'courses', cTabName: 'courses', tabText: 'دوره های من', imageName: myCoursesTabIcon }, 
+    { id: 3, tabName: 'courses', cTabName: 'courses', tabText: 'دوره های من', imageName: myCoursesTabIcon },
     { id: 4, tabName: 'reserved-courses', cTabName: 'reserved-courses', tabText: 'دوره های رزرو شده', imageName: myReseredCoursesTabIcon },
     { id: 5, tabName: 'favorites', cTabName: 'favorites', tabText: 'علاقه مندی ها', imageName: myFavoritesTabIcon },
     { id: 6, tabName: 'comments', cTabName: 'comments', tabText: 'دیدگاه های من', imageName: myCommentsTabIcon },
     { id: 7, tabName: 'payments', cTabName: 'payments', tabText: 'پرداخت ها', imageName: myPaymentsTabIcon },
     { id: 8, tabName: 'security-settings', cTabName: 'security-settings', tabText: 'تنظیمات امنیتی', imageName: securitySettingsTabIcon },
+    { id: 9, tabName: 'ticket', cTabName: 'ticket', tabText: 'تیکت پشتیبانی', imageName: ticketTabIcon },
   ];
   const handleClickedTabEvent = (tName) => {
     setCurrentTab(tName)
@@ -31,10 +33,6 @@ const Tabs = ({ currentTab, setCurrentTab, setSideBarOpen }) => {
       setSideBarOpen(false)
     }
   }
-
-
-
-
 
   return (
     <>

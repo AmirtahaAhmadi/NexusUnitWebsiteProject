@@ -1,236 +1,221 @@
 import React, { useEffect, useRef, useState } from "react";
-
 import photo from "../../assets/photo.png";
 import view from "../../assets/eye.png";
 import calende from "../../assets/calendar-2.png";
 import { getNewsWidthPagination } from "../../core/Interceptor/Services/BlogsPageServices/get";
-import { Link, Outlet } from "react-router-dom";
+import { Link } from "react-router-dom";
+import searchIcon from '../../core/Icons/search-normal.svg';
+import nextPageIcon from '../../core/Icons/arrow-right.svg';
+import previousPageIcon from '../../core/Icons/arrow-down.svg';
+import { ClipLoader } from "react-spinners";
+import ReactPaginate from "react-paginate";
+
 const BlogCourse = () => {
   const topRef = useRef();
   const [overViewStatus, setoverViewStatus] = useState("score");
-  const showALL = () => {
-    setoverViewStatus("score");
-  };
-  const ALLBtnStyle =
-    overViewStatus == "score"
-      ? { background: "#2196f3", color: "#ffffff" }
-      : { background: "#ffffff", color: "#526a80" };
-
-  const showFavorite = () => {
-    setoverViewStatus("Favorite");
-  };
-  const FavoriteBtnStyle =
-    overViewStatus == "Favorite"
-      ? { background: "#2196f3", color: "#ffffff" }
-      : { background: "#ffffff", color: "#526a80" };
-
-  const showTopViewed = () => {
-    setoverViewStatus("comments");
-  };
-  const TopViewedBtnStyle =
-    overViewStatus == "comments"
-      ? { background: "#2196f3", color: "#ffffff" }
-      : { background: "#ffffff", color: "#526a80" };
-
-  const showTrending = () => {
-    setoverViewStatus("Trending");
-  };
-  const TrendingBtnStyle =
-    overViewStatus == "Trending"
-      ? { background: "#2196f3", color: "#ffffff" }
-      : { background: "#ffffff", color: "#526a80" };
-
-  const dateToLocal = (a) => {
-    const d = new Date(a);
-    const f = d.toLocaleDateString("fa-IR");
-    return f;
-  };
-
-  const [rowsOfPage, setRowsOfPage] = useState(9);
-
+  const [rowsOfPage] = useState(9);
   const [News, setNews] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [searchQValue, setSearchQValue] = useState("");
-  const [sortOption, setSortOption] = useState("score");
+  const [sortCol, setSortCol] = useState("Score");
+  const [sortType, setSortType] = useState("DESC");
 
-  const fetchNews = async (page, rowsOfPage, sortOption, searchQValue) => {
+  const getBtnClass = (status) =>
+    overViewStatus === status
+      ? "bg-[#2196f3] text-white"
+      : "text-[#526a80] dark:text-gray-300";
+
+  const dateToLocal = (a) => new Date(a).toLocaleDateString("fa-IR");
+  const handlePagination = (page) => {
+    setCurrentPage(page.selected + 1)
+    topRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  const fetchNews = async (page, rows, col, type, search) => {
     setIsLoading(true);
 
     try {
       const response = await getNewsWidthPagination({
-        RowsOfPage: rowsOfPage,
-        Query: searchQValue,
-        SortingCol: sortOption,
-        SortType: sortOption,
+        RowsOfPage: rows,
+        Query: search,
+        SortingCol: col,
+        SortType: type,
         pageNumber: page,
+        _t: Date.now(),
       });
-      console.log("Page:", page);
-      console.log(response.data);
-      console.log("data:", sortOption);
 
-      setNews(response.data.news);
+      const news = response?.data?.news;
 
-      setTotalPages(Math.ceil(response.data.totalCount / rowsOfPage));
-      console.log(response.data.news.map((item) => item.id));
+      setNews(Array.isArray(news) ? news : []);
+
+      setTotalPages(
+        response?.data?.totalCount
+          ? Math.ceil(response.data.totalCount / rows)
+          : 1,
+      );
     } catch (error) {
-      console.error(error);
+      console.error("API ERROR:", error);
+
+      setNews([]);
+      setTotalPages(1);
     } finally {
       setIsLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchNews(currentPage, rowsOfPage, sortOption, searchQValue, sortOption);
-  }, [currentPage, rowsOfPage, searchQValue, sortOption]);
+    fetchNews(currentPage, rowsOfPage, sortCol, sortType, searchQValue);
+  }, [currentPage, searchQValue, sortCol, sortType]);
+
+  const filters = [
+    { label: "همه", col: "Score", type: "DESC", status: "score" },
+    {
+      label: "محبوب ترین ها",
+      col: "currentLikeCount",
+      type: "DESC",
+      status: "Favorite",
+    },
+    {
+      label: "پر بازدید ترین",
+      col: "currentView",
+      type: "DESC",
+      status: "comments",
+    },
+    {
+      label: "جدید ترین ها",
+      col: "insertDate",
+      type: "DESC",
+      status: "Trending",
+    },
+  ];
+
   return (
     <>
-      <div className="w-full flex  flex-wrap mb-20    justify-center mt-10">
-        <div className="  w-7xl h-14 flex gap-8 max-2xl:gap-0">
-          <div className="flex w-180.5 h-14 max-lg:flex max-lg:justify-center   lg:w-125 md:w-100 sm:w-75 max-2xl:w-75">
-            <input
-              type="text"
-              name="blogSearch"
-              id="blogSearch"
-              value={searchQValue}
-              placeholder="دنبال چی میگردی "
-              className="text-custom-gray-2 w-180.5 h-14 rounded-2xl  shadow-[0px_0px_20px_0px_#0000000D]  pt-3.75 pr-5 pl-5 pb-3.75 lg:w-125 md:w-75 sm:w-75 max-2xl:w-50"
-              onChange={(e) => {
-                setSearchQValue(e.target.value);
-              }}
-            />
-          </div>
-          <Outlet />
-          <div
-            className="w-131.5 h-14 flex flex-wrap justify-around bg-[#FFFFFF] gap-2 shadow-[0px_0px_20px_0px_#0000000D] rounded-2xl   lg:w-125 md:w-75 md:h-fit sm:h-fit  sm:w-75 max-2xl:w-75 max-2xl:h-fit max-lg:hidden
-"
+      {/* نوار جستجو و فیلترها */}
+      <div className="w-full flex flex-col lg:flex-row items-center justify-center gap-4 mb-10 mt-10 px-4">
+        <form className="w-full max-w-[790px] h-13 sm:h-14 flex justify-between items-center bg-white-100 dark:bg-custom-gray-6 text-custom-gray-1 dark:text-white-400 rounded-2xl z-50">
+          <input
+            type="text"
+            name="mainSearch"
+            id="mainSearch"
+            ref={topRef}
+            placeholder="دنبال چی می گردی..."
+            value={searchQValue}
+            onChange={(e) => setSearchQValue(e.target.value)}
+            className="w-full h-full pb-0.75 pr-3 lg:text-[16px] sm:text-[14px] max-sm:text-[13px] outline-0 rounded-r-2xl min-w-0"
+          />
+          <label
+            htmlFor="mainSearch"
+            className="w-11 shrink-0 h-full pl-1 flex justify-center items-center rounded-l-2xl"
           >
-            <div
-              className="w-26 h-10   font-bold text-[16px]  flex justify-center items-center  rounded-[14px]  mt-1
+            <img src={searchIcon} alt="searchIcon" className="w-6 max-sm:w-5 h-6 max-sm:h-5" />
+          </label>
+        </form>
 
- "
-              onClick={showALL}
-              style={ALLBtnStyle}
+        <div className="w-full max-w-[480px] h-auto sm:h-13 p-2 flex flex-wrap justify-around items-center gap-1 bg-white dark:bg-custom-gray-6 shadow-[0px_0px_20px_0px_#0000000D] rounded-2xl">
+          {filters.map((f) => (
+            <button
+              key={f.status}
+              className={`h-9 sm:h-full px-3 sm:px-4 pb-0.5 font-medium text-[13px] sm:text-[14px] lg:text-[16px] rounded-xl transition-colors cursor-pointer whitespace-nowrap ${getBtnClass(f.status)}`}
+              onClick={() => {
+                setoverViewStatus(f.status);
+                setSortCol(f.col);
+                setSortType(f.type);
+                setCurrentPage(1);
+              }}
             >
-              <span
-                onClick={() => setSortOption("All")}
-                className="font-bold text-[16px]"
-              >
-                همه
-              </span>
-            </div>
-            <div
-              className="w-30 h-10  font-bold text-[16px] flex justify-center items-center  rounded-[14px]  mt-1 "
-              onClick={showFavorite}
-              style={FavoriteBtnStyle}
-            >
-              <span
-                className="font-bold text-[16px]"
-                onClick={() => setSortOption("Favorite")}
-              >
-                {" "}
-                محبوب ترین ها
-              </span>
-            </div>
-            <div
-              className="w-32.5 h-10  font-bold text-[16px] flex justify-center items-center  rounded-[14px]  mt-1 "
-              onClick={showTopViewed}
-              style={TopViewedBtnStyle}
-            >
-              <span
-                onClick={() => setSortOption("TopViewed")}
-                className="font-bold text-[16px]"
-              >
-                پر بازدید ترین ها
-              </span>
-            </div>
-            <div
-              className="w-26 h-10 font-bold text-[16px]  flex justify-center items-center rounded-[14px]  mt-1 "
-              onClick={showTrending}
-              style={TrendingBtnStyle}
-            >
-              {" "}
-              <span
-                onClick={() => setSortOption("Trending")}
-                className="font-bold text-[16px]"
-              >
-                جدید ترین ها
-              </span>
-            </div>
-          </div>
+              {f.label}
+            </button>
+          ))}
         </div>
       </div>
 
-      <div className="flex w-full justify-center" ref={topRef}>
+      {/* لیست خبرها */}
+      <div className="flex w-full justify-center px-4">
         {isLoading ? (
-          <p className="text-green-500 flex justify-center items-center ">
-            {" "}
-            درحال فراخانی دیتا
-          </p>
+          <div className="w-full flex justify-center items-center py-10">
+            <ClipLoader
+              className="border-2 border-custom-gray-1! dark:border-white-400! border-b-transparent! dark:border-b-transparent!"
+              size={50}
+            />
+          </div>
         ) : (
-          <>
-            <div className="flex gap-8 flex-wrap  justify-center w-7xl h-355.25 max-xl:h-fit  ">
-              {News.map((News, id) => (
-                <Link
-                  key={News.id}
-                  className=" w-101.25 h-111.75 max-xl:w-72.5 max-xl:h-105 "
-                  to={"/BlogDetail/" + id}
-                >
-                  <div className="w-101.25 h-70">
-                    <img
-                      src={photo}
-                      alt=""
-                      className="w-101.25 h-70 max-xl:w-72.5 max-xl:h-fit"
-                    />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 w-full max-w-7xl">
+            {News.map((item) => (
+              <Link
+                key={item.id}
+                to={"/blogDetail/" + item.id}
+                className="w-full h-auto min-h-[380px] p-3 flex flex-col gap-3 bg-white-100 dark:bg-custom-gray-6 text-custom-gray-1 dark:text-white-400 shadow-[0px_0px_15px_0px_#e1e1e1] dark:shadow-[0px_0px_15px_0px_#3D3D3D] transition-all duration-150 rounded-3xl hover:-translate-y-2"
+              >
+                <img
+                  src={item.currentImageAddress || photo}
+                  alt="newsImg"
+                  className="w-full h-48 sm:h-56 object-cover rounded-2xl"
+                />
+                <h2 className="text-custom-gray-1 dark:text-white-400 text-base sm:text-lg font-bold line-clamp-2">
+                  {item.title}
+                </h2>
+                <p className="text-custom-gray-2 text-sm line-clamp-2 dark:text-white-300">
+                  {item.describe}
+                </p>
+                <div className="flex flex-wrap items-center gap-3 text-custom-blue-2 text-sm">
+                  <div className="flex items-center gap-1">
+                    <img src={view} alt="" className="w-4 h-4" />
+                    <span>{item.currentView} بازدید</span>
                   </div>
-                  <div className="flex  w-101.25 h-26.25 flex-col  ">
-                    <h2 className="text-custom-gray-1   pt-2 text-[20px] font-bold max-md:text-[18px] ">
-                      {News.title}
-                    </h2>
-                    <h2 className="text-custom-gray-2 max-md:w-56.25  pt-2 text-[14px] font-medium ml-0 ">
-                      {News.describe}
-                    </h2>
+                  <div className="flex items-center gap-1">
+                    <img src={calende} alt="" className="w-4 h-4" />
+                    <span>{dateToLocal(item.insertDate)}</span>
                   </div>
-                  <div className="flex flex-wrap gap-4 mt-6">
-                    <img src={view} alt="" />
-                    <h2 className="text-custom-blue-2 -mr-3">
-                      {News.currentView}بازدید
-                    </h2>
-                    <div className="flex flex-wrap gap-4 text-custom-blue-2 ">
-                      <h2 className=" text-custom-blue-2 flex-wrap flex">
-                        <img src={calende} alt="" />
-                        {dateToLocal(News.insertDate)}
-                      </h2>
-                    </div>{" "}
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </>
+                </div>
+              </Link>
+            ))}
+          </div>
         )}
       </div>
-      <div className="flex flex-wrap w-full justify-center h-8 gap-4 max-xl:mt-9">
+
+      <ReactPaginate
+        pageCount={totalPages}
+        forcePage={currentPage !== 0 ? currentPage - 1 : 0}
+        onPageChange={handlePagination}
+        previousLabel={<img src={previousPageIcon} alt="previousPageIcon" className='w-4 h-4 rotate-90' />}
+        nextLabel={<img src={nextPageIcon} alt="nextPageIcon" className='w-4 h-4' />}
+        breakLabel={"..."}
+        marginPagesDisplayed={1}
+        pageRangeDisplayed={3}
+        containerClassName={"flex flex-row-reverse justify-center items-center gap-2 mt-10"}
+        pageClassName={"flex justify-center items-center"}
+        pageLinkClassName={"w-8 h-8 pt-px flex items-center justify-center font-medium text-custom-gray-1 bg-white-200 hover:bg-white-500 cursor-pointer rounded-full"}
+        activeClassName={""}
+        activeLinkClassName={"text-white-100! bg-custom-blue-1!"}
+        previousClassName={"flex justify-center items-center"}
+        previousLinkClassName={"w-8 h-8 flex justify-center items-center bg-white-400 cursor-pointer transition-all duration-100 rounded-full hover:bg-white-500"}
+        nextClassName={"flex justify-center items-center"}
+        nextLinkClassName={"w-8 h-8 flex justify-center items-center bg-custom-blue-1 cursor-pointer transition-all duration-100 rounded-full hover:bg-custom-blue-2"}
+        breakClassName={"flex justify-center items-center"}
+        breakLinkClassName={"w-8 h-8 flex justify-center items-center text-custom-gray-1 cursor-pointer"}
+        disabledClassName={"opacity-40"}
+      />
+      {/* <div className="flex flex-wrap justify-center gap-3 mt-10 mb-10 px-4">
         {Array.from({ length: totalPages }, (_, index) => (
           <button
             key={index + 1}
             onClick={() => {
               setCurrentPage(index + 1);
-
-              topRef.current?.scrollIntoView({
-                behavior: "smooth",
-              });
+              topRef.current?.scrollIntoView({ behavior: "smooth" });
             }}
-            className={`w-10 h-10 rounded-full ${
+            className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full text-sm font-medium transition-colors cursor-pointer ${
               currentPage === index + 1
                 ? "bg-blue-500 text-white"
-                : "bg-gray-200 text-black"
+                : "bg-gray-200 dark:bg-custom-gray-6 dark:text-gray-300 text-black"
             }`}
           >
             {index + 1}
           </button>
         ))}
-      </div>
+      </div> */}
     </>
   );
 };

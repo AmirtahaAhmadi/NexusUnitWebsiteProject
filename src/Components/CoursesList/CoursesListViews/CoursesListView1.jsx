@@ -1,7 +1,7 @@
 import React from 'react';
 import { Card } from '../../Card';
 
-const CoursesListView1 = ({ courses, favoriteCourses }) => {
+const CoursesListView1 = ({ courses }) => {
   return (
     <>
       <div className='w-full [1440px]:h-97.25 flex md:flex-wrap max-md:flex-col justify-between items-center gap-3 max-md:gap-5'>
@@ -39,7 +39,7 @@ const CoursesListView1 = ({ courses, favoriteCourses }) => {
           //     <p className='text-[13px]'><span className='text-custom-blue-1 text-[16px]'>{course.cost}</span> تومان</p>
           //   </div>
           // </div>
-          <Card course={course} favoriteCourses={favoriteCourses} />
+          <Card course={course} />
         ))}
       </div>
     </>

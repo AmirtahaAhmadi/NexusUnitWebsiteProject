@@ -1,5 +1,5 @@
 import { ErrorMessage, Field, Form, Formik } from "formik";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import * as Yup from "yup";
 import cancele from "../../assets/close-circle.svg";
 import { useNavigate } from "react-router-dom";
@@ -9,13 +9,25 @@ import {
   postForgetPassword,
   postResetPassword,
 } from "../../core/Interceptor/Services/AuthPageServices/post";
+import { toast } from "react-toastify";
+import moonIcon from "../../core/Icons/MoonIcon.svg";
+import sunImg from "../../assets/SunImg.png";
+import useDarkMode from "../../Hooks/useDarkMode";
 
-const ForgetPassWord = ({ setStatus, Step, setStep }) => {
+const ForgetPassWord = ({ setStatus, Step, setStep, resetCode: urlCode }) => {
   const [userEmail, setUserEmail] = useState(
     localStorage.getItem("resetEmail") || "",
   );
-  const [resetCode, setResetCode] = useState("");
+  const { isDarkOn, toggle } = useDarkMode();
 
+  const [resetCode, setResetCode] = useState(urlCode || "");
+
+  useEffect(() => {
+    if (urlCode) {
+      setResetCode(urlCode);
+      setStep(3);
+    }
+  }, [urlCode]);
   const navigate1 = useNavigate();
   const handelNavigate = () => {
     navigate1("/");
@@ -40,7 +52,27 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
             <h2 className="text-[30px] text-[#161439] font-semibold  mr-5">
               تغییر رمز عبور
             </h2>
-            <img src={cancele} alt="" className="" onClick={handelNavigate} />
+            <div className="flex flex-wrap gap-3 justify-around items-center">
+              {" "}
+              <img
+                src={cancele}
+                alt=""
+                className="ml-3"
+                onClick={handelNavigate}
+              />
+              <div
+                onClick={() => {
+                  toggle();
+                }}
+                className={`w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex justify-center items-center ${isDarkOn ? "bg-custom-gray-6 hover:bg-custom-gray-4" : "bg-white-100 hover:bg-white-600"} transition-all duration-100 cursor-pointer rounded-full`}
+              >
+                <img
+                  src={isDarkOn ? moonIcon : sunImg}
+                  alt="themeIcon"
+                  className="w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4"
+                />
+              </div>
+            </div>{" "}
           </div>
         ) : Step == 2 ? (
           <div className="flex flex-wrap justify-between  md:max-w-97.5 max-md:max-w-75">
@@ -48,12 +80,27 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
               {" "}
               دریافت کد
             </h2>
-            <img
-              src={cancele}
-              alt=""
-              className="ml-3"
-              onClick={handelNavigate}
-            />
+            <div className="flex flex-wrap gap-3 justify-around items-center">
+              {" "}
+              <img
+                src={cancele}
+                alt=""
+                className="ml-3"
+                onClick={handelNavigate}
+              />
+              <div
+                onClick={() => {
+                  toggle();
+                }}
+                className={`w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex justify-center items-center ${isDarkOn ? "bg-custom-gray-6 hover:bg-custom-gray-4" : "bg-white-100 hover:bg-white-600"} transition-all duration-100 cursor-pointer rounded-full`}
+              >
+                <img
+                  src={isDarkOn ? moonIcon : sunImg}
+                  alt="themeIcon"
+                  className="w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4"
+                />
+              </div>
+            </div>
             <h3 className="text-[20px] text-[#6d6c80] mr-12 mt-5">
               {" "}
               کدی که برای شما ارسال شد را اینجا وارد کنید{" "}
@@ -65,12 +112,27 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
               {" "}
               رمز عبور جدید{" "}
             </h2>
-            <img
-              src={cancele}
-              alt=""
-              className=" ml-3"
-              onClick={handelNavigate}
-            />
+            <div className="flex flex-wrap gap-3 justify-around items-center">
+              {" "}
+              <img
+                src={cancele}
+                alt=""
+                className="ml-3"
+                onClick={handelNavigate}
+              />
+              <div
+                onClick={() => {
+                  toggle();
+                }}
+                className={`w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex justify-center items-center ${isDarkOn ? "bg-custom-gray-6 hover:bg-custom-gray-4" : "bg-white-100 hover:bg-white-600"} transition-all duration-100 cursor-pointer rounded-full`}
+              >
+                <img
+                  src={isDarkOn ? moonIcon : sunImg}
+                  alt="themeIcon"
+                  className="w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4"
+                />
+              </div>
+            </div>
             <h3 className="text-[20px] text-[#6d6c80] mr-5 mt-5">
               {" "}
               رمز عبور جدید خود را وارد کنید{" "}
@@ -87,29 +149,30 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
           }
           onSubmit={
             Step === 1
-              ? async (values) => {
+              ? async (values, { resetForm }) => {
                   try {
                     const response = await postForgetPassword(
                       values.email,
-                      "http://localhost:5173/Auth",
+                      "http://localhost:5173/auth",
                     );
                     console.log(response);
                     if (response.data.success === true) {
                       setUserEmail(values.email);
                       localStorage.setItem("resetEmail", values.email);
                       setStep(2);
+                      toast.success("کد تایید به ایمیل ارسال شد");
                     }
                   } catch (error) {
                     if (error.response) {
                       console.log("Error Data:", error.response.data);
                       if (error.response.data.success === false) {
-                        alert(error.response.data.message);
+                        toast.error(error.response.data.message);
                       } else {
                         console.log("خطایی رخ داده است");
                       }
                     } else if (error.request) {
-                      alert(
-                        "خطا در ارتباط با سرور لطفا اینترنت خود را برسی کنید",
+                      toast.error(
+                        "خطا در ارتباط با سرور، اینترنت خود را بررسی کنید",
                       );
                       console.log(
                         "خطا در ارتباط با سرور لطفا اینترنت خود را برسی کنید",
@@ -118,21 +181,19 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                       console.error(error);
                     }
                   } finally {
-                    document.getElementById("email").value = "";
-                    console.log(values);
+                    resetForm();
                   }
                 }
               : Step === 2
-                ? async (values) => {
+                ? async (values, { resetForm }) => {
+                    console.log("کدی که میفرستم:", values.verifyCode);
                     try {
-                      console.log({
-                        userEmail,
-                        verifyCode: values.verifyCode,
-                      });
+                      const email = localStorage.getItem("resetEmail");
+
                       const response = await postResetPassword(
-                        userEmail,
-                        "",
+                        email,
                         values.verifyCode,
+                        "",
                       );
 
                       console.log(response);
@@ -140,39 +201,53 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                       if (response.data.success === true) {
                         setResetCode(values.verifyCode);
                         setStep(3);
+                        toast.success("کد تایید شد");
                       } else {
-                        alert(response.data.message);
+                        toast.error(response.data.message);
                       }
                     } catch (error) {
-                      alert("خطا در ارتباط با سرور");
+                      console.log(error.response?.data);
+                      toast.error(error.response?.data?.message || "خطا");
+                    } finally {
+                      resetForm();
                     }
                   }
-                : async (values) => {
+                : async (values, { resetForm }) => {
                     try {
-                      console.log({
-                        userEmail,
-                        verifyCode: values.verifyCode,
-                      });
+                      const email = localStorage.getItem("resetEmail");
 
                       const response = await postResetPassword(
-                        userEmail,
-                        "",
-                        values.verifyCode,
+                        email,
+                        values.newPassword,
+                        resetCode,
                       );
                       console.log();
-
+                      console.log("success value:", response.data.success);
+                      console.log("full data:", response.data);
+                      console.log("resetCode که می‌فرستم:", resetCode);
+                      console.log("email که می‌فرستم:", email);
+                      console.log(
+                        "newPassword که می‌فرستم:",
+                        values.newPassword,
+                      );
                       if (response.data.success === true) {
                         localStorage.removeItem("resetEmail");
                         setStatus("login");
                         setStep(1);
+                        toast.success("رمز عبور با موفقیت تغییر کرد");
                       }
                       console.log(response);
                     } catch (error) {
+                      console.log("STATUS:", error.response?.status);
+                      console.log("DATA:", error.response?.data);
+                      toast.error(error.response?.data?.message || "خطا");
                       if (error.response) {
                         console.log("error data", error.response.data);
 
                         if (error.response.data.success === false) {
-                          alert(error.response.data.message);
+                          toast.error(
+                            "خطا در ارتباط با سرور، اینترنت خود را بررسی کنید",
+                          );
                         } else {
                           console.log("خطایی رخ داده است");
                         }
@@ -184,8 +259,7 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                           "خطا در ارتباط با سرور لطفا اینترنت خود را برسی کنید",
                         );
                       } else {
-                        document.getElementById("newPassword").value = "";
-                        console.error(error);
+                        resetForm();
                       }
                     }
                   }
@@ -216,7 +290,7 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                       name="email"
                       id="email"
                       placeholder="ایمیل خود را وارد کنید"
-                      className="w-91.25  h-14 rounded-[50px] max-w-82.5 max-md:max-w-65  text-gray-400 border-2 border-[#cfd8dc] flex justify-center mr-3.5 pr-2"
+                      className="w-91.25  h-14 rounded-[50px] outline-0 max-w-82.5 max-md:max-w-65  text-gray-400 border-2 border-[#cfd8dc] flex justify-center mr-3.5 pr-2"
                     />
                     <ErrorMessage
                       name="email"
@@ -239,9 +313,9 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                   <div className="flex justify-center   ">
                     <div className="otp-container" style={{ direction: "ltr" }}>
                       <OtpInput
-                        value={values.verifyCode || ""}
+                        value={String(values.verifyCode || "")}
                         onChange={(val) => {
-                          setFieldValue("verifyCode", val);
+                          setFieldValue("verifyCode", String(val));
                         }}
                         numInputs={6}
                         renderInput={(props) => (
@@ -276,7 +350,13 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                   </div>
                   <div className="text-black flex justify-center pb-6">
                     کد ارسال نشد؟{" "}
-                    <span className="text-[20px] text-[#1BCBE3]">
+                    <span
+                      className="text-[20px] text-[#1BCBE3]"
+                      onClick={() => {
+                        setStatus("ForgetPassWord");
+                        setStep(1);
+                      }}
+                    >
                       ارسال دوباره{" "}
                     </span>
                   </div>
@@ -288,7 +368,7 @@ const ForgetPassWord = ({ setStatus, Step, setStep }) => {
                     name="newPassword"
                     id="newPassword"
                     placeholder=" رمز عبور جدید را وارد کنید"
-                    className="w-91.25  h-14 rounded-[50px] max-w-82.5 max-md:max-w-65  text-gray-400 border-2 border-[#cfd8dc] flex justify-center mr-3.5 pr-2"
+                    className="w-91.25  h-14 outline-0 rounded-[50px] max-w-82.5 max-md:max-w-65  text-gray-400 border-2 border-[#cfd8dc] flex justify-center mr-3.5 pr-2"
                     value={values.newPassword || ""}
                   />
                   <ErrorMessage

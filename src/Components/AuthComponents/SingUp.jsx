@@ -1,7 +1,7 @@
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import * as Yup from "yup";
 import cancele from "../../assets/close-circle.svg";
-
+import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 import OtpInput from "react-otp-input";
 import OtpTimer from "./Timer";
@@ -10,12 +10,26 @@ import {
   postSendVerifyMessage,
   postVerifyMessage,
 } from "../../core/Interceptor/Services/AuthPageServices/post";
+import { useState } from "react";
+import moonIcon from "../../core/Icons/MoonIcon.svg";
+import sunImg from "../../assets/SunImg.png";
+import useDarkMode from "../../Hooks/useDarkMode";
+import AddAccountStore from '../../StateManagement/AddAccountStore';
+import { postAddAccount } from "../../core/Interceptor/Services/MultiAccountServices/post";
+
+
 
 const SingUp = ({ setStatus, Step, setStep }) => {
+  const { isDarkOn, toggle } = useDarkMode();
+
+  const { addAccountStatus, setAddAccountStatus } = AddAccountStore();
+
+  const [userGmail, setUserGmail] = useState("");
   const navigate1 = useNavigate();
   const handelNavigate = () => {
     navigate1("/");
   };
+  const navigateToDashBoard = useNavigate();
   const isMobile = window.innerWidth < 640;
 
   const ValidationSchema1 = Yup.object({
@@ -39,12 +53,27 @@ const SingUp = ({ setStatus, Step, setStep }) => {
               <h2 className="text-[32px] text-[#161439] font-semibold  mr-5 max-2xl:text-2xl">
                 ساخت حساب کاربری{" "}
               </h2>
-              <img
-                src={cancele}
-                alt=""
-                className=" "
-                onClick={handelNavigate}
-              />
+              <div className="flex flex-wrap gap-3 justify-around items-center">
+                {" "}
+                <img
+                  src={cancele}
+                  alt=""
+                  className="ml-3"
+                  onClick={handelNavigate}
+                />
+                <div
+                  onClick={() => {
+                    toggle();
+                  }}
+                  className={`w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex justify-center items-center ${isDarkOn ? "bg-custom-gray-6 hover:bg-custom-gray-4" : "bg-white-100 hover:bg-white-600"} transition-all duration-100 cursor-pointer rounded-full`}
+                >
+                  <img
+                    src={isDarkOn ? moonIcon : sunImg}
+                    alt="themeIcon"
+                    className="w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4"
+                  />
+                </div>
+              </div>
             </div>
           </>
         ) : Step == 2 ? (
@@ -53,12 +82,27 @@ const SingUp = ({ setStatus, Step, setStep }) => {
               {" "}
               کد تایید{" "}
             </h2>
-            <img
-              src={cancele}
-              alt=""
-              className="ml-6   max-md:mt-5.75"
-              onClick={handelNavigate}
-            />
+            <div className="flex flex-wrap gap-3 justify-around items-center">
+              {" "}
+              <img
+                src={cancele}
+                alt=""
+                className="ml-3"
+                onClick={handelNavigate}
+              />
+              <div
+                onClick={() => {
+                  toggle();
+                }}
+                className={`w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex justify-center items-center ${isDarkOn ? "bg-custom-gray-6 hover:bg-custom-gray-4" : "bg-white-100 hover:bg-white-600"} transition-all duration-100 cursor-pointer rounded-full`}
+              >
+                <img
+                  src={isDarkOn ? moonIcon : sunImg}
+                  alt="themeIcon"
+                  className="w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4"
+                />
+              </div>
+            </div>
 
             <h3 className="text-[16px] text-[#6d6c80] mr-4  ">
               {" "}
@@ -75,109 +119,120 @@ const SingUp = ({ setStatus, Step, setStep }) => {
           initialValues={
             Step === 1
               ? {
-                  gmail: "",
-                }
+                gmail: "",
+              }
               : Step === 2
                 ? {
-                    gmail: "",
-                    verifyCode: "",
-                  }
+                  gmail: "",
+                  verifyCode: "",
+                }
                 : {
-                    gmail: "",
-                    phoneNumber: "",
-                    password: "",
-                    repetpassword: "",
-                  }
+                  gmail: "",
+                  phoneNumber: "",
+                  password: "",
+                  repetpassword: "",
+                }
           }
           onSubmit={
             Step === 1
               ? async (values, { resetForm }) => {
+                try {
+                  const response = await postSendVerifyMessage(values.gmail);
+                  console.log(response);
+                  if (response.data.success === true) {
+                    setUserGmail(values.gmail);
+                    setStep(2);
+                    toast.success("کد تایید ارسال شد");
+                  }
+                } catch (error) {
+                  if (error.response) {
+                    console.log("Error Data :", error.response.data);
+                    if (error.response.data.success) {
+                      toast.error(error.response.data.message);
+                    } else {
+                      console.log("خطایی رخ داده است");
+                    }
+                  } else if (error.request) {
+                    toast.error(
+                      "خطا در ارتباط با سرور، اینترنت خود را بررسی کنید",
+                    );
+                  } else {
+                    console.error(error);
+                  }
+                } finally {
+                  resetForm();
+                }
+              }
+              : Step === 2
+                ? async (values, { setFieldValue }) => {
                   try {
-                    const response = await postSendVerifyMessage(values.gmail);
+                    const response = await postVerifyMessage(
+                      userGmail,
+                      values.verifyCode,
+                    );
                     console.log(response);
-                    if (response.data.success === true) {
-                      setStep(2);
+                    if (response.data.success == true) {
+                      setStep(3);
+                      toast.success("کد تایید شد");
                     }
                   } catch (error) {
                     if (error.response) {
                       console.log("Error Data :", error.response.data);
-                      if (error.response.data.success) {
-                        alert(error.response.data.message);
+                      if (error.response.data.success === false) {
+                        toast.error(error.response.data.message);
                       } else {
-                        console.log("خطایی رخ داده است");
+                        console.log("خطایی  رخ داده است");
                       }
                     } else if (error.request) {
-                      alert(
-                        "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
-                      );
+                      toast.error("خطا در ارتباط با سرور");
                     } else {
                       console.error(error);
                     }
                   } finally {
-                    resetForm();
+                    setFieldValue("verifyCode", "");
                   }
                 }
-              : Step === 2
-                ? async (values, { resetForm }) => {
-                    try {
-                      const response = await postVerifyMessage(
-                        values.gmail,
-                        values.verifyCode,
-                      );
-                      console.log(response);
-                      if (response.data.success == true) {
-                        setStep(3);
-                      }
-                    } catch (error) {
-                      if (error.response) {
-                        console.log("Error Data :", error.response.data);
-                        if (error.response.success === false) {
-                          alert(error.response.data.message);
-                        } else {
-                          console.log("خطایی  رخ داده است");
-                        }
-                      } else if (error.request) {
-                        alert(
-                          "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
-                        );
-                      } else {
-                        console.error(error);
-                      }
-                    } finally {
-                      resetForm();
-                    }
-                  }
                 : async (values, { resetForm }) => {
-                    try {
+                  try {
+                    if (addAccountStatus) {
+                      const response = await postAddAccount(userGmail, values.password);
+                      console.log(response.data)
+                      navigateToDashBoard('/dashboard')
+                    } else {
                       const response = await postRegister(
                         values.password,
-                        values.gmail,
+                        userGmail,
                         values.phoneNumber,
                       );
                       if (response.data.success == true) {
                         setStatus("login");
                         setStep(1);
+                        toast.success("ثبت نام با موفقیت انجام شد");
                       }
                       console.log(response);
-                    } catch (error) {
-                      if (error.response) {
-                        console.log("Error Data:", error.response.data);
-                        if (error.response.data.success === false) {
-                          alert(error.response.data.message);
-                        } else {
-                          console.log("خطایی رخ داده است");
-                        }
-                      } else if (error.request) {
-                        alert(
-                          "خطا در ارتباط با سرور لطفا اینترنت خود را چک کنید",
-                        );
-                      } else {
-                        console.error(error);
-                      }
-                    } finally {
-                      resetForm();
                     }
+                  } catch (error) {
+                    if (error.response) {
+                      console.log("Error Data:", error.response.data);
+                      if (error.response.data.success === false) {
+                        toast.error(error.response.data.message);
+                      } else {
+                        console.log("خطایی رخ داده است");
+                      }
+                    } else if (error.request) {
+                      toast.error(
+                        "خطا در ارتباط با سرور، اینترنت خود را بررسی کنید",
+                      );
+                    } else {
+                      console.error(error);
+                    }
+                  } finally {
+                    if (addAccountStatus) {
+                      setAddAccountStatus(false)
+                    }
+                    resetForm();
                   }
+                }
           }
           validationSchema={
             Step === 1
@@ -205,7 +260,7 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                       name="gmail"
                       id="gmail"
                       placeholder="ایمیل     "
-                      className="w-91.25  h-14 rounded-[50px] max-w-82.5 max-md:max-w-65  text-gray-400 border-2 border-[#cfd8dc] flex justify-center mr-3.5 pr-2"
+                      className="w-91.25 outline-0 h-14 rounded-[50px] max-w-82.5 max-md:max-w-65  text-gray-400 border-2 border-[#cfd8dc] flex justify-center mr-3.5 pr-2"
                     />
                     <ErrorMessage
                       name="gmail"
@@ -241,7 +296,7 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                     <div className="otp-container" style={{ direction: "ltr" }}>
                       <OtpInput
                         className="border-2 border-gray-600 bg-amber-300 flex justify-center"
-                        value={values.verifyCode}
+                        value={values.verifyCode || ""}
                         onChange={(val) => setFieldValue("verifyCode", val)}
                         numInputs={6}
                         renderInput={(props) => (
@@ -292,8 +347,8 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                     type="text"
                     name="phoneNumber"
                     id="phoneNumber"
-                    placeholder=" ایمیل    "
-                    className="w-91.25  h-14 rounded-[50px] max-w-82.5 md:w-92.5 max-md: text-gray-400 border-2 border-[#cfd8dc]   flex justify-center mr-3.5 pr-2 max-2xl:w-70 "
+                    placeholder=" شماره تماس"
+                    className="w-91.25 outline-0 h-14 rounded-[50px] max-w-82.5 md:w-92.5 max-md: text-gray-400 border-2 border-[#cfd8dc]   flex justify-center mr-3.5 pr-2 max-2xl:w-70 "
                   />
                   <ErrorMessage
                     name="phoneNumber"
@@ -305,7 +360,7 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                     name="password"
                     id="password"
                     placeholder=" رمز عبور    "
-                    className="w-91..25  h-14 rounded-[50px] max-w-82.5 md:w-92.5 max-md: text-gray-400 border-2 border-[#cfd8dc]   flex justify-center mr-3.5 pr-2 max-2xl:w-70 "
+                    className="w-91..25 outline-0 h-14 rounded-[50px] max-w-82.5 md:w-92.5 max-md: text-gray-400 border-2 border-[#cfd8dc]   flex justify-center mr-3.5 pr-2 max-2xl:w-70 "
                   />
                   <ErrorMessage
                     name="password"
@@ -317,7 +372,7 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                     name="repetpassword"
                     id="repetpassword"
                     placeholder="تکرار رمز عبور"
-                    className="w-91.25 h-14 rounded-[50px] max-w-82.5 md:w-92.5 text-gray-400 border-2 border-[#cfd8dc] flex justify-center mr-3.5 pr-2 max-2xl:w-70"
+                    className="w-91.25 h-14 outline-0 rounded-[50px] max-w-82.5 md:w-92.5 text-gray-400 border-2 border-[#cfd8dc] flex justify-center mr-3.5 pr-2 max-2xl:w-70"
                   />
                   <ErrorMessage
                     name="repetpassword"

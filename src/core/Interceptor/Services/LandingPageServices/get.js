@@ -37,3 +37,36 @@ export const getCourseWithPagination = ({
 export const getAllTechs = () => {
   return apiClient.get("/Home/GetTechnologies");
 };
+
+export const getNews = (PageNumber, RowsOfPage) => {
+  return apiClient.get("/News", {
+    params: {
+      PageNumber: PageNumber,
+      RowsOfPage: RowsOfPage,
+    },
+  });
+};
+
+export const getAllUsers = ({
+  pageNumber,
+  rowOfPage,
+  sortingCol,
+  sortType,
+  query,
+  isActiveUser,
+  isDeletedUser,
+  roleId,
+}) => {
+  return apiClient.get("/User/UserMannage", {
+    params: {
+      PageNumber: pageNumber,
+      RowsOfPage: rowOfPage,
+      SortingCol: sortingCol,
+      SortType: sortType,
+      Query: query,
+      IsActiveUser: isActiveUser,
+      IsDeletedUser: isDeletedUser,
+      roleId: roleId,
+    },
+  });
+};

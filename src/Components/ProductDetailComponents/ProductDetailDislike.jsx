@@ -110,11 +110,11 @@ const ProductDetailDislike = ({ courseId }) => {
           handleLike()
 
         }}
-        className='flex p-1 justify-center items-center gap-1.5 pt-2 
-        bg-[#ECEFF1] rounded-[50px] dark:bg-[#3f3f3f] w-[83px] '>
+        className='flex p-1 justify-center items-center gap-1.5 pt-1 
+        bg-[#ECEFF1] cursor-pointer rounded-[50px] dark:bg-[#3f3f3f] w-[83px] '>
         {course.userIsLiked ? <LikeTrue /> 
         : <LikeFalse />}
-        <div>{course.likeCount}</div>
+        <div className="pt-1">{course.likeCount}</div>
       </div>
 
 
@@ -127,7 +127,7 @@ const ProductDetailDislike = ({ courseId }) => {
 
         }}
         className='flex p-1 bg-[#ECEFF1] dark:bg-[#3f3f3f] gap-1.5 pt-2 justify-center
-         items-center rounded-[50px] w-[83px]'>
+         items-center cursor-pointer rounded-[50px] w-[83px]'>
         {course.userIsDissLike ? <DisslikeTrue /> : <DisslikeFalse />}
         <div>{course.dissLikeCount}</div>
       </div>
