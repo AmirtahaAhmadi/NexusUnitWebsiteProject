@@ -76,23 +76,23 @@ const TeacherDetail = () => {
         <Navbar />
       </div>
 
-      <div className="w-full max-w-450 pt-8 flex flex-col items-center gap-8 m-auto">
-        <h2 className="text-3xl text-custom-gray-1 font-bold dark:text-white-400">
+      <div className="w-full max-w-450 px-4 sm:px-6 pt-8 flex flex-col items-center gap-6 sm:gap-8 m-auto">
+        <h2 className="text-2xl sm:text-3xl text-custom-gray-1 font-bold text-center dark:text-white-400">
           مشخصات استاد
         </h2>
 
-        <div className="w-full pr-20 flex max-lg:flex-col justify-center">
-          <div>
+        <div className="w-full flex flex-col lg:flex-row lg:pr-20 justify-center items-center lg:items-start gap-6 lg:gap-0">
+          <div className="w-full flex justify-center lg:w-auto lg:block">
             {!isLoadingTecher && Teacher?.fullName ? (
-              <div className="w-74 h-86.75 p-3 flex flex-col justify-between items-center rounded-[20px] bg-white-100 dark:bg-custom-gray-6 ml-8">
+              <div className="w-full max-w-74 sm:w-74 h-auto sm:h-86.75 p-3 flex flex-col justify-between items-center rounded-[20px] bg-white-100 dark:bg-custom-gray-6 mx-auto lg:mx-0 lg:ml-8">
                 <div className="w-full h-45.75 rounded-2xl">
-                  <img src={Teacher.pictureAddress || pictureAddres} alt="teacherImg" className="w-full h-full rounded-[20px]" />
+                  <img src={Teacher.pictureAddress || pictureAddres} alt="teacherImg" className="w-full h-full rounded-[20px] object-cover" />
                 </div>
 
-                <h2 className="flex justify-center dark:text-white-600">
+                <h2 className="flex justify-center text-center dark:text-white-600">
                   {Teacher.fullName}
                 </h2>
-                <p className="text-custom-blue-1 mt-2">{Teacher.linkdinProfileLink}</p>
+                <p className="text-custom-blue-1 mt-2 text-center break-words">{Teacher.linkdinProfileLink}</p>
 
                 <div className="flex justify-center mt-6">
                   <div className="flex w-32 h-12.5 justify-around items-center">
@@ -114,7 +114,7 @@ const TeacherDetail = () => {
             )}
           </div>
 
-          <div className="flex flex-col items-center">
+          <div className="w-full flex flex-col items-center">
             {isLoadingTecherCourse ? (
               <div className='w-full flex justify-center items-center'>
                 <ClipLoader className='border-2 border-custom-gray-1! dark:border-white-400! border-b-transparent! dark:border-b-transparent!' size={50} />
@@ -123,7 +123,7 @@ const TeacherDetail = () => {
               <>
                 {TeacherCourse?.length > 0 ? (
                   <>
-                    <div className="w-280 flex flex-wrap justify-start gap-4">
+                    <div className="w-full max-w-280 flex flex-wrap justify-center sm:justify-start gap-4">
                       {TeacherCourse.map((course) => (
                         <Card course={course} />
                       ))}
@@ -137,7 +137,7 @@ const TeacherDetail = () => {
                       breakLabel={"..."}
                       marginPagesDisplayed={1}
                       pageRangeDisplayed={3}
-                      containerClassName={"flex flex-row-reverse justify-center items-center gap-2 mt-7"}
+                      containerClassName={"flex flex-row-reverse flex-wrap justify-center items-center gap-2 mt-7 px-2"}
                       pageClassName={"flex justify-center items-center"}
                       pageLinkClassName={"w-8 h-8 pt-px flex items-center justify-center font-medium text-custom-gray-1 bg-white-200 hover:bg-white-500 cursor-pointer rounded-full"}
                       activeClassName={""}

@@ -528,15 +528,11 @@ const TicketTab = () => {
   const totalPages = Math.ceil(totalCount / perPage);
 
   const handlePagination = (newPage) => {
-    setPage(newPage.selected + 1)
-    fetchTickets(search, newPage)
+    const pageNumber = newPage.selected + 1;
+    setPage(pageNumber);
+    fetchTickets(search, pageNumber);
   }
 
-  // const handlePageChange = (newPage) => {
-  //   if (newPage < 1 || newPage > totalPages) return;
-
-  //   fetchTickets(search, newPage);
-  // };
 
   const handleSearchChange = (e) => {
     const value = e.target.value;
@@ -721,16 +717,6 @@ const TicketTab = () => {
         <div
           className="flex flex-wrap items-center justify-center gap-2 mt-4 w-full"
         >
-          {/* {page > 1 && (
-            <button
-              onClick={() => handlePageChange(1)}
-              className="flex items-center gap-1 h-9 px-3 rounded-full bg-white dark:bg-[#1e2939] text-custom-gray-5 dark:text-gray-300 text-[12px] font-medium hover:opacity-80 transition-opacity whitespace-nowrap flex-shrink-0"
-            >
-              <ChevronRight size={14} />
-              صفحه اول
-            </button>
-          )} */}
-
           <ReactPaginate
             pageCount={totalPages}
             forcePage={page !== 0 ? page - 1 : 0}
@@ -753,27 +739,6 @@ const TicketTab = () => {
             breakLinkClassName={"w-8 h-8 flex justify-center items-center text-custom-gray-1 cursor-pointer"}
             disabledClassName={"opacity-40"}
           />
-          {/* <ReactPaginate
-            previousLabel={<ChevronRight size={16} />}
-            nextLabel={<ChevronLeft size={16} />}
-            breakLabel="..."
-            pageCount={totalPages}
-            forcePage={page - 1}
-            pageRangeDisplayed={2}
-            marginPagesDisplayed={1}
-            onPageChange={(selected) => handlePageChange(selected.selected + 1)}
-            containerClassName="flex justify-center items-center gap-1.5 flex-wrap list-none m-0 p-0 max-w-full"
-            pageClassName="m-0"
-            pageLinkClassName="w-9 h-9 flex items-center justify-center rounded-full text-[13px] font-medium bg-white dark:bg-[#1e2939] text-custom-gray-5 dark:text-gray-300 hover:opacity-80 transition-colors cursor-pointer"
-            activeLinkClassName="!bg-custom-blue-1 !text-white"
-            previousClassName="m-0"
-            previousLinkClassName="w-9 h-9 flex items-center justify-center rounded-full bg-white dark:bg-[#1e2939] text-custom-gray-5 dark:text-gray-300 hover:opacity-80 transition-opacity cursor-pointer"
-            nextClassName="m-0"
-            nextLinkClassName="w-9 h-9 flex items-center justify-center rounded-full bg-white dark:bg-[#1e2939] text-custom-gray-5 dark:text-gray-300 hover:opacity-80 transition-opacity cursor-pointer"
-            disabledClassName="opacity-40 pointer-events-none"
-            breakClassName="m-0"
-            breakLinkClassName="w-9 h-9 flex items-center justify-center text-custom-gray-5 dark:text-gray-300"
-          /> */}
         </div>
       )}
     </div>
