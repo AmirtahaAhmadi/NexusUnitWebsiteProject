@@ -4,8 +4,14 @@ import { Link, useParams } from "react-router-dom";
 import pictureAddres from "../assets/Rectangle 58(2).png";
 import courseImg from "/Images/CourseImg.png";
 import likeIcon from "../core/Icons/heart.svg";
+import nextPageIcon from '../core/Icons/arrow-right.svg';
+import previousPageIcon from '../core/Icons/arrow-down.svg';
 import Footer from "../Components/Footer/Footer";
 import Navbar from "../components/Navbar";
+import { getCourseWithPagination } from "../core/Interceptor/Services/LandingPageServices/get";
+import { Card } from "../Components/Card";
+import ReactPaginate from "react-paginate";
+import { ClipLoader } from "react-spinners";
 const TeacherDetail = () => {
   const { id } = useParams();
   const [Teacher, setTeacher] = useState([]);
@@ -29,18 +35,31 @@ const TeacherDetail = () => {
   useEffect(() => {
     fetchTeacher(id);
   }, [id]);
-  const [TeacherCourse, setTeacherCourse] = useState([]);
   const [isLoadingTecherCourse, setisLoadingTecherCourse] = useState(false);
+  const [TeacherCourse, setTeacherCourse] = useState([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+
+  const handlePagination = (page) => {
+    setCurrentPage(page.selected + 1)
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    })
+  }
+
   const fetchTeacherCourse = async (id) => {
     setisLoadingTecherCourse(true);
 
     try {
-      const response = await GetTeachersDetail({
+      const response = await getCourseWithPagination({
+        rowOfPage: 9,
+        pageNumber: currentPage,
         TeacherId: id,
       });
-      console.log(response.data.courses);
-
-      setTeacherCourse(response.data.courses);
+      console.log(response.data.courseFilterDtos);
+      setTeacherCourse(response.data.courseFilterDtos);
+      setTotalPages(Math.ceil(response.data.totalCount / 9)) || ''
     } catch (error) {
       console.error(error);
     } finally {
@@ -50,24 +69,22 @@ const TeacherDetail = () => {
 
   useEffect(() => {
     fetchTeacherCourse(id);
-  }, [id]);
+  }, [id, currentPage]);
   return (
     <>
       <div className="w-full max-w-400 pt-8 flex justify-center items-center m-auto">
         <Navbar />
       </div>
 
-      <div className="w-full max-w-400 pt-8 flex flex-col items-center gap-8 m-auto">
-
+      <div className="w-full max-w-450 pt-8 flex flex-col items-center gap-8 m-auto">
         <h2 className="text-3xl text-custom-gray-1 font-bold dark:text-white-400">
           مشخصات استاد
         </h2>
 
-        <div className="w-full max-w-[1100px] flex flex-col lg:flex-row gap-10 items-start">
-          <div className="w-full lg:w-[320px] flex flex-col items-center gap-4">
+        <div className="w-full pr-20 flex max-lg:flex-col justify-center">
+          <div>
             {!isLoadingTecher && Teacher?.fullName ? (
-              <div className="w-74 h-86.75 p-3 flex flex-col justify-between items-center rounded-[20px] bg-white-100 dark:bg-custom-gray-6">
-
+              <div className="w-74 h-86.75 p-3 flex flex-col justify-between items-center rounded-[20px] bg-white-100 dark:bg-custom-gray-6 ml-8">
                 <div className="w-full h-45.75 rounded-2xl">
                   <img src={Teacher.pictureAddress || pictureAddres} alt="teacherImg" className="w-full h-full rounded-[20px]" />
                 </div>
@@ -75,6 +92,7 @@ const TeacherDetail = () => {
                 <h2 className="flex justify-center dark:text-white-600">
                   {Teacher.fullName}
                 </h2>
+                <p className="text-custom-blue-1 mt-2">{Teacher.linkdinProfileLink}</p>
 
                 <div className="flex justify-center mt-6">
                   <div className="flex w-32 h-12.5 justify-around items-center">
@@ -96,56 +114,47 @@ const TeacherDetail = () => {
             )}
           </div>
 
-          <div className="flex-1">
-            {!isLoadingTecherCourse && TeacherCourse?.length > 0 ? (
-              <div className="flex flex-wrap justify-center lg:justify-start gap-4">
-
-                {TeacherCourse.map((course) => (
-                  <Link
-                    to={`/courseDetails/${course.courseId}`}
-                    key={course.courseId}
-                    className="w-74 h-97.25 p-3 flex flex-col justify-between rounded-3xl bg-white-100 dark:bg-custom-gray-6 shadow-[0px_0px_15px_0px_#e1e1e1] dark:shadow-[0px_0px_15px_0px_#3d3d3d] transition-all duration-150 hover:-translate-y-2 "
-                  >
-
-                    <img
-                      src={courseImg}
-                      className="w-full h-45 rounded-[20px]"
-                      alt="course"
-                    />
-
-                    <p className="text-[14px] dark:text-white-600">
-                      {course.title}
-                    </p>
-
-                    <div className="flex justify-between">
-                      <span className="text-[13px] dark:text-white-600">
-                        مدرس: {course.teacherName}
-                      </span>
-                      <span className="text-[13px] dark:text-white-600">
-                        {course.capacity} دانش آموز
-                      </span>
-                    </div>
-
-                    <div className="flex justify-between items-center">
-                      <button className="flex items-center gap-1 bg-custom-red-2 text-custom-red-1 rounded-3xl px-2 py-1">
-                        <img src={likeIcon} className="w-4 h-4" />
-                        {course.likeCount}
-                      </button>
-
-                      <span className="text-[14px]">
-                        <span className="text-custom-blue-1">
-                          {course.cost}
-                        </span>{" "}
-                        تومان
-                      </span>
-                    </div>
-
-                  </Link>
-                ))}
-
+          <div className="flex flex-col items-center">
+            {isLoadingTecherCourse ? (
+              <div className='w-full flex justify-center items-center'>
+                <ClipLoader className='border-2 border-custom-gray-1! dark:border-white-400! border-b-transparent! dark:border-b-transparent!' size={50} />
               </div>
             ) : (
-              <p>دیتایی برای نمایش وجود ندارد.</p>
+              <>
+                {TeacherCourse?.length > 0 ? (
+                  <>
+                    <div className="w-280 flex flex-wrap justify-start gap-4">
+                      {TeacherCourse.map((course) => (
+                        <Card course={course} />
+                      ))}
+                    </div>
+                    <ReactPaginate
+                      pageCount={totalPages}
+                      forcePage={currentPage !== 0 ? currentPage - 1 : 0}
+                      onPageChange={handlePagination}
+                      previousLabel={<img src={previousPageIcon} alt="previousPageIcon" className='w-4 h-4 rotate-90' />}
+                      nextLabel={<img src={nextPageIcon} alt="nextPageIcon" className='w-4 h-4' />}
+                      breakLabel={"..."}
+                      marginPagesDisplayed={1}
+                      pageRangeDisplayed={3}
+                      containerClassName={"flex flex-row-reverse justify-center items-center gap-2 mt-7"}
+                      pageClassName={"flex justify-center items-center"}
+                      pageLinkClassName={"w-8 h-8 pt-px flex items-center justify-center font-medium text-custom-gray-1 bg-white-200 hover:bg-white-500 cursor-pointer rounded-full"}
+                      activeClassName={""}
+                      activeLinkClassName={"text-white-100! bg-custom-blue-1!"}
+                      previousClassName={"flex justify-center items-center"}
+                      previousLinkClassName={"w-8 h-8 flex justify-center items-center bg-white-400 cursor-pointer transition-all duration-100 rounded-full hover:bg-white-500"}
+                      nextClassName={"flex justify-center items-center"}
+                      nextLinkClassName={"w-8 h-8 flex justify-center items-center bg-custom-blue-1 cursor-pointer transition-all duration-100 rounded-full hover:bg-custom-blue-2"}
+                      breakClassName={"flex justify-center items-center"}
+                      breakLinkClassName={"w-8 h-8 flex justify-center items-center text-custom-gray-1 cursor-pointer"}
+                      disabledClassName={"opacity-40"}
+                    />
+                  </>
+                ) : (
+                  <p>دیتایی برای نمایش وجود ندارد.</p>
+                )}
+              </>
             )}
           </div>
 

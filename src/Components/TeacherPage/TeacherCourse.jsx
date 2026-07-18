@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { GetTeachers } from "../../core/Interceptor/Services/TeacherPageServices/get";
 import pictureAddress from "../../assets/Rectangle 58(2).png";
+import searchIcon from '../../core/Icons/search-normal.svg';
 import { Link } from "react-router-dom";
+import { ClipLoader } from "react-spinners";
 const TeacherCourse = () => {
   const [Teacher, setTeacher] = useState([]);
   const [isLoadingTecher, setisLoadingTecher] = useState(false);
@@ -27,18 +29,22 @@ const TeacherCourse = () => {
     <>
       <div className="w-full h-fit flex flex-col justify-center gap-5">
         <div className="w-full h-fit flex justify-center">
-          {" "}
+          {/* {" "}
           <input
             type="text"
             placeholder="نام اساتید...."
             className="w-200 h-15 rounded-2xl bg-white-100 dark:bg-custom-gray-6 text-custom-gray-1 dark:text-white-400 shadow-[0px_ 2px_ 5px_ 0px_ #00000026] pr-5 md:w-170 sm:w-150 max-2xl:w-130 max-xl:w-100 max-md:w-80 max-sm:w-50 outline-0"
-          />
+          /> */}
+          <form className='w-197 max-[1260px]:w-177 max-[1170px]:w-147 max-[1050px]:w-200 max-[870px]:w-[95%] h-14 max-[1320px]:h-13 pt-px flex justify-between items-center bg-white-100 dark:bg-custom-gray-6 text-custom-gray-1 dark:text-white-400 rounded-2xl z-50'>
+            <input type="text" name="mainSearch" id="mainSearch" placeholder='نام استاد...'
+              className='w-186 max-[1260px]:w-166 max-[1170px]:w-136 max-[1050px]:w-[90%] h-full pb-0.75 pr-3 lg:text-[16px] sm:text-[14px] max-sm:text-[13px] outline-0 rounded-r-2xl' />
+            <label htmlFor="mainSearch" className='w-11 max-[1050px]:w-[10%] h-full pl-1 flex justify-center items-center rounded-l-2xl'><img src={searchIcon} alt="searchIcon" className='w-6 max-sm:w-5 h-6 max-sm:h-5' /></label>
+          </form>
         </div>
         {isLoadingTecher ? (
-          <p className="text-green-500 flex justify-center items-center ">
-            {" "}
-            درحال فراخانی دیتا
-          </p>
+          <div className='w-full flex justify-center items-center'>
+            <ClipLoader className='border-2 border-custom-gray-1! dark:border-white-400! border-b-transparent! dark:border-b-transparent!' size={50} />
+          </div>
         ) : (
           <>
             <div className="flex gap-8 flex-wrap items-center justify-center w-full h-fit text-custom-gray-1 dark:text-white-400">

@@ -38,7 +38,7 @@ export const Card = ({ course }) => {
         className="w-74 max-md:w-100 max-sm:w-74 h-97.25 max-md:h-120 max-sm:h-97.25 p-3 flex flex-col justify-between items-center bg-white-100 dark:bg-custom-gray-6 text-custom-gray-1 dark:text-white-400 shadow-[0px_0px_15px_0px_#e1e1e1] dark:shadow-[0px_0px_15px_0px_#3D3D3D] transition-all duration-150 rounded-3xl hover:-translate-y-2">
         <div className="w-full h-45 max-md:h-60 max-sm:h-45 cursor-pointer rounded-[20px]">
           <img
-            src={courseImg}
+            src={course.imageAddress || courseImg}
             alt="courseImg"
             className="w-full h-full cursor-pointer rounded-[20px]"
           />

@@ -5,7 +5,10 @@ import calende from "../../assets/calendar-2.png";
 import { getNewsWidthPagination } from "../../core/Interceptor/Services/BlogsPageServices/get";
 import { Link } from "react-router-dom";
 import searchIcon from '../../core/Icons/search-normal.svg';
+import nextPageIcon from '../../core/Icons/arrow-right.svg';
+import previousPageIcon from '../../core/Icons/arrow-down.svg';
 import { ClipLoader } from "react-spinners";
+import ReactPaginate from "react-paginate";
 
 const BlogCourse = () => {
   const topRef = useRef();
@@ -25,6 +28,10 @@ const BlogCourse = () => {
       : "text-[#526a80] dark:text-gray-300";
 
   const dateToLocal = (a) => new Date(a).toLocaleDateString("fa-IR");
+  const handlePagination = (page) => {
+    setCurrentPage(page.selected + 1)
+    topRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }
 
   const fetchNews = async (page, rows, col, type, search) => {
     setIsLoading(true);
@@ -169,8 +176,29 @@ const BlogCourse = () => {
         )}
       </div>
 
-      {/* صفحه‌بندی */}
-      <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mt-10 mb-10 px-4">
+      <ReactPaginate
+        pageCount={totalPages}
+        forcePage={currentPage !== 0 ? currentPage - 1 : 0}
+        onPageChange={handlePagination}
+        previousLabel={<img src={previousPageIcon} alt="previousPageIcon" className='w-4 h-4 rotate-90' />}
+        nextLabel={<img src={nextPageIcon} alt="nextPageIcon" className='w-4 h-4' />}
+        breakLabel={"..."}
+        marginPagesDisplayed={1}
+        pageRangeDisplayed={3}
+        containerClassName={"flex flex-row-reverse justify-center items-center gap-2 mt-10"}
+        pageClassName={"flex justify-center items-center"}
+        pageLinkClassName={"w-8 h-8 pt-px flex items-center justify-center font-medium text-custom-gray-1 bg-white-200 hover:bg-white-500 cursor-pointer rounded-full"}
+        activeClassName={""}
+        activeLinkClassName={"text-white-100! bg-custom-blue-1!"}
+        previousClassName={"flex justify-center items-center"}
+        previousLinkClassName={"w-8 h-8 flex justify-center items-center bg-white-400 cursor-pointer transition-all duration-100 rounded-full hover:bg-white-500"}
+        nextClassName={"flex justify-center items-center"}
+        nextLinkClassName={"w-8 h-8 flex justify-center items-center bg-custom-blue-1 cursor-pointer transition-all duration-100 rounded-full hover:bg-custom-blue-2"}
+        breakClassName={"flex justify-center items-center"}
+        breakLinkClassName={"w-8 h-8 flex justify-center items-center text-custom-gray-1 cursor-pointer"}
+        disabledClassName={"opacity-40"}
+      />
+      {/* <div className="flex flex-wrap justify-center gap-3 mt-10 mb-10 px-4">
         {Array.from({ length: totalPages }, (_, index) => (
           <button
             key={index + 1}
@@ -187,7 +215,7 @@ const BlogCourse = () => {
             {index + 1}
           </button>
         ))}
-      </div>
+      </div> */}
     </>
   );
 };

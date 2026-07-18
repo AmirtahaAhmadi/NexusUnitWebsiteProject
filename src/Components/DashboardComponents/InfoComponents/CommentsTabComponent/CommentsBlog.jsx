@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import * as Yup from "yup";
 import { Field, Form, Formik, ErrorMessage } from "formik";
 import { putUpdateNewsComment } from "../../../../core/Interceptor/Services/BlogsPageServices/put";
+import { ClipLoader } from "react-spinners";
 
 const CommentsBlog = ({ userInfo }) => {
   const navigate = useNavigate();
@@ -66,7 +67,9 @@ const CommentsBlog = ({ userInfo }) => {
     }
   };
 
-  if (isLoading) return <p className="text-center mt-4">در حال بارگذاری...</p>;
+  if (isLoading) return <div className='w-full flex justify-center items-center'>
+    <ClipLoader className='border-2 border-custom-gray-1! dark:border-white-400! border-b-transparent! dark:border-b-transparent!' size={50} />
+  </div>;
 
   return (
     <div className="w-full text-gray-900 dark:text-gray-200">

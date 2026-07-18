@@ -6,6 +6,8 @@ import userImg from '/Images/UserImg.png';
 import closeIcon from '../../../../core/Icons/close-circle.svg';
 import { Plus, X } from 'lucide-react';
 import { ClipLoader } from 'react-spinners';
+import { postAddProfileImage } from '../../../../core/Interceptor/Services/DashboardServices/post';
+import axios from 'axios';
 
 const ProfileImageOption = ({ userInfo, setProfileImageOptOpenStatus, setProfileInfoRender }) => {
   const [deleteCurrentImgVerificationStatus, setDeleteCurrentImgVerificationStatus] = useState(false);
@@ -31,6 +33,11 @@ const ProfileImageOption = ({ userInfo, setProfileImageOptOpenStatus, setProfile
     setImageUrl(url);
     setIsImageLoading(false);
   }
+  const AIImageUrlToFile = async (imageUrl, fileName = 'avatar') => {
+    const response = await axios.get(imageUrl, { responseType: 'blob' });
+    console.log(response.data)
+    // const iBlob = response.data
+  }
 
   return (
     <>
@@ -49,7 +56,7 @@ const ProfileImageOption = ({ userInfo, setProfileImageOptOpenStatus, setProfile
                 <img src={userInfo.userImage.find(item => item.id === selectedProfileImage)?.puctureAddress || userImg} alt="userImg" className='w-25 h-25 rounded-3xl opacity-80' />
                 <div className='w-full flex justify-between items-center'>
                   <button type='button' onClick={() => {
-                    DeleteProfileImage(userInfo.currentPictureAddress)
+                    DeleteProfileImage(selectedProfileImage)
                     setProfileInfoRender(prev => prev + 1)
                   }} className='w-20 h-11 text-[14px] text-white-100 font-medium bg-custom-blue-1 transition-all duration-100 cursor-pointer rounded-2xl hover:bg-custom-blue-2 hover:text-white-200'>حذف</button>
                   <button type='button' onClick={() => { setDeleteCurrentImgVerificationStatus(false) }} className='w-20 h-11 text-[14px] text-custom-gray-5 dark:text-white-300 font-medium border border-custom-gray-5 dark:border-white-300 transition-all duration-100 cursor-pointer rounded-2xl hover:bg-white-600 dark:hover:bg-custom-gray-1'>انصراف</button>
@@ -58,9 +65,18 @@ const ProfileImageOption = ({ userInfo, setProfileImageOptOpenStatus, setProfile
             ) : (<></>)}
           </div>
           <div className='w-full flex justify-center items-center gap-2'>
-            <input type="file" name="imageSelector" id="imageSelector" accept='.jpg,.jpeg,.png,.webp' ref={inpRef} onChange={(e) => {
-              AddProfileImage(e.target.files[0])
-              setProfileInfoRender(prev => prev + 1)
+            <input type="file" name="imageSelector" id="imageSelector" accept='.jpg,.jpeg,.png,.webp' ref={inpRef} onChange={async (e) => {
+              // AddProfileImage(e.target.files[0])
+              try {
+                const response = await postAddProfileImage(e.target.files[0]);
+                console.log(response.data);
+                if (response.data.success === true) {
+                  console.log(response.data.message);
+                  setProfileInfoRender(prev => prev + 1)
+                }
+              } catch (error) {
+                console.log("Error Data: ", error.response.data.message);
+              }
             }} className='hidden' />
             {profileImages.map((image) => (
               <button type='button' key={image.id} onClick={() => {
@@ -93,14 +109,14 @@ const ProfileImageOption = ({ userInfo, setProfileImageOptOpenStatus, setProfile
                         {isImageLoading ? (
                           <ClipLoader className='border-2 border-red-600! border-b-transparent!' size={50} />
                         ) : (
-                          <img src={imageUrl} alt="imgCreatedByAI" onLoad={() => { setIsImageLoading(false) }} className='w-30 h-30 rounded-2xl' />
+                          <img src={imageUrl} alt="درحال ساختن عکس..." onLoad={() => { setIsImageLoading(false) }} className='w-30 h-30 rounded-2xl' />
                         )}
                       </>
                     )}
                   </div>
                   <div className='w-full flex justify-center items-center gap-8'>
                     <button type='button' onClick={() => { createImageWithAI(imgPrompt) }} disabled={imgPrompt == ''} className={`h-11 px-3 text-[15px] text-white-100 font-medium bg-custom-blue-1 transition-all duration-100 cursor-pointer rounded-2xl ${imgPrompt == '' && 'opacity-40'} hover:bg-custom-blue-2 hover:text-white-200`}>تولید عکس</button>
-                    <button type='button' onClick={() => { }} disabled={!imageUrl} className={`h-11 px-3 text-[15px] text-white-100 font-medium bg-custom-blue-1 transition-all duration-100 cursor-pointer rounded-2xl ${!imageUrl && 'opacity-40'} hover:bg-custom-blue-2 hover:text-white-200`}>آپلود عکس</button>
+                    <button type='button' onClick={() => { AIImageUrlToFile(imageUrl) }} disabled={!imageUrl} className={`h-11 px-3 text-[15px] text-white-100 font-medium bg-custom-blue-1 transition-all duration-100 cursor-pointer rounded-2xl ${!imageUrl && 'opacity-40'} hover:bg-custom-blue-2 hover:text-white-200`}>آپلود عکس</button>
                   </div>
                 </div>
               </div>
@@ -111,7 +127,7 @@ const ProfileImageOption = ({ userInfo, setProfileImageOptOpenStatus, setProfile
               SelectProfileImage(selectedProfileImage)
               setProfileImageOptOpenStatus(false)
               setProfileInfoRender(prev => prev + 1)
-            }} className='w-30 h-11 text-[15px] text-white-100 font-medium bg-custom-blue-1 transition-all duration-100 cursor-pointer rounded-2xl hover:bg-custom-blue-2 hover:text-white-200'>تایید عکس</button>
+            }} className='w-30 h-11 text-[15px] text-white-100 font-medium bg-custom-blue-1 transition-all duration-100 cursor-pointer rounded-2xl hover:bg-custom-blue-2 hover:text-white-200'>انتخاب عکس</button>
             <button type='button' onClick={() => { setProfileImageOptOpenStatus(false) }} className='w-30 h-11 text-[15px] text-custom-gray-5 dark:text-white-300 font-medium border border-custom-gray-5 dark:border-white-300 transition-all duration-100 cursor-pointer rounded-2xl hover:bg-white-200 dark:hover:bg-custom-gray-4'>انصراف</button>
           </div>
         </div>
