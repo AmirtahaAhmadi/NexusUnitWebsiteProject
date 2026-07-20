@@ -11,7 +11,10 @@ import {
   GetTicketChatDetail,
   GetTicketAutoComplete,
 } from "../../../core/Interceptor/Services/AddTicketTab/get";
-import { AcceptTicket, CheckExistTicket } from "../../../core/Interceptor/Services/AddTicketTab/patch";
+import {
+  AcceptTicket,
+  CheckExistTicket,
+} from "../../../core/Interceptor/Services/AddTicketTab/patch";
 import {
   CreateTicket,
   SendUserMessage,
@@ -294,8 +297,6 @@ const TicketDetailModal = ({ ticketId, open, onClose, onAccepted }) => {
     }
   };
 
-
-
   if (!open) return null;
 
   const status = getTicketStatus(detail);
@@ -341,8 +342,6 @@ const TicketDetailModal = ({ ticketId, open, onClose, onAccepted }) => {
             >
               {status.label}
             </span>
-
-          
           </div>
         </div>
 
@@ -434,6 +433,7 @@ const TicketDetailModal = ({ ticketId, open, onClose, onAccepted }) => {
 const TicketTab = () => {
   const { userInfo, setProfileInfoRender } = useOutletContext();
 
+  const [allTickets, setAllTickets] = useState([]);
   const [tickets, setTickets] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [search, setSearch] = useState("");
@@ -443,7 +443,14 @@ const TicketTab = () => {
   const searchDebounce = useRef(null);
   const [page, setPage] = useState(1);
   const perPage = 8;
-  const [totalCount, setTotalCount] = useState(0);
+
+  const totalCount = allTickets.length;
+  const totalPages = Math.ceil(totalCount / perPage);
+
+  const applyPage = (list, pageNumber) => {
+    const start = (pageNumber - 1) * perPage;
+    setTickets(list.slice(start, start + perPage));
+  };
 
   const fetchTickets = async (query = "", pageNumber = 1) => {
     setIsLoading(true);
@@ -455,8 +462,6 @@ const TicketTab = () => {
         query: query.trim(),
       });
 
-      console.log(result.data);
-
       const raw = result.data;
 
       const list = Array.isArray(raw)
@@ -467,9 +472,20 @@ const TicketTab = () => {
             ? raw.data
             : [];
 
-      setTickets(list.slice(0, perPage));
-      setPage(pageNumber);
-      setTotalCount(raw.totalCount ?? raw.total ?? raw.count ?? list.length);
+      const serverTotal =
+        (!Array.isArray(raw) &&
+          (raw?.totalCount ?? raw?.total ?? raw?.count)) ||
+        null;
+
+      if (serverTotal && list.length <= perPage) {
+        setAllTickets(new Array(serverTotal).fill(null)); // فقط برای محاسبه‌ی totalPages
+        setTickets(list);
+        setPage(pageNumber);
+      } else {
+        setAllTickets(list);
+        setPage(pageNumber);
+        applyPage(list, pageNumber);
+      }
     } catch (err) {
       console.log(err);
     } finally {
@@ -493,12 +509,15 @@ const TicketTab = () => {
     };
   }, []);
 
-  const totalPages = Math.ceil(totalCount / perPage);
-
   const handlePagination = (newPage) => {
     const pageNumber = newPage.selected + 1;
-    setPage(pageNumber);
-    fetchTickets(search, pageNumber);
+
+    if (allTickets.length > 0 && allTickets[0] !== null) {
+      setPage(pageNumber);
+      applyPage(allTickets, pageNumber);
+    } else {
+      fetchTickets(search, pageNumber);
+    }
   };
 
   const handleSearchChange = (e) => {
@@ -683,11 +702,11 @@ const TicketTab = () => {
         </div>
       )}
 
-      {tickets.length != 0 && totalPages > 1 && (
+      {totalCount !== 0 && totalPages > 1 && (
         <div className="flex flex-wrap items-center justify-center gap-2 mt-4 w-full">
           <ReactPaginate
             pageCount={totalPages}
-            forcePage={page !== 0 ? page - 1 : 0}
+            forcePage={page - 1}
             onPageChange={handlePagination}
             previousLabel={
               <img
