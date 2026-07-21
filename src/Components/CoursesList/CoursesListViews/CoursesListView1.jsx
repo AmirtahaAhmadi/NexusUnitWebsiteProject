@@ -1,49 +1,65 @@
-import React from 'react';
-import { Card } from '../../Card';
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Card } from "../../Card";
 
 const CoursesListView1 = ({ courses }) => {
+  const [selectedIds, setSelectedIds] = useState([]);
+  const nav = useNavigate();
+
+  const handleToggleCompare = (courseId) => {
+    setSelectedIds((prev) => {
+      if (prev.includes(courseId)) {
+        return prev.filter((id) => id !== courseId);
+      }
+      if (prev.length >= 2) return prev; 
+      return [...prev, courseId];
+    });
+  };
+
+  const handleCompareClick = () => {
+    if (selectedIds.length === 2) {
+      nav(`/courseComparison?id1=${selectedIds[0]}&id2=${selectedIds[1]}`);
+    }
+  };
+
   return (
     <>
-      <div className='w-full [1440px]:h-97.25 flex md:flex-wrap max-md:flex-col justify-between items-center gap-3 max-md:gap-5'>
+      <div className="w-full [1440px]:h-97.25 flex md:flex-wrap max-md:flex-col justify-between items-center gap-3 max-md:gap-5">
         {courses.map((course) => (
-          // <div key={course.courseId} className='w-74 max-md:w-100 max-sm:w-74 h-97.25 max-md:h-120 max-sm:h-97.25 p-3 flex flex-col justify-between items-center bg-white-100 text-custom-gray-1 shadow-[0px_0px_15px_0px_#e1e1e1] transition-all duration-150 rounded-3xl hover:-translate-y-2'>
-          //   <div className='w-full h-45 max-md:h-60 max-sm:h-45 cursor-pointer rounded-[20px]'><img src={courseImg} alt="courseImg" className='w-full h-full cursor-pointer rounded-[20px]' /></div>
-          //   <div className='w-full'>
-          //     <p className='text-[16px] font-bold'>{course.title}</p>
-          //   </div>
-          //   <div className='w-full h-10 px-1 flex justify-around items-center bg-white-400 rounded-3xl'>
-          //     <div className='flex items-center gap-1'>
-          //       <img src={noteIcon} alt="noteIcon" className='w-3.5 h-3.5' />
-          //       <p className='text-[12px]'>202 درس</p>
-          //     </div>
-          //     <div className='flex items-center gap-1'>
-          //       <img src={timeIcon} alt="timeIcon" className='w-3.5 h-3.5' />
-          //       <p className='text-[12px]'>14 درس</p>
-          //     </div>
-          //     <div className='flex items-center gap-1'>
-          //       <img src={calenderIcon} alt="calenderIcon" className='w-3.5 h-3.5' />
-          //       <p className='text-[12px]'>{dateToLocalFunction(course.startTime)}</p>
-          //     </div>
-          //   </div>
-          //   <div className='w-full flex justify-between items-center'>
-          //     <p className='text-[14px] font-bold'>مدرس: {course.teacherName}</p>
-          //     <p className='text-[14px]'>{course.capacity} دانش آموز</p>
-          //   </div>
-          //   <div className='w-full flex justify-between items-center'>
-          //     <div className='bg-white-100 rounded-3xl'>
-          //       <div className='w-12.75 h-8 px-1 flex justify-around items-center bg-custom-red-2 text-custom-red-1 transition-all duration-100 cursor-pointer rounded-3xl hover:bg-custom-red-3'>
-          //         <img src={likeIcon} alt="likeIcon" className='w-4 h-4' />
-          //         <p className='pt-px text-[14px]'>{course.likeCount}</p>
-          //       </div>
-          //     </div>
-          //     <p className='text-[13px]'><span className='text-custom-blue-1 text-[16px]'>{course.cost}</span> تومان</p>
-          //   </div>
-          // </div>
-          <Card course={course} />
+          <Card
+            key={course.courseId}
+            course={course}
+            isCompareSelected={selectedIds.includes(course.courseId)}
+            onToggleCompare={handleToggleCompare}
+            compareDisabled={selectedIds.length >= 2}
+          />
         ))}
       </div>
+
+      {/* نوار شناور مقایسه */}
+      {selectedIds.length > 0 && (
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-120 flex justify-between items-center gap-3 px-5 py-3 max-[400px]:px-3 max-[400px]:py-2 bg-white-100 dark:bg-custom-gray-6 shadow-[0px_0px_20px_0px_#00000022] rounded-3xl">
+          <p className="text-[13px] max-[400px]:text-[12px] text-custom-gray-1 dark:text-white-400">
+            {selectedIds.length} از ۲ دوره انتخاب شد
+          </p>
+          <button
+            type="button"
+            onClick={handleCompareClick}
+            disabled={selectedIds.length !== 2}
+            className={`px-4 py-2 max-[400px]:px-3 max-[400px]:py-1.5 text-[13px] max-[400px]:text-[12px] rounded-2xl transition-all duration-150 cursor-pointer
+              ${
+                selectedIds.length === 2
+                  ? "bg-custom-blue-1 text-white hover:opacity-90"
+                  : "bg-white-400 dark:bg-custom-gray-2 text-custom-gray-4 dark:text-white-300 cursor-not-allowed"
+              }
+            `}
+          >
+            مقایسه دوره‌ها
+          </button>
+        </div>
+      )}
     </>
-  )
-}
+  );
+};
 
 export default CoursesListView1;
