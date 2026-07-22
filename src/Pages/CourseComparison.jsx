@@ -97,7 +97,7 @@ const CourseComparison = () => {
       />
 
       <div className="p-5 max-md:p-4 max-[380px]:p-3 border-b border-white-400 dark:border-custom-gray-2">
-        <h2 className="font-bold text-xl max-md:text-base max-[380px]:text-sm text-center line-clamp-2">
+        <h2 className="font-bold text-xl max-md:text-base max-[380px]:text-sm text-center text-custom-gray-1 dark:text-white-400 line-clamp-2">
           {course.title}
         </h2>
       </div>
@@ -152,7 +152,7 @@ const CourseComparison = () => {
 
         {!loading && !error && courses.length === 2 && (
           <>
-            <div className="hidden md:flex items-center justify-center gap-x-0">
+            <div className="hidden md:flex justify-center items-center gap-x-0">
               {renderCard(courses[0])}
 
               <div className="shrink-0 flex items-center justify-center px-6 max-lg:px-5 select-none">
