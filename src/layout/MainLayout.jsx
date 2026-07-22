@@ -4,7 +4,7 @@ import ScrollToTopButton from '../Components/ScrollToTopButton';
 
 const MainLayout = () => {
   return (
-    <div>
+    <div className=''>
       <Outlet />
       <ScrollToTopButton />
     </div>

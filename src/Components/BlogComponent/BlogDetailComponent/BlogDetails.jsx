@@ -1,12 +1,14 @@
 import React from "react";
-
 import { Link, Outlet, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { NewsBlogDetail } from "../../../core/Interceptor/Services/BlogDetailsServices/get";
+import {
+  NewsBlogDetail,
+  GetNewsComments,
+} from "../../../core/Interceptor/Services/BlogDetailsServices/get";
 import photo2 from "../../../assets/Rectangle 34.png";
 import eyes from "../../../assets/eye.png";
 import calender from "../../../assets/calendar-2.png";
-import face from "../../../assets/Rectangle 16.png";
+import face from "../../../assets/Unsplash-Avatars_0005s_0017_harps-joseph-tAvpDE7fXgY-unsplash(1).png";
 import share from "../../../assets/share.png";
 import vidio from "../../../assets/Frame.png";
 import face2 from "../../../assets/Unsplash-Avatars_0005s_0017_harps-joseph-tAvpDE7fXgY-unsplash(1).png";
@@ -21,67 +23,62 @@ import Footer from "../../Footer/Footer";
 import * as Yup from "yup";
 import { Field, Form, Formik, ErrorMessage } from "formik";
 import { getUserProfileInfo } from "../../../core/Interceptor/Services/DashboardServices/get";
-import { addComment } from "../../../core/Interceptor/Services/BlogDetailsServices/post";
-import { AddFavoriteNewsCall } from "../../../apiCore/post/Add&deleteFavoriteNews/AddFavoriteNewsCall";
-// import Like1 from "../../../icons/Like";
+import {
+  addComment,
+  addNewsLike,
+  addCommentLike,
+  addCommentDissLike,
+  addReplyComment,
+  deleteCommentLike,
+} from "../../../core/Interceptor/Services/BlogDetailsServices/post";
 import Hearts from "../../../icons/Hearts";
-import NewsFavorite from "./NewsFavorite";
-const CoursesPage = () => {
-    const { id } = useParams();
+import { Heart, ThumbsDown } from "lucide-react";
 
-
-
-
-
+const Blogdetail = () => {
   const [visibleCount, setVisibleCount] = useState(3);
-  const [isLoadingid, setIsLoadingid] = useState(false);
   const [userInfo, setUserInfo] = useState({});
-  const [BlogDetails, setBlogDetails] = useState([]);
+  const [BlogDetails, setBlogDetails] = useState(null);
   const [isLoadingDetail, setIsLoadingDetail] = useState(false);
   const [BlogComment, setBlogComment] = useState([]);
   const [isLoadingComment, setisLoadingComment] = useState(false);
+  const [newsLikeCount, setNewsLikeCount] = useState(0);
+  const [newsLikeStatus, setNewsLikeStatus] = useState(null);
+  const [isLikeLoading, setIsLikeLoading] = useState(false);
+  const [activeReplyId, setActiveReplyId] = useState(null);
 
+  const { id } = useParams();
 
-
-
-
-
-  const dateToLocal = (a) => {
-    const d = new Date(a);
-    return d.toLocaleDateString("fa-IR");
-  };
+  const dateToLocal = (a) => new Date(a).toLocaleDateString("fa-IR");
 
   const validationSchema = Yup.object({
+    title: Yup.string().required("عنوان الزامی است"),
     describe: Yup.string().required("متن کامنت الزامی است"),
   });
 
+  const replyValidationSchema = Yup.object({
+    describe: Yup.string().required("متن پاسخ الزامی است"),
+  });
+
   const initialValues = {
+    title: "",
     describe: "",
   };
-
-
-
-
   const fetchUserInfo = async () => {
-    setIsLoadingid(true);
     try {
       const response = await getUserProfileInfo();
       setUserInfo(response.data);
     } catch (error) {
       console.error(error);
-    } finally {
-      setIsLoadingid(false);
     }
   };
-  
 
   const fetchDetail = async (Id) => {
     setIsLoadingDetail(true);
     try {
       const response = await NewsBlogDetail({ Id: Id });
-      const newsItem = response.data.news.find((item) => item.id === Id);
-      setBlogDetails(newsItem);
-      // console.log("news",newsItem)
+      const newsItem = response.data?.news?.find((item) => item.id === Id);
+      setBlogDetails(newsItem || null);
+      setNewsLikeCount(newsItem?.currentLikeCount || 0);
     } catch (error) {
       console.error(error);
     } finally {
@@ -92,36 +89,129 @@ const CoursesPage = () => {
   const fetchBlogComment = async (newsId) => {
     setisLoadingComment(true);
     try {
-      const response = await NewsBlogDetail({ NewsId: newsId });
-      setBlogComment(response.data.news);
-      return response.data;
+      const response = await GetNewsComments({ NewsId: newsId });
+      const comments =
+        response.data?.comments ||
+        response.data?.data ||
+        (Array.isArray(response.data) ? response.data : []);
+      setBlogComment(comments);
     } catch (error) {
       console.error(error);
+      setBlogComment([]);
     } finally {
       setisLoadingComment(false);
     }
   };
 
+  const handleNewsLike = async () => {
+    if (isLikeLoading) return;
+    setIsLikeLoading(true);
+    try {
+      await addNewsLike(id);
+      if (newsLikeStatus === "like") {
+        setNewsLikeCount((prev) => prev - 1);
+        setNewsLikeStatus(null);
+      } else {
+        setNewsLikeCount((prev) => prev + 1);
+        setNewsLikeStatus("like");
+      }
+    } catch (error) {
+      console.error("خطا در لایک:", error.response?.data);
+    } finally {
+      setIsLikeLoading(false);
+    }
+  };
+
+  const handleCommentLike = async (commentId, type) => {
+    const isOptimistic = String(commentId).length === 13;
+    if (isOptimistic) return;
+
+    const comment = BlogComment.find((c) => c.id === commentId);
+
+    if (type === "like") {
+      const alreadyLiked = comment?.currentUserIsLike;
+      setBlogComment((prev) =>
+        prev.map((c) =>
+          c.id === commentId
+            ? {
+                ...c,
+                likeCount: Math.max(
+                  (c.likeCount || 0) + (alreadyLiked ? -1 : 1),
+                  0,
+                ),
+                currentUserIsLike: !alreadyLiked,
+              }
+            : c,
+        ),
+      );
+      try {
+        if (alreadyLiked) {
+          await deleteCommentLike(comment.currentUserLikeId);
+        } else {
+          await addCommentLike(commentId, "Like");
+        }
+      } catch (error) {
+        const msg = error.response?.data?.message || "";
+        if (msg.includes("قبلا ثبت شده")) return;
+        setBlogComment((prev) =>
+          prev.map((c) =>
+            c.id === commentId
+              ? {
+                  ...c,
+                  likeCount: Math.max(
+                    (c.likeCount || 0) + (alreadyLiked ? 1 : -1),
+                    0,
+                  ),
+                  currentUserIsLike: alreadyLiked,
+                }
+              : c,
+          ),
+        );
+      }
+    } else {
+      const alreadyDissLiked = comment?.currentUserIsDissLike;
+      setBlogComment((prev) =>
+        prev.map((c) =>
+          c.id === commentId
+            ? {
+                ...c,
+                dissLikeCount: Math.max(
+                  (c.dissLikeCount || 0) + (alreadyDissLiked ? -1 : 1),
+                  0,
+                ),
+                currentUserIsDissLike: !alreadyDissLiked,
+              }
+            : c,
+        ),
+      );
+      try {
+        await addCommentDissLike(commentId);
+      } catch (error) {
+        const msg = error.response?.data?.message || "";
+        if (msg.includes("قبلا ثبت شده")) return;
+        setBlogComment((prev) =>
+          prev.map((c) =>
+            c.id === commentId
+              ? {
+                  ...c,
+                  dissLikeCount: Math.max(
+                    (c.dissLikeCount || 0) + (alreadyDissLiked ? 1 : -1),
+                    0,
+                  ),
+                  currentUserIsDissLike: alreadyDissLiked,
+                }
+              : c,
+          ),
+        );
+      }
+    }
+  };
+
   const handleSubmitComment = async (values, { resetForm }) => {
     try {
-      const response = await addComment(
-        id,
-        "",
-        "",
-        values.describe,
-        userInfo.id,
-      );
+      await addComment(id, "", values.title, values.describe, userInfo.id);
 
-      console.log("جواب سرور:", response.data);
-
-      const newComment = {
-        id: Date.now().toString(),
-        title: values.title,
-        describe: values.describe,
-        addUserFullName: userInfo.userName || "کاربر",
-        currentLikeCount: 0,
-      };
-      setBlogComment((prev) => [newComment, ...prev]);
+      await fetchBlogComment(id);
 
       resetForm();
     } catch (error) {
@@ -129,299 +219,414 @@ const CoursesPage = () => {
     }
   };
 
+  const handleSubmitReply = async (commentId, values, { resetForm }) => {
+    try {
+      await addReplyComment(id, commentId, values.describe, userInfo.id);
+      const newReply = {
+        id: Date.now().toString(),
+        describe: values.describe,
+        addUserFullName: userInfo.userName || "کاربر",
+        likeCount: 0,
+      };
+      setBlogComment((prev) =>
+        prev.map((c) =>
+          c.id === commentId
+            ? { ...c, replies: [...(c.replies || []), newReply] }
+            : c,
+        ),
+      );
+      resetForm();
+      setActiveReplyId(null);
+    } catch (error) {
+      console.error("خطا در ارسال پاسخ:", error.response?.data);
+    }
+  };
+
   useEffect(() => {
     fetchUserInfo();
+  }, []);
+  useEffect(() => {
     fetchDetail(id);
-       fetchBlogComment(id);
   }, [id]);
-
-
-
-
-
-
+  useEffect(() => {
+    fetchBlogComment(id);
+  }, [id]);
 
   return (
     <>
-      <div className="flex justify-center borde border-red-600">
+      <div className="w-full max-w-400 pt-8 flex justify-center items-center m-auto">
         <Navbar />
       </div>
-      <div className="w-full max-w-400 pt-8 flex justify-center items-center m-auto border border-red-800">
-        <div className="w-full h-fit flex justify-center mt-8 ">
-          <Outlet />
 
-          <div className="flex w-full h-fit justify-center flex-col">
-            {!isLoadingDetail && BlogDetails ? (
-              <>
-                <div className="  text-black w-7xl h-85  flex gap-8  justify-center md:mr-30  max-2xl:w-2xl max-2xl:flex max-2xl:justify-center max-md:flex max-md:flex-col max-md:mr-30 max-sm:mr-15 max-md:mt-5 ">
-                  
-                   <div className="relative border border-green-950">
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-20 pt-8 max-w-screen-2xl mx-auto">
+        <Outlet />
 
-                    <img
-                    src={photo2}
-                    alt=""
-                    className="w-128.75  mr-47.75 2xl:w-128.75 lg:w-100 lg:mr-0 md:mr-0  sm:w-60 sm:mr-0  max-2xl:w-50 max-2xl:mr-90 max-md:mr-0   "
-                  />
-
-                  <div className="absolute top-3 right-3"><NewsFavorite ID={id}/></div>
-
-
-
+        {!isLoadingDetail && BlogDetails ? (
+          <>
+            <div className="flex flex-col md:flex-row gap-8 mt-8 items-start justify-center">
+              <div className="relative w-full md:w-1/2">
+                <img
+                  src={photo2}
+                  alt=""
+                  className="w-full h-auto rounded-2xl object-cover"
+                />
+                <div className="absolute flex items-center rounded-3xl right-4 top-4 bg-white py-2 px-3 gap-1">
+                  <div className="w-6 select-none">
+                    <Hearts />
+                  </div>
+                  <div className="text-khoshRed">12</div>
                 </div>
-                  
-                
-                 
-                  <div className="flex flex-col 2xl:w-200 md:w-100">
-                    <div className="flex flex-col w-183.25 h-64.5 gap-3">
-                      <h2 className="text-[32px] 2xl:w-200 md:w-100 sm:w-80 max-2xl:w-50">
-                        {BlogDetails.title}
-                      </h2>
-                      <p className="lg:w-125   md:w-80 sm:w-60 max-2xl:w-50">
-                        {BlogDetails.describe}
-                      </p>
+              </div>
+              <div className="flex flex-col gap-4 w-full md:w-1/2">
+                <h2 className="text-2xl sm:text-3xl xl:text-[32px] font-bold dark:text-white-400">
+                  {BlogDetails.title}
+                </h2>
+                <p className="text-base text-gray-600 dark:text-white-300">
+                  {BlogDetails.describe}
+                </p>
+                <div className="flex justify-between items-center flex-wrap gap-4 mt-2">
+                  <div className="flex gap-4 flex-wrap">
+                    <div className="flex items-center gap-1">
+                      <img src={eyes} alt="" className="w-4 h-4" />
+                      <span className="text-custom-blue-1 text-sm">
+                        {BlogDetails.currentView} بازدید
+                      </span>
                     </div>
-                    <div className="flex flex-wrap justify-between 2xl:w-200 lg:w-125 md:w-90 sm:w-90 max-2xl:w-90 max-md:hidden w-175">
-                      <div className="flex flex-wrap gap-6">
-                        <div className="flex-wrap flex gap-">
-                          <img src={eyes} alt="" className="w-3.5 h-3.5 mt-1" />
-                          <h3 className="text-custom-blue-1">
-                            {BlogDetails.currentView} بازدید
-                          </h3>
-                        </div>
-                        <div className="flex flex-wrap gap-4 text-custom-blue-2 ">
-                          <h2 className=" text-custom-blue-2 flex-wrap flex">
-                            <img
-                              src={calender}
-                              alt=""
-                              className="w-3.5 h-3.5 mt-1"
-                            />
-                            {dateToLocal(BlogDetails.insertDate)}
-                          </h2>
-                        </div>{" "}
-                      </div>
-                      <div
-                        className="flex flex-wrap w-46.5 h-16 shadow-[0px_0px_50px_0px_#0000000D] rounded-2xl gap-4
-"
+                    <div className="flex items-center gap-1">
+                      <img src={calender} alt="" className="w-4 h-4" />
+                      <span className="text-custom-blue-2 text-sm">
+                        {dateToLocal(BlogDetails.insertDate)}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 shadow-[0px_0px_50px_0px_#0000000D] rounded-2xl px-3 py-2 dark:bg-custom-gray-6">
+                    <img src={face} alt="" className="w-10 h-10 rounded-xl" />
+                    <Link
+                      to={`/teacherDetail/${BlogDetails.addUserId}`}
+                      className="text-BigText dark:text-AsatidBartar text-[16px] font-bold"
+                    >
+                      {BlogDetails.addUserFullName}
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex justify-center mt-10">
+              <div className="w-full max-w-4xl flex flex-col gap-6">
+                <h1 className="text-BigText text-2xl font-bold dark:text-white-400">
+                  چگونه اموزش ببینیم ؟
+                </h1>
+                <p className="text-Text text-[16px] leading-8 dark:text-white-300">
+                  فرض کنید شما در حال خواندن یک کتاب هستید، در صفحه 30 یک چیزی
+                  را متوجه نشدین...
+                </p>
+                <p className="text-Text text-[16px] leading-8 dark:text-white-300">
+                  افزایش انرژی: کافئین به‌عنوان یک محرک عصبی عمل می‌کند...
+                </p>
+              </div>
+            </div>
+
+            <div className="flex justify-center mt-8">
+              <div className="w-full max-w-4xl rounded-3xl overflow-hidden">
+                <img src={vidio} alt="" className="w-full" />
+              </div>
+            </div>
+
+            <div className="flex justify-center mt-8">
+              <div className="w-full max-w-4xl flex flex-col gap-4">
+                <p className="text-Text text-[16px] dark:text-white-400">
+                  مثال برای آموزش از روی کتاب بود ولی برای ویدئو یا پادکست هم
+                  صدق میکند.
+                </p>
+                <p className="text-Text text-[16px] dark:text-white-200">
+                  امیدوارم مقاله مفیدی برای شما واقع بوده باشه.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex justify-center mt-6">
+              <div className="w-full max-w-4xl flex justify-between items-center bg-white-400 dark:bg-custom-gray-1 rounded-2xl px-6 py-4 flex-wrap gap-4">
+                <div className="flex items-center gap-2">
+                  <img src={share} alt="" className="h-5 w-5" />
+                  <span className="font-bold text-Text text-[16px]">
+                    اشتراک گذاری
+                  </span>
+                </div>
+                <div className="flex gap-4">
+                  <img src={faceBook} alt="" />
+                  <img src={toueter} alt="" />
+                  <img src={instagram} alt="" />
+                </div>
+              </div>
+            </div>
+
+            <div className="flex justify-center mt-6">
+              <div className="w-full max-w-4xl flex justify-between items-center flex-wrap gap-4">
+                <div className="flex items-center gap-4 flex-wrap">
+                  <img src={star} alt="" className="h-6" />
+                  <span className="text-BigText text-[16px] font-medium dark:text-white-400">
+                    امتیاز {BlogDetails.currentView} نفر
+                  </span>
+                  <button className="px-4 py-2 rounded-[80px] text-[12px] text-white-100 bg-BlueForSomeicons">
+                    ثبت دیدگاه
+                  </button>
+                </div>
+                <div className="flex items-center gap-4 flex-wrap">
+                  <span className="font-medium text-[16px] text-Text dark:text-white-400">
+                    آیا از این مقاله راضی بودید؟
+                  </span>
+                  <button
+                    onClick={handleNewsLike}
+                    disabled={isLikeLoading}
+                    className={`flex items-center gap-1.5 rounded-[50px] px-4 py-2 transition-colors duration-200 ${newsLikeStatus === "like" ? "bg-green-100 text-green-600" : "bg-[#eceff1] text-gray-600"}`}
+                  >
+                    <Heart
+                      className={`w-5 h-5 transition-colors ${
+                        BlogDetails.currentUserIsLike
+                          ? "text-red-500 fill-red-500"
+                          : "text-gray-400 fill-none"
+                      }`}
+                    />{" "}
+                    <span>{newsLikeCount}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex justify-center mt-10 mb-10">
+              <div className="w-full max-w-4xl shadow-[0px_0px_50px_0px_#0000000D] rounded-3xl p-6 flex flex-col gap-6">
+                <h2 className="font-bold text-2xl text-center dark:text-white-400">
+                  نظر کاربران درباره این مقاله
+                </h2>
+
+                <Formik
+                  initialValues={initialValues}
+                  validationSchema={validationSchema}
+                  onSubmit={handleSubmitComment}
+                >
+                  <Form className="flex flex-col gap-4">
+                    <Field
+                      type="text"
+                      name="title"
+                      placeholder="عنوان دیدگاه"
+                      className="w-full rounded-[10px] border-2 border-[#cfd8dc] p-3 outline-none dark:bg-custom-gray-6"
+                    />
+
+                    <ErrorMessage
+                      name="title"
+                      component="span"
+                      className="text-red-700"
+                    />
+                    <Field
+                      as="textarea"
+                      name="describe"
+                      placeholder="متن کامنت"
+                      className="w-full h-25 text-[16px] rounded-[10px] resize-none dark:bg-custom-gray-6 outline-0 border-2 border-[#cfd8dc] text-gray-400 p-3"
+                    />
+                    <ErrorMessage
+                      name="describe"
+                      component="span"
+                      className="text-red-700"
+                    />
+                    <div className="flex justify-center">
+                      <button
+                        type="submit"
+                        className="px-6 py-3 rounded-[80px] text-[12px] text-white-100 bg-BlueForSomeicons"
                       >
-                        <img
-                          src={face}
-                          alt=""
-                          className="w-37.5 h-37.5 -mr-10.5 -mt-10.5 rounded-2xl"
-                        />
-                        <h3 className="text-BigText text-[16px] font-bold flex items-center mb-10.25 -mr-7.25">
-                          {BlogDetails.addUserFullName}
-                        </h3>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="w-full h-fit flex justify-center">
-                  <div className="w-210.5 h-140.25 flex flex-col justify-center max-sm:mt-20 max-sm:mb-20">
-                    <h1 className="text-BigText text-2xl font-bold">
-                      چگونه اموزش ببینیم ؟
-                    </h1>
-
-                    <h2 className="text-Text text-[16px] ">
-                      فرض کنید شما در حال خواندن یک کتاب هستید، در صفحه 30 یک
-                      چیزی را متوجه نشدین. در حالت عادی شما به یک صفحه قبل
-                      میروید و دوباره خواندن را شروع میکنید و فرض کنید در صفحه
-                      40 هم دقیقا همین اتفاق میافتد و به یک صفحه قبل برمیگردید و
-                      دوباره خواندن را شروع میکنید و تا رسیدن به آخرین صفحه این
-                      کتاب این چرخه بارها و بارها اتفاق میافتد. نکته و البته
-                      جواب ما اینجاست که شما اگر در صفحه 30 نکته را متوجه نشدین،
-                      برای رسیدن به درک عمیق باید به جای صفحه قبلی، به صفحه 1
-                      کتاب برگردین و کتاب را از اول دوباره بخوانید، دوباره اگر
-                      در صفحه 50 نکته ای را متوجه نشدین، دوباره کتاب را از اول
-                      شروع کنید. شما تا پایان این کتاب به درک عمیق اون مطلبی که
-                      قرار بود آموزش ببینید میرسید.
-                    </h2>
-                    <h2 className="text-Text text-[16px] ">
-                      افزایش انرژی: کافئین به‌عنوان یک محرک عصبی عمل می‌کند و با
-                      ورود به جریان خون، کافئین به مغز می‌رود و سیستم عصب مرکزی
-                      را تحریک می‌کند. این احتشام ممکن است احساس افزایش انرژی و
-                      کاهش خستگی را در شما به ارمغان بیاورد.
-                    </h2>
-                  </div>
-                </div>
-                <div className="w-full h-fit flex justify-center">
-                  <div className="w-210.5 h-120 rounded-3xl flex justify-center">
-                    <img src={vidio} alt="" />
-                  </div>
-                </div>
-                <div className="w-full h-fit flex justify-center mt-5 max-md:mt-20  ">
-                  <div className="flex justify-center w-210.5 h-32 flex-col gap-4">
-                    <h3 className="font-normal text-[16px] text-Text">
-                      {" "}
-                      مثال برای آموزش از روی کتاب بود ولی برای ویدئو یا پادکست
-                      یا هر آنچه که میتوانید از آن مطلبی یاد بگیرید هم صدق
-                      میکند. شما در مثال بالا با هر بار از نو آموزش دیدن، هم
-                      مطلب را مرور میکنید و هم نکته هایی مهم که در طول آموزش
-                      متوجه نشده بودین را متوجه میشوید و این اصل قضیه است.
-                    </h3>
-                    <h3 className="font-normal text-[16px] text-Text">
-                      {" "}
-                      امیدوارم مقاله مفیدی برای شما واقع بوده باشه.
-                    </h3>
-                  </div>
-                </div>
-                <div className="w-full h-fit flex justify-center flex-wrap">
-                  <div className="w-210.5 h-16 flex flex-wrap justify-between bg-white-400 rounded-2xl pt-4 pr-6 pb-4 pl-6">
-                    <div className="flex flex-wrap gap-1">
-                      <img src={share} alt="" className="h-5 w-5" />
-                      <h2 className="font-bold text-Text text-[16px]">
-                        اشتراک گذاری
-                      </h2>
-                    </div>
-                    <div className="flex flex-wrap gap-4">
-                      <img src={faceBook} alt="" />
-                      <img src={toueter} alt="" />
-                      <img src={instagram} alt="" />
-                    </div>
-                  </div>
-                </div>
-                <div className="w-full h-fit flex justify-center mt-5 ">
-                  <div className="w-210.5 h-12 flex flex-wrap justify-between ">
-                    <div className="flex flex-wrap w-100 h-13 gap-4 ">
-                      <img src={star} alt="" className="w-38 h-6" />
-                      <h3 className="text-BigText text-[16px] font-medium  mt-0.5">
-                        امتیار{BlogDetails.currentView}نفر
-                      </h3>
-                      <button className="w-20.25 h-8 rounded-[80px] pt-1.75 pr-1.5 pb-1.5 pl-1.5 text-[12px] text-white-100 bg-BlueForSomeicons  ">
-                        ثبت دیدگاه
+                        ارسال
                       </button>
                     </div>
-                    <div className="flex flex-wrap gap-6  -mt-4">
-                      <h2 className="font-medium text-[16px] text-Text ">
-                        آیا از این مقاله راضی بودید؟
-                      </h2>
-                      <div className="flex flex-wrap  gap-4">
-                        <div className="w-20.75 h-12 flex flex-wrap gap-1.5 bg-[#eceff1] rounded-[50px] ">
-                          <div className="group-hover:-translate-y-1 pb-2 group-hover:-rotate-20 transition-all flex flex-wrap items-center mr-4">
-                            {/* <Like1 /> */}
-                          </div>
-                          <h3 className=" mt-3">
-                            {" "}
-                            {BlogDetails.currentLikeCount}
-                          </h3>
-                        </div>
-                        <div className="w-20.75 h-12 flex flex-wrap gap-1.5 bg-[#eceff1] rounded-[50px]">
-                          <div className="group-hover:-translate-y-1 pb-2 group-hover:-rotate-20 transition-all flex flex-wrap items-center mr-4">
-                             {/* <Disslike /> */}
-                          </div>
-                          <h3 className=" mt-3">
-                            {" "}
-                            {BlogDetails.currentDissLikeCount}
-                          </h3>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                  </Form>
+                </Formik>
 
-                <div className="w-full h-fit flex flex-col  mt-10">
-                  <div className="flex justify-center">
-                    <div className="flex w-210 h-fit shadow-[0px_0px_50px_0px_#0000000D] flex-col rounded-3xl md:w-175 sm:w-160 max-2xl:w-140 max-xl:w-120 max-lg:w-110 max-md:w-100 max-sm:w-80">
-                      <h2 className="font-bold text-2xl flex justify-center mt-7">
-                        نظر کاربران درباره این مقاله
-                      </h2>
+                <div className="flex flex-col gap-5">
+                  {isLoadingComment ? (
+                    <p className="text-green-400 text-center">
+                      درحال فراخوانی دیتا
+                    </p>
+                  ) : BlogComment.length === 0 ? (
+                    <p className="text-center text-gray-400">
+                      هنوز نظری ثبت نشده است.
+                    </p>
+                  ) : (
+                    <>
+                      {BlogComment.slice(0, visibleCount).map((comment) => (
+                        <div
+                          key={comment.id}
+                          className="flex flex-col gap-2 border-b pb-4"
+                        >
+                          <div className="flex justify-between items-center flex-wrap gap-2">
+                            <div className="flex items-center gap-3">
+                              <img
+                                src={face2}
+                                alt=""
+                                className="w-10 h-10 rounded-full"
+                              />
+                              <span className="text-black dark:text-white-400">
+                                {comment.userFullName ||
+                                  comment.addUserFullName}
+                              </span>
+                            </div>
+                            <span className="text-Text dark:text-white-400 text-sm">
+                              {comment.inserDate
+                                ? dateToLocal(comment.inserDate)
+                                : "2 روز پیش"}
+                            </span>
+                          </div>
 
-                      <Formik
-                        initialValues={initialValues}
-                        validationSchema={validationSchema}
-                        onSubmit={handleSubmitComment}
-                      >
-                        <Form className="flex flex-col justify-center gap-5 mt-10">
-                          <Field
-                            as="textarea"
-                            name="describe"
-                            placeholder="متن کامنت"
-                            className="w-194.75 text-[16px] h-25 rounded-[10px] outline-0 border-2 border-[#cfd8dc] text-gray-400 flex justify-center mr-3.5 pr-2 md:w-165 sm:w-140 max-2xl:w-120 max-xl:w-110 max-lg:w-100 max-md:w-90 max-sm:w-70"
-                          />
-                          <ErrorMessage
-                            name="describe"
-                            component="span"
-                            className="text-red-700 mr-14"
-                          />
-                          <div className="flex justify-center md:w-165 sm:w-140 max-2xl:w-120 max-xl:w-110 max-lg:w-100 max-md:w-90 max-sm:w-70">
+                          {comment.title && (
+                            <h3 className="font-bold text-lg dark:text-white-400">
+                              {comment.title}
+                            </h3>
+                          )}
+
+                          <p className="text-Text dark:text-shadow-custom-blue-3-dark text-sm leading-7">
+                            {comment.describe}
+                          </p>
+                          <div className="flex gap-4">
                             <button
-                              type="submit"
-                              className="w-21 h-12 rounded-[80px] pt-3 pr-6 pb-2.5 pl-6 text-[12px] text-white-100 bg-BlueForSomeicons flex justify-center"
+                              onClick={() =>
+                                handleCommentLike(comment.id, "like")
+                              }
+                              className={`flex items-center gap-1 transition-opacity ${comment.currentUserIsLike ? "opacity-50" : "hover:opacity-75"}`}
                             >
-                              ارسال
+                              <span className="text-custom-red-1 text-[16px]">
+                                {comment.likeCount || 0}
+                              </span>
+                              <img src={hart} alt="" className="w-4 h-4" />
+                            </button>
+                            <button
+                              onClick={() =>
+                                handleCommentLike(comment.id, "dislike")
+                              }
+                              className={`flex items-center gap-1 transition-opacity ${comment.currentUserIsDissLike ? "opacity-50" : "hover:opacity-75"}`}
+                            >
+                              <span className="text-Text text-[16px]">
+                                {comment.dissLikeCount || 0}
+                              </span>
+                              <span className="text-[14px]">
+                                <ThumbsDown className="w-4 h-4 text-red-500" />
+                              </span>
+                            </button>
+                            <button
+                              onClick={() =>
+                                setActiveReplyId(
+                                  activeReplyId === comment.id
+                                    ? null
+                                    : comment.id,
+                                )
+                              }
+                              className="flex items-center gap-1 cursor-pointer hover:opacity-75 transition-opacity"
+                            >
+                              <span className="text-Text text-[16px] dark:text-white-400">
+                                پاسخ
+                              </span>
+                              <img src={message} alt="" className="w-4 h-4" />
                             </button>
                           </div>
-                        </Form>
-                      </Formik>
 
-                      <div className="flex flex-col gap-5 mt-5">
-                        {isLoadingComment ? (
-                          <p className="text-green-400">درحال فراخوانی دیتا</p>
-                        ) : (
-                          <>
-                            {BlogComment.slice(0, visibleCount).map(
-                              (comment) => (
+                          {comment.replies && comment.replies.length > 0 && (
+                            <div className="mr-8 flex flex-col gap-3 mt-2">
+                              {comment.replies.map((reply) => (
                                 <div
-                                  key={comment.id}
-                                  className="w-194.75 flex-wrap justify-between mr-10 md:w-165 sm:w-140 max-2xl:w-120 max-xl:w-110 max-lg:w-100 max-md:w-90 max-sm:w-70"
+                                  key={reply.id}
+                                  className="bg-gray-50 dark:bg-custom-gray-6 rounded-xl p-3 flex flex-col gap-1"
                                 >
-                                  <div className="flex flex-wrap justify-between">
-                                    <div className="flex flex-wrap gap-3">
-                                      <img src={face2} alt="" />
-                                      <h2 className="text-black mt-1.5">
-                                        {comment.addUserFullName}
-                                      </h2>
-                                    </div>
-                                    <h2 className="text-Text">2روز پیش</h2>
+                                  <div className="flex items-center gap-2">
+                                    <img
+                                      src={face2}
+                                      alt=""
+                                      className="w-7 h-7 rounded-full"
+                                    />
+                                    <span className="font-medium text-sm dark:text-white-400">
+                                      {reply.userFullName ||
+                                        reply.addUserFullName}
+                                    </span>
                                   </div>
-                                  <h2 className="mt-2.5 text-Text">
-                                    {comment.describe}
-                                  </h2>
-                                  <div className="flex flex-wrap gap-3">
-                                    <div className="mt-4 flex flex-wrap gap-2">
-                                      <h2 className="text-custom-red-1 text-[16px]">
-                                        {comment.currentLikeCount}
-                                      </h2>
-                                      <img src={hart} alt="" />
-                                    </div>
-                                    <div className="mt-4 flex flex-wrap gap-2">
-                                      <h2 className="text-Text text-[16px]">
-                                        پاسخ
-                                      </h2>
-                                      <img src={message} alt="" />
-                                    </div>
-                                  </div>
-                                </div>
-                              ),
-                            )}
 
-                            {visibleCount < BlogComment.length && (
-                              <div className="flex justify-center mt-4 mb-6">
-                                <button
-                                  onClick={() =>
-                                    setVisibleCount(visibleCount + 3)
-                                  }
-                                  className="w-30 h-10 rounded-[80px] text-[12px] text-white-100 bg-BlueForSomeicons"
-                                >
-                                  نمایش بیشتر
-                                </button>
-                              </div>
-                            )}
-                          </>
-                        )}
-                      </div>
-                    </div>
-                  </div>
+                                  {reply.title && (
+                                    <h4 className="font-bold text-sm pr-9 dark:text-white-400">
+                                      {reply.title}
+                                    </h4>
+                                  )}
+
+                                  <p className="text-gray-600 dark:text-white-300 text-sm leading-6 pr-9">
+                                    {reply.describe}
+                                  </p>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+
+                          {activeReplyId === comment.id && (
+                            <div className="mr-8 mt-2">
+                              <Formik
+                                initialValues={initialValues}
+                                validationSchema={replyValidationSchema}
+                                onSubmit={(values, helpers) =>
+                                  handleSubmitReply(comment.id, values, helpers)
+                                }
+                              >
+                                <Form className="flex flex-col gap-2">
+                                  <Field
+                                    as="textarea"
+                                    name="describe"
+                                    placeholder="پاسخ خود را بنویسید..."
+                                    className="w-full h-20 rounded-xl outline-none resize-none border-2 border-[#cfd8dc] dark:bg-custom-gray-6 text-gray-400 p-3 text-sm"
+                                  />
+                                  <ErrorMessage
+                                    name="describe"
+                                    component="span"
+                                    className="text-red-600 text-xs"
+                                  />
+                                  <div className="flex gap-2">
+                                    <button
+                                      type="submit"
+                                      className="px-4 py-2 rounded-full text-xs text-white bg-BlueForSomeicons"
+                                    >
+                                      ارسال پاسخ
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => setActiveReplyId(null)}
+                                      className="px-4 py-2 rounded-full text-xs text-gray-500 bg-gray-100"
+                                    >
+                                      انصراف
+                                    </button>
+                                  </div>
+                                </Form>
+                              </Formik>
+                            </div>
+                          )}
+                        </div>
+                      ))}
+
+                      {visibleCount < BlogComment.length && (
+                        <div className="flex justify-center mt-2 mb-4">
+                          <button
+                            onClick={() => setVisibleCount(visibleCount + 3)}
+                            className="px-6 py-2 rounded-[80px] text-[12px] text-white-100 bg-BlueForSomeicons"
+                          >
+                            نمایش بیشتر
+                          </button>
+                        </div>
+                      )}
+                    </>
+                  )}
                 </div>
-              </>
-            ) : (
-              <p>دیتایی برای نمایش وجود ندارد.</p>
-            )}
-          </div>
-        </div>
+              </div>
+            </div>
+          </>
+        ) : (
+          <p className="text-center mt-10">دیتایی برای نمایش وجود ندارد.</p>
+        )}
       </div>
-      <Footer />
+      <div className="overflow-hidden">
+        <Footer />
+      </div>
     </>
   );
 };
 
-export default CoursesPage;
+export default Blogdetail;

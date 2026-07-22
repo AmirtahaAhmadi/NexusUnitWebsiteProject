@@ -56,6 +56,7 @@ const Blogdetail = () => {
   });
 
   const replyValidationSchema = Yup.object({
+    title: Yup.string().required("عنوان الزامی است"),
     describe: Yup.string().required("متن پاسخ الزامی است"),
   });
 
@@ -221,9 +222,10 @@ const Blogdetail = () => {
 
   const handleSubmitReply = async (commentId, values, { resetForm }) => {
     try {
-      await addReplyComment(id, commentId, values.describe, userInfo.id);
+      await addReplyComment(id, commentId, values.title, values.describe, userInfo.id);
       const newReply = {
         id: Date.now().toString(),
+        title: values.title,
         describe: values.describe,
         addUserFullName: userInfo.userName || "کاربر",
         likeCount: 0,
@@ -544,6 +546,13 @@ const Blogdetail = () => {
                                         reply.addUserFullName}
                                     </span>
                                   </div>
+
+                                  {reply.title && (
+                                    <h4 className="font-bold text-sm pr-9 dark:text-white-400">
+                                      {reply.title}
+                                    </h4>
+                                  )}
+
                                   <p className="text-gray-600 dark:text-white-300 text-sm leading-6 pr-9">
                                     {reply.describe}
                                   </p>
@@ -562,6 +571,17 @@ const Blogdetail = () => {
                                 }
                               >
                                 <Form className="flex flex-col gap-2">
+                                  <Field
+                                    type="text"
+                                    name="title"
+                                    placeholder="عنوان پاسخ"
+                                    className="w-full rounded-xl outline-none border-2 border-[#cfd8dc] dark:bg-custom-gray-6 text-gray-400 p-3 text-sm"
+                                  />
+                                  <ErrorMessage
+                                    name="title"
+                                    component="span"
+                                    className="text-red-600 text-xs"
+                                  />
                                   <Field
                                     as="textarea"
                                     name="describe"

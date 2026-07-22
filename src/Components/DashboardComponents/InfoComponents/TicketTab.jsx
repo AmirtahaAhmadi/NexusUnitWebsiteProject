@@ -21,8 +21,8 @@ import {
 } from "../../../core/Interceptor/Services/AddTicketTab/post";
 import userAvatar from "../../../assets/Rectangle 39(3).png";
 import adminAvatar from "../../../assets/Rectangle 58.png";
-import nextPageIcon from '../../../core/Icons/arrow-right.svg';
-import previousPageIcon from '../../../core/Icons/arrow-down.svg';
+import nextPageIcon from "../../../core/Icons/arrow-right.svg";
+import previousPageIcon from "../../../core/Icons/arrow-down.svg";
 import { ClipLoader } from "react-spinners";
 
 const getTicketStatus = (ticket) => {
@@ -31,14 +31,15 @@ const getTicketStatus = (ticket) => {
 
   return done
     ? {
-      label: "تایید شد",
-      color: "green",
-    }
+        label: "تایید شد",
+        color: "green",
+      }
     : {
-      label: "در انتظار تایید",
-      color: "yellow",
-    };
+        label: "در انتظار تایید",
+        color: "yellow",
+      };
 };
+
 const statusClasses = {
   yellow:
     "bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300",
@@ -243,7 +244,6 @@ const TicketDetailModal = ({ ticketId, open, onClose, onAccepted }) => {
   const [detail, setDetail] = useState(null);
   const [messageText, setMessageText] = useState("");
   const [sending, setSending] = useState(false);
-  const [accepting, setAccepting] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
   const fetchDetail = async () => {
@@ -269,6 +269,7 @@ const TicketDetailModal = ({ ticketId, open, onClose, onAccepted }) => {
   useEffect(() => {
     if (open) fetchDetail();
   }, [open, ticketId]);
+
   const handleSend = async () => {
     if (!messageText.trim()) return;
 
@@ -285,6 +286,7 @@ const TicketDetailModal = ({ ticketId, open, onClose, onAccepted }) => {
       const success = result?.data?.success ?? result?.success ?? false;
 
       if (success) {
+        setMessageText("");
         await fetchDetail();
         onAccepted?.();
       }
@@ -292,27 +294,6 @@ const TicketDetailModal = ({ ticketId, open, onClose, onAccepted }) => {
       console.error(error.response?.data || error);
     } finally {
       setSending(false);
-    }
-  };
-
-  const handleAccept = async () => {
-    if (!ticketId) return;
-
-    setAccepting(true);
-
-    try {
-      const result = await AcceptTicket({
-        ticketId,
-      });
-
-      if (result) {
-        await fetchDetail();
-        onAccepted?.();
-      }
-    } catch (error) {
-      console.error(error.response?.data || error);
-    } finally {
-      setAccepting(false);
     }
   };
 
@@ -361,16 +342,6 @@ const TicketDetailModal = ({ ticketId, open, onClose, onAccepted }) => {
             >
               {status.label}
             </span>
-
-            {!detail?.isDone && (
-              <button
-                onClick={handleAccept}
-                disabled={accepting}
-                className="whitespace-nowrap flex-shrink-0 px-3 py-1 text-[11px] font-semibold text-white bg-custom-blue-1 rounded-full hover:opacity-90 transition-opacity disabled:opacity-60"
-              >
-                {accepting ? "..." : "تایید و بستن"}
-              </button>
-            )}
           </div>
         </div>
 
@@ -382,8 +353,11 @@ const TicketDetailModal = ({ ticketId, open, onClose, onAccepted }) => {
 
         <div className="px-4 py-3 flex flex-col gap-3">
           {isLoading && (
-            <div className='w-full flex justify-center items-center'>
-              <ClipLoader className='border-2 border-custom-gray-1! dark:border-white-400! border-b-transparent! dark:border-b-transparent!' size={50} />
+            <div className="w-full flex justify-center items-center">
+              <ClipLoader
+                className="border-2 border-custom-gray-1! dark:border-white-400! border-b-transparent! dark:border-b-transparent!"
+                size={50}
+              />
             </div>
           )}
           {!isLoading && messages.length === 0 && (
@@ -398,8 +372,9 @@ const TicketDetailModal = ({ ticketId, open, onClose, onAccepted }) => {
             return (
               <div
                 key={msg.id ?? idx}
-                className={`flex w-full ${isUser ? "justify-end" : "justify-start"
-                  }`}
+                className={`flex w-full ${
+                  isUser ? "justify-end" : "justify-start"
+                }`}
               >
                 <div className="flex items-start gap-2 max-w-[75%]">
                   <img
@@ -409,10 +384,11 @@ const TicketDetailModal = ({ ticketId, open, onClose, onAccepted }) => {
                   />
 
                   <div
-                    className={`rounded-2xl px-3 py-2 text-[12px] ${isUser
-                      ? "bg-[#DCF8C6] text-black rounded-br-none"
-                      : "bg-[#F6F6F6] dark:bg-[#1e2939] text-custom-gray-5 dark:text-gray-300 rounded-bl-none"
-                      }`}
+                    className={`rounded-2xl px-3 py-2 text-[12px] ${
+                      isUser
+                        ? "bg-[#DCF8C6] text-black rounded-br-none"
+                        : "bg-[#F6F6F6] dark:bg-[#1e2939] text-custom-gray-5 dark:text-gray-300 rounded-bl-none"
+                    }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-1">
                       <span className="font-semibold">
@@ -457,6 +433,7 @@ const TicketDetailModal = ({ ticketId, open, onClose, onAccepted }) => {
 const TicketTab = () => {
   const { userInfo, setProfileInfoRender } = useOutletContext();
 
+  const [allTickets, setAllTickets] = useState([]);
   const [tickets, setTickets] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [search, setSearch] = useState("");
@@ -466,7 +443,14 @@ const TicketTab = () => {
   const searchDebounce = useRef(null);
   const [page, setPage] = useState(1);
   const perPage = 8;
-  const [totalCount, setTotalCount] = useState(0);
+
+  const totalCount = allTickets.length;
+  const totalPages = Math.ceil(totalCount / perPage);
+
+  const applyPage = (list, pageNumber) => {
+    const start = (pageNumber - 1) * perPage;
+    setTickets(list.slice(start, start + perPage));
+  };
 
   const fetchTickets = async (query = "", pageNumber = 1) => {
     setIsLoading(true);
@@ -478,8 +462,6 @@ const TicketTab = () => {
         query: query.trim(),
       });
 
-      console.log(result.data);
-
       const raw = result.data;
 
       const list = Array.isArray(raw)
@@ -490,9 +472,20 @@ const TicketTab = () => {
             ? raw.data
             : [];
 
-      setTickets(list.slice(0, perPage));
-      setPage(pageNumber);
-      setTotalCount(raw.totalCount ?? raw.total ?? raw.count ?? list.length);
+      const serverTotal =
+        (!Array.isArray(raw) &&
+          (raw?.totalCount ?? raw?.total ?? raw?.count)) ||
+        null;
+
+      if (serverTotal && list.length <= perPage) {
+        setAllTickets(new Array(serverTotal).fill(null)); // فقط برای محاسبه‌ی totalPages
+        setTickets(list);
+        setPage(pageNumber);
+      } else {
+        setAllTickets(list);
+        setPage(pageNumber);
+        applyPage(list, pageNumber);
+      }
     } catch (err) {
       console.log(err);
     } finally {
@@ -516,18 +509,16 @@ const TicketTab = () => {
     };
   }, []);
 
-  const totalPages = Math.ceil(totalCount / perPage);
-
   const handlePagination = (newPage) => {
-    setPage(newPage.selected + 1)
-    fetchTickets(search, newPage)
-  }
+    const pageNumber = newPage.selected + 1;
 
-  // const handlePageChange = (newPage) => {
-  //   if (newPage < 1 || newPage > totalPages) return;
-
-  //   fetchTickets(search, newPage);
-  // };
+    if (allTickets.length > 0 && allTickets[0] !== null) {
+      setPage(pageNumber);
+      applyPage(allTickets, pageNumber);
+    } else {
+      fetchTickets(search, pageNumber);
+    }
+  };
 
   const handleSearchChange = (e) => {
     const value = e.target.value;
@@ -584,8 +575,11 @@ const TicketTab = () => {
       </div>
 
       {isLoading && (
-        <div className='w-full flex justify-center items-center'>
-          <ClipLoader className='border-2 border-custom-gray-1! dark:border-white-400! border-b-transparent! dark:border-b-transparent!' size={50} />
+        <div className="w-full flex justify-center items-center">
+          <ClipLoader
+            className="border-2 border-custom-gray-1! dark:border-white-400! border-b-transparent! dark:border-b-transparent!"
+            size={50}
+          />
         </div>
       )}
 
@@ -708,63 +702,48 @@ const TicketTab = () => {
         </div>
       )}
 
-      {tickets.length != 0 && totalPages > 1 && (
-        <div
-          className="flex flex-wrap items-center justify-center gap-2 mt-4 w-full"
-        >
-          {/* {page > 1 && (
-            <button
-              onClick={() => handlePageChange(1)}
-              className="flex items-center gap-1 h-9 px-3 rounded-full bg-white dark:bg-[#1e2939] text-custom-gray-5 dark:text-gray-300 text-[12px] font-medium hover:opacity-80 transition-opacity whitespace-nowrap flex-shrink-0"
-            >
-              <ChevronRight size={14} />
-              صفحه اول
-            </button>
-          )} */}
-
+      {totalCount !== 0 && totalPages > 1 && (
+        <div className="flex flex-wrap items-center justify-center gap-2 mt-4 w-full">
           <ReactPaginate
             pageCount={totalPages}
-            forcePage={page !== 0 ? page - 1 : 0}
+            forcePage={page - 1}
             onPageChange={handlePagination}
-            previousLabel={<img src={previousPageIcon} alt="previousPageIcon" className='w-4 h-4 rotate-90' />}
-            nextLabel={<img src={nextPageIcon} alt="nextPageIcon" className='w-4 h-4' />}
+            previousLabel={
+              <img
+                src={previousPageIcon}
+                alt="previousPageIcon"
+                className="w-4 h-4 rotate-90"
+              />
+            }
+            nextLabel={
+              <img src={nextPageIcon} alt="nextPageIcon" className="w-4 h-4" />
+            }
             breakLabel={"..."}
             marginPagesDisplayed={1}
             pageRangeDisplayed={3}
-            containerClassName={"flex flex-row-reverse justify-center items-center gap-2 mt-2"}
+            containerClassName={
+              "flex flex-row-reverse justify-center items-center gap-2 mt-2"
+            }
             pageClassName={"flex justify-center items-center"}
-            pageLinkClassName={"w-8 h-8 pt-px flex items-center justify-center font-medium text-custom-gray-1 bg-white-200 hover:bg-white-500 cursor-pointer rounded-full"}
+            pageLinkClassName={
+              "w-8 h-8 pt-px flex items-center justify-center font-medium text-custom-gray-1 bg-white-200 hover:bg-white-500 cursor-pointer rounded-full"
+            }
             activeClassName={""}
             activeLinkClassName={"text-white-100! bg-custom-blue-1!"}
             previousClassName={"flex justify-center items-center"}
-            previousLinkClassName={"w-8 h-8 flex justify-center items-center bg-white-400 cursor-pointer transition-all duration-100 rounded-full hover:bg-white-500"}
+            previousLinkClassName={
+              "w-8 h-8 flex justify-center items-center bg-white-400 cursor-pointer transition-all duration-100 rounded-full hover:bg-white-500"
+            }
             nextClassName={"flex justify-center items-center"}
-            nextLinkClassName={"w-8 h-8 flex justify-center items-center bg-custom-blue-1 cursor-pointer transition-all duration-100 rounded-full hover:bg-custom-blue-2"}
+            nextLinkClassName={
+              "w-8 h-8 flex justify-center items-center bg-custom-blue-1 cursor-pointer transition-all duration-100 rounded-full hover:bg-custom-blue-2"
+            }
             breakClassName={"flex justify-center items-center"}
-            breakLinkClassName={"w-8 h-8 flex justify-center items-center text-custom-gray-1 cursor-pointer"}
+            breakLinkClassName={
+              "w-8 h-8 flex justify-center items-center text-custom-gray-1 cursor-pointer"
+            }
             disabledClassName={"opacity-40"}
           />
-          {/* <ReactPaginate
-            previousLabel={<ChevronRight size={16} />}
-            nextLabel={<ChevronLeft size={16} />}
-            breakLabel="..."
-            pageCount={totalPages}
-            forcePage={page - 1}
-            pageRangeDisplayed={2}
-            marginPagesDisplayed={1}
-            onPageChange={(selected) => handlePageChange(selected.selected + 1)}
-            containerClassName="flex justify-center items-center gap-1.5 flex-wrap list-none m-0 p-0 max-w-full"
-            pageClassName="m-0"
-            pageLinkClassName="w-9 h-9 flex items-center justify-center rounded-full text-[13px] font-medium bg-white dark:bg-[#1e2939] text-custom-gray-5 dark:text-gray-300 hover:opacity-80 transition-colors cursor-pointer"
-            activeLinkClassName="!bg-custom-blue-1 !text-white"
-            previousClassName="m-0"
-            previousLinkClassName="w-9 h-9 flex items-center justify-center rounded-full bg-white dark:bg-[#1e2939] text-custom-gray-5 dark:text-gray-300 hover:opacity-80 transition-opacity cursor-pointer"
-            nextClassName="m-0"
-            nextLinkClassName="w-9 h-9 flex items-center justify-center rounded-full bg-white dark:bg-[#1e2939] text-custom-gray-5 dark:text-gray-300 hover:opacity-80 transition-opacity cursor-pointer"
-            disabledClassName="opacity-40 pointer-events-none"
-            breakClassName="m-0"
-            breakLinkClassName="w-9 h-9 flex items-center justify-center text-custom-gray-5 dark:text-gray-300"
-          /> */}
         </div>
       )}
     </div>
