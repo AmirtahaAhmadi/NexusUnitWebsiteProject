@@ -79,12 +79,21 @@ const CourseComparison = () => {
   const imgHeightClass =
     "h-64 max-lg:h-52 max-md:h-48 max-[380px]:h-36 max-[320px]:h-32";
 
+  const goToCourseDetail = (course) => {
+    const courseId = course?.courseId || course?.id;
+
+    if (!courseId) return;
+
+    navigate(`/courseDetails/${courseId}`);
+  };
+
   const renderCard = (course) => (
     <div className="flex-1 w-full md:max-w-105 flex flex-col rounded-3xl overflow-hidden bg-white-100 dark:bg-custom-gray-6 shadow-lg">
       <img
         src={course.imageAddress || courseImg}
         alt={course.title}
-        className={`w-full ${imgHeightClass} object-cover`}
+        onClick={() => goToCourseDetail(course)}
+        className={`w-full ${imgHeightClass} object-cover cursor-pointer`}
       />
 
       <div className="p-5 max-md:p-4 max-[380px]:p-3 border-b border-white-400 dark:border-custom-gray-2">
@@ -143,12 +152,10 @@ const CourseComparison = () => {
 
         {!loading && !error && courses.length === 2 && (
           <>
-            <div className="hidden md:flex items-start justify-center gap-x-0">
+            <div className="hidden md:flex items-center justify-center gap-x-0">
               {renderCard(courses[0])}
 
-              <div
-                className={`shrink-0 flex items-center justify-center px-6 max-lg:px-5 ${imgHeightClass} select-none`}
-              >
+              <div className="shrink-0 flex items-center justify-center px-6 max-lg:px-5 select-none">
                 <h1
                   className="text-[200px] max-lg:text-[130px] max-md:text-[90px] font-black leading-none whitespace-nowrap"
                   style={{

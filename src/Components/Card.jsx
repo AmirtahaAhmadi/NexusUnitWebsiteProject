@@ -73,7 +73,7 @@ export const Card = ({
                 height="16"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="white"
+                stroke="currentColor"
                 strokeWidth="3"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -81,10 +81,20 @@ export const Card = ({
                 <polyline points="20 6 9 17 4 12" />
               </svg>
             ) : (
-              <span className="text-[11px] text-custom-gray-1 dark:text-white-400">
-                مقایسه
-              </span>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M9 3v18M15 3v18M4 8h5M15 8h5M4 16h5M15 16h5" />
+              </svg>
             )}
+            ّ
           </button>
         </div>
 

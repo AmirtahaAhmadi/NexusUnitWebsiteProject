@@ -11,7 +11,7 @@ const CoursesListView1 = ({ courses }) => {
       if (prev.includes(courseId)) {
         return prev.filter((id) => id !== courseId);
       }
-      if (prev.length >= 2) return prev; 
+      if (prev.length >= 2) return prev;
       return [...prev, courseId];
     });
   };
@@ -36,11 +36,10 @@ const CoursesListView1 = ({ courses }) => {
         ))}
       </div>
 
-      {/* نوار شناور مقایسه */}
       {selectedIds.length > 0 && (
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-120 flex justify-between items-center gap-3 px-5 py-3 max-[400px]:px-3 max-[400px]:py-2 bg-white-100 dark:bg-custom-gray-6 shadow-[0px_0px_20px_0px_#00000022] rounded-3xl">
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[999999] w-[92%] max-w-120 flex justify-between items-center gap-3 px-5 py-3 max-[400px]:px-3 max-[400px]:py-2 bg-white-100 dark:bg-custom-gray-6 shadow-[0px_0px_20px_0px_#00000022] rounded-3xl">
           <p className="text-[13px] max-[400px]:text-[12px] text-custom-gray-1 dark:text-white-400">
-            {selectedIds.length} از ۲ دوره انتخاب شد
+            {selectedIds.length} از 2 دوره انتخاب شد
           </p>
           <button
             type="button"
