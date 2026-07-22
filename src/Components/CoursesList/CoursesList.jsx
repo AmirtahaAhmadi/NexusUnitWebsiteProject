@@ -45,6 +45,8 @@ const CoursesList = ({ filters, setTotalPages, itemsInPageView, viewNumber }) =>
         <div className='w-full flex justify-center items-center'>
           <ClipLoader className='border-2 border-custom-gray-1! dark:border-white-400! border-b-transparent! dark:border-b-transparent!' size={50} />
         </div>
+      ) : courses.length == 0 ? (
+        <p className='w-full text-center text-[16px] text-custom-gray-1 dark:text-white-400'>دوره ای یافت نشد!</p>
       ) : (
         <>
           {viewNumber === 1 ? (

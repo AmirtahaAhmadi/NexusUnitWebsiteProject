@@ -19,6 +19,12 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
     navigate2("/");
   };
   const [token, setToken] = useState("");
+  const [userCurrentAccount, setUserCurrentAccount] = useState({});
+  const [userAccounts, setUserAccounts] = useState(JSON.parse(localStorage.getItem("userAccounts")));
+  useEffect(() => {
+    // console.log(userAccounts)
+    localStorage.setItem("userAccounts", JSON.stringify(userAccounts))
+  }, [userAccounts])
 
   const validationSchema1 = Yup.object({
     phoneOrGmail: Yup.string().required("ایمیل نمی تواند خالی باشد"),
@@ -146,7 +152,8 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                     }
                     if (response.data.token !== null && response.data.token !== undefined) {
                       setToken(response.data.token);
-                      console.log(response.data.token);
+                      setUserCurrentAccount({ userId: response.data.id, userToken: response.data.token, userPhoneNumber: response.data.phoneNumber })
+                      // console.log(response.data.token);
                     }
                     // console.log(response.data);
                     setStep(2);
@@ -179,13 +186,14 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                 if (twoStepAuth) {
                   try {
                     const response = await postTwoStepAuth(values.verifyCode, phoneOrGmail);
-                    // console.log(values.verifyCode)
-                    // console.log(response.data)
                     if (response.data.success == true) {
                       toast.success(response.data.message)
                       setToken(response.data.token)
-                      // console.log(response.data.token)
+                      setUserCurrentAccount({ userId: response.data.id, userToken: response.data.token, userPhoneNumber: response.data.phoneNumber })
                       localStorage.setItem("token", response.data.token);
+                      if (!userAccounts.some(item => JSON.stringify(item) === JSON.stringify(userCurrentAccount))) {
+                        setUserAccounts(prev => [...prev, userCurrentAccount])
+                      }
                       setTwoStepAuth(false)
                       setPhoneOrGmail(0)
                       setPassword(0)
@@ -199,10 +207,13 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                 } else {
                   await new Promise((response) => setTimeout(response, 200));
                   if (values.verifyCode == "000000") {
-                    console.log(token)
+                    // console.log(token)
                     localStorage.setItem("token", token);
+                    if (!userAccounts.some(item => JSON.stringify(item) === JSON.stringify(userCurrentAccount))) {
+                      setUserAccounts(prev => [...prev, userCurrentAccount])
+                    }
                     navigate1("/");
-                    // toast.success("ورود موفق بود");
+                    toast.success("ورود موفق بود");
                   } else {
                     toast.error("کد اشتباه است");
                   }
@@ -252,7 +263,7 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                   </div>
                   <div className="flex flex-wrap justify-between  ">
                     <div className="flex flex-wrap gap-1">
-                      <input type="checkbox" name="rememberMe" />
+                      <Field type="checkbox" name="rememberMe" />
                       <label
                         htmlFor="rememberMe"
                         className="text-gray-500 text-[14px]  cursor-pointer"

@@ -86,7 +86,7 @@ const FilteredCoursesSection = ({ filters, resetFiltersStatus, setResetFiltersSt
         teacherId: filters.filteredCourseTeachersIds,
         pageNumber: currentPage,
       }))
-    }, 2000)
+    }, 100)
     return () => (
       clearTimeout(timeoutForRowOfPage),
       clearTimeout(timeoutForFilters)
