@@ -93,7 +93,6 @@ const BlogCourse = () => {
 
   return (
     <>
-      {/* نوار جستجو و فیلترها */}
       <div className="w-full flex flex-col lg:flex-row items-center justify-center gap-4 mb-10 mt-10 px-4">
         <form className="w-full max-w-[790px] h-13 sm:h-14 flex justify-between items-center bg-white-100 dark:bg-custom-gray-6 text-custom-gray-1 dark:text-white-400 rounded-2xl z-50">
           <input
@@ -132,7 +131,6 @@ const BlogCourse = () => {
         </div>
       </div>
 
-      {/* لیست خبرها */}
       <div className="flex w-full justify-center px-4">
         {isLoading ? (
           <div className="w-full flex justify-center items-center py-10">

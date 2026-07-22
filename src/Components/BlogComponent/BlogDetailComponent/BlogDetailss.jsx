@@ -33,12 +33,16 @@ import {
 } from "../../../core/Interceptor/Services/BlogDetailsServices/post";
 import Hearts from "../../../icons/Hearts";
 import { Heart, ThumbsDown } from "lucide-react";
+import ClipLoader from "react-spinners/ClipLoader";
+
+const MIN_LOADER_MS = 4000;
 
 const Blogdetail = () => {
   const [visibleCount, setVisibleCount] = useState(3);
   const [userInfo, setUserInfo] = useState({});
   const [BlogDetails, setBlogDetails] = useState(null);
   const [isLoadingDetail, setIsLoadingDetail] = useState(false);
+  const [detailTimedOut, setDetailTimedOut] = useState(false);
   const [BlogComment, setBlogComment] = useState([]);
   const [isLoadingComment, setisLoadingComment] = useState(false);
   const [newsLikeCount, setNewsLikeCount] = useState(0);
@@ -75,18 +79,22 @@ const Blogdetail = () => {
 
   const fetchDetail = async (Id) => {
     setIsLoadingDetail(true);
+
     try {
-      const response = await NewsBlogDetail({ Id: Id });
-      const newsItem = response.data?.news?.find((item) => item.id === Id);
-      setBlogDetails(newsItem || null);
-      setNewsLikeCount(newsItem?.currentLikeCount || 0);
+      const response = await NewsBlogDetail(Id);
+
+      console.log(response.data);
+
+      setBlogDetails(response.data.detailsNewsDto);
+      setBlogComment(response.data.commentDtos || []);
+      setNewsLikeCount(response.data.detailsNewsDto.currentLikeCount || 0);
     } catch (error) {
       console.error(error);
+      setBlogDetails(null);
     } finally {
       setIsLoadingDetail(false);
     }
   };
-
   const fetchBlogComment = async (newsId) => {
     setisLoadingComment(true);
     try {
@@ -222,7 +230,13 @@ const Blogdetail = () => {
 
   const handleSubmitReply = async (commentId, values, { resetForm }) => {
     try {
-      await addReplyComment(id, commentId, values.title, values.describe, userInfo.id);
+      await addReplyComment(
+        id,
+        commentId,
+        values.title,
+        values.describe,
+        userInfo.id,
+      );
       const newReply = {
         id: Date.now().toString(),
         title: values.title,
@@ -254,6 +268,17 @@ const Blogdetail = () => {
     fetchBlogComment(id);
   }, [id]);
 
+  useEffect(() => {
+    setDetailTimedOut(false);
+    const timer = setTimeout(() => {
+      setDetailTimedOut(true);
+    }, MIN_LOADER_MS);
+    return () => clearTimeout(timer);
+  }, [id]);
+
+  const showLoader = !BlogDetails && (isLoadingDetail || !detailTimedOut);
+  const showNoData = !BlogDetails && !isLoadingDetail && detailTimedOut;
+
   return (
     <>
       <div className="w-full max-w-400 pt-8 flex justify-center items-center m-auto">
@@ -263,13 +288,24 @@ const Blogdetail = () => {
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-20 pt-8 max-w-screen-2xl mx-auto">
         <Outlet />
 
-        {!isLoadingDetail && BlogDetails ? (
+        {showLoader ? (
+          <div className="w-full flex justify-center items-center py-20">
+            <ClipLoader
+              className="border-2 border-custom-gray-1! dark:border-white-400! border-b-transparent! dark:border-b-transparent!"
+              size={50}
+            />
+          </div>
+        ) : BlogDetails ? (
           <>
             <div className="flex flex-col md:flex-row gap-8 mt-8 items-start justify-center">
               <div className="relative w-full md:w-1/2">
                 <img
-                  src={photo2}
+                  src={BlogDetails.currentImageAddress || photo2}
                   alt=""
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = photo2;
+                  }}
                   className="w-full h-auto rounded-2xl object-cover"
                 />
                 <div className="absolute flex items-center rounded-3xl right-4 top-4 bg-white py-2 px-3 gap-1">
@@ -283,9 +319,21 @@ const Blogdetail = () => {
                 <h2 className="text-2xl sm:text-3xl xl:text-[32px] font-bold dark:text-white-400">
                   {BlogDetails.title}
                 </h2>
-                <p className="text-base text-gray-600 dark:text-white-300">
-                  {BlogDetails.describe}
-                </p>
+                <div
+                  className="
+    [&_ul]:list-disc
+    [&_ul]:pr-6
+    [&_ul]:text-xl
+    [&_ul]:font-semibold
+    [&_ol]:list-decimal
+    [&_ol]:pr-6
+    [&_ol]:text-xl
+    [&_ol]:font-semibold
+  "
+                  dangerouslySetInnerHTML={{
+                    __html: BlogDetails.describe || "",
+                  }}
+                />
                 <div className="flex justify-between items-center flex-wrap gap-4 mt-2">
                   <div className="flex gap-4 flex-wrap">
                     <div className="flex items-center gap-1">
@@ -631,9 +679,9 @@ const Blogdetail = () => {
               </div>
             </div>
           </>
-        ) : (
-          <p className="text-center mt-10">دیتایی برای نمایش وجود ندارد.</p>
-        )}
+        ) : showNoData ? (
+          <p className="text-center mt-10">دیتایی دریافت نشد.</p>
+        ) : null}
       </div>
       <div className="overflow-hidden">
         <Footer />

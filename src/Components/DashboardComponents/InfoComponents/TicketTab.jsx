@@ -478,7 +478,7 @@ const TicketTab = () => {
         null;
 
       if (serverTotal && list.length <= perPage) {
-        setAllTickets(new Array(serverTotal).fill(null)); // فقط برای محاسبه‌ی totalPages
+        setAllTickets(new Array(serverTotal).fill(null)); 
         setTickets(list);
         setPage(pageNumber);
       } else {
