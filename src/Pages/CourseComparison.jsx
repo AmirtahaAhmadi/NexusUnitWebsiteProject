@@ -181,8 +181,9 @@ const CourseComparison = () => {
           </>
         )}
       </div>
-
-      <Footer />
+      <div className="overflow-hidden">
+        <Footer />
+      </div>
     </>
   );
 };

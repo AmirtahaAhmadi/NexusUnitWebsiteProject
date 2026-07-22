@@ -3,7 +3,7 @@ import { Outlet } from 'react-router-dom'
 
 const MainLayout = () => {
   return (
-    <div className='overflow-x-hidden'>
+    <div className=''>
       <Outlet />
     </div>
   )
