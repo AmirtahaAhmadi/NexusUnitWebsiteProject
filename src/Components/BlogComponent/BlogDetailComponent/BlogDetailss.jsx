@@ -308,12 +308,12 @@ const Blogdetail = () => {
                   }}
                   className="w-full h-auto rounded-2xl object-cover"
                 />
-                <div className="absolute flex items-center rounded-3xl right-4 top-4 bg-white py-2 px-3 gap-1">
+                {/* <div className="absolute flex items-center rounded-3xl right-4 top-4 bg-white py-2 px-3 gap-1">
                   <div className="w-6 select-none">
                     <Hearts />
                   </div>
                   <div className="text-khoshRed">12</div>
-                </div>
+                </div> */}
               </div>
               <div className="flex flex-col gap-4 w-full md:w-1/2">
                 <h2 className="text-2xl sm:text-3xl xl:text-[32px] font-bold dark:text-white-400">
@@ -321,14 +321,112 @@ const Blogdetail = () => {
                 </h2>
                 <div
                   className="
+    editor-content
+    text-gray-700
+    dark:text-gray-200
+    leading-8
+
+    [&_h1]:text-4xl
+    [&_h1]:font-bold
+    [&_h1]:mt-8
+    [&_h1]:mb-4
+
+    [&_h2]:text-3xl
+    [&_h2]:font-bold
+    [&_h2]:mt-7
+    [&_h2]:mb-3
+
+    [&_h3]:text-2xl
+    [&_h3]:font-bold
+    [&_h3]:mt-6
+    [&_h3]:mb-3
+
+    [&_h4]:text-xl
+    [&_h4]:font-semibold
+    [&_h4]:mt-5
+    [&_h4]:mb-2
+
+    [&_h5]:text-lg
+    [&_h5]:font-semibold
+
+    [&_h6]:text-base
+    [&_h6]:font-semibold
+
+    [&_p]:my-4
+    [&_p]:leading-8
+
+    [&_strong]:font-bold
+    [&_em]:italic
+    [&_mark]:bg-yellow-200
+
+    [&_a]:text-blue-600
+    [&_a]:underline
+    [&_a:hover]:text-blue-800
+
     [&_ul]:list-disc
-    [&_ul]:pr-6
-    [&_ul]:text-xl
-    [&_ul]:font-semibold
+    [&_ul]:pr-7
+    [&_ul]:my-4
+
     [&_ol]:list-decimal
-    [&_ol]:pr-6
-    [&_ol]:text-xl
-    [&_ol]:font-semibold
+    [&_ol]:pr-7
+    [&_ol]:my-4
+
+    [&_li]:mb-2
+    [&_li]:leading-8
+
+    [&_blockquote]:border-r-4
+    [&_blockquote]:border-blue-500
+    [&_blockquote]:bg-gray-50
+    dark:[&_blockquote]:bg-custom-gray-6
+    [&_blockquote]:pr-4
+    [&_blockquote]:py-3
+    [&_blockquote]:italic
+    [&_blockquote]:rounded-lg
+    [&_blockquote]:my-6
+
+    [&_pre]:bg-gray-900
+    [&_pre]:text-white
+    [&_pre]:rounded-xl
+    [&_pre]:p-4
+    [&_pre]:overflow-x-auto
+    [&_pre]:my-5
+
+    [&_code]:bg-gray-100
+    dark:[&_code]:bg-custom-gray-6
+    [&_code]:px-1.5
+    [&_code]:py-0.5
+    [&_code]:rounded
+
+    [&_table]:w-full
+    [&_table]:border-collapse
+    [&_table]:my-6
+
+    [&_th]:border
+    [&_th]:p-3
+    [&_th]:bg-gray-100
+    dark:[&_th]:bg-custom-gray-6
+    [&_th]:font-bold
+
+    [&_td]:border
+    [&_td]:p-3
+
+    [&_img]:rounded-xl
+    [&_img]:w-full
+    [&_img]:my-6
+
+    [&_hr]:my-8
+    [&_hr]:border-gray-300
+
+    [&_.cdx-warning]:bg-yellow-50
+    [&_.cdx-warning]:border
+    [&_.cdx-warning]:border-yellow-300
+    [&_.cdx-warning]:rounded-xl
+    [&_.cdx-warning]:p-4
+
+    [&_.cdx-checklist]:my-4
+    [&_.cdx-checklist__item]:flex
+    [&_.cdx-checklist__item]:gap-2
+    [&_.cdx-checklist__item]:mb-2
   "
                   dangerouslySetInnerHTML={{
                     __html: BlogDetails.describe || "",
@@ -432,12 +530,12 @@ const Blogdetail = () => {
                     className={`flex items-center gap-1.5 rounded-[50px] px-4 py-2 transition-colors duration-200 ${newsLikeStatus === "like" ? "bg-green-100 text-green-600" : "bg-[#eceff1] text-gray-600"}`}
                   >
                     <Heart
-                      className={`w-5 h-5 transition-colors ${
-                        BlogDetails.currentUserIsLike
-                          ? "text-red-500 fill-red-500"
-                          : "text-gray-400 fill-none"
+                      className={`w-5 h-5 transition-all duration-200 ${
+                        newsLikeStatus === "like"
+                          ? "fill-red-500 text-red-500"
+                          : "fill-transparent text-gray-400"
                       }`}
-                    />{" "}
+                    />
                     <span>{newsLikeCount}</span>
                   </button>
                 </div>
