@@ -10,12 +10,13 @@ import {
   postSendVerifyMessage,
   postVerifyMessage,
 } from "../../core/Interceptor/Services/AuthPageServices/post";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import moonIcon from "../../core/Icons/MoonIcon.svg";
 import sunImg from "../../assets/SunImg.png";
 import useDarkMode from "../../Hooks/useDarkMode";
 import AddAccountStore from '../../StateManagement/AddAccountStore';
 import { postAddAccount } from "../../core/Interceptor/Services/MultiAccountServices/post";
+import { getUserDetails } from "../../core/Interceptor/Services/MultiAccountServices/get";
 
 
 
@@ -29,7 +30,26 @@ const SingUp = ({ setStatus, Step, setStep }) => {
   const handelNavigate = () => {
     navigate1("/");
   };
-  const navigateToDashBoard = useNavigate();
+  const navigateToDashboard = useNavigate();
+
+  // const [userCurrentAccountId, setUserCurrentAccountId] = useState();
+  const [userCurrentAccount, setUserCurrentAccount] = useState({});
+  const [userAccounts, setUserAccounts] = useState(JSON.parse(localStorage.getItem("userAccounts")));
+  useEffect(() => {
+    console.log(userCurrentAccount)
+    // console.log(userAccounts)
+    if (userCurrentAccount && addAccountStatus && Object.keys(userCurrentAccount).length > 0) {
+      setUserAccounts(prev => {
+        const alreadyExists = prev.some(item => item.userId === userCurrentAccount.userId);
+        if (alreadyExists) return prev;
+
+        const updated = [...prev, userCurrentAccount]
+        localStorage.setItem("userAccounts", JSON.stringify(updated))
+        return updated;
+      })
+    }
+  }, [userCurrentAccount])
+
   const isMobile = window.innerWidth < 640;
 
   const ValidationSchema1 = Yup.object({
@@ -194,23 +214,34 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                 }
                 : async (values, { resetForm }) => {
                   try {
+                    const response = await postRegister(
+                      values.password,
+                      userGmail,
+                      values.phoneNumber,
+                    );
                     if (addAccountStatus) {
-                      const response = await postAddAccount(userGmail, values.password);
-                      console.log(response.data)
-                      navigateToDashBoard('/dashboard')
-                    } else {
-                      const response = await postRegister(
-                        values.password,
-                        userGmail,
-                        values.phoneNumber,
-                      );
-                      if (response.data.success == true) {
-                        setStatus("login");
-                        setStep(1);
-                        toast.success("ثبت نام با موفقیت انجام شد");
-                      }
-                      console.log(response);
+                      const response2 = await getUserDetails(response.data.id);
+                      setUserCurrentAccount({
+                        userId: response2.data.id,
+                        userToken: response.data.token,
+                        userName: response2.data.fName + " " + response2.data.lName,
+                        userImage: response2.data.currentPictureAddress,
+                        userGmail: response2.data.gmail,
+                        userPhoneNumber: response2.data.phoneNumber
+                      })
+                      const response3 = await postAddAccount(userGmail, values.password);
+                      console.log(response3.data)
+                      toast.success("ثبت نام با موفقیت انجام شد");
+                      setAddAccountStatus(false);
+                      navigateToDashboard('/dashboard');
+                      setStep(1);
                     }
+                    if (response.data.success == true) {
+                      setStatus("login");
+                      setStep(1);
+                      toast.success("ثبت نام با موفقیت انجام شد");
+                    }
+                    console.log(response);
                   } catch (error) {
                     if (error.response) {
                       console.log("Error Data:", error.response.data);
@@ -227,9 +258,6 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                       console.error(error);
                     }
                   } finally {
-                    if (addAccountStatus) {
-                      setAddAccountStatus(false)
-                    }
                     resetForm();
                   }
                 }

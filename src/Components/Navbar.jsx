@@ -97,8 +97,8 @@ const Navbar = () => {
           <div className="w-[43.83px] max-lg:w-9 max-sm:w-7 h-[30.68px] max-lg:h-7 max-sm:h-5">
             <img src={siteIcon} alt="siteIcon" className="w-full h-full" />
           </div>
-          <p className="text-[20px] max-lg:text-[18px] max-sm:text-[14px] font-bold">
-            هگزا اسکواد
+          <p className="text-[22px] max-lg:text-[18px] max-sm:text-[12px] font-bold">
+            Nexus Unit
           </p>
         </div>
         <div className="w-87.5 h-7.25 flex justify-between items-center max-lg:hidden">

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, useOutletContext } from 'react-router-dom';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
-import toast from "react-hot-toast";
+import { toast } from "react-toastify";
 import { postChangePassword } from '../../../core/Interceptor/Services/DashboardServices/post';
 import { putEditSecurity } from '../../../core/Interceptor/Services/DashboardServices/put';
 import { Eye, EyeOff } from 'lucide-react';
@@ -111,8 +111,8 @@ const SecuritySettingsTab = () => {
               }
             } catch (error) {
               // const message = error.response.data.message ?? 'متاسفانه مشکلی پیش آمده';
+              toast.error("عملیات با مشکل روبرو شد!")
               console.log(error.response.data.message)
-              toast(error.response.data.message)
               resetForm();
             }
             finally {
