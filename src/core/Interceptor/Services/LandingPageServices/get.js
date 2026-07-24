@@ -11,6 +11,8 @@ export const getCourseWithPagination = ({
   listTech,
   courseLvlId,
   courseTypeId,
+  // startDate,
+  // endDate,
   teacherId,
   pageNumber,
 }) => {

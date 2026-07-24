@@ -8,6 +8,7 @@ import userIcon from "../core/Icons/User.svg";
 import moonIcon from "../core/Icons/MoonIcon.svg";
 import sunImg from "/Images/SunImg.png";
 import ShoppingBasket from "./NavbarComponent/ShoppingBasket";
+import MultiAccount from "./MultiAccountComponents/MultiAccount";
 const Navbar = () => {
   const isLoggedIn = isAuthenticated();
   const [menuBarStatus, setMenuBarStatus] = useState(false);
@@ -37,14 +38,14 @@ const Navbar = () => {
       behavior: "smooth",
     });
   };
-  const navigate4 = useNavigate();
-  const handleNavigation4 = () => {
-    navigate4("/dashboard");
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
+  // const navigate4 = useNavigate();
+  // const handleNavigation4 = () => {
+  //   navigate4("/dashboard");
+  //   window.scrollTo({
+  //     top: 0,
+  //     behavior: "smooth",
+  //   });
+  // };
   const navigate5 = useNavigate();
   const handleNavigation5 = () => {
     navigate5("/blog");
@@ -97,8 +98,8 @@ const Navbar = () => {
           <div className="w-[43.83px] max-lg:w-9 max-sm:w-7 h-[30.68px] max-lg:h-7 max-sm:h-5">
             <img src={siteIcon} alt="siteIcon" className="w-full h-full" />
           </div>
-          <p className="text-[20px] max-lg:text-[18px] max-sm:text-[14px] font-bold">
-            هگزا اسکواد
+          <p className="text-[22px] max-lg:text-[18px] max-sm:text-[12px] font-bold">
+            Nexus Unit
           </p>
         </div>
         <div className="w-87.5 h-7.25 flex justify-between items-center max-lg:hidden">
@@ -156,7 +157,7 @@ const Navbar = () => {
             <ShoppingBasket view={1} />
             {isLoggedIn ? (
               <>
-                <button
+                {/* <button
                   onClick={() => {
                     handleNavigation4();
                   }}
@@ -167,7 +168,8 @@ const Navbar = () => {
                     alt="userIcon"
                     className="w-full h-full cursor-pointer rounded-[100%]"
                   />
-                </button>
+                </button> */}
+                <MultiAccount position={'navbar'} />
               </>
             ) : (
               <>

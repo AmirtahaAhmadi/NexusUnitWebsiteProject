@@ -15,7 +15,7 @@ import { Field, Form, Formik, ErrorMessage } from "formik";
 import ProductDetailDislike from "../Components/ProductDetailComponents/ProductDetailDislike";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import Disslike from "../icons/DislikeFalse";
-import GetCourseByID from "../apiCore/GetCourseById";
+// import GetCourseByID from "../apiCore/GetCourseById";
 import StarCreator from "../assets/StarCreator/StarCreator";
 import DoreHayeMoshabeh from "../Components/DoreHayeMoshabeh";
 import { getCourseWithPagination } from "../core/Interceptor/Services/LandingPageServices/get";
@@ -39,6 +39,7 @@ import {
   addReplyComment,
   getCourseReplyComments,
 } from "../core/Interceptor/Services/CoursesPageServices/postAddCourseFavorite";
+import { getCourseById } from "../core/Interceptor/Services/CourseDetailsServices/get";
 
 const ProductDetail = () => {
   const { id } = useParams();
@@ -311,7 +312,7 @@ const ProductDetail = () => {
   }, [pos, DivWidth]);
 
   useEffect(() => {
-    GetCourseByID(id)
+    getCourseById(id)
       .then((respond) => {
         if (respond?.data) {
           setCourse(respond.data);

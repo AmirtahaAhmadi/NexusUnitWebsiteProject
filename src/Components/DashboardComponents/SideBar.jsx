@@ -13,7 +13,7 @@ const SideBar = ({ userInfo, currentTab, setCurrentTab }) => {
   const handleNavigation1 = () => {
     navigate1('/')
   }
-  
+
   const mediaQuery = window.matchMedia('(not (min-width: 1100px))');
   const handleScreenChange = (e) => {
     if (e.matches) {
@@ -64,6 +64,10 @@ const SideBar = ({ userInfo, currentTab, setCurrentTab }) => {
         <div onClick={() => {
           localStorage.removeItem('token')
           handleNavigation1()
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth",
+          });
         }} className='w-full h-14 p-2 flex items-center gap-2 transition-all duration-100 cursor-pointer rounded-[10px] hover:bg-custom-black-1 active:bg-custom-black-2'>
           <img src={logoutIcon} alt="logoutIcon" className='w-6 h-6' />
           <p>خروج از حساب</p>

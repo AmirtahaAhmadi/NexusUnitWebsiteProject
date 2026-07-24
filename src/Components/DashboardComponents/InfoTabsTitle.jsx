@@ -51,7 +51,7 @@ const InfoTabsTitle = ({ currentTab, userInfo }) => {
               />
             </div>
             <Notification userInfo={userInfo} />
-            <MultiAccount />
+            <MultiAccount position={'dashboard'} />
           </div>
         </div>
         <hr className="w-full max-[1100px]:absolute max-[1100px]:bottom-0 max-[1100px]:right-0 text-custom-black-1" />
