@@ -94,7 +94,7 @@ export const Card = ({
                 <path d="M9 3v18M15 3v18M4 8h5M15 8h5M4 16h5M15 16h5" />
               </svg>
             )}
-            ّ
+            
           </button>
         </div>
 
