@@ -7,14 +7,7 @@ const VoiceAssistantButton = ({
   isMicrophoneAvailable,
   browserSupportsSpeechRecognition,
 }) => {
-  console.log({
-    listening,
-    toggleListening,
-    isMicrophoneAvailable,
-    browserSupportsSpeechRecognition,
-  });
-  // if (!browserSupportsSpeechRecognition) return null;
-  // console.log("Speech Recognition is not supported");
+  if (!browserSupportsSpeechRecognition) return null;
 
   return (
     <button

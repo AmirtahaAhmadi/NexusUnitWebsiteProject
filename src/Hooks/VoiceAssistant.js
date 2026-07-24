@@ -8,71 +8,40 @@ const useVoiceAssistant = () => {
 
   const commands = [
     {
-      command: ["home", "go home", "open home", "صفحه اصلی", "خانه"],
+      command: ["*برو خانه*", "*خانه*", "*صفحه اصلی*"],
       callback: () => navigate("/"),
+      isFuzzyMatch: true,
+      fuzzyMatchingThreshold: 0.6,
     },
-
     {
-      command: ["courses", "course", "دوره ها", "دوره‌ها", "برو دوره ها"],
+      command: ["*برو دوره*", "*دوره ها*", "*دوره‌ها*"],
       callback: () => navigate("/courses"),
+      isFuzzyMatch: true,
+      fuzzyMatchingThreshold: 0.6,
     },
-
     {
-      command: ["teacher", "teachers", "استاد", "اساتید", "برو اساتید"],
-      callback: () => navigate("/teacher"), 
+      command: ["*برو استاد*", "*اساتید*", "*معلم*"],
+      callback: () => navigate("/teacher"),
+      isFuzzyMatch: true,
+      fuzzyMatchingThreshold: 0.6,
     },
-
     {
-      command: ["blog", "news", "اخبار", "مقالات"],
+      command: ["*برو وبلاگ*", "*وبلاگ*"],
       callback: () => navigate("/blog"),
+      isFuzzyMatch: true,
+      fuzzyMatchingThreshold: 0.6,
     },
-
     {
-      command: ["contact", "contact us", "تماس", "تماس با ما"],
-      callback: () => navigate("/ContactUs"), 
+      command: ["*برو تماس*", "*تماس با ما*"],
+      callback: () => navigate("/ContactUs"),
+      isFuzzyMatch: true,
+      fuzzyMatchingThreshold: 0.6,
     },
-
     {
-      command: ["dashboard", "profile", "داشبورد", "پروفایل"],
-      callback: () => navigate("/dashboard"), 
-    },
-
-    {
-      command: ["login", "ورود", "لاگین"],
-      callback: () => navigate("/auth"), 
-    },
-
-    {
-      command: ["register", "signup", "ثبت نام"],
-      callback: () => navigate("/auth"),
-    },
-
-    {
-      command: ["back", "برگرد"],
-      callback: () => navigate(-1),
-    },
-
-    {
-      command: ["scroll up", "برو بالا"],
-      callback: () =>
-        window.scrollTo({
-          top: 0,
-          behavior: "smooth",
-        }),
-    },
-
-    {
-      command: ["scroll down", "برو پایین"],
-      callback: () =>
-        window.scrollTo({
-          top: document.body.scrollHeight,
-          behavior: "smooth",
-        }),
-    },
-
-    {
-      command: ["stop", "خاموش", "توقف"],
-      callback: () => SpeechRecognition.stopListening(),
+      command: ["*برو داشبورد*", "*داشبورد*"],
+      callback: () => navigate("/dashboard"),
+      isFuzzyMatch: true,
+      fuzzyMatchingThreshold: 0.6,
     },
   ];
 
