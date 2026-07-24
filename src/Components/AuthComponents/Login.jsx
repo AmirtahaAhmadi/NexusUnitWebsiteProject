@@ -81,8 +81,8 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
       <div className="w-full flex flex-col">
         {Step === 1 ? (
           <div className="flex flex-wrap justify-between items-center mt-4 mb-12 gap">
-            <p className="text-[32px] max-md:text-2xl text-custom-gray-1 dark:text-white-400 font-semibold md:text-[28px] ">
-              ورود به حساب{" "}
+            <p className="text-[30px] max-md:text-2xl text-custom-gray-1 dark:text-white-400 font-semibold">
+              ورود به حساب
             </p>
             <div className="flex flex-wrap gap-3 items-center">
               <div
@@ -100,15 +100,18 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
               <img
                 src={cancele}
                 alt=""
-                onClick={handelNavigate2}
+                onClick={() => {
+                  handelNavigate2()
+                  setStep(1)
+                }}
                 className="w-6 h-6 cursor-pointer"
               />
             </div>
           </div>
         ) : (
-          <div className="flex flex-wrap justify-between md:max-w-97.5 max-md:max-w-75 mt-5">
-            <p className="text-[32px] max-md:text-2xl text-[#161439] font-semibold mr-5">
-              دریافت کد{" "}
+          <div className="w-full flex flex-wrap justify-between mt-5">
+            <p className="text-[32px] text-custom-gray-1 dark:text-white-400 font-semibold">
+              دریافت کد
             </p>
             <div className="flex flex-wrap gap-3 justify-around items-center">
               <div
@@ -126,12 +129,15 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
               <img
                 src={cancele}
                 alt=""
-                className="ml-3"
-                onClick={handelNavigate2}
+                className="w-6 h-6 cursor-pointer"
+                onClick={() => {
+                  handelNavigate2()
+                  setStep(1)
+                }}
               />
             </div>
 
-            <h3 className="text-[14px] max-md:text-[16px] text-[#6d6c80]  mt-5 mr-5">
+            <h3 className="text-[14px] text-custom-gray-4 dark:text-white-300 mt-5">
               کدی که برای شما ارسال شده را اینجا قرار دهید{" "}
             </h3>
           </div>
@@ -158,7 +164,7 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                     values.password,
                     values.rememberMe,
                   );
-                  console.log(response);
+                  // console.log(response);
 
                   // const response2 = await getUserDetails(response.data.id);
                   // setUserCurrentAccount({
@@ -240,12 +246,12 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
           }
           validationSchema={Step === 1 ? validationSchema1 : validationSchema2}
         >
-          {({ values, setFieldValue }) => (
+          {({ values, setFieldValue, handleChange }) => (
             <Form
               className={
                 Step === 1
-                  ? "px-2 flex flex-col justify-center gap-2 text-custom-gray-1 dark:text-white-400 mt-10 max-md:mt-5 md:mt-2"
-                  : "px-2 flex flex-col justify-center gap-4 mt-10 max-md:mt-5"
+                  ? "px-2 flex flex-col justify-center gap-2 text-custom-gray-1 dark:text-white-400 mt-5"
+                  : "px-2 flex flex-col justify-center gap-4 text-custom-gray-1 dark:text-white-400 mt-10"
               }
             >
               {Step === 1 ? (
@@ -256,7 +262,7 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                       name="phoneOrGmail"
                       id="phoneOrGmail"
                       placeholder="ایمیل یا شماره موبایل"
-                      className="w-full text-[16px] h-14 pr-3 rounded-[50px] outline-0 border-2 border-white-700 max-md:max-w-67.5"
+                      className="w-full text-[16px] h-14 pr-3 rounded-[50px] outline-0 border-2 border-white-700"
                     />
                     <ErrorMessage
                       name="phoneOrGmail"
@@ -270,7 +276,7 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                       name="password"
                       id="password"
                       placeholder="رمز عبور"
-                      className="w-full text-[16px] h-14 pr-3 rounded-[50px] outline-0 border-2 border-white-700 max-md:max-w-67.5"
+                      className="w-full text-[16px] h-14 pr-3 rounded-[50px] outline-0 border-2 border-white-700"
                     />
                     <button type="button" onClick={() => { setPasswordVisibility(prev => !prev) }} className='absolute top-4.5 left-4 cursor-pointer'>
                       {passwordVisibility ? (
@@ -287,7 +293,9 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                   </div>
                   <div className="w-full flex flex-wrap justify-between">
                     <div className="flex flex-wrap gap-1">
-                      <Field type="checkbox" id="rememberMe" name="rememberMe" />
+                      <Field type="checkbox" id="rememberMe" name="rememberMe" onChange={(e) => {
+                        handleChange(e)
+                      }} className="cursor-pointer" />
                       <label
                         htmlFor="rememberMe"
                         className="text-custom-gray-4 dark:text-white-300 text-[14px] cursor-pointer"
@@ -302,8 +310,7 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                       }}
                       className="outline-0 text-[14px] text-custom-blue-1 cursor-pointer"
                     >
-                      {" "}
-                      رمز عبور را فراموش کردم{" "}
+                      رمز عبور را فراموش کردم
                     </span>
                   </div>
                   <div className="flex justify-center">
@@ -314,14 +321,14 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                       دریافت کد تایید
                     </button>
                   </div>
-                  <div className="text-[14px] pb-6 cursor-pointer max-md:gap-2 flex justify-center gap-1">
-                    حساب کاربری دارید؟{" "}
+                  <div className="text-[14px] pb-6 max-md:gap-2 flex justify-center gap-1 mt-2">
+                    حساب کاربری دارید؟
                     <span
                       onClick={() => {
                         setStatus("SignUp");
                         setStep(1);
                       }}
-                      className=" text-[14px] max-md:text-[14px] cursor-pointer text-custom-blue-1"
+                      className="text-custom-blue-1 cursor-pointer"
                     >
                       ثبت نام
                     </span>
@@ -336,20 +343,20 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                         style={{ direction: "ltr" }}
                       >
                         <OtpInput
-                          className="border-2 border-gray-600 bg-amber-300 flex justify-center"
+                          className="border-2 border-gray-600 flex justify-center"
                           value={values.verifyCode}
                           onChange={(val) => setFieldValue("verifyCode", val)}
                           numInputs={6}
                           renderInput={(props) => (
                             <input
                               {...props}
-                              className="border-2 border-gray-400 text-custom-gray-1 dark:text-white-400 rounded-2xl"
+                              className="border-2 border-white-700 text-custom-gray-1 dark:text-white-400 rounded-2xl"
                             />
                           )}
                           inputStyle={{
-                            width: isMobile ? "35px" : "45px",
-                            height: isMobile ? "40px" : "50px",
-                            margin: "5px",
+                            width: isMobile ? "40px" : "45px",
+                            height: isMobile ? "45px" : "50px",
+                            margin: "3px",
                             fontSize: isMobile ? "16px" : "20px",
                           }}
                         />

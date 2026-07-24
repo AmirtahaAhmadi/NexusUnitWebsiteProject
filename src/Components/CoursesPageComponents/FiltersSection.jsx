@@ -191,7 +191,7 @@ const FiltersSection = () => {
                     <ChevronDown className='w-5 h-5 text-custom-gray-1 dark:text-white-400 cursor-pointer' />
                   )}
                 </div>
-                <div className={`w-full flex flex-col items-center transition-all duration-200 gap-5 ease-in-out ${priceOpenStatus ? `max-h-60 opacity-100` : 'max-h-0 opacity-0'}`}>
+                <div className={`w-full flex flex-col items-center transition-all duration-200 gap-5 ease-in-out ${priceOpenStatus ? `max-h-60 opacity-100` : 'max-h-0 opacity-0'} mb-1`}>
                   <div className='w-full flex flex-col items-center gap-2'>
                     <div className='w-full flex justify-between items-center'>
                       <p className='text-[12px] text-custom-gray-3 dark:text-white-200'>از {priceValues[0].toLocaleString('fa-IR')} تومان</p>
@@ -229,19 +229,21 @@ const FiltersSection = () => {
                       )}
                     />
                   </div>
-                  <div className='w-full flex justify-between items-center'>
+                  {/* <div className='w-full flex justify-between items-center'>
                     {costStatus.map((status) => (
                       <div key={status.id} className='flex items-center gap-1'>
-                        <input type="radio" name="costStatus" id={status.status} onChange={() => {
-                          setFSorting(prevState => ({
-                            ...prevState,
-                            sortingCostStatus: status.status,
-                          }))
-                        }} className='w-5 h-5 appearance-none border border-white-700 bg-white-400 cursor-pointer rounded-lg checked:bg-[url("/Images/checkbox.png")] checked:bg-size-[100%_100%] checked:bg-no-repeat checked:border-0' />
+                        <input type="radio" name="costStatus" id={status.status}
+                          onChange={() => {
+                            setFSorting(prevState => ({
+                              ...prevState,
+                              sortingCostStatus: status.status,
+                            }))
+                          }}
+                          className='w-5 h-5 appearance-none border border-white-700 bg-white-400 cursor-pointer rounded-lg checked:bg-[url("/Images/checkbox.png")] checked:bg-size-[100%_100%] checked:bg-no-repeat checked:border-0' />
                         <label htmlFor={status.status} className='text-[14px] max-[1440px]:text-[11px] text-custom-gray-4 dark:text-white-300'>{status.statusText}</label>
                       </div>
                     ))}
-                  </div>
+                  </div> */}
                 </div>
               </div>
               <div className='w-full p-2 px-6 flex flex-col gap-3 border-b border-b-white-400 dark:border-b-custom-gray-2'>
@@ -253,19 +255,21 @@ const FiltersSection = () => {
                     <ChevronDown className='w-5 h-5 text-custom-gray-1 dark:text-white-400 cursor-pointer' />
                   )}
                 </div>
-                <div className={`w-full flex flex-col items-center transition-all duration-200 gap-2 ease-in-out ${timeOpenStatus ? `max-h-${timeSpans.length * 10} opacity-100` : 'max-h-0 opacity-0'}`}>
+                {/* <div className={`w-full flex flex-col items-center transition-all duration-200 gap-2 ease-in-out ${timeOpenStatus ? `max-h-${timeSpans.length * 10} opacity-100` : 'max-h-0 opacity-0'}`}>
                   {timeSpans.map((timeSpan) => (
                     <div key={timeSpan.id} className='w-full flex items-center gap-2'>
-                      <input type="radio" name="timeSpanRadio" id={timeSpan.id} onChange={() => {
-                        setFSorting(prevState => ({
-                          ...prevState,
-                          sortingTimeSpan: timeSpan.timeSpan,
-                        }))
-                      }} className='w-5 h-5 appearance-none border border-white-700 bg-white-400 cursor-pointer rounded-lg checked:bg-[url("/Images/checkbox.png")] checked:bg-size-[100%_100%] checked:bg-no-repeat checked:border-0' />
+                      <input type="radio" name="timeSpanRadio" id={timeSpan.id}
+                        onChange={() => {
+                          setFSorting(prevState => ({
+                            ...prevState,
+                            sortingTimeSpan: timeSpan.timeSpan,
+                          }))
+                        }}
+                        className='w-5 h-5 appearance-none border border-white-700 bg-white-400 cursor-pointer rounded-lg checked:bg-[url("/Images/checkbox.png")] checked:bg-size-[100%_100%] checked:bg-no-repeat checked:border-0' />
                       <label htmlFor={timeSpan.id} className='text-[14px] text-custom-gray-4 dark:text-white-300'>{timeSpan.timeSpan} روزه</label>
                     </div>
                   ))}
-                </div>
+                </div> */}
               </div>
               <div className='w-full p-2 px-6 flex flex-col gap-3'>
                 <div onClick={() => { setTeachersOpenStatus(prev => !prev) }} className='w-full h-6.25 flex justify-between items-center cursor-pointer'>

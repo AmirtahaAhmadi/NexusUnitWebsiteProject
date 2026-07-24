@@ -5,7 +5,7 @@ import SingUp from "./SingUp";
 const FormStatus = ({ Status, setStatus, Step, setStep, resetCode, twoStepAuth, setTwoStepAuth, phoneOrGmail, setPhoneOrGmail, password, setPassword }) => {
   return (
     <>
-      <div className="flex flex-col flex-wrap  w-105 h-fit bg-white rounded-2xl max-w-87.5 max-md:max-w-75 sm:max-w-105 mx-auto sm:px-6 dark:bg-custom-gray-6">
+      <div className="w-105 max-[520px]:w-full h-fit px-6 max-[420px]:px-3 flex flex-col flex-wrap bg-white-100 dark:bg-custom-gray-6 rounded-2xl mx-auto">
         {Status === "login" && (
           <Login
             setStatus={setStatus}

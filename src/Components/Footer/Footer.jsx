@@ -13,10 +13,10 @@ const Footer = () => {
       <div className="w-screen bg-custom-blue-3 dark:bg-custom-blue-3-dark text-[#FFFFFF] mt-20">
         <div className="my-6">
           <div className="flex justify-center items-center  text-center gap-2 mb-4">
-            <div className=" text-[24px] font-[900] my-10">هگزا اسکواد</div>
             <div className="w-[50px]">
               <img className="w-[100%]" src={tel} />
             </div>
+            <div className=" text-[24px] font-[900] my-10">Nexus Unit</div>
           </div>
 
           <div className="max-w-[800px] w-[90%] mx-auto text-center text-[20px]">

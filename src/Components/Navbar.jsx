@@ -8,6 +8,7 @@ import userIcon from "../core/Icons/User.svg";
 import moonIcon from "../core/Icons/MoonIcon.svg";
 import sunImg from "/Images/SunImg.png";
 import ShoppingBasket from "./NavbarComponent/ShoppingBasket";
+import MultiAccount from "./MultiAccountComponents/MultiAccount";
 const Navbar = () => {
   const isLoggedIn = isAuthenticated();
   const [menuBarStatus, setMenuBarStatus] = useState(false);
@@ -37,14 +38,14 @@ const Navbar = () => {
       behavior: "smooth",
     });
   };
-  const navigate4 = useNavigate();
-  const handleNavigation4 = () => {
-    navigate4("/dashboard");
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
+  // const navigate4 = useNavigate();
+  // const handleNavigation4 = () => {
+  //   navigate4("/dashboard");
+  //   window.scrollTo({
+  //     top: 0,
+  //     behavior: "smooth",
+  //   });
+  // };
   const navigate5 = useNavigate();
   const handleNavigation5 = () => {
     navigate5("/blog");
@@ -156,7 +157,7 @@ const Navbar = () => {
             <ShoppingBasket view={1} />
             {isLoggedIn ? (
               <>
-                <button
+                {/* <button
                   onClick={() => {
                     handleNavigation4();
                   }}
@@ -167,7 +168,8 @@ const Navbar = () => {
                     alt="userIcon"
                     className="w-full h-full cursor-pointer rounded-[100%]"
                   />
-                </button>
+                </button> */}
+                <MultiAccount position={'navbar'} />
               </>
             ) : (
               <>
