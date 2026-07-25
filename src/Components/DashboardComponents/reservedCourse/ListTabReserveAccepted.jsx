@@ -114,7 +114,7 @@ export function ListTabReserveAccepted({ search }) {
 
           <TableBody className="divide-y divide-gray-200 dark:divide-gray-700">
             {filteredFavorites.map((el) =>
-              el.accept ? (
+              el.accept && (
                 <TableRow
                   onClick={(e) => {
                     e.stopPropagation();
@@ -169,19 +169,14 @@ export function ListTabReserveAccepted({ search }) {
                     )}
                   </TableCell>
                 </TableRow>
-              ) : filteredFavorites.length === 0 && (
-                <TableRow key="empty">
-                  <TableCell className="text-center text-black dark:text-gray-200">
-                    خالیست
-                  </TableCell>
-                </TableRow>
-              )
+              ) 
             )}
+                 {!filteredFavorites || filteredFavorites.length ===0  &&  <p className="p-6"> لیست خالی است</p>}
           </TableBody>
         </Table>
       </div>
 
-      <div className="flex max-w-[300px] gap-2 my-2">
+      {/* <div className="flex max-w-[300px] gap-2 my-2">
         <div className="flex gap-1 bg-[#f1f1f1] p-3 dark:bg-[#455a64] dark:text-gray-100 rounded-[8px] text-[14px] w-fit">
           <div>قیمت کل:</div>
           <div className="text-[#2196f3] dark:bg-[#455a64] dark:text-gray-100">
@@ -195,7 +190,7 @@ export function ListTabReserveAccepted({ search }) {
             نهایی کردن
           </div>
         </div>
-      </div>
+      </div> */}
     </>
   );
 }

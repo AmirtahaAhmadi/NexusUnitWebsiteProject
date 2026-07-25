@@ -4,7 +4,7 @@ export const AddCourseUserHomeWorkCall = async (data) => {
   try {
     const result = await apiClient.post("/Session/AddCourseUserHomeWork", {
       hwid: data.hwid,
-      cstudentId: "59",
+      cstudentId: data.cstudentId,
     });
 
     return result.data;
