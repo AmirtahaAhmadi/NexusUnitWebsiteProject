@@ -44,12 +44,26 @@ const SingUp = ({ setStatus, Step, setStep }) => {
     // console.log(userAccounts)
     if (userCurrentAccount && addAccountStatus && Object.keys(userCurrentAccount).length > 0) {
       setUserAccounts(prev => {
-        const alreadyExists = prev.some(item => item.userId === userCurrentAccount.userId);
-        if (alreadyExists) return prev;
-
-        const updated = [...prev, userCurrentAccount]
+        const existingIndex = prev.findIndex(
+          item => item.userId == userCurrentAccount.userId
+        );
+        let updated;
+        if (existingIndex !== -1) {
+          updated = [...prev];
+          updated[existingIndex] = {
+            ...updated[existingIndex],
+            ...userCurrentAccount,
+          };
+        } else {
+          updated = [...prev, userCurrentAccount];
+        }
         localStorage.setItem("userAccounts", JSON.stringify(updated))
         return updated;
+
+        // const alreadyExists = prev.some(item => item.userId === userCurrentAccount.userId);
+        // if (alreadyExists) return prev;
+
+        // const updated = [...prev, userCurrentAccount]
       })
     }
   }, [userCurrentAccount])

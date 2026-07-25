@@ -463,7 +463,7 @@ const Blogdetail = () => {
             <div className="flex justify-center mt-10">
               <div className="w-full max-w-4xl flex flex-col gap-6">
                 <h1 className="text-BigText text-2xl font-bold dark:text-white-400">
-                  چگونه اموزش ببینیم ؟
+                  چگونه اموزش ببینیم ؟filteredCourseLevel
                 </h1>
                 <p className="text-Text text-[16px] leading-8 dark:text-white-300">
                   فرض کنید شما در حال خواندن یک کتاب هستید، در صفحه 30 یک چیزی
@@ -558,7 +558,7 @@ const Blogdetail = () => {
                       type="text"
                       name="title"
                       placeholder="عنوان دیدگاه"
-                      className="w-full rounded-[10px] border-2 border-[#cfd8dc] p-3 outline-none dark:bg-custom-gray-6"
+                      className="w-full rounded-[10px] border-2 border-white-700 p-3 outline-none text-custom-gray-1 dark:text-white-400 dark:bg-custom-gray-6"
                     />
 
                     <ErrorMessage
@@ -570,7 +570,7 @@ const Blogdetail = () => {
                       as="textarea"
                       name="describe"
                       placeholder="متن کامنت"
-                      className="w-full h-25 text-[16px] rounded-[10px] resize-none dark:bg-custom-gray-6 outline-0 border-2 border-[#cfd8dc] text-gray-400 p-3"
+                      className="w-full h-25 text-[16px] rounded-[10px] resize-none dark:bg-custom-gray-6 outline-0 border-2 border-white-700 text-gray-400 p-3"
                     />
                     <ErrorMessage
                       name="describe"

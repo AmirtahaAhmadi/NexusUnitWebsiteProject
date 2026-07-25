@@ -12,33 +12,52 @@ import useDarkMode from "../../Hooks/useDarkMode";
 import { toast } from "react-toastify";
 import { Eye, EyeOff } from "lucide-react";
 import { getUserDetails } from "../../core/Interceptor/Services/MultiAccountServices/get";
+import AddAccountStore from "../../StateManagement/AddAccountStore";
 
 const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrGmail, setPhoneOrGmail, password, setPassword }) => {
   const { isDarkOn, toggle } = useDarkMode();
 
-  // const [userCurrentAccount, setUserCurrentAccount] = useState({});
-  // const [userAccounts, setUserAccounts] = useState(
-  //   JSON.parse(localStorage.getItem("userAccounts")) || []
-  // );
-  // useEffect(() => {
-  //   console.log(userCurrentAccount)
-  //   // console.log(userAccounts)
-  //   if (userCurrentAccount && Object.keys(userCurrentAccount).length > 0) {
-  //     setUserAccounts(prev => {
-  //       const alreadyExists = prev.some(item => item.userId === userCurrentAccount.userId)
-  //       if (alreadyExists) return prev;
+  const { addAccountStatus, setAddAccountStatus } = AddAccountStore();
 
-  //       const updated = [...prev, userCurrentAccount]
-  //       localStorage.setItem("userAccounts", JSON.stringify(updated))
-  //       return updated;
-  //     })
-  //   }
-  // }, [userCurrentAccount])
+  const [currentUserId, setCurrentUserId] = useState();
+  const [userCurrentAccount, setUserCurrentAccount] = useState({});
+  const [userAccounts, setUserAccounts] = useState(
+    JSON.parse(localStorage.getItem("userAccounts")) || []
+  );
+  useEffect(() => {
+    console.log(userCurrentAccount)
+    // console.log(userAccounts)
+    if (userCurrentAccount && addAccountStatus && Object.keys(userCurrentAccount).length > 0) {
+      setUserAccounts(prev => {
+        const existingIndex = prev.findIndex(
+          item => item.userId == userCurrentAccount.userId
+        );
+        let updated;
+        if (existingIndex !== -1) {
+          updated = [...prev];
+          updated[existingIndex] = {
+            ...updated[existingIndex],
+            ...userCurrentAccount,
+          };
+        } else {
+          updated = [...prev, userCurrentAccount];
+        }
+        localStorage.setItem("userAccounts", JSON.stringify(updated))
+        return updated;
+
+        // const alreadyExists = prev.some(item => item.userId === userCurrentAccount.userId);
+        // if (alreadyExists) return prev;
+
+        // const updated = [...prev, userCurrentAccount]
+      })
+    }
+  }, [userCurrentAccount])
 
   const navigate2 = useNavigate();
   const handelNavigate2 = () => {
     navigate2("/");
   };
+  const navigate3 = useNavigate();
 
   const [passwordVisibility, setPasswordVisibility] = useState(false);
   const [token, setToken] = useState("");
@@ -165,16 +184,18 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                     values.rememberMe,
                   );
                   // console.log(response);
-
-                  // const response2 = await getUserDetails(response.data.id);
-                  // setUserCurrentAccount({
-                  //   userId: response2.data.id,
-                  //   userToken: response.data.token,
-                  //   userName: response2.data.fName + " " + response2.data.lName,
-                  //   userImage: response2.data.currentPictureAddress,
-                  //   userGmail: response2.data.gmail,
-                  //   userPhoneNumber: response2.data.phoneNumber
-                  // })
+                  setCurrentUserId(response.data.id)
+                  if (addAccountStatus && !twoStepAuth) {
+                    const response2 = await getUserDetails(response.data.id);
+                    setUserCurrentAccount({
+                      userId: response2.data.id,
+                      userToken: response.data.token,
+                      userName: response2.data.fName + " " + response2.data.lName,
+                      userImage: response2.data.currentPictureAddress,
+                      userGmail: response2.data.gmail,
+                      userPhoneNumber: response2.data.phoneNumber
+                    })
+                  }
 
                   if (response.data.success === true) {
                     if (response.data.token == null) {
@@ -220,11 +241,29 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                       toast.success(response.data.message)
                       setToken(response.data.token)
                       localStorage.setItem("token", response.data.token);
+                      if (addAccountStatus) {
+                        const response2 = await getUserDetails(currentUserId);
+                        setUserCurrentAccount({
+                          userId: response2.data.id,
+                          userToken: response.data.token,
+                          userName: response2.data.fName + " " + response2.data.lName,
+                          userImage: response2.data.currentPictureAddress,
+                          userGmail: response2.data.gmail,
+                          userPhoneNumber: response2.data.phoneNumber
+                        })
+                        setTwoStepAuth(false)
+                        setPhoneOrGmail(0)
+                        setPassword(0)
+                        setAddAccountStatus(false);
+                        navigate3('/dashboard');
+                        setStep(1);
+                      } else {
+                        navigate1("/");
+                      }
                       setTwoStepAuth(false)
                       setPhoneOrGmail(0)
                       setPassword(0)
                       setStep(1)
-                      navigate1("/");
                     }
                   } catch (error) {
                     const message = error.response.data.message ?? 'متاسفانه مشکلی پیش آمده';
@@ -233,9 +272,14 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                 } else {
                   await new Promise((response) => setTimeout(response, 200));
                   if (values.verifyCode == "000000") {
-                    // console.log(token)
                     localStorage.setItem("token", token);
-                    navigate1("/");
+                    if (addAccountStatus) {
+                      setAddAccountStatus(false);
+                      navigate3('/dashboard');
+                      setStep(1);
+                    } else {
+                      navigate1("/");
+                    }
                     toast.success("ورود موفق بود");
                   } else {
                     toast.error("کد اشتباه است");

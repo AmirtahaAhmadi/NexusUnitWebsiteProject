@@ -23,6 +23,7 @@ import AcceptCourse from "./Components/DashboardComponents/InfoComponents/Accept
 import PaymentCallBack from "./Pages/PaymentCallBack";
 import TicketTab from "./Components/DashboardComponents/InfoComponents/TicketTab";
 import CourseComparison from "./pages/CourseComparison";
+
 const router = createBrowserRouter([
   {
     path: "/",

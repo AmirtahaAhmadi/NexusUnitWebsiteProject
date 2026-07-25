@@ -24,12 +24,12 @@ const MultiAccountModal = ({ userInfo, setRenderCount, setMultiAccountModalOpen 
   const handleDeleteAccountFromUserAccounts = (accountUserIdForDelete) => {
     setUserAccounts(prev => {
       const updated = prev.filter(item => item.userId != accountUserIdForDelete);
-      localStorage.setItem('userAccounts', JSON.stringify(userAccounts));
+      localStorage.setItem('userAccounts', JSON.stringify(updated));
       return updated;
     })
   }
   
-  const navigateToSignup = useNavigate();
+  const navigateToAuthPage = useNavigate();
 
   return (
     <>
@@ -48,7 +48,7 @@ const MultiAccountModal = ({ userInfo, setRenderCount, setMultiAccountModalOpen 
                   setMultiAccountModalOpen(false)
                   setRenderCount(prev => prev + 1)
                 }}
-                className='w-full h-25 p-2 px-3 flex justify-between items-center bg-white-100 dark:bg-custom-gray-6 border border-custom-gray-1 dark:border-white-400 transition-all duration-100 cursor-pointer rounded-2xl hover:bg-white-600 dark:hover:bg-custom-gray-4'>
+                className='w-full h-25 p-2 px-3 flex justify-between items-center bg-white-100 dark:bg-custom-gray-6 border border-custom-gray-1 dark:border-white-400 transition-all duration-100 cursor-pointer rounded-2xl overflow-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] scrollbar-none hover:bg-white-600 dark:hover:bg-custom-gray-4'>
                 <div className='flex items-center gap-4'>
                   <div className='w-21 h-21 shadow-[0px_0px_15px_0px_#e1e1e1] dark:shadow-[0px_0px_15px_0px_#3D3D3D] rounded-full'><img src={account.userImage || userImg} alt="" className='w-full h-full rounded-full' /></div>
                   <div className='h-full flex flex-col justify-between text-custom-gray-1 dark:text-white-400'>
@@ -68,14 +68,22 @@ const MultiAccountModal = ({ userInfo, setRenderCount, setMultiAccountModalOpen 
               </div>
             ))}
           </div>
-          <div className='w-full flex justify-center items-center'>
+          <div className='w-full flex max-[530px]:flex-col justify-center items-center gap-2'>
+            <button type="button" onClick={() => {
+              setAddAccountStatus(true)
+              setAuthStatus('login')
+              navigateToAuthPage('/auth')
+            }} className='h-11 px-4 flex justify-center items-center gap-2 text-[17px] max-[1000px]:text-[16px] max-[420px]:text-[15px] text-white-100 bg-custom-blue-1 transition-all duration-100 cursor-pointer rounded-xl hover:bg-custom-blue-2'>
+              <Plus className='w-6 h-6' />
+              <p className='pt-0.5'>افزودن حسابی که وجود دارد</p>
+            </button>
             <button type="button" onClick={() => {
               setAddAccountStatus(true)
               setAuthStatus('SignUp')
-              navigateToSignup('/auth')
+              navigateToAuthPage('/auth')
             }} className='h-11 px-4 flex justify-center items-center gap-2 text-[17px] max-[1000px]:text-[16px] max-[420px]:text-[15px] text-white-100 bg-custom-blue-1 transition-all duration-100 cursor-pointer rounded-xl hover:bg-custom-blue-2'>
               <Plus className='w-6 h-6' />
-              <p className='pt-0.5'>افزودن حساب</p>
+              <p className='pt-0.5'>افزودن حساب جدید</p>
             </button>
           </div>
         </div>
