@@ -34,7 +34,7 @@ const VoiceAssistantHelpButton = () => {
 
   return (
     <div
-      className="fixed bottom-10 left-27 z-[10000]"
+      className="fixed bottom-10 left-27 max-[600px]:left-15 z-20000"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={scheduleClose}
     >
@@ -49,7 +49,7 @@ const VoiceAssistantHelpButton = () => {
 
       {open && (
         <div
-          className="absolute bottom-8 left-0 w-[min(280px,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 shadow-2xl p-3 text-right"
+          className="absolute bottom-8 max-[500px]:bottom-10 left-0 max-[500px]:-left-10 max-[360px]:-left-20 w-[min(280px,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 shadow-2xl p-3 text-right"
           onMouseEnter={cancelClose}
           onMouseLeave={scheduleClose}
         >
@@ -67,7 +67,7 @@ const VoiceAssistantHelpButton = () => {
             </button>
           </div>
 
-          <ul className="space-y-2 max-h-[260px] overflow-y-auto pr-1">
+          <ul className="space-y-2 max-h-65 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] scrollbar-none pr-1">
             {voiceCommands.map((cmd) => (
               <li
                 key={cmd.label}

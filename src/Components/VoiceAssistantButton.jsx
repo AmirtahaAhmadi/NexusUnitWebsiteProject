@@ -20,7 +20,7 @@ const VoiceAssistantButton = ({
             ? "خاموش کردن دستیار صوتی"
             : "روشن کردن دستیار صوتی"
       }
-      className="fixed bottom-10 left-15 z-[10000] flex h-9 w-9 items-center justify-center rounded-lg bg-custom-blue-1 shadow-[0px_0px_10px_0px_#1f8be4] transition-all duration-150 cursor-pointer hover:bg-custom-blue-2 hover:-translate-y-1"
+      className="fixed bottom-10 left-15 max-[600px]:left-3 z-20000 flex h-9 w-9 items-center justify-center rounded-lg bg-custom-blue-1 shadow-[0px_0px_10px_0px_#1f8be4] transition-all duration-150 cursor-pointer hover:bg-custom-blue-2 hover:-translate-y-1"
     >
       {listening ? (
         <Mic size={20} className="text-white" />
