@@ -36,7 +36,7 @@ function OtpTimer() {
       {isTimerRunning ? (
         <p className=' flex justify-center  text-[#2196f3]'>  {formatTime(timeLeft)}</p>
       ) : (
-        <button onClick={startTimer} className=' text-custom-blue-1 flex justify-center items-center cursor-pointer'>ارسال مجدد کد</button>
+        <button onClick={startTimer} className='text-custom-blue-1 flex justify-center items-center cursor-pointer'>ارسال مجدد کد</button>
       )}
     </div>
   );

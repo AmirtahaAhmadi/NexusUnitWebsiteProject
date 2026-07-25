@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Card } from "../../Card";
 
-const CoursesListView1 = ({ courses }) => {
+const CoursesListView1 = ({ courses, positionCalling }) => {
   const [selectedIds, setSelectedIds] = useState([]);
   const nav = useNavigate();
 
@@ -24,7 +24,7 @@ const CoursesListView1 = ({ courses }) => {
 
   return (
     <>
-      <div className="w-full [1440px]:h-97.25 flex md:flex-wrap max-md:flex-col justify-between items-center gap-3 max-md:gap-5">
+      <div className={`w-full [1440px]:h-97.25 flex md:flex-wrap max-md:flex-col items-center ${positionCalling == 'landingPage' ? 'gap-4 justify-between max-[1440px]:justify-center' : 'gap-6.5 justify-center'}`}>
         {courses.map((course) => (
           <Card
             key={course.courseId}
@@ -40,7 +40,7 @@ const CoursesListView1 = ({ courses }) => {
       {selectedIds.length > 0 && (
         <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-120 flex justify-between items-center gap-3 px-5 py-3 max-[400px]:px-3 max-[400px]:py-2 bg-white-100 dark:bg-custom-gray-6 shadow-[0px_0px_20px_0px_#00000022] rounded-3xl">
           <p className="text-[13px] max-[400px]:text-[12px] text-custom-gray-1 dark:text-white-400">
-            {selectedIds.length} از ۲ دوره انتخاب شد
+            {selectedIds.length} از 2 دوره انتخاب شد
           </p>
           <button
             type="button"

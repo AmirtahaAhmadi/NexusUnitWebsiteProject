@@ -4,7 +4,7 @@ import CoursesListView1 from './CoursesListViews/CoursesListView1';
 import CoursesListView2 from './CoursesListViews/CoursesListView2';
 import { ClipLoader } from 'react-spinners';
 
-const CoursesList = ({ filters, setTotalPages, itemsInPageView, viewNumber }) => {
+const CoursesList = ({ filters, setTotalPages, itemsInPageView, viewNumber, positionCalling }) => {
   const [courses, setCourses] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const fetchCourses = async (filters, setTotalPages, itemsInPageView) => {
@@ -19,8 +19,10 @@ const CoursesList = ({ filters, setTotalPages, itemsInPageView, viewNumber }) =>
         costDown: filters.costDown,
         costUp: filters.costUp,
         listTech: filters.listTech,
-        // courseLvlId: filters.courseLvlId || 1,
+        courseLvlId: filters.courseLvlId || null,
         courseTypeId: filters.courseTypeId,
+        startDate: filters.startDate,
+        endDate: filters.endDate,
         teacherId: filters.teacherId,
         pageNumber: filters.pageNumber,
       });
@@ -50,7 +52,7 @@ const CoursesList = ({ filters, setTotalPages, itemsInPageView, viewNumber }) =>
       ) : (
         <>
           {viewNumber === 1 ? (
-            <CoursesListView1 courses={courses} />
+          <CoursesListView1 courses={courses} positionCalling={positionCalling} />
           ) : (
             <CoursesListView2 courses={courses} />
           )}

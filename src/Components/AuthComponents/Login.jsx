@@ -137,8 +137,8 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
               />
             </div>
 
-            <h3 className="text-[14px] text-custom-gray-4 dark:text-white-300 mt-5">
-              کدی که برای شما ارسال شده را اینجا قرار دهید{" "}
+            <h3 className="text-[14px] text-custom-gray-4 dark:text-white-300 mt-3">
+              کدی که برای شما ارسال شده را اینجا قرار دهید
             </h3>
           </div>
         )}
@@ -336,14 +336,13 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                 </>
               ) : (
                 <>
-                  <div className="relative flex flex-col justify-center mt-2">
-                    <div className="flex justify-center   ">
+                  <div className="flex flex-col justify-center mt-2">
+                    <div className="relative flex justify-center">
                       <div
                         className="otp-container"
                         style={{ direction: "ltr" }}
                       >
                         <OtpInput
-                          className="border-2 border-gray-600 flex justify-center"
                           value={values.verifyCode}
                           onChange={(val) => setFieldValue("verifyCode", val)}
                           numInputs={6}
@@ -355,18 +354,18 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                           )}
                           inputStyle={{
                             width: isMobile ? "40px" : "45px",
-                            height: isMobile ? "45px" : "50px",
+                            height: isMobile ? "40px" : "50px",
                             margin: "3px",
                             fontSize: isMobile ? "16px" : "20px",
                           }}
                         />
                       </div>
+                      <ErrorMessage
+                        name="verifyCode"
+                        component={"span"}
+                        className="absolute bottom-0 right-1 text-custom-red-5 dark:text-custom-red-1 text-[11px]"
+                      />
                     </div>
-                    <ErrorMessage
-                      name="verifyCode"
-                      component={"span"}
-                      className="absolute bottom-0 right-1 text-custom-red-5 dark:text-custom-red-1 text-[11px]"
-                    />
                   </div>
                   <OtpTimer />
                   <div className="flex justify-center">
