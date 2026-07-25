@@ -10,9 +10,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@ckeditor/ckeditor5-react": "^11.2.0",
     "@heroicons/react": "^2.2.0",
     "@tailwindcss/vite": "^4.2.1",
     "axios": "^1.16.1",
+    "ckeditor5": "^48.3.1",
+    "file-saver": "^2.0.5",
     "flowbite": "^4.0.2",
     "flowbite-react": "^0.12.17",
     "formik": "^2.4.9",
