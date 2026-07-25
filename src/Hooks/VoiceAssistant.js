@@ -8,31 +8,31 @@ const useVoiceAssistant = () => {
 
   const commands = [
     {
-      command: ["*برو خانه*", "*خانه*", "*صفحه اصلی*"],
+      command: ["*برو صفحه ی خانه*", "*خانه*", "*صفحه اصلی*"],
       callback: () => navigate("/"),
       isFuzzyMatch: true,
       fuzzyMatchingThreshold: 0.6,
     },
     {
-      command: ["*برو دوره*", "*دوره ها*", "*دوره‌ها*"],
+      command: ["*برو صفحه ی دوره ها*", "*دوره ها*", "*دوره‌ها*"],
       callback: () => navigate("/courses"),
       isFuzzyMatch: true,
       fuzzyMatchingThreshold: 0.6,
     },
     {
-      command: ["*برو استاد*", "*اساتید*", "*معلم*"],
+      command: ["*برو صفحه ی اساتید*", "*اساتید*", "*معلم*"],
       callback: () => navigate("/teacher"),
       isFuzzyMatch: true,
       fuzzyMatchingThreshold: 0.6,
     },
     {
-      command: ["*برو وبلاگ*", "*وبلاگ*"],
+      command: ["* برو صفحه ی اخبار ها*", "*اخبار ها*"],
       callback: () => navigate("/blog"),
       isFuzzyMatch: true,
       fuzzyMatchingThreshold: 0.6,
     },
     {
-      command: ["*برو تماس*", "*تماس با ما*"],
+      command: ["* برو  صفحه تماس با ما* ", "*تماس با ما*"],
       callback: () => navigate("/ContactUs"),
       isFuzzyMatch: true,
       fuzzyMatchingThreshold: 0.6,

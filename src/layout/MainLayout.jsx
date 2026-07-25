@@ -2,6 +2,7 @@ import { Outlet } from "react-router-dom";
 import ScrollToTopButton from "../Components/ScrollToTopButton";
 import VoiceAssistantButton from "../Components/VoiceAssistantButton";
 import useVoiceAssistant from "../Hooks/VoiceAssistant";
+import VoiceAssistantHelpButton from "../components/Voiceassistanthelpbutton ";
 
 const MainLayout = () => {
   const voiceAssistant = useVoiceAssistant();
@@ -19,6 +20,7 @@ const MainLayout = () => {
         isMicrophoneAvailable={voiceAssistant.isMicrophoneAvailable}
       />
 
+      <VoiceAssistantHelpButton />
       <ScrollToTopButton />
     </>
   );
