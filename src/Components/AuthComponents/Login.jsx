@@ -5,7 +5,10 @@ import * as Yup from "yup";
 import cancele from "../../assets/close-circle.svg";
 import OtpInput from "react-otp-input";
 import OtpTimer from "./Timer";
-import { postLogin, postTwoStepAuth } from "../../core/Interceptor/Services/AuthPageServices/post";
+import {
+  postLogin,
+  postTwoStepAuth,
+} from "../../core/Interceptor/Services/AuthPageServices/post";
 import moonIcon from "../../core/Icons/MoonIcon.svg";
 import sunImg from "../../assets/SunImg.png";
 import useDarkMode from "../../Hooks/useDarkMode";
@@ -13,7 +16,17 @@ import { toast } from "react-toastify";
 import { Eye, EyeOff } from "lucide-react";
 import { getUserDetails } from "../../core/Interceptor/Services/MultiAccountServices/get";
 
-const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrGmail, setPhoneOrGmail, password, setPassword }) => {
+const Login = ({
+  setStatus,
+  Step,
+  setStep,
+  twoStepAuth,
+  setTwoStepAuth,
+  phoneOrGmail,
+  setPhoneOrGmail,
+  password,
+  setPassword,
+}) => {
   const { isDarkOn, toggle } = useDarkMode();
 
   // const [userCurrentAccount, setUserCurrentAccount] = useState({});
@@ -55,24 +68,20 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
 
   const postLoginForTwoStepAuth = async () => {
     try {
-      const response = await postLogin(
-        phoneOrGmail,
-        password,
-        true,
-      );
+      const response = await postLogin(phoneOrGmail, password, true);
       if (response.data.success === true) {
-        console.log(response.data.message)
+        console.log(response.data.message);
       }
     } catch (error) {
-      console.log(error.response.data.message)
+      console.log(error.response.data.message);
     }
-  }
+  };
 
   useEffect(() => {
     if (twoStepAuth) {
-      postLoginForTwoStepAuth()
+      postLoginForTwoStepAuth();
     }
-  }, [])
+  }, []);
 
   const navigate1 = useNavigate();
 
@@ -101,8 +110,8 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                 src={cancele}
                 alt=""
                 onClick={() => {
-                  handelNavigate2()
-                  setStep(1)
+                  handelNavigate2();
+                  setStep(1);
                 }}
                 className="w-6 h-6 cursor-pointer"
               />
@@ -131,8 +140,8 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                 alt=""
                 className="w-6 h-6 cursor-pointer"
                 onClick={() => {
-                  handelNavigate2()
-                  setStep(1)
+                  handelNavigate2();
+                  setStep(1);
                 }}
               />
             </div>
@@ -147,102 +156,110 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
           initialValues={
             Step === 1
               ? {
-                phoneOrGmail: "",
-                password: "",
-                rememberMe: false,
-              }
+                  phoneOrGmail: "",
+                  password: "",
+                  rememberMe: false,
+                }
               : {
-                verifyCode: "",
-              }
+                  verifyCode: "",
+                }
           }
           onSubmit={
             Step === 1
               ? async (values, { resetForm }) => {
-                try {
-                  const response = await postLogin(
-                    values.phoneOrGmail,
-                    values.password,
-                    values.rememberMe,
-                  );
-                  // console.log(response);
-
-                  // const response2 = await getUserDetails(response.data.id);
-                  // setUserCurrentAccount({
-                  //   userId: response2.data.id,
-                  //   userToken: response.data.token,
-                  //   userName: response2.data.fName + " " + response2.data.lName,
-                  //   userImage: response2.data.currentPictureAddress,
-                  //   userGmail: response2.data.gmail,
-                  //   userPhoneNumber: response2.data.phoneNumber
-                  // })
-
-                  if (response.data.success === true) {
-                    if (response.data.token == null) {
-                      setTwoStepAuth(true)
-                      setPhoneOrGmail(values.phoneOrGmail)
-                    }
-                    if (response.data.token !== null && response.data.token !== undefined) {
-                      setToken(response.data.token);
-                      // console.log(response.data.token);
-                    }
-                    // console.log(response.data);
-                    setStep(2);
-                    toast.success("کد تایید ارسال شد");
-                  }
-                } catch (error) {
-                  if (error.response) {
-                    console.log("Error Data :", error.response.data);
-                    if (error.response.data.success === false) {
-                      toast.error(error.response.data.message);
-                    } else {
-                      console.log("خطایی رخ داده است");
-                    }
-                  } else if (error.request) {
-                    toast.error(
-                      "خطا در ارتباط با سرور، اینترنت خود را بررسی کنید",
-                    );
-                    console.log(
-                      "خطا در ارتباط با سرور لطفا اینترنت خود را برسی کنید",
-                    );
-                  } else {
-                    console.log(error);
-                  }
-                } finally {
-                  resetForm()
-                  console.log(values);
-                }
-              }
-              : async (values) => {
-                if (twoStepAuth) {
                   try {
-                    const response = await postTwoStepAuth(values.verifyCode, phoneOrGmail);
-                    if (response.data.success == true) {
-                      toast.success(response.data.message)
-                      setToken(response.data.token)
-                      localStorage.setItem("token", response.data.token);
-                      setTwoStepAuth(false)
-                      setPhoneOrGmail(0)
-                      setPassword(0)
-                      setStep(1)
-                      navigate1("/");
+                    const response = await postLogin(
+                      values.phoneOrGmail,
+                      values.password,
+                      values.rememberMe,
+                    );
+                    // console.log(response);
+
+                    // const response2 = await getUserDetails(response.data.id);
+                    // setUserCurrentAccount({
+                    //   userId: response2.data.id,
+                    //   userToken: response.data.token,
+                    //   userName: response2.data.fName + " " + response2.data.lName,
+                    //   userImage: response2.data.currentPictureAddress,
+                    //   userGmail: response2.data.gmail,
+                    //   userPhoneNumber: response2.data.phoneNumber
+                    // })
+
+                    if (response.data.success === true) {
+                      if (response.data.token == null) {
+                        setTwoStepAuth(true);
+                        setPhoneOrGmail(values.phoneOrGmail);
+                      }
+                      if (
+                        response.data.token !== null &&
+                        response.data.token !== undefined
+                      ) {
+                        setToken(response.data.token);
+                        // console.log(response.data.token);
+                      }
+                      // console.log(response.data);
+                      setStep(2);
+                      toast.success("کد تایید ارسال شد");
                     }
                   } catch (error) {
-                    const message = error.response.data.message ?? 'متاسفانه مشکلی پیش آمده';
-                    toast.error(message)
-                  }
-                } else {
-                  await new Promise((response) => setTimeout(response, 200));
-                  if (values.verifyCode == "000000") {
-                    // console.log(token)
-                    localStorage.setItem("token", token);
-                    navigate1("/");
-                    toast.success("ورود موفق بود");
-                  } else {
-                    toast.error("کد اشتباه است");
+                    if (error.response) {
+                      console.log("Error Data :", error.response.data);
+                      if (error.response.data.success === false) {
+                        toast.error(error.response.data.message);
+                      } else {
+                        console.log("خطایی رخ داده است");
+                      }
+                    } else if (error.request) {
+                      toast.error(
+                        "خطا در ارتباط با سرور، اینترنت خود را بررسی کنید",
+                      );
+                      console.log(
+                        "خطا در ارتباط با سرور لطفا اینترنت خود را برسی کنید",
+                      );
+                    } else {
+                      console.log(error);
+                    }
+                  } finally {
+                    resetForm();
+                    console.log(values);
                   }
                 }
-                console.log(phoneOrGmail)
-              }
+              : async (values) => {
+                  if (twoStepAuth) {
+                    try {
+                      const response = await postTwoStepAuth(
+                        values.verifyCode,
+                        phoneOrGmail,
+                      );
+                      if (response.data.success == true) {
+                        toast.success(response.data.message);
+                        setToken(response.data.token);
+                        localStorage.setItem("token", response.data.token);
+                        setTwoStepAuth(false);
+                        setPhoneOrGmail(0);
+                        setPassword(0);
+                        setStep(1);
+                        navigate1("/");
+                      }
+                    } catch (error) {
+                      const message =
+                        error.response.data.message ??
+                        "متاسفانه مشکلی پیش آمده";
+                      toast.error(message);
+                    }
+                  } else {
+                    await new Promise((response) => setTimeout(response, 200));
+                    if (values.verifyCode == "000000") {
+                      // console.log(token)
+                      localStorage.setItem("token", token);
+                      navigate1("/");
+                      toast.success("ورود موفق بود");
+                    } else {
+                      toast.error("کد اشتباه است");
+                    }
+                  }
+                  console.log(phoneOrGmail);
+                }
           }
           validationSchema={Step === 1 ? validationSchema1 : validationSchema2}
         >
@@ -278,11 +295,17 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                       placeholder="رمز عبور"
                       className="w-full text-[16px] h-14 pr-3 rounded-[50px] outline-0 border-2 border-white-700"
                     />
-                    <button type="button" onClick={() => { setPasswordVisibility(prev => !prev) }} className='absolute top-4.5 left-4 cursor-pointer'>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPasswordVisibility((prev) => !prev);
+                      }}
+                      className="absolute top-4.5 left-4 cursor-pointer"
+                    >
                       {passwordVisibility ? (
-                        <Eye className='w-5.5 h-5.5 text-custom-gray-4 dark:text-white-300' />
+                        <Eye className="w-5.5 h-5.5 text-custom-gray-4 dark:text-white-300" />
                       ) : (
-                        <EyeOff className='w-5.5 h-5.5 text-custom-gray-4 dark:text-white-300' />
+                        <EyeOff className="w-5.5 h-5.5 text-custom-gray-4 dark:text-white-300" />
                       )}
                     </button>
                     <ErrorMessage
@@ -293,9 +316,15 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                   </div>
                   <div className="w-full flex flex-wrap justify-between">
                     <div className="flex flex-wrap gap-1">
-                      <Field type="checkbox" id="rememberMe" name="rememberMe" onChange={(e) => {
-                        handleChange(e)
-                      }} className="cursor-pointer" />
+                      <Field
+                        type="checkbox"
+                        id="rememberMe"
+                        name="rememberMe"
+                        onChange={(e) => {
+                          handleChange(e);
+                        }}
+                        className="cursor-pointer"
+                      />
                       <label
                         htmlFor="rememberMe"
                         className="text-custom-gray-4 dark:text-white-300 text-[14px] cursor-pointer"

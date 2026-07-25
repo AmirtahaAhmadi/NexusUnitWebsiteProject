@@ -6,12 +6,17 @@ import useDarkMode from "./Hooks/useDarkMode";
 
 function App() {
   const { isDarkOn } = useDarkMode();
+
   return (
     <>
-      <ToastContainer position='top-right' rtl={true} theme={isDarkOn ? 'dark' : 'light'} />
+      <ToastContainer
+        position="top-right"
+        rtl={true}
+        theme={isDarkOn ? "dark" : "light"}
+      />
       <RouterProvider router={router} />
     </>
-  )
+  );
 }
 
 export default App;
