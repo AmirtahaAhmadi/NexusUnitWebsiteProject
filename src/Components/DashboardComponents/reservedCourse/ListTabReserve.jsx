@@ -21,36 +21,45 @@ import step1Call from "../../../core/Interceptor/Services/patch/step1Call";
 
 export function ListTabReserve({ search }) {
   const [favorites, setfavorites] = useState([]);
+  const [payments, setPayments] = useState([]);
   const nav = useNavigate();
 
-  const paylist = async (CourseId) => {
-    const reslut = getStudentUserPayListCall("c11");
-    console.log("reslut33", reslut);
-  };
-
   const CoursePayment = async () => {
-    const result = getCoursePaymentCall("1cc45274-0125-4417-88b2-5a2c5fa49ca1");
+    try {
+      const result = await getStudentUserPayListCall(); 
+      console.log("payments", result);
+      setPayments(result || []); 
+    } catch (error) {
+      console.error("Error fetching course payments:", error);
+    }
   };
 
   useEffect(() => {
-    paylist();
     CoursePayment();
   }, []);
 
   useEffect(() => {
     const run = async () => {
-      const result = await GetReserveCourseCall();
-      setfavorites(result);
+      try {
+        const result = await GetReserveCourseCall();
+        console.log("reserve", result);
+        setfavorites(result || []);
+      } catch (error) {
+        console.error("Error fetching reserve courses:", error);
+      }
     };
 
     run();
   }, []);
 
   const handledelete = async (favoriteId) => {
-    const res = await DeleteReserveCourseCall(favoriteId);
-
-    if (res) {
-      setfavorites((prev) => prev.filter((item) => item.id !== favoriteId));
+    try {
+      const res = await DeleteReserveCourseCall(favoriteId);
+      if (res) {
+        setfavorites((prev) => prev.filter((item) => item.id !== favoriteId));
+      }
+    } catch (error) {
+      console.error("Error deleting reserve course:", error);
     }
   };
 
@@ -60,35 +69,20 @@ export function ListTabReserve({ search }) {
     el.courseName?.toLowerCase()?.includes(query)
   );
 
-
-//     const  acc = {
-//   "courseId": "c16",
-//   "courseGroupId": "3004a6c1-8228-44fe-b47b-771e00ba9ac8",
-//   "studentId": "15"
-// }
-//  useEffect(() => {
-//     const run = async () => {
-//       const result = await acceptReserveCourseCall(acc);
- 
-//     };
-
-//     run();
-//   }, []);
-
-    const handleSendReserveToCourse = async(id)=>{
-    const result =  await step1Call(id)
-    if(result.success){
-      window.location.replace(
-      result.link
-      );
-
+  const handleSendReserveToCourse = async (id) => {
+    try {
+      const result = await step1Call(id);
+      if (result.success) {
+        window.location.replace(result.link);
+      }
+    } catch (error) {
+      console.error("Error sending reserve to course:", error);
     }
+  };
 
-
-  }
-
-
-
+  const isAlreadyPaid = (courseId) => {
+    return payments.some((pay) => pay.courseId === courseId);
+  };
 
   return (
     <div
@@ -124,64 +118,81 @@ export function ListTabReserve({ search }) {
         </TableHead>
 
         <TableBody className="divide-y divide-gray-200 dark:divide-gray-700">
-          {filteredFavorites.map((el) => (
-            <TableRow
-              onClick={(e) => {
-                e.stopPropagation();
-                nav(`/courseDetails/${el.courseId}`);
-              }}
-              key={el.courseId}
-              className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 hover:bg-AsatidBartar dark:hover:bg-gray-800 duration-150 ease-in-out"
-            >
-              <TableCell className="font-medium text-gray-900 dark:text-gray-200 text-right">
-                {el.courseName}
-              </TableCell>
+          {filteredFavorites.map((el) => {
+            const hasPaid = isAlreadyPaid(el.courseId);
 
-              <TableCell className="text-right text-gray-700 dark:text-gray-300 hidden md:table-cell">
-                {el.teacher}
-              </TableCell>
+            return (
+              <TableRow
+                onClick={(e) => {
+                  e.stopPropagation();
+                  nav(`/courseDetails/${el.courseId}`);
+                }}
+                key={el.courseId}
+                className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 hover:bg-AsatidBartar dark:hover:bg-gray-800 duration-150 ease-in-out cursor-pointer"
+              >
+                <TableCell className="font-medium text-gray-900 dark:text-gray-200 text-right">
+                  {el.courseName}
+                </TableCell>
 
-              <TableCell className="text-center text-gray-700 dark:text-gray-300 hidden sm:table-cell">
-                {dateToLocal(el.startDate)}
-              </TableCell>
+                <TableCell className="text-right text-gray-700 dark:text-gray-300 hidden md:table-cell">
+                  {el.teacher}
+                </TableCell>
 
-              <TableCell className="text-center text-gray-700 dark:text-gray-300 hidden md:table-cell">
-                {dateToLocal(el.endDate)}
-              </TableCell>
+                <TableCell className="text-center text-gray-700 dark:text-gray-300 hidden sm:table-cell">
+                  {dateToLocal(el.startDate)}
+                </TableCell>
 
-              <TableCell className="text-center">
-                <div className="flex gap-2 justify-center items-center">
-                  <button
-                    onClick={(e) =>{   e.stopPropagation()
-                      handledelete(el.id)}
-                   }
-                    className="p-2 text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-500 transition-colors"
-                  >
-                    <X size={18} />
-                  </button>
-                  {el.accept ? (
-                             <button 
-                      onClick={(e)=>{
-                          e.stopPropagation();
-                          handleSendReserveToCourse(el.id)
+                <TableCell className="text-center text-gray-700 dark:text-gray-300 hidden md:table-cell">
+                  {dateToLocal(el.endDate)}
+                </TableCell>
 
-
-
+                <TableCell className="text-center">
+                  <div className="flex gap-2 justify-center items-center">
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handledelete(el.id);
                       }}
-                      
-                      className="text-green-500 dark:text-green-400 p-2 ">
-                        <Check />
+                      className="p-2 text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-500 transition-colors"
+                    >
+                      <X size={18} />
+                    </button>
+                    
+                 
+                    {hasPaid ? (
+                      <span className="text-[12px] font-semibold text-green-600 dark:text-green-400 px-2 py-1 bg-green-50 dark:bg-green-950/30 rounded-md">
+                        قبلا پرداخت شده
+                      </span>
+                    ) : el.accept ? (
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleSendReserveToCourse(el.id);
+                        }}
+                        className="text-green-500 dark:text-green-400 p-2 hover:opacity-80"
+                      >
+                        <span className="text-[12px] font-semibold text-green-600 dark:text-green-400 px-2 py-1 bg-green-50 dark:bg-green-950/30 rounded-md">
+                       ورود به درگاه
+                      </span>
                       </button>
-                  ) : (
-                    <div className="text-red-500 dark:text-red-400 p-2">
-                      <Check size={18} />
-                    </div>
-                  )}
-                </div>
+                    ) : (
+                      <div className="text-red-500 dark:text-red-400 p-2">
+                        <Check size={18} />
+                      </div>
+                    )}
+                  </div>
+                </TableCell>
+              </TableRow>
+            );
+          })}
+          
+          {(!filteredFavorites || filteredFavorites.length === 0) && (
+            <TableRow>
+              <TableCell colSpan={5} className="text-center py-6 text-gray-500 dark:text-gray-400">
+                لیست خالی است
               </TableCell>
             </TableRow>
-          ))}
-              {!filteredFavorites || filteredFavorites.length ===0  &&  <p className="p-6"> لیست خالی است</p>}
+          )}
         </TableBody>
       </Table>
     </div>

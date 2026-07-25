@@ -8,6 +8,7 @@ import { ListTabNews } from "./FavoriteTabsComponents.jsx/ListTabNews";
 import getCoursePaymentCall from "../../../core/Interceptor/Services/payments/getCoursePaymentCall";
 import getStudentUserPayListCall from "../../../core/Interceptor/Services/payments/getStudentUserPayListCall";
 import { ListTabMyCourses } from "../MycoursesTab/ListTabMyCourses";
+
 const MyCoursesTab = () => {
 
   const { userInfo, setProfileInfoRender } = useOutletContext();

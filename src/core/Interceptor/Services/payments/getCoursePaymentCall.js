@@ -4,7 +4,7 @@ const getCoursePaymentCall = async (id) => {
   try {
     const res = await getCoursePayment(id);
     console.log("this for getCoursePayment dasd", res);
-    return res.data;
+    return res;
   } catch (error) {
     console.error("CoursePayment error:", error);
   }
