@@ -46,7 +46,7 @@ function OtpTimer() {
       ) : (
         <button
           onClick={startTimer}
-          className=" text-custom-blue-1 flex justify-center items-center cursor-pointer"
+          className="text-custom-blue-1 flex justify-center items-center cursor-pointer"
         >
           ارسال مجدد کد
         </button>

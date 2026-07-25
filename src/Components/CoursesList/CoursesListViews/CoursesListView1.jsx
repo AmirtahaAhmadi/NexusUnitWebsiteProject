@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Card } from "../../Card";
 
-const CoursesListView1 = ({ courses }) => {
+const CoursesListView1 = ({ courses, positionCalling }) => {
   const [selectedIds, setSelectedIds] = useState([]);
   const nav = useNavigate();
 
@@ -24,7 +24,7 @@ const CoursesListView1 = ({ courses }) => {
 
   return (
     <>
-      <div className="w-full [1440px]:h-97.25 flex md:flex-wrap max-md:flex-col justify-between items-center gap-3 max-md:gap-5">
+      <div className={`w-full [1440px]:h-97.25 flex md:flex-wrap max-md:flex-col items-center ${positionCalling == 'landingPage' ? 'gap-4 justify-between max-[1440px]:justify-center' : 'gap-6.5 justify-center'}`}>
         {courses.map((course) => (
           <Card
             key={course.courseId}
