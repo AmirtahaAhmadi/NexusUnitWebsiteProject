@@ -17,7 +17,6 @@ export const AddCardToFavorites = async (courseId) => {
         console.log("خطایی رخ داده است");
       }
     } else if (error.request) {
-      // alert("خطا در ارتباط با سرور لطفا اینترنت خود را بررسی کنید");
       console.log("خطا در ارتباط با سرور لطفا اینترنت خود را بررسی کنید");
     } else {
       console.error(error);
