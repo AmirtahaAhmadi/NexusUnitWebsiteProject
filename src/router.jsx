@@ -22,7 +22,10 @@ import TeacherDetail from "./pages/TeacherDetail";
 import AcceptCourse from "./Components/DashboardComponents/InfoComponents/AcceptCourse";
 import PaymentCallBack from "./Pages/PaymentCallBack";
 import TicketTab from "./Components/DashboardComponents/InfoComponents/TicketTab";
+import Sessions from "./Components/DashboardComponents/MycoursesTab/Sessions";
+import SendHomeWork from "./Components/DashboardComponents/MycoursesTab/SendHomeWork";
 import CourseComparison from "./pages/CourseComparison";
+
 const router = createBrowserRouter([
   {
     path: "/",
@@ -58,6 +61,8 @@ const router = createBrowserRouter([
       },
       { path: "/step1/callback/:reserveId", element: <PaymentCallBack /> },
       { path: "*", element: <NotFoundPage /> },
+        { path: "session/:groupId", element: <Sessions /> },
+        { path: ":id/SendhomeWork", element: <SendHomeWork /> },
     ],
   },
 ]);
