@@ -112,6 +112,8 @@ export function ListTab({ search }) {
               </TableCell>
             </TableRow>
           ))}
+
+          {!filteredFavorites || filteredFavorites.length ===0  &&  <p className="p-6"> لیست خالی است</p>}
         </TableBody>
       </Table>
     </div>

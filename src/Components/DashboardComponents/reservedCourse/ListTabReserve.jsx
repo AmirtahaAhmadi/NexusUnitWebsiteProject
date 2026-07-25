@@ -18,6 +18,7 @@ import getCoursePaymentCall from "../../../core/Interceptor/Services/payments/ge
 import getStudentUserPayListCall from "../../../core/Interceptor/Services/payments/getStudentUserPayListCall";
 import acceptReserveCourseCall from "../../../core/Interceptor/Services/patch/acceptReserveCourseCall";
 import step1Call from "../../../core/Interceptor/Services/patch/step1Call";
+
 export function ListTabReserve({ search }) {
   const [favorites, setfavorites] = useState([]);
   const nav = useNavigate();
@@ -180,6 +181,7 @@ export function ListTabReserve({ search }) {
               </TableCell>
             </TableRow>
           ))}
+              {!filteredFavorites || filteredFavorites.length ===0  &&  <p className="p-6"> لیست خالی است</p>}
         </TableBody>
       </Table>
     </div>
