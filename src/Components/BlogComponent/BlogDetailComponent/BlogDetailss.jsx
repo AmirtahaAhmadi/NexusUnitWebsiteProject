@@ -642,7 +642,13 @@ const Blogdetail = () => {
                               <span className="text-custom-red-1 text-[16px]">
                                 {comment.likeCount || 0}
                               </span>
-                              <img src={hart} alt="" className="w-4 h-4" />
+                              <Heart
+                                className={`w-5 h-5 transition-all ${
+                                  comment.currentUserIsLike
+                                    ? "fill-red-500 text-red-500"
+                                    : "fill-transparent text-red-500"
+                                }`}
+                              />{" "}
                             </button>
                             <button
                               onClick={() =>
@@ -654,7 +660,13 @@ const Blogdetail = () => {
                                 {comment.dissLikeCount || 0}
                               </span>
                               <span className="text-[14px]">
-                                <ThumbsDown className="w-4 h-4 text-red-500" />
+                                <ThumbsDown
+                                  className={`w-5 h-5 transition-all ${
+                                    comment.currentUserIsDissLike
+                                      ? "fill-red-500 text-red-500"
+                                      : "fill-transparent text-red-500"
+                                  }`}
+                                />{" "}
                               </span>
                             </button>
                             <button
