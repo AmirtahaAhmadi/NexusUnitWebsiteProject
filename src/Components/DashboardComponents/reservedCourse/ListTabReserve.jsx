@@ -18,6 +18,7 @@ import getCoursePaymentCall from "../../../core/Interceptor/Services/payments/ge
 import getStudentUserPayListCall from "../../../core/Interceptor/Services/payments/getStudentUserPayListCall";
 import acceptReserveCourseCall from "../../../core/Interceptor/Services/patch/acceptReserveCourseCall";
 import step1Call from "../../../core/Interceptor/Services/patch/step1Call";
+import openBrowser from "../../../Functions/openBrowser";
 
 export function ListTabReserve({ search }) {
   const [favorites, setfavorites] = useState([]);
@@ -73,7 +74,7 @@ export function ListTabReserve({ search }) {
     try {
       const result = await step1Call(id);
       if (result.success) {
-        window.location.replace(result.link);
+        openBrowser(result.link);
       }
     } catch (error) {
       console.error("Error sending reserve to course:", error);
