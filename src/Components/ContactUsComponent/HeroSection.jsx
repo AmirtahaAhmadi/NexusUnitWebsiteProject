@@ -13,7 +13,7 @@ const Slid = () => {
             <div className="dark:bg-custom-green-1-dark rounded-tl-[150px] bg-AsatidBartar z-40">
               <div className="flex flex-col gap-3 justify-center items-center px-4 pt-8 text-center w-full sm:items-start sm:text-right sm:px-0 sm:pt-17 sm:pr-4 md:pr-0 sm:w-auto">
                 <h2 className="font-bold text-[#455a64] dark:text-white-100 text-xl sm:text-2xl md:text-3xl max-md:text-[28px] max-w-[26ch]">
-                  اخبار و مقالات هگزا اسکواد{" "}
+                   درباره ی ما  هگزا اسکواد{" "}
                 </h2>
                 <h3 className="hidden font-medium text-[13px] text-[#455a64] dark:text-white-100 md:text-[14px] max-w-[38ch] sm:block">
                   {" "}

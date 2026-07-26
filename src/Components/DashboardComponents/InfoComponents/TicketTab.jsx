@@ -47,7 +47,6 @@ const statusClasses = {
   green: "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300",
 };
 
-// Newest ticket first, regardless of the order the backend returns.
 const sortByNewestFirst = (list) =>
   [...list].sort((a, b) => {
     const timeA = a?.insetDate ? new Date(a.insetDate).getTime() : 0;
@@ -563,8 +562,6 @@ const TicketTab = () => {
   };
 
   const handleTicketCreated = async () => {
-    // A brand-new ticket should always land on page 1, so clear any
-    // active search/filter and go back to the first page to see it.
     setSearch("");
     await fetchTickets("", 1);
   };
