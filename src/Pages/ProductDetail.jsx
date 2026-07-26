@@ -497,7 +497,6 @@ const ProductDetail = () => {
                 </div>
               </div>
 
-              {/* --- نظرات --- */}
               <div className={`${online === 2 ? "flex flex-col" : "hidden"}`}>
                 <Formik
                   initialValues={initialValues}
