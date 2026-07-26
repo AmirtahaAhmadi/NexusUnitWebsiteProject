@@ -25,7 +25,7 @@ export const ListTabMyCourses = ({ search }) => {
     try {
       const result = await getStudentUserPayListCall();
       if (result) {
-        console.log("hey this is result", result);
+        console.log("hey this is result ssss", result);
         setallpayments(result);
       }
     } catch (error) {

@@ -73,7 +73,7 @@ const Sessions = () => {
             const result = await GetSessionHomeWorksCall(id);
             const rawHomeworks = Array.isArray(result)
               ? result
-              : result || [];
+              : result ;
 
             const enrichedHomeworks = rawHomeworks.map((hw) => {
               const match = studentHomeworkData.find(

@@ -1,5 +1,16 @@
 {
   "appId": "com.nexusunit.app",
   "appName": "nexusUnit",
-  "webDir": "dist"
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "http",
+    "allowNavigation": [
+      "162.19.253.202"
+    ]
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
 }
