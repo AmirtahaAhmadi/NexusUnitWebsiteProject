@@ -160,7 +160,7 @@ export function ListTabReserveAccepted({ search }) {
                       }}
                       
                       className="text-green-500 dark:text-green-400 p-2  ">
-                        <Check />
+                        پرداخت
                       </button>
                     ) : (
                       <div className="text-red-300 p-2 ">

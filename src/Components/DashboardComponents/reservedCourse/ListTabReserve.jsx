@@ -161,7 +161,7 @@ export function ListTabReserve({ search }) {
                  
                     {hasPaid ? (
                       <span className="text-[12px] font-semibold text-green-600 dark:text-green-400 px-2 py-1 bg-green-50 dark:bg-green-950/30 rounded-md">
-                        قبلا پرداخت شده
+                        موجود
                       </span>
                     ) : el.accept ? (
                       <button
@@ -172,7 +172,7 @@ export function ListTabReserve({ search }) {
                         className="text-green-500 dark:text-green-400 p-2 hover:opacity-80"
                       >
                         <span className="text-[12px] font-semibold text-green-600 dark:text-green-400 px-2 py-1 bg-green-50 dark:bg-green-950/30 rounded-md">
-                       ورود به درگاه
+                        پرداخت
                       </span>
                       </button>
                     ) : (
