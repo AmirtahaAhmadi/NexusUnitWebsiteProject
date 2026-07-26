@@ -36,7 +36,11 @@ const Slid = () => {
           </div>
 
           <div className="w-[clamp(140px,55vw,240px)] h-[clamp(140px,55vw,240px)] xl:w-150 xl:h-112.25 flex z-40 md:w-87.5 md:h-100 sm:w-50 sm:h-80 max-2xl:w-40 max-2xl:h-70 max-xl:w-30 max-xl:h-60">
-            <img src={images1} alt="" className="w-full h-full object-contain" />
+            <img
+              src={images1}
+              alt=""
+              className="w-full h-full object-contain"
+            />
           </div>
         </div>
       </div>
