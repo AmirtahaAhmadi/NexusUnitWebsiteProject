@@ -13,6 +13,7 @@ import { DeleteCourseFavoritecall } from "../Functions/DeleteCourseFavoritecall"
 import { Togglefavorite } from "../Functions/togglefavorite";
 import isAuthenticated from "../StatusChecking/AuthenticationStatus";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 export const Card = ({
   course,
@@ -23,6 +24,20 @@ export const Card = ({
   const [favOrNot, setfavOrNot] = useState(false);
   const [loaded, setloaded] = useState(false);
   const nav = useNavigate();
+  const handleNotAuthorized = () => {
+    toast.info('ابتدا لاگین کنید')
+    const loadingToast = toast.loading('در حال انتقال به صفحه ورود...')
+    setTimeout(() => {
+      toast.update(loadingToast, {
+        render: 'در حال انتقال...',
+        type: 'info',
+        isLoading: false,
+        autoClose: 500,
+      })
+      nav("/auth")
+    }, 5000)
+    return;
+  }
 
   const run = async () => {
     if (!isAuthenticated()) return;
@@ -59,10 +74,9 @@ export const Card = ({
             }}
             disabled={compareDisabled && !isCompareSelected}
             className={`absolute top-2 left-2 w-8 h-8 flex justify-center items-center rounded-full border-2 transition-all duration-150 cursor-pointer
-              ${
-                isCompareSelected
-                  ? "bg-custom-blue-1 border-custom-blue-1"
-                  : "bg-white-100/90 dark:bg-custom-gray-6/90 border-white-400 dark:border-custom-gray-2"
+              ${isCompareSelected
+                ? "bg-custom-blue-1 border-custom-blue-1"
+                : "bg-white-100/90 dark:bg-custom-gray-6/90 border-white-400 dark:border-custom-gray-2"
               }
               ${compareDisabled && !isCompareSelected ? "opacity-40 cursor-not-allowed" : ""}
             `}
@@ -94,7 +108,7 @@ export const Card = ({
                 <path d="M9 3v18M15 3v18M4 8h5M15 8h5M4 16h5M15 16h5" />
               </svg>
             )}
-            
+
           </button>
         </div>
 
@@ -130,9 +144,7 @@ export const Card = ({
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                if (!isAuthenticated()) {
-                  return nav("/auth");
-                }
+                if (!isAuthenticated()) return handleNotAuthorized();
                 Togglefavorite(
                   e,
                   course.courseId,

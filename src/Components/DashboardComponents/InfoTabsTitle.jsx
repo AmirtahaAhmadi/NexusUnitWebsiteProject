@@ -1,7 +1,8 @@
 import React from "react";
 import useDarkMode from "../../Hooks/useDarkMode";
 import moonIcon from "../../core/Icons/MoonIcon.svg";
-import sunImg from "/Images/SunImg.png";
+// import sunImg from "/Images/SunImg.png";
+import sunIcon from "../../core/Icons/SunIcon.svg";
 import ShoppingBasket from "../NavbarComponent/ShoppingBasket";
 import MultiAccount from "../MultiAccountComponents/MultiAccount";
 import Notification from "../../NotificationComponents/Notification";
@@ -45,9 +46,9 @@ const InfoTabsTitle = ({ currentTab, userInfo }) => {
               className={`w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex justify-center items-center ${isDarkOn ? "bg-custom-gray-1 hover:bg-custom-gray-4" : "bg-white-200 hover:bg-white-400"} transition-all duration-100 cursor-pointer rounded-full`}
             >
               <img
-                src={isDarkOn ? moonIcon : sunImg}
+                src={isDarkOn ? moonIcon : sunIcon}
                 alt="themeIcon"
-                className="w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4"
+                className="w-6.75 dark:w-6 max-lg:w-6 dark:max-lg:w-5 max-sm:w-5 dark:max-sm:w-4 h-6.75 dark:h-6 max-lg:h-6 dark:max-lg:h-5 max-sm:h-5 dark:max-sm:h-4"
               />
             </div>
             <Notification userInfo={userInfo} />

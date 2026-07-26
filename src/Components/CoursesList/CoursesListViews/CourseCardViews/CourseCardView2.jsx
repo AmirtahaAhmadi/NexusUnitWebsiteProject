@@ -12,6 +12,7 @@ import { callmyFavoriteCourses } from "../../../../core/Interceptor/CheckFavorit
 import { Togglefavorite } from "../../../../Functions/togglefavorite";
 import Hearts from "../../../../icons/Hearts";
 import isAuthenticated from "../../../../StatusChecking/AuthenticationStatus";
+import { toast } from "react-toastify";
 
 const CourseCardView2 = ({
   course,
@@ -22,6 +23,20 @@ const CourseCardView2 = ({
   const [favOrNot, setfavOrNot] = useState(false);
   const [loaded, setloaded] = useState(false);
   const nav = useNavigate();
+  const handleNotAuthorized = () => {
+    toast.info('ابتدا لاگین کنید')
+    const loadingToast = toast.loading('در حال انتقال به صفحه ورود...')
+    setTimeout(() => {
+      toast.update(loadingToast, {
+        render: 'در حال انتقال...',
+        type: 'info',
+        isLoading: false,
+        autoClose: 500,
+      })
+      nav("/auth")
+    }, 5000)
+    return;
+  }
 
   const run = async () => {
     if (!isAuthenticated()) return;
@@ -57,9 +72,7 @@ const CourseCardView2 = ({
                 onClick={(e) => {
                   e.preventDefault();
                   e.stopPropagation();
-                  if (!isAuthenticated()) {
-                    return nav("/auth");
-                  }
+                  if (!isAuthenticated()) return handleNotAuthorized();
 
                   Togglefavorite(
                     e,
@@ -89,10 +102,9 @@ const CourseCardView2 = ({
               }}
               disabled={isBlocked}
               className={`absolute top-2 left-2 w-9 h-9 flex justify-center items-center gap-1 rounded-full transition-all duration-150 cursor-pointer active:scale-90
-                ${
-                  isCompareSelected
-                    ? "bg-custom-blue-1 text-white shadow-[0px_0px_10px_0px_#3d8bfd66]"
-                    : "bg-white-100 dark:bg-custom-black-2 text-custom-gray-1 dark:text-white-400 hover:bg-white-400 dark:hover:bg-custom-gray-2"
+                ${isCompareSelected
+                  ? "bg-custom-blue-1 text-white shadow-[0px_0px_10px_0px_#3d8bfd66]"
+                  : "bg-white-100 dark:bg-custom-black-2 text-custom-gray-1 dark:text-white-400 hover:bg-white-400 dark:hover:bg-custom-gray-2"
                 }
                 ${isBlocked ? "opacity-40 cursor-not-allowed hover:bg-white-100 dark:hover:bg-custom-black-2" : ""}
               `}

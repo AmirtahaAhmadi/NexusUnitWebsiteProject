@@ -4,9 +4,10 @@ import isAuthenticated from "../StatusChecking/AuthenticationStatus";
 import useDarkMode from "../Hooks/useDarkMode";
 
 import siteIcon from "/SiteIcon.svg";
-import userIcon from "../core/Icons/User.svg";
+// import userIcon from "../core/Icons/User.svg";
 import moonIcon from "../core/Icons/MoonIcon.svg";
-import sunImg from "/Images/SunImg.png";
+// import sunImg from "/Images/SunImg.png";
+import sunIcon from "../core/Icons/SunIcon.svg";
 import ShoppingBasket from "./NavbarComponent/ShoppingBasket";
 import MultiAccount from "./MultiAccountComponents/MultiAccount";
 const Navbar = () => {
@@ -149,9 +150,9 @@ const Navbar = () => {
               className={`w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex justify-center items-center ${isDarkOn ? "bg-custom-gray-6 hover:bg-custom-gray-4" : "bg-white-100 hover:bg-white-600"} transition-all duration-100 cursor-pointer rounded-full`}
             >
               <img
-                src={isDarkOn ? moonIcon : sunImg}
+                src={isDarkOn ? moonIcon : sunIcon}
                 alt="themeIcon"
-                className="w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4"
+                className="w-6.75 dark:w-6 max-lg:w-6 dark:max-lg:w-5 max-sm:w-5 dark:max-sm:w-4 h-6.75 dark:h-6 max-lg:h-6 dark:max-lg:h-5 max-sm:h-5 dark:max-sm:h-4"
               />
             </div>
             <ShoppingBasket view={1} />
@@ -177,7 +178,7 @@ const Navbar = () => {
                   onClick={() => {
                     handleNavigation3();
                   }}
-                  className="w-33.25 max-lg:w-28 max-sm:w-22 h-12 max-lg:h-10 max-sm:h-8 pt-px pb-0.75 max-lg:pb-0.5 flex justify-center items-center bg-custom-blue-1 text-[16px] max-lg:text-[14px] max-sm:text-[12px] text-white-100 transition-all duration-100 cursor-pointer rounded-[80px] hover:bg-custom-blue-2 hover:text-white-200"
+                  className="w-33.25 max-lg:w-28 max-sm:w-22 h-12 max-lg:h-10 max-sm:h-8 pt-px pb-0.5 max-lg:pb-0.5 flex justify-center items-center bg-custom-blue-1 text-[16px] max-lg:text-[14px] max-sm:text-[12px] text-white-100 transition-all duration-100 cursor-pointer rounded-[80px] hover:bg-custom-blue-2 hover:text-white-200"
                 >
                   ورود به حساب
                 </button>

@@ -9,6 +9,9 @@ import searchIcon from '../../core/Icons/search-normal.svg';
 // import arrowDownIcon from '../../core/Icons/arrow-down.svg';
 // import arrowUpIcon from '../../core/Icons/arrow-up.svg';
 import { ClipLoader } from 'react-spinners';
+import DatePicker from 'react-multi-date-picker';
+import persian from 'react-date-object/calendars/persian';
+import persian_fa from 'react-date-object/locales/persian_fa';
 
 
 let fCategories = [];
@@ -48,6 +51,10 @@ const FiltersSection = () => {
   const [showAllTechs, setShowAllTechs] = useState(false);
   const [showAllTeachers, setShowAllTeachers] = useState(false);
   const [showAllCourseLvls, setShowAllCourseLvls] = useState(false);
+
+  const [startDateV, setStartDateV] = useState(null);
+  const [endDateV, setEndDateV] = useState(null);
+
   // const costStatus = [
   //   { id: 1, status: 'free', statusText: 'فقط رایگان' },
   //   { id: 2, status: 'cost', statusText: 'فقط پولی' },
@@ -82,6 +89,8 @@ const FiltersSection = () => {
         filteredEndDate: null,
       }))
       setPriceValues([0, 10000000])
+      setStartDateV(null)
+      setEndDateV(null)
       setTeacherSearchQ('')
       setFSorting(() => ({
         sortingCostStatus: '',
@@ -286,20 +295,38 @@ const FiltersSection = () => {
                 </div>
                 <div className={`w-full flex flex-col transition-all duration-200 gap-2 ease-in-out ${timeOpenStatus ? `max-h-50 opacity-100` : 'max-h-0 opacity-0'} mb-1`}>
                   <label htmlFor="startTime" className='text-[14px] text-custom-gray-4 dark:text-white-300'>زمان شروع</label>
-                  <input type="date" name="startTime" id="startTime" onChange={(e) => {
+                  {/* <input type="date" name="startTime" id="startTime" onChange={(e) => {
                     const formatedStartDate = new Date(e.target.value).toISOString() || null
                     setFiltersForShow(prevState => ({
                       ...prevState,
                       filteredStartDate: formatedStartDate,
                     }))
-                  }} className='w-full h-11 px-2 border border-white-700 rounded-lg' />
-                  <input type="date" name="endTime" id="endTime" onChange={(e) => {
+                  }} className='w-full h-11 px-2 border border-white-700 rounded-lg' /> */}
+                  <DatePicker calendar={persian} locale={persian_fa} name="startTime" id="startTime" value={startDateV} onChange={(e) => {
+                    setStartDateV(e.toDate().toISOString())
+                    const formatedStartDate = e.toDate().toISOString() || null
+                    // console.log(formatedStartDate)
+                    setFiltersForShow(prevState => ({
+                      ...prevState,
+                      filteredStartDate: formatedStartDate,
+                    }))
+                  }} inputClass='w-full h-9 px-2 border border-white-700 rounded-lg' />
+                  {/* <input type="date" name="endTime" id="endTime" onChange={(e) => {
                     const formatedEndDate = new Date(e.target.value).toISOString() || null
                     setFiltersForShow(prevState => ({
                       ...prevState,
                       filteredEndDate: formatedEndDate,
                     }))
-                  }} className='w-full h-11 px-2 border border-white-700 rounded-lg' />
+                  }} className='w-full h-11 px-2 border border-white-700 rounded-lg' /> */}
+                  <DatePicker calendar={persian} locale={persian_fa} name="endTime" id="endTime" value={endDateV} onChange={(e) => {
+                    setEndDateV(e.toDate().toISOString())
+                    const formatedEndDate = e.toDate().toISOString() || null
+                    // console.log(formatedEndDate)
+                    setFiltersForShow(prevState => ({
+                      ...prevState,
+                      filteredEndDate: formatedEndDate,
+                    }))
+                  }} inputClass='w-full h-9 px-2 border border-white-700 rounded-lg' />
                   <label htmlFor="endTime" className='text-[14px] text-custom-gray-4 dark:text-white-300'>زمان پایان</label>
                   {/* {timeSpans.map((timeSpan) => (
                     <div key={timeSpan.id} className='w-full flex items-center gap-2'>

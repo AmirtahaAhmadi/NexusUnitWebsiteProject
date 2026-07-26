@@ -45,6 +45,21 @@ const ProductDetail = () => {
   const { id } = useParams();
   const nav = useNavigate();
 
+  const handleNotAuthorized = () => {
+    toast.info('ابتدا لاگین کنید')
+    const loadingToast = toast.loading('در حال انتقال به صفحه ورود...')
+    setTimeout(() => {
+      toast.update(loadingToast, {
+        render: 'در حال انتقال...',
+        type: 'info',
+        isLoading: false,
+        autoClose: 500,
+      })
+      nav("/auth")
+    }, 5000)
+    return;
+  }
+
   const [userVotes, setUserVotes] = useState({});
   const [userInfo, setUserInfo] = useState({});
   const [course, setCourse] = useState({});
@@ -159,13 +174,13 @@ const ProductDetail = () => {
       prev.map((item) =>
         item.id === commentId
           ? {
-              ...item,
-              likeCount: (item.likeCount || 0) + 1,
-              dissLikeCount:
-                prevVote === "dislike"
-                  ? Math.max((item.dissLikeCount || 0) - 1, 0)
-                  : item.dissLikeCount,
-            }
+            ...item,
+            likeCount: (item.likeCount || 0) + 1,
+            dissLikeCount:
+              prevVote === "dislike"
+                ? Math.max((item.dissLikeCount || 0) - 1, 0)
+                : item.dissLikeCount,
+          }
           : item,
       ),
     );
@@ -179,13 +194,13 @@ const ProductDetail = () => {
         prev.map((item) =>
           item.id === commentId
             ? {
-                ...item,
-                likeCount: Math.max((item.likeCount || 0) - 1, 0),
-                dissLikeCount:
-                  prevVote === "dislike"
-                    ? (item.dissLikeCount || 0) + 1
-                    : item.dissLikeCount,
-              }
+              ...item,
+              likeCount: Math.max((item.likeCount || 0) - 1, 0),
+              dissLikeCount:
+                prevVote === "dislike"
+                  ? (item.dissLikeCount || 0) + 1
+                  : item.dissLikeCount,
+            }
             : item,
         ),
       );
@@ -207,13 +222,13 @@ const ProductDetail = () => {
       prev.map((item) =>
         item.id === commentId
           ? {
-              ...item,
-              dissLikeCount: (item.dissLikeCount || 0) + 1,
-              likeCount:
-                prevVote === "like"
-                  ? Math.max((item.likeCount || 0) - 1, 0)
-                  : item.likeCount,
-            }
+            ...item,
+            dissLikeCount: (item.dissLikeCount || 0) + 1,
+            likeCount:
+              prevVote === "like"
+                ? Math.max((item.likeCount || 0) - 1, 0)
+                : item.likeCount,
+          }
           : item,
       ),
     );
@@ -227,13 +242,13 @@ const ProductDetail = () => {
         prev.map((item) =>
           item.id === commentId
             ? {
-                ...item,
-                dissLikeCount: Math.max((item.dissLikeCount || 0) - 1, 0),
-                likeCount:
-                  prevVote === "like"
-                    ? (item.likeCount || 0) + 1
-                    : item.likeCount,
-              }
+              ...item,
+              dissLikeCount: Math.max((item.dissLikeCount || 0) - 1, 0),
+              likeCount:
+                prevVote === "like"
+                  ? (item.likeCount || 0) + 1
+                  : item.likeCount,
+            }
             : item,
         ),
       );
@@ -380,10 +395,7 @@ const ProductDetail = () => {
 
             <div
               onClick={(e) => {
-                if (!isAuthenticated()) {
-                  nav("/auth");
-                  return;
-                }
+                if (!isAuthenticated()) return handleNotAuthorized();
                 Togglefavorite(
                   e,
                   course.courseId,
@@ -646,11 +658,10 @@ const ProductDetail = () => {
                               }
                               handleLike(el.id);
                             }}
-                            className={`flex items-center gap-1 bg-white px-3 py-1.5 rounded-full border border-[#ECEFF1] transition-colors ${
-                              el.isPending
+                            className={`flex items-center gap-1 bg-white px-3 py-1.5 rounded-full border border-[#ECEFF1] transition-colors ${el.isPending
                                 ? "opacity-50 cursor-not-allowed"
                                 : "cursor-pointer hover:bg-green-50"
-                            }`}
+                              }`}
                           >
                             <img src={likeCat} alt="" className="w-4 h-4" />
                             <span className="text-[12px] text-[#607D8B]">
@@ -666,11 +677,10 @@ const ProductDetail = () => {
                               }
                               handleDissLike(el.id);
                             }}
-                            className={`flex items-center gap-1 bg-white px-3 py-1.5 rounded-full border border-[#ECEFF1] transition-colors ${
-                              el.isPending
+                            className={`flex items-center gap-1 bg-white px-3 py-1.5 rounded-full border border-[#ECEFF1] transition-colors ${el.isPending
                                 ? "opacity-50 cursor-not-allowed"
                                 : "cursor-pointer hover:bg-red-50"
-                            }`}
+                              }`}
                           >
                             <span className="text-[12px]">👎</span>
                             <span className="text-[12px] text-[#607D8B]">
@@ -686,11 +696,10 @@ const ProductDetail = () => {
                               }
                               handleToggleReplyBox(el.id);
                             }}
-                            className={`flex items-center gap-1 transition-opacity ${
-                              el.isPending
+                            className={`flex items-center gap-1 transition-opacity ${el.isPending
                                 ? "opacity-50 cursor-not-allowed"
                                 : "cursor-pointer hover:opacity-70"
-                            }`}
+                              }`}
                           >
                             <img src={message} alt="" className="w-4 h-4" />
                             <span className="text-[12px] text-[#607D8B] dark:text-white-300">
@@ -755,7 +764,7 @@ const ProductDetail = () => {
                             </Formik>
 
                             {commentReplies[el.id]?.loaded &&
-                            commentReplies[el.id]?.items?.length > 0 ? (
+                              commentReplies[el.id]?.items?.length > 0 ? (
                               <div className="mt-3 pr-6 flex flex-col gap-2 border-r-2 border-[#ECEFF1] dark:border-[#3d3d3d]">
                                 {commentReplies[el.id].items.map((reply, i) => (
                                   <div

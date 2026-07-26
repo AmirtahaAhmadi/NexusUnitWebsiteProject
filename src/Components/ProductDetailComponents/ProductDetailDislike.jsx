@@ -10,11 +10,26 @@ import { deleteCourseLikeCall } from "../../core/Interceptor/Services/AddCourseL
 import GetCourseByID from "../../apiCore/GetCourseById";
 import { useNavigate } from "react-router-dom";
 import isAuthenticated from "../../StatusChecking/AuthenticationStatus";
+import { toast } from "react-toastify";
 const ProductDetailDislike = ({ courseId }) => {
 
   const nav = useNavigate()
   const [course, setCourse] = useState(false);
   const [loading, setLoading] = useState(false);
+  const handleNotAuthorized = () => {
+    toast.info('ابتدا لاگین کنید')
+    const loadingToast = toast.loading('در حال انتقال به صفحه ورود...')
+    setTimeout(() => {
+      toast.update(loadingToast, {
+        render: 'در حال انتقال...',
+        type: 'info',
+        isLoading: false,
+        autoClose: 500,
+      })
+      nav("/auth")
+    }, 5000)
+    return;
+  }
 
 
   const fetchCourse = async () => {
@@ -38,7 +53,7 @@ const ProductDetailDislike = ({ courseId }) => {
 
 
   const handleLike = async () => {
-    if (loading) return; 
+    if (loading) return;
 
     setLoading(true);
 
@@ -47,27 +62,26 @@ const ProductDetailDislike = ({ courseId }) => {
 
         await deleteCourseLikeCall(course.userLikeId);
 
- 
+
 
       } else {
 
-        const res =   await AddCourseLikeCall(courseId);
+        const res = await AddCourseLikeCall(courseId);
         // console.log('res hey this is res',res)
-  
-          if (res.success == false && !isAuthenticated()) {
-            nav("/auth");
-            return;
-          }
+
+        if (res.success == false && !isAuthenticated()) {
+          handleNotAuthorized()
+        }
       }
 
-      await fetchCourse(); 
+      await fetchCourse();
     } catch (err) {
       console.log("error for like:", err);
       setLoading(false);
     }
   };
 
- 
+
   const handleDislike = async () => {
     if (loading) return;
 
@@ -82,16 +96,15 @@ const ProductDetailDislike = ({ courseId }) => {
 
       } else {
 
-      const res =  await AddCourseDissLikeCall(courseId);
-          
-          if (res.success == false && !isAuthenticated()) {
-            nav("/auth");
-            return;
-          }
+        const res = await AddCourseDissLikeCall(courseId);
+
+        if (res.success == false && !isAuthenticated()) {
+          handleNotAuthorized()
+        }
 
       }
 
-      await fetchCourse(); 
+      await fetchCourse();
     } catch (err) {
       console.log("dislike error:", err);
       setLoading(false);
@@ -103,23 +116,23 @@ const ProductDetailDislike = ({ courseId }) => {
   return (
     <div className="flex gap-2">
 
- 
+
       <div
-        onClick={()=>{
+        onClick={() => {
 
           handleLike()
 
         }}
         className='flex p-1 justify-center items-center gap-1.5 pt-1 
         bg-[#ECEFF1] cursor-pointer rounded-[50px] dark:bg-[#3f3f3f] w-[83px] '>
-        {course.userIsLiked ? <LikeTrue /> 
-        : <LikeFalse />}
+        {course.userIsLiked ? <LikeTrue />
+          : <LikeFalse />}
         <div className="pt-1">{course.likeCount}</div>
       </div>
 
 
       <div
-        onClick={()=>{
+        onClick={() => {
 
           handleDislike()
 

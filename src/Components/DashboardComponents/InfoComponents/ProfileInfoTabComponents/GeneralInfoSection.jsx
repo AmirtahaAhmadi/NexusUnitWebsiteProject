@@ -6,6 +6,9 @@ import { putUpdateUserProfileInfo } from '../../../../core/Interceptor/Services/
 import userImg from '/Images/UserImg.png';
 import cameraIcon from '../../../../core/Icons/CameraIcon.svg';
 import ProfileImageOption from './ProfileImageOption';
+import DatePicker from 'react-multi-date-picker';
+import persian from 'react-date-object/calendars/persian';
+import persian_fa from 'react-date-object/locales/persian_fa';
 
 const GeneralInfoSection = ({ userInfo, setProfileInfoRender }) => {
   const [profileImageOptOpenStatus, setProfileImageOptOpenStatus] = useState(false);
@@ -44,7 +47,7 @@ const GeneralInfoSection = ({ userInfo, setProfileInfoRender }) => {
                 userInfo.homeAddress,
                 values.nationalCode,
                 genderInpValue,
-                values.birthDay,
+                values.birthDay, //
                 userInfo.latitude,
                 userInfo.longitude,
               );
@@ -105,7 +108,14 @@ const GeneralInfoSection = ({ userInfo, setProfileInfoRender }) => {
             <div className='w-full h-22 max-sm:h-44 flex max-sm:flex-col justify-between items-center'>
               <div className='w-[48%] max-sm:w-full h-22 relative flex flex-col gap-1'>
                 <label htmlFor="birthDay" className='text-[14px]'>تاریخ تولد</label>
-                <Field type="date" name="birthDay" id="birthDay" className='w-full h-11 px-2 text-[14px] border border-custom-gray-5 rounded-xl focus:outline-1 focus:outline-custom-blue-2' />
+                {/* <Field type="date" name="birthDay" id="birthDay" className='w-full h-11 px-2 text-[14px] border border-custom-gray-5 rounded-xl focus:outline-1 focus:outline-custom-blue-2' /> */}
+                <Field name="birthDay">
+                  {({ field, form }) => (
+                    <DatePicker calendar={persian} locale={persian_fa} name="birthDay" id="birthDay" value={field.value || null} onChange={(e) => {
+                      form.setFieldValue('birthDay', e ? e.toDate().toISOString() : '')
+                    }} inputClass='w-full h-11 px-2 text-[14px] border border-custom-gray-5 rounded-xl focus:outline-1 focus:outline-custom-blue-2' />
+                  )}
+                </Field>
               </div>
               <div className='w-[48%] max-sm:w-full h-22 relative flex flex-col gap-1'>
                 <label htmlFor="userAbout" className='text-[14px]'>درباره من</label>
