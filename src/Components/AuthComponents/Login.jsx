@@ -5,19 +5,75 @@ import * as Yup from "yup";
 import cancele from "../../assets/close-circle.svg";
 import OtpInput from "react-otp-input";
 import OtpTimer from "./Timer";
-import { postLogin, postTwoStepAuth } from "../../core/Interceptor/Services/AuthPageServices/post";
+import {
+  postLogin,
+  postTwoStepAuth,
+} from "../../core/Interceptor/Services/AuthPageServices/post";
 import moonIcon from "../../core/Icons/MoonIcon.svg";
-import sunImg from "../../assets/SunImg.png";
+// import sunImg from "../../assets/SunImg.png";
+import sunIcon from "../../core/Icons/SunIcon.svg";
 import useDarkMode from "../../Hooks/useDarkMode";
 import { toast } from "react-toastify";
+import { Eye, EyeOff } from "lucide-react";
+import { getUserDetails } from "../../core/Interceptor/Services/MultiAccountServices/get";
+import AddAccountStore from "../../StateManagement/AddAccountStore";
 
-const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrGmail, setPhoneOrGmail, password, setPassword }) => {
+const Login = ({
+  setStatus,
+  Step,
+  setStep,
+  twoStepAuth,
+  setTwoStepAuth,
+  phoneOrGmail,
+  setPhoneOrGmail,
+  password,
+  setPassword,
+}) => {
   const { isDarkOn, toggle } = useDarkMode();
+
+  const { addAccountStatus, setAddAccountStatus } = AddAccountStore();
+
+  const [currentUserId, setCurrentUserId] = useState();
+  const [userCurrentAccount, setUserCurrentAccount] = useState({});
+  const [userAccounts, setUserAccounts] = useState(
+    JSON.parse(localStorage.getItem("userAccounts")) || []
+  );
+  useEffect(() => {
+    console.log(userCurrentAccount)
+    // console.log(userAccounts)
+    if (userCurrentAccount && addAccountStatus && Object.keys(userCurrentAccount).length > 0) {
+      setUserAccounts(prev => {
+        const existingIndex = prev.findIndex(
+          item => item.userId == userCurrentAccount.userId
+        );
+        let updated;
+        if (existingIndex !== -1) {
+          updated = [...prev];
+          updated[existingIndex] = {
+            ...updated[existingIndex],
+            ...userCurrentAccount,
+          };
+        } else {
+          updated = [...prev, userCurrentAccount];
+        }
+        localStorage.setItem("userAccounts", JSON.stringify(updated))
+        return updated;
+
+        // const alreadyExists = prev.some(item => item.userId === userCurrentAccount.userId);
+        // if (alreadyExists) return prev;
+
+        // const updated = [...prev, userCurrentAccount]
+      })
+    }
+  }, [userCurrentAccount])
 
   const navigate2 = useNavigate();
   const handelNavigate2 = () => {
     navigate2("/");
   };
+  const navigate3 = useNavigate();
+
+  const [passwordVisibility, setPasswordVisibility] = useState(false);
   const [token, setToken] = useState("");
 
   const validationSchema1 = Yup.object({
@@ -32,44 +88,32 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
 
   const postLoginForTwoStepAuth = async () => {
     try {
-      const response = await postLogin(
-        phoneOrGmail,
-        password,
-        true,
-      );
+      const response = await postLogin(phoneOrGmail, password, true);
       if (response.data.success === true) {
-        console.log(response.data.message)
+        console.log(response.data.message);
       }
     } catch (error) {
-      console.log(error.response.data.message)
+      console.log(error.response.data.message);
     }
-  }
+  };
 
   useEffect(() => {
     if (twoStepAuth) {
-      postLoginForTwoStepAuth()
+      postLoginForTwoStepAuth();
     }
-  }, [])
+  }, []);
 
   const navigate1 = useNavigate();
 
   return (
     <>
-      <div className="flex flex-col">
+      <div className="w-full flex flex-col">
         {Step === 1 ? (
-          <div className="flex flex-wrap justify-between mb-12 gap">
-            {" "}
-            <h2 className="text-[32px] max-md:text-2xl text-[#161439] font-semibold mt-5  md:text-[28px] ">
-              ورود به حساب{" "}
-            </h2>
-            <div className="flex flex-wrap gap-3 justify-around items-center">
-              {" "}
-              <img
-                src={cancele}
-                alt=""
-                className="ml-3"
-                onClick={handelNavigate2}
-              />
+          <div className="flex flex-wrap justify-between items-center mt-4 mb-12 gap">
+            <p className="text-[30px] max-md:text-2xl text-custom-gray-1 dark:text-white-400 font-semibold">
+              ورود به حساب
+            </p>
+            <div className="flex flex-wrap gap-3 items-center">
               <div
                 onClick={() => {
                   toggle();
@@ -77,26 +121,28 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                 className={`w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex justify-center items-center ${isDarkOn ? "bg-custom-gray-6 hover:bg-custom-gray-4" : "bg-white-100 hover:bg-white-600"} transition-all duration-100 cursor-pointer rounded-full`}
               >
                 <img
-                  src={isDarkOn ? moonIcon : sunImg}
+                  src={isDarkOn ? moonIcon : sunIcon}
                   alt="themeIcon"
-                  className="w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4"
+                  className="w-6.75 dark:w-6 max-lg:w-6 dark:max-lg:w-5 max-sm:w-5 dark:max-sm:w-4 h-6.75 dark:h-6 max-lg:h-6 dark:max-lg:h-5 max-sm:h-5 dark:max-sm:h-4"
                 />
               </div>
+              <img
+                src={cancele}
+                alt=""
+                onClick={() => {
+                  handelNavigate2();
+                  setStep(1);
+                }}
+                className="w-6 h-6 cursor-pointer"
+              />
             </div>
           </div>
         ) : (
-          <div className="flex flex-wrap justify-between  md:max-w-97.5 max-md:max-w-75">
-            <h2 className="text-[32px] max-md:text-2xl text-[#161439] font-semibold mt-8 mr-5   ">
-              دریافت کد{" "}
-            </h2>
+          <div className="w-full flex flex-wrap justify-between mt-5">
+            <p className="text-[32px] text-custom-gray-1 dark:text-white-400 font-semibold">
+              دریافت کد
+            </p>
             <div className="flex flex-wrap gap-3 justify-around items-center">
-              {" "}
-              <img
-                src={cancele}
-                alt=""
-                className="ml-3"
-                onClick={handelNavigate2}
-              />
               <div
                 onClick={() => {
                   toggle();
@@ -104,15 +150,24 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                 className={`w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex justify-center items-center ${isDarkOn ? "bg-custom-gray-6 hover:bg-custom-gray-4" : "bg-white-100 hover:bg-white-600"} transition-all duration-100 cursor-pointer rounded-full`}
               >
                 <img
-                  src={isDarkOn ? moonIcon : sunImg}
+                  src={isDarkOn ? moonIcon : sunIcon}
                   alt="themeIcon"
-                  className="w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4"
+                  className="w-6.75 dark:w-6 max-lg:w-6 dark:max-lg:w-5 max-sm:w-5 dark:max-sm:w-4 h-6.75 dark:h-6 max-lg:h-6 dark:max-lg:h-5 max-sm:h-5 dark:max-sm:h-4"
                 />
               </div>
+              <img
+                src={cancele}
+                alt=""
+                className="w-6 h-6 cursor-pointer"
+                onClick={() => {
+                  handelNavigate2();
+                  setStep(1);
+                }}
+              />
             </div>
 
-            <h3 className="text-[14px] max-md:text-[16px] text-[#6d6c80]  mt-5 mr-5">
-              کدی که برای شما ارسال شده را اینجا قرار دهید{" "}
+            <h3 className="text-[14px] text-custom-gray-4 dark:text-white-300 mt-3">
+              کدی که برای شما ارسال شده را اینجا قرار دهید
             </h3>
           </div>
         )}
@@ -121,13 +176,13 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
           initialValues={
             Step === 1
               ? {
-                phoneOrGmail: "",
-                password: "",
-                rememberMe: false,
-              }
+                  phoneOrGmail: "",
+                  password: "",
+                  rememberMe: false,
+                }
               : {
-                verifyCode: "",
-              }
+                  verifyCode: "",
+                }
           }
           onSubmit={
             Step === 1
@@ -138,59 +193,90 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                     values.password,
                     values.rememberMe,
                   );
-                  console.log(response);
-                  if (response.data.success === true) {
-                    if (response.data.token == null) {
-                      setTwoStepAuth(true)
-                      setPhoneOrGmail(values.phoneOrGmail)
-                    }
-                    if (response.data.token !== null && response.data.token !== undefined) {
-                      setToken(response.data.token);
-                      console.log(response.data.token);
-                    }
-                    // console.log(response.data);
-                    setStep(2);
-                    toast.success("کد تایید ارسال شد");
+                  // console.log(response);
+                  setCurrentUserId(response.data.id)
+                  if (addAccountStatus && !twoStepAuth) {
+                    const response2 = await getUserDetails(response.data.id);
+                    setUserCurrentAccount({
+                      userId: response2.data.id,
+                      userToken: response.data.token,
+                      userName: response2.data.fName + " " + response2.data.lName,
+                      userImage: response2.data.currentPictureAddress,
+                      userGmail: response2.data.gmail,
+                      userPhoneNumber: response2.data.phoneNumber
+                    })
                   }
-                } catch (error) {
-                  if (error.response) {
-                    console.log("Error Data :", error.response.data);
-                    if (error.response.data.success === false) {
-                      toast.error(error.response.data.message);
+
+                    if (response.data.success === true) {
+                      if (response.data.token == null) {
+                        setTwoStepAuth(true);
+                        setPhoneOrGmail(values.phoneOrGmail);
+                      }
+                      if (
+                        response.data.token !== null &&
+                        response.data.token !== undefined
+                      ) {
+                        setToken(response.data.token);
+                        // console.log(response.data.token);
+                      }
+                      // console.log(response.data);
+                      setStep(2);
+                      toast.success("کد تایید ارسال شد");
+                    }
+                  } catch (error) {
+                    if (error.response) {
+                      console.log("Error Data :", error.response.data);
+                      if (error.response.data.success === false) {
+                        toast.error(error.response.data.message);
+                      } else {
+                        console.log("خطایی رخ داده است");
+                      }
+                    } else if (error.request) {
+                      toast.error(
+                        "خطا در ارتباط با سرور، اینترنت خود را بررسی کنید",
+                      );
+                      console.log(
+                        "خطا در ارتباط با سرور لطفا اینترنت خود را برسی کنید",
+                      );
                     } else {
-                      console.log("خطایی رخ داده است");
+                      console.log(error);
                     }
-                  } else if (error.request) {
-                    toast.error(
-                      "خطا در ارتباط با سرور، اینترنت خود را بررسی کنید",
-                    );
-                    console.log(
-                      "خطا در ارتباط با سرور لطفا اینترنت خود را برسی کنید",
-                    );
-                  } else {
-                    console.log(error);
+                  } finally {
+                    resetForm();
+                    console.log(values);
                   }
-                } finally {
-                  resetForm()
-                  console.log(values);
                 }
-              }
               : async (values) => {
                 if (twoStepAuth) {
                   try {
                     const response = await postTwoStepAuth(values.verifyCode, phoneOrGmail);
-                    // console.log(values.verifyCode)
-                    // console.log(response.data)
                     if (response.data.success == true) {
                       toast.success(response.data.message)
                       setToken(response.data.token)
-                      // console.log(response.data.token)
                       localStorage.setItem("token", response.data.token);
+                      if (addAccountStatus) {
+                        const response2 = await getUserDetails(currentUserId);
+                        setUserCurrentAccount({
+                          userId: response2.data.id,
+                          userToken: response.data.token,
+                          userName: response2.data.fName + " " + response2.data.lName,
+                          userImage: response2.data.currentPictureAddress,
+                          userGmail: response2.data.gmail,
+                          userPhoneNumber: response2.data.phoneNumber
+                        })
+                        setTwoStepAuth(false)
+                        setPhoneOrGmail(0)
+                        setPassword(0)
+                        setAddAccountStatus(false);
+                        navigate3('/dashboard');
+                        setStep(1);
+                      } else {
+                        navigate1("/");
+                      }
                       setTwoStepAuth(false)
                       setPhoneOrGmail(0)
                       setPassword(0)
                       setStep(1)
-                      navigate1("/");
                     }
                   } catch (error) {
                     const message = error.response.data.message ?? 'متاسفانه مشکلی پیش آمده';
@@ -199,10 +285,15 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                 } else {
                   await new Promise((response) => setTimeout(response, 200));
                   if (values.verifyCode == "000000") {
-                    console.log(token)
                     localStorage.setItem("token", token);
-                    navigate1("/");
-                    // toast.success("ورود موفق بود");
+                    if (addAccountStatus) {
+                      setAddAccountStatus(false);
+                      navigate3('/dashboard');
+                      setStep(1);
+                    } else {
+                      navigate1("/");
+                    }
+                    toast.success("ورود موفق بود");
                   } else {
                     toast.error("کد اشتباه است");
                   }
@@ -212,50 +303,71 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
           }
           validationSchema={Step === 1 ? validationSchema1 : validationSchema2}
         >
-          {({ values, setFieldValue, handleSubmit }) => (
+          {({ values, setFieldValue, handleChange }) => (
             <Form
               className={
                 Step === 1
-                  ? "flex flex-col justify-center gap-5 mt-10 max-md:mt-5 md:mt-2"
-                  : "flex flex-col justify-center gap-5 mt-10 max-md:mt-5"
+                  ? "px-2 flex flex-col justify-center gap-2 text-custom-gray-1 dark:text-white-400 mt-5"
+                  : "px-2 flex flex-col justify-center gap-4 text-custom-gray-1 dark:text-white-400 mt-10"
               }
             >
               {Step === 1 ? (
                 <>
-                  <div className="flex flex-col justify-center ">
+                  <div className="w-full h-19 relative flex flex-col">
                     <Field
                       type="text"
                       name="phoneOrGmail"
                       id="phoneOrGmail"
-                      placeholder="    ایمیل یا شماره موبایل"
-                      className="w-91.25 text-[16px]  h-14 rounded-[50px] outline-0 max-w-82.5 border-2 border-[#cfd8dc]  max-md:max-w-67.5  text-gray-400  flex justify-center mr-3.5 pr-2"
+                      placeholder="ایمیل یا شماره موبایل"
+                      className="w-full text-[16px] h-14 pr-3 rounded-[50px] outline-0 border-2 border-white-700"
                     />
                     <ErrorMessage
                       name="phoneOrGmail"
                       component={"span"}
-                      className="text-red-700 mr-10"
+                      className="absolute bottom-0 right-1 text-custom-red-5 dark:text-custom-red-1 text-[11px]"
                     />
                   </div>
-                  <div className="flex flex-col justify-center">
+                  <div className="w-full h-19 relative flex flex-col">
                     <Field
-                      type="password"
+                      type={passwordVisibility ? "text" : "password"}
                       name="password"
                       id="password"
                       placeholder="رمز عبور"
-                      className="w-91.25  text-[16px] h-14 rounded-[50px] outline-0 max-w-82.5 max-md:max-w-67.5 border-2 border-[#cfd8dc]  text-gray-400  flex justify-center mr-3.5 pr-2"
+                      className="w-full text-[16px] h-14 pr-3 rounded-[50px] outline-0 border-2 border-white-700"
                     />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPasswordVisibility((prev) => !prev);
+                      }}
+                      className="absolute top-4.5 left-4 cursor-pointer"
+                    >
+                      {passwordVisibility ? (
+                        <Eye className="w-5.5 h-5.5 text-custom-gray-4 dark:text-white-300" />
+                      ) : (
+                        <EyeOff className="w-5.5 h-5.5 text-custom-gray-4 dark:text-white-300" />
+                      )}
+                    </button>
                     <ErrorMessage
                       name="password"
                       component={"span"}
-                      className="text-red-700 mr-10"
+                      className="absolute bottom-0 right-1 text-custom-red-5 dark:text-custom-red-1 text-[11px]"
                     />
                   </div>
-                  <div className="flex flex-wrap justify-between  ">
+                  <div className="w-full flex flex-wrap justify-between">
                     <div className="flex flex-wrap gap-1">
-                      <input type="checkbox" name="rememberMe" />
+                      <Field
+                        type="checkbox"
+                        id="rememberMe"
+                        name="rememberMe"
+                        onChange={(e) => {
+                          handleChange(e);
+                        }}
+                        className="cursor-pointer"
+                      />
                       <label
                         htmlFor="rememberMe"
-                        className="text-gray-500 text-[14px]  cursor-pointer"
+                        className="text-custom-gray-4 dark:text-white-300 text-[14px] cursor-pointer"
                       >
                         مرا به خاطر بسپار
                       </label>
@@ -265,29 +377,27 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                         setStatus("ForgetPassWord");
                         setStep(1);
                       }}
-                      className=" ml-5.25 outline-0 text-[14px] text-[#1BCBE3]  cursor-pointer"
+                      className="outline-0 text-[14px] text-custom-blue-1 cursor-pointer"
                     >
-                      {" "}
-                      رمز عبور را فراموش کردم{" "}
+                      رمز عبور را فراموش کردم
                     </span>
                   </div>
                   <div className="flex justify-center">
                     <button
-                      className="w-52 h-14 rounded-[80px]   text-[16px]  bg-[#1BCBE3] text-white cursor-pointer "
                       type="submit"
+                      className="w-52 h-14 rounded-[80px] text-[16px] bg-custom-blue-1 text-white transition-all duration-100 cursor-pointer hover:bg-custom-blue-2 mt-2"
                     >
-                      {" "}
-                      دریافت کد تایید{" "}
+                      دریافت کد تایید
                     </button>
                   </div>
-                  <div className="text-black text-[14px] pb-6 cursor-pointer max-md:gap-2 flex justify-center gap-1">
-                    حساب کاربری دارید؟{" "}
+                  <div className="text-[14px] pb-6 max-md:gap-2 flex justify-center gap-1 mt-2">
+                    حساب کاربری دارید؟
                     <span
                       onClick={() => {
                         setStatus("SignUp");
                         setStep(1);
                       }}
-                      className=" text-[14px]  max-md:text-[14px]  cursor-pointer text-[#1BCBE3]"
+                      className="text-custom-blue-1 cursor-pointer"
                     >
                       ثبت نام
                     </span>
@@ -295,57 +405,54 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                 </>
               ) : (
                 <>
-                  {" "}
-                  <div className="flex flex-col justify-center mt-7 pr-7">
-                    <div className="flex justify-center   ">
+                  <div className="flex flex-col justify-center mt-2">
+                    <div className="relative flex justify-center">
                       <div
                         className="otp-container"
                         style={{ direction: "ltr" }}
                       >
                         <OtpInput
-                          className="border-2 border-gray-600 bg-amber-300 flex justify-center"
                           value={values.verifyCode}
                           onChange={(val) => setFieldValue("verifyCode", val)}
                           numInputs={6}
                           renderInput={(props) => (
                             <input
                               {...props}
-                              className="border-2 border-gray-400 text-black rounded-2xl"
+                              className="border-2 border-white-700 text-custom-gray-1 dark:text-white-400 rounded-2xl"
                             />
                           )}
                           inputStyle={{
-                            width: isMobile ? "35px" : "45px",
+                            width: isMobile ? "40px" : "45px",
                             height: isMobile ? "40px" : "50px",
-                            margin: "5px",
+                            margin: "3px",
                             fontSize: isMobile ? "16px" : "20px",
                           }}
                         />
                       </div>
+                      <ErrorMessage
+                        name="verifyCode"
+                        component={"span"}
+                        className="absolute bottom-0 right-1 text-custom-red-5 dark:text-custom-red-1 text-[11px]"
+                      />
                     </div>
-                    <ErrorMessage
-                      name="verifyCode"
-                      component={"span"}
-                      className="text-red-700 mr-14"
-                    />
                   </div>
                   <OtpTimer />
                   <div className="flex justify-center">
                     <button
                       type="submit"
-                      className="w-52 h-14 rounded-[80px]   text-center  bg-[#1BCBE3] text-white cursor-pointer "
+                      className="w-52 h-14 rounded-[80px] text-center  bg-custom-blue-1 text-white transition-all duration-100 cursor-pointer hover:bg-custom-blue-2"
                     >
-                      {" "}
                       تایید کد یکبار مصرف
                     </button>
                   </div>
-                  <div className="text-black text-[16px] flex justify-center gap-1">
+                  <div className="text-custom-gray-1 dark:text-white-400 text-[16px] flex justify-center gap-1">
                     کد ارسال نشد؟{" "}
                     <span
                       onClick={() => {
                         setStatus("login");
                         setStep(1);
                       }}
-                      className="text-[14px]  cursor-pointer text-[#1BCBE3]"
+                      className="text-[14px] cursor-pointer text-custom-blue-1 mb-3"
                     >
                       ارسال دوباره{" "}
                     </span>

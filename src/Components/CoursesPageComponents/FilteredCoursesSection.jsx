@@ -26,7 +26,7 @@ const FilteredCoursesSection = ({ filters, resetFiltersStatus, setResetFiltersSt
     costDown: '',
     costUp: '',
     listTech: '',
-    courseLvlId: '',
+    courseLvlId: null,
     courseTypeId: '',
     teacherId: '',
     pageNumber: currentPage,
@@ -59,8 +59,10 @@ const FilteredCoursesSection = ({ filters, resetFiltersStatus, setResetFiltersSt
         costDown: '',
         costUp: '',
         listTech: '',
-        courseLvlId: '',
+        courseLvlId: null,
         courseTypeId: '',
+        startDate: null,
+        endDate: null,
         teacherId: '',
       }))
       setSearchQuery('')
@@ -83,15 +85,26 @@ const FilteredCoursesSection = ({ filters, resetFiltersStatus, setResetFiltersSt
         costDown: filters.filteredCourseCostDown,
         costUp: filters.filteredCourseCostUp,
         listTech: filters.filteredCategories,
+        courseLvlId: filters.filteredCourseLevelId,
+        startDate: filters.filteredStartDate,
+        endDate: filters.filteredEndDate,
         teacherId: filters.filteredCourseTeachersIds,
         pageNumber: currentPage,
       }))
-    }, 2000)
+    }, 100)
     return () => (
       clearTimeout(timeoutForRowOfPage),
       clearTimeout(timeoutForFilters)
     );
   }, [filters, itemsInPageView, currentPage])
+  useEffect(() => {
+    const timeoutForCurrentPageForChangeFilters = setTimeout(() => {
+      setCurrentPage(1)
+    }, 100)
+    return () => (
+      clearTimeout(timeoutForCurrentPageForChangeFilters)
+    );
+  }, [filters])
   return (
     <>
       <div className='w-238 max-[1360px]:w-200 max-[1200px]:w-180 max-[1100px]:w-158 max-[1000px]:w-full flex flex-col items-center gap-8'>
@@ -130,7 +143,6 @@ const FilteredCoursesSection = ({ filters, resetFiltersStatus, setResetFiltersSt
                 sortingCol: e.target.value,
                 sortType: 'desc',
               }))
-              // }
             }} className='w-full h-full px-2 border-0 outline-0 cursor-pointer rounded-2xl'>
               <option value="likeCount">محبوب ترین</option>
               <option value="cost">گران ترین ها</option>
@@ -138,7 +150,7 @@ const FilteredCoursesSection = ({ filters, resetFiltersStatus, setResetFiltersSt
           </div>
         </div>
         <div className='w-full [1440px]:h-307.75'>
-          <CoursesList filters={filters2} setTotalPages={setTotalPages} itemsInPageView={itemsInPageView} viewNumber={viewOfCourses} />
+          <CoursesList filters={filters2} setTotalPages={setTotalPages} itemsInPageView={itemsInPageView} viewNumber={viewOfCourses} positionCalling={'coursesPage'} />
         </div>
         <ReactPaginate
           pageCount={totalPages}

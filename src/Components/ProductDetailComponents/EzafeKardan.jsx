@@ -5,137 +5,155 @@ import { CheckReserve } from '../../core/Interceptor/Services/Reserve/CheckReser
 import { DeleteReserveCourseCall } from '../../core/Interceptor/Services/Reserve/DeleteReserveCourseCall'
 import isAuthenticated from '../../StatusChecking/AuthenticationStatus'
 import { useNavigate } from 'react-router-dom'
+import { toast } from 'react-toastify'
 
 const EzafeKardan = (
-    {CourseCost,
-        CourseId,
-        Loaded
-    }
+  { CourseCost,
+    CourseId,
+    Loaded
+  }
 ) => {
+  const navigateToAuth = useNavigate()
+  const handleNotAuthorized = () => {
+    toast.info('ابتدا لاگین کنید')
+    const loadingToast = toast.loading('در حال انتقال به صفحه ورود...')
+    setTimeout(() => {
+      toast.update(loadingToast, {
+        render: 'در حال انتقال...',
+        type: 'info',
+        isLoading: false,
+        autoClose: 500,
+      })
+      navigateToAuth("/auth")
+    }, 5000)
+    return;
+  }
 
-    const nav = useNavigate();
-     const [Courseid,setCourseid] = useState()
-    const [courseCost,setCourseCost] = useState()
-    const [resOrNot,setresOrNot] = useState(true)
-    const [getid,setgetid] = useState()
-  const [refresh,setrefresh] =  useState(false)
+  const nav = useNavigate();
+  const [Courseid, setCourseid] = useState()
+  const [courseCost, setCourseCost] = useState()
+  const [resOrNot, setresOrNot] = useState(true)
+  const [getid, setgetid] = useState()
+  const [refresh, setrefresh] = useState(false)
 
-    useEffect(()=>{
-      if(CourseId){ 
-        setCourseid(CourseId)
-        setCourseCost(CourseCost)}
-    
-    },[CourseId])
+  useEffect(() => {
+    if (CourseId) {
+      setCourseid(CourseId)
+      setCourseCost(CourseCost)
+    }
 
-
-
+  }, [CourseId])
 
 
- const ReserveHandler = async () => {
+
+
+
+  const ReserveHandler = async () => {
     setrefresh(true)
-        const result = await PostReserveCall(Courseid);
-        if(result == false && isAuthenticated()){
-            nav('/auth')
-        }
+    const result = await PostReserveCall(Courseid);
+    if (result == false && isAuthenticated()) {
+      nav('/auth')
+    }
 
 
-        if(result){
-                  setresOrNot(false)
-            setrefresh(false)
-                window.dispatchEvent(new Event("basketUpdate"));
-        }
+    if (result) {
+      setresOrNot(false)
+      setrefresh(false)
+      window.dispatchEvent(new Event("basketUpdate"));
+    }
   }
 
 
-  const deleteReserveHandle = async()=>{
-          setrefresh(true)
-      
-          const result = await DeleteReserveCourseCall(getid);
-          if(result)  {
+  const deleteReserveHandle = async () => {
+    setrefresh(true)
 
-              console.log('result',result)
-               setresOrNot(true)
-                setrefresh(false)
-                window.dispatchEvent(new Event("basketUpdate"));
-          } 
+    const result = await DeleteReserveCourseCall(getid);
+    if (result) {
+
+      console.log('result', result)
+      setresOrNot(true)
+      setrefresh(false)
+      window.dispatchEvent(new Event("basketUpdate"));
+    }
   }
 
 
 
-  const Check = async()=>{
-       setrefresh(true)
-       if(!isAuthenticated()) return setrefresh(false)
-      
-      
-     
+  const Check = async () => {
+    setrefresh(true)
+    if (!isAuthenticated()) return setrefresh(false)
+
+
+
     const result = await CheckReserve(Courseid)
-      
-      if(result){
-          setgetid(result)
-          setresOrNot(false)
-           setrefresh(false)
-    
 
-      }
-      if(result == false){
-              setresOrNot(true)
-                setrefresh(false)
-      }
+    if (result) {
+      setgetid(result)
+      setresOrNot(false)
+      setrefresh(false)
+
+
+    }
+    if (result == false) {
+      setresOrNot(true)
+      setrefresh(false)
+    }
 
   }
 
-  useEffect(()=>{
-     
-      Check()
+  useEffect(() => {
+
+    Check()
 
 
-  },[Courseid,resOrNot])
+  }, [Courseid, resOrNot])
 
 
   return (
-      <div className="flex justify-between items-center my-6">
+    <div className="flex justify-between items-center my-6">
 
 
-              {resOrNot ? (
+      {resOrNot ? (
 
-                    <div 
-                onClick={
-                    ()=>{
-                      if(refresh) return
-                            ReserveHandler()
-                    }
+        <div
+          onClick={
+            () => {
+              if (!isAuthenticated()) return handleNotAuthorized();
+              if (refresh) return
+              ReserveHandler()
+            }
 
 
-                } 
-              
-              
-              className="p-4 bg-BlueForSomeicons cursor-pointer text-white rounded-[80px] font-semibold">
-                اضافه کردن
-              </div>
+          }
 
-              
-              ) : (<div
-                onClick={
-                       ()=>{
-                             if(refresh) return
-                            deleteReserveHandle()
-                    }
 
-                }
-              
-                className="p-4 bg-custom-red-4 cursor-pointer text-white rounded-[80px] font-semibold"
-              >
-                 تجدید نظر
+          className="p-4 bg-BlueForSomeicons cursor-pointer text-white rounded-[80px] font-semibold">
+          اضافه کردن
+        </div>
 
-              </div>)}
-            
-              <div className="flex gap-1 items-center">
-                <div className="text-BlueForSomeicons font-semibold">
-                {CourseCost}
-                </div>
-                <div className="font-semibold">تومان</div>
-              </div>
-            </div>
+
+      ) : (<div
+        onClick={
+          () => {
+            if (refresh) return
+            deleteReserveHandle()
+          }
+
+        }
+
+        className="p-4 bg-custom-red-4 cursor-pointer text-white rounded-[80px] font-semibold"
+      >
+        تجدید نظر
+
+      </div>)}
+
+      <div className="flex gap-1 items-center">
+        <div className="text-BlueForSomeicons font-semibold">
+          {CourseCost}
+        </div>
+        <div className="font-semibold">تومان</div>
+      </div>
+    </div>
   )
 }
 

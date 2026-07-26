@@ -7,6 +7,8 @@ import { DeleteReserveCourseCall } from "../../core/Interceptor/Services/Reserve
 import { Link } from "react-router-dom";
 import isAuthenticated from "../../StatusChecking/AuthenticationStatus";
 import { Check } from "lucide-react";
+import { getCourseById } from "../../core/Interceptor/Services/CourseDetailsServices/get";
+import courseImg from "../../pictures/Rectangle 85.png";
 
 const ShoppingBasket = ({ view }) => {
   const [Rcourses, setRCourses] = useState([]);
@@ -15,13 +17,28 @@ const ShoppingBasket = ({ view }) => {
   const [itemsCount, setitemCount] = useState(0);
   const [refresh, setrefresh] = useState(false);
 
+  const [RCoursesCost, setRCoursesCost] = useState({});
+  const [RCoursesCostsSum, setRCoursesCostsSum] = useState(0);
+
   const OutsideClick = () => {
     setOpen(false);
   };
 
   const callmyCourses = async () => {
     const result = await GetMyCoursesReserve();
-    console.log("reserves here", result);
+    // console.log("reserves here", result.data);
+    const requests = result.data.map((vals) =>
+      getCourseById(vals.courseId),
+    );
+    const responses = await Promise.all(requests);
+    const coursesCost = {};
+    setRCoursesCostsSum(0);
+    responses.forEach((r) => {
+      coursesCost[r.data.courseId] = r.data.cost;
+      setRCoursesCostsSum(prev => prev + r.data.cost);
+    });
+    // console.log(responses);
+    setRCoursesCost(coursesCost);
 
     setRCourses(result?.data || []);
     setitemCount(result?.data?.length || 0);
@@ -123,16 +140,15 @@ const ShoppingBasket = ({ view }) => {
 
               {loaded &&
                 Rcourses.map((el) => (
-                  <div key={el.id} className="w-full relative ">
+                  <div key={el.id} className="w-full h-25 relative ">
                     <Link to={`/courseDetails/${el.courseId}`}>
-                      <div className="flex gap-2 items-center w-full h-fit relative  hover:bg-[#ececec] dark:hover:bg-[#3d3d3d] cursor-pointer">
-                        <div className="w-[30%] shrink-0 flex justify-center items-center">
-                          <img className="w-full " src={im} />
+                      <div className="flex gap-2 items-center w-full h-full relative  hover:bg-[#ececec] dark:hover:bg-[#3d3d3d] cursor-pointer">
+                        <div className="w-[30%] h-full shrink-0 flex justify-center items-center">
+                          <img className="w-full " src={el.image || courseImg} className='w-full h-full' />
                         </div>
 
-                        <div className="flex flex-col justify-center items-start text-sm  max-w-[220px] text-[14px]  pt-1">
-                          {el.courseName}
-
+                        <div className="flex flex-col justify-center items-start text-sm  max-w-[220px] text-[14px]  py-1">
+                          نام دوره: {el.courseName}
                           <div className="my-1 flex gap-1">
                             <div>نام مدرس:</div>
                             {el.teacher}
@@ -140,9 +156,9 @@ const ShoppingBasket = ({ view }) => {
 
                           <div className=" flex gap-1">
                             <div> قیمت:</div>
-                            <div>  400تومان</div>
+                            <div>{RCoursesCost[el.courseId]} تومان</div>
                           </div>
-                          {el.accept ? (<div className="text-green-500  mt-4">قابل پرداخت</div>) : (<div className="text-red-500 mt-4">منتظر تایید</div>)}
+                          {el.accept ? (<div className="text-green-500  mt-2">قابل پرداخت</div>) : (<div className="text-red-500 mt-2">در انتظار تایید</div>)}
                         </div>
                       </div>
                     </Link>
@@ -153,27 +169,24 @@ const ShoppingBasket = ({ view }) => {
                         e.stopPropagation();
                         DeleteHandler(el.id);
                       }}
-                      className="absolute left-4  p-2 -translate-y-[50%] top-[20%] text-red-500 cursor-pointer">
+                      className="absolute left-2  p-2 -translate-y-[50%] top-[20%] text-red-500 cursor-pointer">
                       <X />
-
                     </div>
                     {/* {el.accept ? (<div className="text-green-500"><Check/></div>) 
                    : (<div className="text-red-500 absolute left-1  p-2 -translate-y-[50%] top-[50%]"><Check/></div>)}  */}
-
-
                   </div>
                 ))}
             </div>
 
-            <div className="w-full flex justify-between  items-end ">
-              <div className="flex gap-1 justify-center p-2 mt-5">
-                <div>قیمت:</div>
-                <div>1500</div>
-              </div>
+            <div dir="ltr" className="w-full flex justify-between  items-end ">
+              {/* <div className="flex gap-1 justify-center p-2 mt-5">
+                <div>قیمت کل: </div>
+                <div>{RCoursesCostsSum} تومان</div>
+              </div> */}
 
               <Link
                 to={"/dashboard/reserved-courses"}
-                className="p-2 text-center cursor-pointer text-white bg-BlueForSomeicons rounded-[12px] mt-5">
+                className="p-2 px-3 text-center cursor-pointer text-white bg-custom-blue-1 transition-all duration-100 rounded-xl mt-5 hover:bg-custom-blue-2">
                 ثبت سفارش
               </Link>
             </div>

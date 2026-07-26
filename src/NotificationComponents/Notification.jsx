@@ -57,7 +57,7 @@ const Notification = ({ userInfo }) => {
             className='fixed inset-0 z-40'
           ></div>
 
-          <div className='absolute top-full mt-3 left-1/2 -translate-x-1/2 w-80 max-sm:w-64 max-h-96 overflow-y-auto bg-white-100 dark:bg-custom-gray-6 shadow-[0px_0px_20px_0px_#0000000D] dark:shadow-[0px_0px_20px_0px_#00000040] rounded-2xl z-50'>
+          <div className='absolute top-full mt-3 left-10 max-[1500px]:left-18 max-[1440px]:left-25 -translate-x-1/2 w-80 max-sm:w-64 max-h-96 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] scrollbar-none bg-white-100 dark:bg-custom-gray-6 shadow-[0px_0px_20px_0px_#0000000D] dark:shadow-[0px_0px_20px_0px_#00000040] rounded-2xl z-50'>
             <div className='w-full px-4 py-3 flex justify-between items-center border-b border-gray-200 dark:border-gray-700'>
               <h3 className='text-custom-gray-1 dark:text-white-400 font-bold text-[15px]'>
                 اعلان‌ها

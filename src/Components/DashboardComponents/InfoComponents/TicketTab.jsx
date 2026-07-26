@@ -21,8 +21,8 @@ import {
 } from "../../../core/Interceptor/Services/AddTicketTab/post";
 import userAvatar from "../../../assets/Rectangle 39(3).png";
 import adminAvatar from "../../../assets/Rectangle 58.png";
-import nextPageIcon from '../../../core/Icons/arrow-right.svg';
-import previousPageIcon from '../../../core/Icons/arrow-down.svg';
+import nextPageIcon from "../../../core/Icons/arrow-right.svg";
+import previousPageIcon from "../../../core/Icons/arrow-down.svg";
 import { ClipLoader } from "react-spinners";
 
 const getTicketStatus = (ticket) => {
@@ -31,13 +31,13 @@ const getTicketStatus = (ticket) => {
 
   return done
     ? {
-      label: "تایید شد",
-      color: "green",
-    }
+        label: "تایید شد",
+        color: "green",
+      }
     : {
-      label: "در انتظار تایید",
-      color: "yellow",
-    };
+        label: "در انتظار تایید",
+        color: "yellow",
+      };
 };
 
 const statusClasses = {
@@ -46,6 +46,13 @@ const statusClasses = {
 
   green: "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300",
 };
+
+const sortByNewestFirst = (list) =>
+  [...list].sort((a, b) => {
+    const timeA = a?.insetDate ? new Date(a.insetDate).getTime() : 0;
+    const timeB = b?.insetDate ? new Date(b.insetDate).getTime() : 0;
+    return timeB - timeA;
+  });
 
 const AddTicketModal = ({ open, onClose, onCreated }) => {
   const [suggestions, setSuggestions] = useState([]);
@@ -244,7 +251,6 @@ const TicketDetailModal = ({ ticketId, open, onClose, onAccepted }) => {
   const [detail, setDetail] = useState(null);
   const [messageText, setMessageText] = useState("");
   const [sending, setSending] = useState(false);
-  const [accepting, setAccepting] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
   const fetchDetail = async () => {
@@ -298,33 +304,6 @@ const TicketDetailModal = ({ ticketId, open, onClose, onAccepted }) => {
     }
   };
 
-  const handleAccept = async () => {
-    if (!ticketId) return;
-
-    setAccepting(true);
-
-    try {
-      const result = await AcceptTicket({
-        ticketId,
-      });
-
-      const success = result?.data?.success ?? result?.success ?? !!result;
-
-      if (success) {
-        setDetail((prev) =>
-          prev ? { ...prev, isDone: true, supporterId: prev.supporterId ?? true } : prev
-        );
-
-        await fetchDetail();
-        onAccepted?.();
-      }
-    } catch (error) {
-      console.error(error.response?.data || error);
-    } finally {
-      setAccepting(false);
-    }
-  };
-
   if (!open) return null;
 
   const status = getTicketStatus(detail);
@@ -370,16 +349,6 @@ const TicketDetailModal = ({ ticketId, open, onClose, onAccepted }) => {
             >
               {status.label}
             </span>
-
-            {!status.accepted && (
-              <button
-                onClick={handleAccept}
-                disabled={accepting}
-                className="whitespace-nowrap flex-shrink-0 px-3 py-1 text-[11px] font-semibold text-white bg-custom-blue-1 rounded-full hover:opacity-90 transition-opacity disabled:opacity-60"
-              >
-                {accepting ? "..." : "تایید و بستن"}
-              </button>
-            )}
           </div>
         </div>
 
@@ -391,8 +360,11 @@ const TicketDetailModal = ({ ticketId, open, onClose, onAccepted }) => {
 
         <div className="px-4 py-3 flex flex-col gap-3">
           {isLoading && (
-            <div className='w-full flex justify-center items-center'>
-              <ClipLoader className='border-2 border-custom-gray-1! dark:border-white-400! border-b-transparent! dark:border-b-transparent!' size={50} />
+            <div className="w-full flex justify-center items-center">
+              <ClipLoader
+                className="border-2 border-custom-gray-1! dark:border-white-400! border-b-transparent! dark:border-b-transparent!"
+                size={50}
+              />
             </div>
           )}
           {!isLoading && messages.length === 0 && (
@@ -407,8 +379,9 @@ const TicketDetailModal = ({ ticketId, open, onClose, onAccepted }) => {
             return (
               <div
                 key={msg.id ?? idx}
-                className={`flex w-full ${isUser ? "justify-end" : "justify-start"
-                  }`}
+                className={`flex w-full ${
+                  isUser ? "justify-end" : "justify-start"
+                }`}
               >
                 <div className="flex items-start gap-2 max-w-[75%]">
                   <img
@@ -418,10 +391,11 @@ const TicketDetailModal = ({ ticketId, open, onClose, onAccepted }) => {
                   />
 
                   <div
-                    className={`rounded-2xl px-3 py-2 text-[12px] ${isUser
-                      ? "bg-[#DCF8C6] text-black rounded-br-none"
-                      : "bg-[#F6F6F6] dark:bg-[#1e2939] text-custom-gray-5 dark:text-gray-300 rounded-bl-none"
-                      }`}
+                    className={`rounded-2xl px-3 py-2 text-[12px] ${
+                      isUser
+                        ? "bg-[#DCF8C6] text-black rounded-br-none"
+                        : "bg-[#F6F6F6] dark:bg-[#1e2939] text-custom-gray-5 dark:text-gray-300 rounded-bl-none"
+                    }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-1">
                       <span className="font-semibold">
@@ -466,6 +440,7 @@ const TicketDetailModal = ({ ticketId, open, onClose, onAccepted }) => {
 const TicketTab = () => {
   const { userInfo, setProfileInfoRender } = useOutletContext();
 
+  const [allTickets, setAllTickets] = useState([]);
   const [tickets, setTickets] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [search, setSearch] = useState("");
@@ -475,7 +450,14 @@ const TicketTab = () => {
   const searchDebounce = useRef(null);
   const [page, setPage] = useState(1);
   const perPage = 8;
-  const [totalCount, setTotalCount] = useState(0);
+
+  const totalCount = allTickets.length;
+  const totalPages = Math.ceil(totalCount / perPage);
+
+  const applyPage = (list, pageNumber) => {
+    const start = (pageNumber - 1) * perPage;
+    setTickets(list.slice(start, start + perPage));
+  };
 
   const fetchTickets = async (query = "", pageNumber = 1) => {
     setIsLoading(true);
@@ -486,8 +468,21 @@ const TicketTab = () => {
         perPage,
         query: query.trim(),
       });
+      console.log("RESULT", result);
+      console.log("DATA", result.data);
+      console.log("KEYS", Object.keys(result.data));
 
-      console.log(result.data);
+      console.log("ITEMS", result.data.items);
+      console.log("DATA ARRAY", result.data.data);
+      console.log("TOTAL", result.data.totalCount);
+      console.log("COUNT", result.data.count);
+      console.log("========== GetMyTickets ==========");
+      console.log("Result:", result);
+      console.log("Result.data:", result?.data);
+      console.log("Items:", result?.data?.items);
+      console.log("Data:", result?.data?.data);
+      console.log("TotalCount:", result?.data?.totalCount);
+      console.log("==================================");
 
       const raw = result.data;
 
@@ -499,11 +494,27 @@ const TicketTab = () => {
             ? raw.data
             : [];
 
-      setTickets(list.slice(0, perPage));
-      setPage(pageNumber);
-      setTotalCount(raw.totalCount ?? raw.total ?? raw.count ?? list.length);
+      const sortedList = sortByNewestFirst(list);
+
+      console.log("Final List =>", sortedList);
+      console.table(sortedList);
+
+      const serverTotal =
+        (!Array.isArray(raw) &&
+          (raw?.totalCount ?? raw?.total ?? raw?.count)) ||
+        null;
+
+      if (serverTotal && sortedList.length <= perPage) {
+        setAllTickets(new Array(serverTotal).fill(null));
+        setTickets(sortedList);
+        setPage(pageNumber);
+      } else {
+        setAllTickets(sortedList);
+        setPage(pageNumber);
+        applyPage(sortedList, pageNumber);
+      }
     } catch (err) {
-      console.log(err);
+      console.error("Fetch Error:", err);
     } finally {
       setIsLoading(false);
     }
@@ -525,14 +536,16 @@ const TicketTab = () => {
     };
   }, []);
 
-  const totalPages = Math.ceil(totalCount / perPage);
-
   const handlePagination = (newPage) => {
     const pageNumber = newPage.selected + 1;
-    setPage(pageNumber);
-    fetchTickets(search, pageNumber);
-  }
 
+    if (allTickets.length > 0 && allTickets[0] !== null) {
+      setPage(pageNumber);
+      applyPage(allTickets, pageNumber);
+    } else {
+      fetchTickets(search, pageNumber);
+    }
+  };
 
   const handleSearchChange = (e) => {
     const value = e.target.value;
@@ -548,6 +561,11 @@ const TicketTab = () => {
     }, 500);
   };
 
+  const handleTicketCreated = async () => {
+    setSearch("");
+    await fetchTickets("", 1);
+  };
+
   const openDetail = (id) => {
     setSelectedId(id);
     setDetailOpen(true);
@@ -558,7 +576,7 @@ const TicketTab = () => {
       <AddTicketModal
         open={addOpen}
         onClose={() => setAddOpen(false)}
-        onCreated={() => fetchTickets(search, page)}
+        onCreated={handleTicketCreated}
       />
 
       <TicketDetailModal
@@ -589,8 +607,11 @@ const TicketTab = () => {
       </div>
 
       {isLoading && (
-        <div className='w-full flex justify-center items-center'>
-          <ClipLoader className='border-2 border-custom-gray-1! dark:border-white-400! border-b-transparent! dark:border-b-transparent!' size={50} />
+        <div className="w-full flex justify-center items-center">
+          <ClipLoader
+            className="border-2 border-custom-gray-1! dark:border-white-400! border-b-transparent! dark:border-b-transparent!"
+            size={50}
+          />
         </div>
       )}
 
@@ -713,30 +734,46 @@ const TicketTab = () => {
         </div>
       )}
 
-      {tickets.length != 0 && totalPages > 1 && (
-        <div
-          className="flex flex-wrap items-center justify-center gap-2 mt-4 w-full"
-        >
+      {totalCount !== 0 && totalPages > 1 && (
+        <div className="flex flex-wrap items-center justify-center gap-2 mt-4 w-full">
           <ReactPaginate
             pageCount={totalPages}
-            forcePage={page !== 0 ? page - 1 : 0}
+            forcePage={page - 1}
             onPageChange={handlePagination}
-            previousLabel={<img src={previousPageIcon} alt="previousPageIcon" className='w-4 h-4 rotate-90' />}
-            nextLabel={<img src={nextPageIcon} alt="nextPageIcon" className='w-4 h-4' />}
+            previousLabel={
+              <img
+                src={previousPageIcon}
+                alt="previousPageIcon"
+                className="w-4 h-4 rotate-90"
+              />
+            }
+            nextLabel={
+              <img src={nextPageIcon} alt="nextPageIcon" className="w-4 h-4" />
+            }
             breakLabel={"..."}
             marginPagesDisplayed={1}
             pageRangeDisplayed={3}
-            containerClassName={"flex flex-row-reverse justify-center items-center gap-2 mt-2"}
+            containerClassName={
+              "flex flex-row-reverse justify-center items-center gap-2 mt-2"
+            }
             pageClassName={"flex justify-center items-center"}
-            pageLinkClassName={"w-8 h-8 pt-px flex items-center justify-center font-medium text-custom-gray-1 bg-white-200 hover:bg-white-500 cursor-pointer rounded-full"}
+            pageLinkClassName={
+              "w-8 h-8 pt-px flex items-center justify-center font-medium text-custom-gray-1 bg-white-200 hover:bg-white-500 cursor-pointer rounded-full"
+            }
             activeClassName={""}
             activeLinkClassName={"text-white-100! bg-custom-blue-1!"}
             previousClassName={"flex justify-center items-center"}
-            previousLinkClassName={"w-8 h-8 flex justify-center items-center bg-white-400 cursor-pointer transition-all duration-100 rounded-full hover:bg-white-500"}
+            previousLinkClassName={
+              "w-8 h-8 flex justify-center items-center bg-white-400 cursor-pointer transition-all duration-100 rounded-full hover:bg-white-500"
+            }
             nextClassName={"flex justify-center items-center"}
-            nextLinkClassName={"w-8 h-8 flex justify-center items-center bg-custom-blue-1 cursor-pointer transition-all duration-100 rounded-full hover:bg-custom-blue-2"}
+            nextLinkClassName={
+              "w-8 h-8 flex justify-center items-center bg-custom-blue-1 cursor-pointer transition-all duration-100 rounded-full hover:bg-custom-blue-2"
+            }
             breakClassName={"flex justify-center items-center"}
-            breakLinkClassName={"w-8 h-8 flex justify-center items-center text-custom-gray-1 cursor-pointer"}
+            breakLinkClassName={
+              "w-8 h-8 flex justify-center items-center text-custom-gray-1 cursor-pointer"
+            }
             disabledClassName={"opacity-40"}
           />
         </div>

@@ -4,9 +4,9 @@ import view from "../../assets/eye.png";
 import calende from "../../assets/calendar-2.png";
 import { getNewsWidthPagination } from "../../core/Interceptor/Services/BlogsPageServices/get";
 import { Link } from "react-router-dom";
-import searchIcon from '../../core/Icons/search-normal.svg';
-import nextPageIcon from '../../core/Icons/arrow-right.svg';
-import previousPageIcon from '../../core/Icons/arrow-down.svg';
+import searchIcon from "../../core/Icons/search-normal.svg";
+import nextPageIcon from "../../core/Icons/arrow-right.svg";
+import previousPageIcon from "../../core/Icons/arrow-down.svg";
 import { ClipLoader } from "react-spinners";
 import ReactPaginate from "react-paginate";
 
@@ -29,9 +29,9 @@ const BlogCourse = () => {
 
   const dateToLocal = (a) => new Date(a).toLocaleDateString("fa-IR");
   const handlePagination = (page) => {
-    setCurrentPage(page.selected + 1)
-    topRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }
+    setCurrentPage(page.selected + 1);
+    topRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
 
   const fetchNews = async (page, rows, col, type, search) => {
     setIsLoading(true);
@@ -93,7 +93,6 @@ const BlogCourse = () => {
 
   return (
     <>
-      {/* نوار جستجو و فیلترها */}
       <div className="w-full flex flex-col lg:flex-row items-center justify-center gap-4 mb-10 mt-10 px-4">
         <form className="w-full max-w-[790px] h-13 sm:h-14 flex justify-between items-center bg-white-100 dark:bg-custom-gray-6 text-custom-gray-1 dark:text-white-400 rounded-2xl z-50">
           <input
@@ -110,7 +109,11 @@ const BlogCourse = () => {
             htmlFor="mainSearch"
             className="w-11 shrink-0 h-full pl-1 flex justify-center items-center rounded-l-2xl"
           >
-            <img src={searchIcon} alt="searchIcon" className="w-6 max-sm:w-5 h-6 max-sm:h-5" />
+            <img
+              src={searchIcon}
+              alt="searchIcon"
+              className="w-6 max-sm:w-5 h-6 max-sm:h-5"
+            />
           </label>
         </form>
 
@@ -132,7 +135,6 @@ const BlogCourse = () => {
         </div>
       </div>
 
-      {/* لیست خبرها */}
       <div className="flex w-full justify-center px-4">
         {isLoading ? (
           <div className="w-full flex justify-center items-center py-10">
@@ -157,9 +159,31 @@ const BlogCourse = () => {
                 <h2 className="text-custom-gray-1 dark:text-white-400 text-base sm:text-lg font-bold line-clamp-2">
                   {item.title}
                 </h2>
-                <p className="text-custom-gray-2 text-sm line-clamp-2 dark:text-white-300">
-                  {item.describe}
-                </p>
+                <div
+                  className="
+    text-custom-gray-2
+    dark:text-white-300
+    text-sm
+    line-clamp-2
+
+    [&_p]:m-0
+    [&_strong]:font-bold
+    [&_em]:italic
+
+    [&_ul]:list-disc
+    [&_ul]:pr-5
+    [&_ul]:my-1
+
+    [&_ol]:list-decimal
+    [&_ol]:pr-5
+    [&_ol]:my-1
+
+    [&_li]:mb-1
+  "
+                  dangerouslySetInnerHTML={{
+                    __html: item.describe || "",
+                  }}
+                />
                 <div className="flex flex-wrap items-center gap-3 text-custom-blue-2 text-sm">
                   <div className="flex items-center gap-1">
                     <img src={view} alt="" className="w-4 h-4" />
@@ -180,22 +204,40 @@ const BlogCourse = () => {
         pageCount={totalPages}
         forcePage={currentPage !== 0 ? currentPage - 1 : 0}
         onPageChange={handlePagination}
-        previousLabel={<img src={previousPageIcon} alt="previousPageIcon" className='w-4 h-4 rotate-90' />}
-        nextLabel={<img src={nextPageIcon} alt="nextPageIcon" className='w-4 h-4' />}
+        previousLabel={
+          <img
+            src={previousPageIcon}
+            alt="previousPageIcon"
+            className="w-4 h-4 rotate-90"
+          />
+        }
+        nextLabel={
+          <img src={nextPageIcon} alt="nextPageIcon" className="w-4 h-4" />
+        }
         breakLabel={"..."}
         marginPagesDisplayed={1}
         pageRangeDisplayed={3}
-        containerClassName={"flex flex-row-reverse justify-center items-center gap-2 mt-10"}
+        containerClassName={
+          "flex flex-row-reverse justify-center items-center gap-2 mt-10"
+        }
         pageClassName={"flex justify-center items-center"}
-        pageLinkClassName={"w-8 h-8 pt-px flex items-center justify-center font-medium text-custom-gray-1 bg-white-200 hover:bg-white-500 cursor-pointer rounded-full"}
+        pageLinkClassName={
+          "w-8 h-8 pt-px flex items-center justify-center font-medium text-custom-gray-1 bg-white-200 hover:bg-white-500 cursor-pointer rounded-full"
+        }
         activeClassName={""}
         activeLinkClassName={"text-white-100! bg-custom-blue-1!"}
         previousClassName={"flex justify-center items-center"}
-        previousLinkClassName={"w-8 h-8 flex justify-center items-center bg-white-400 cursor-pointer transition-all duration-100 rounded-full hover:bg-white-500"}
+        previousLinkClassName={
+          "w-8 h-8 flex justify-center items-center bg-white-400 cursor-pointer transition-all duration-100 rounded-full hover:bg-white-500"
+        }
         nextClassName={"flex justify-center items-center"}
-        nextLinkClassName={"w-8 h-8 flex justify-center items-center bg-custom-blue-1 cursor-pointer transition-all duration-100 rounded-full hover:bg-custom-blue-2"}
+        nextLinkClassName={
+          "w-8 h-8 flex justify-center items-center bg-custom-blue-1 cursor-pointer transition-all duration-100 rounded-full hover:bg-custom-blue-2"
+        }
         breakClassName={"flex justify-center items-center"}
-        breakLinkClassName={"w-8 h-8 flex justify-center items-center text-custom-gray-1 cursor-pointer"}
+        breakLinkClassName={
+          "w-8 h-8 flex justify-center items-center text-custom-gray-1 cursor-pointer"
+        }
         disabledClassName={"opacity-40"}
       />
       {/* <div className="flex flex-wrap justify-center gap-3 mt-10 mb-10 px-4">

@@ -24,6 +24,8 @@ import PaymentCallBack from "./Pages/PaymentCallBack";
 import TicketTab from "./Components/DashboardComponents/InfoComponents/TicketTab";
 import Sessions from "./Components/DashboardComponents/MycoursesTab/Sessions";
 import SendHomeWork from "./Components/DashboardComponents/MycoursesTab/SendHomeWork";
+import CourseComparison from "./pages/CourseComparison";
+
 const router = createBrowserRouter([
   {
     path: "/",
@@ -39,6 +41,7 @@ const router = createBrowserRouter([
       { path: "/blogDetail/:id", element: <BlogDetails /> },
       { path: "/teacher", element: <TeacherPage /> },
       { path: "/ContactUs", element: <ContactUs /> },
+      { path: "/CourseComparison", element: <CourseComparison /> },
       { path: "/teacherDetail/:id", element: <TeacherDetail /> },
       {
         path: "/dashboard",

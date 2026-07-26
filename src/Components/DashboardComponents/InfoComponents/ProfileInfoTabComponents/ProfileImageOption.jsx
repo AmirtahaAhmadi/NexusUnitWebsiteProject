@@ -8,11 +8,15 @@ import { Plus, X } from 'lucide-react';
 import { ClipLoader } from 'react-spinners';
 import { postAddProfileImage } from '../../../../core/Interceptor/Services/DashboardServices/post';
 import axios from 'axios';
+import UserInfoRenderCountStore from '../../../../StateManagement/UserInfoRenderCountStore';
+import { toast } from 'react-toastify';
 
 const ProfileImageOption = ({ userInfo, setProfileImageOptOpenStatus, setProfileInfoRender }) => {
+  const { renderCount, setRenderCount } = UserInfoRenderCountStore();
+
   const [deleteCurrentImgVerificationStatus, setDeleteCurrentImgVerificationStatus] = useState(false);
   const [profileImages, setProfileImages] = useState([]);
-  const [selectedProfileImage, setSelectedProfileImage] = useState(userInfo.userImage.find(item => item.puctureAddress === userInfo.currentPictureAddress)?.id || null)
+  const [selectedProfileImage, setSelectedProfileImage] = useState(userInfo.userImage?.find(item => item.puctureAddress === userInfo.currentPictureAddress)?.id || null)
   const inpRef = useRef(null);
 
   const [createImgWithAIModalStatus, setCreateImgWithAIModalStatus] = useState(false);
@@ -36,7 +40,17 @@ const ProfileImageOption = ({ userInfo, setProfileImageOptOpenStatus, setProfile
   const AIImageUrlToFile = async (imageUrl, fileName = 'avatar') => {
     const response = await axios.get(imageUrl, { responseType: 'blob' });
     console.log(response.data)
-    // const iBlob = response.data
+    const blob = response.data;
+
+    const ext = blob.type.split('/')[1] || 'jpeg';
+    const imgFile = new File([blob], `${fileName}. ${ext}`, { type: blob.type });
+    const res = await postAddProfileImage(imgFile);
+    if (res.data.success === true) {
+      setRenderCount(prev => prev + 1);
+      setCreateImgWithAIModalStatus(false);
+      setImgPrompt('');
+      setImageUrl(null);
+    }
   }
 
   return (
@@ -57,14 +71,14 @@ const ProfileImageOption = ({ userInfo, setProfileImageOptOpenStatus, setProfile
                 <div className='w-full flex justify-between items-center'>
                   <button type='button' onClick={() => {
                     DeleteProfileImage(selectedProfileImage)
-                    setProfileInfoRender(prev => prev + 1)
+                    setRenderCount(prev => prev + 1)
                   }} className='w-20 h-11 text-[14px] text-white-100 font-medium bg-custom-blue-1 transition-all duration-100 cursor-pointer rounded-2xl hover:bg-custom-blue-2 hover:text-white-200'>حذف</button>
                   <button type='button' onClick={() => { setDeleteCurrentImgVerificationStatus(false) }} className='w-20 h-11 text-[14px] text-custom-gray-5 dark:text-white-300 font-medium border border-custom-gray-5 dark:border-white-300 transition-all duration-100 cursor-pointer rounded-2xl hover:bg-white-600 dark:hover:bg-custom-gray-1'>انصراف</button>
                 </div>
               </div>
             ) : (<></>)}
           </div>
-          <div className='w-full flex justify-center items-center gap-2'>
+          <div className='w-full flex justify-center items-center gap-2 overflow-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] scrollbar-none'>
             <input type="file" name="imageSelector" id="imageSelector" accept='.jpg,.jpeg,.png,.webp' ref={inpRef} onChange={async (e) => {
               // AddProfileImage(e.target.files[0])
               try {
@@ -72,7 +86,7 @@ const ProfileImageOption = ({ userInfo, setProfileImageOptOpenStatus, setProfile
                 console.log(response.data);
                 if (response.data.success === true) {
                   console.log(response.data.message);
-                  setProfileInfoRender(prev => prev + 1)
+                  setRenderCount(prev => prev + 1)
                 }
               } catch (error) {
                 console.log("Error Data: ", error.response.data.message);
@@ -88,7 +102,7 @@ const ProfileImageOption = ({ userInfo, setProfileImageOptOpenStatus, setProfile
             <button type='button' onClick={() => { inpRef.current.click() }} className='w-22 max-[600px]:w-17 h-22 max-[600px]:h-17 flex justify-center items-center bg-white-100 dark:bg-custom-gray-6 text-[70px] max-[600px]:text-[50px] text-custom-gray-5 dark:text-white-300  border border-custom-gray-5 dark:border-white-300 transition-all duration-100 cursor-pointer rounded-2xl hover:bg-white-200 dark:hover:bg-custom-gray-1'><Plus className='w-8 h-8' /></button>
           </div>
           <div className='w-full flex justify-center items-center'>
-            <button type='button' onClick={() => { setCreateImgWithAIModalStatus(true) }} className='h-11 px-3 text-[15px] text-white-100 font-medium bg-custom-blue-1 transition-all duration-100 cursor-pointer rounded-2xl hover:bg-custom-blue-2 hover:text-white-200'>تولید عکس با AI</button>
+            {/* <button type='button' onClick={() => { setCreateImgWithAIModalStatus(true) }} className='h-11 px-3 text-[15px] text-white-100 font-medium bg-custom-blue-1 transition-all duration-100 cursor-pointer rounded-2xl hover:bg-custom-blue-2 hover:text-white-200'>تولید عکس با AI</button> */}
             {createImgWithAIModalStatus ? (
               <div className='w-full h-full pt-38 fixed top-0 right-0 flex justify-center z-50'>
                 <div className='w-170 max-[900px]:w-full h-110 p-5 flex flex-col items-center gap-8 bg-white-100 dark:bg-custom-gray-6 border border-custom-blue-1 shadow-[0px_0px_8px_0px_#848484] dark:shadow-[0px_0px_8px_0px_#3D3D3D] rounded-3xl z-60'>
@@ -126,7 +140,7 @@ const ProfileImageOption = ({ userInfo, setProfileImageOptOpenStatus, setProfile
             <button type='button' onClick={() => {
               SelectProfileImage(selectedProfileImage)
               setProfileImageOptOpenStatus(false)
-              setProfileInfoRender(prev => prev + 1)
+              setRenderCount(prev => prev + 1)
             }} className='w-30 h-11 text-[15px] text-white-100 font-medium bg-custom-blue-1 transition-all duration-100 cursor-pointer rounded-2xl hover:bg-custom-blue-2 hover:text-white-200'>انتخاب عکس</button>
             <button type='button' onClick={() => { setProfileImageOptOpenStatus(false) }} className='w-30 h-11 text-[15px] text-custom-gray-5 dark:text-white-300 font-medium border border-custom-gray-5 dark:border-white-300 transition-all duration-100 cursor-pointer rounded-2xl hover:bg-white-200 dark:hover:bg-custom-gray-4'>انصراف</button>
           </div>

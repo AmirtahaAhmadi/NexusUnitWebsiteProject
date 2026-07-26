@@ -15,7 +15,7 @@ import { Field, Form, Formik, ErrorMessage } from "formik";
 import ProductDetailDislike from "../Components/ProductDetailComponents/ProductDetailDislike";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import Disslike from "../icons/DislikeFalse";
-import GetCourseByID from "../apiCore/GetCourseById";
+// import GetCourseByID from "../apiCore/GetCourseById";
 import StarCreator from "../assets/StarCreator/StarCreator";
 import DoreHayeMoshabeh from "../Components/DoreHayeMoshabeh";
 import { getCourseWithPagination } from "../core/Interceptor/Services/LandingPageServices/get";
@@ -30,7 +30,7 @@ import EzafeKardan from "../Components/ProductDetailComponents/EzafeKardan";
 import isAuthenticated from "../StatusChecking/AuthenticationStatus";
 import { toast } from "react-toastify";
 import PishNamayeshInFaslHa from "../Components/ProductDetailComponents/PishNamayeshInFaslHa";
-import teacherpic from './teacherpic.jpg';
+import teacherpic from "./teacherpic.jpg";
 import Footer from "../Components/Footer/Footer";
 import {
   addCourseComment,
@@ -39,10 +39,26 @@ import {
   addReplyComment,
   getCourseReplyComments,
 } from "../core/Interceptor/Services/CoursesPageServices/postAddCourseFavorite";
+import { getCourseById } from "../core/Interceptor/Services/CourseDetailsServices/get";
 
 const ProductDetail = () => {
   const { id } = useParams();
   const nav = useNavigate();
+
+  const handleNotAuthorized = () => {
+    toast.info('ابتدا لاگین کنید')
+    const loadingToast = toast.loading('در حال انتقال به صفحه ورود...')
+    setTimeout(() => {
+      toast.update(loadingToast, {
+        render: 'در حال انتقال...',
+        type: 'info',
+        isLoading: false,
+        autoClose: 500,
+      })
+      nav("/auth")
+    }, 5000)
+    return;
+  }
 
   const [userVotes, setUserVotes] = useState({});
   const [userInfo, setUserInfo] = useState({});
@@ -311,7 +327,7 @@ const ProductDetail = () => {
   }, [pos, DivWidth]);
 
   useEffect(() => {
-    GetCourseByID(id)
+    getCourseById(id)
       .then((respond) => {
         if (respond?.data) {
           setCourse(respond.data);
@@ -369,17 +385,17 @@ const ProductDetail = () => {
         <Navbar />
       </div>
       <div className="max-w-[1900px] flex justify-center mt-10 gap-4 flex-wrap mx-auto dark:bg-[#242424] dark:text-white">
-
         <div className="w-[97%] mx-auto xl:mx-0 xl:w-[848px] flex flex-col">
           <div className="w-full relative rounded-3xl overflow-hidden">
-            <img src={course.imageAddress || img} alt="courseImg" className="w-full h-137 max-[852px]:h-120 max-[620px]:h-100 max-[570px]:h-80 max-[400px]:h-70 rounded-3xl" />
+            <img
+              src={course.imageAddress || img}
+              alt="courseImg"
+              className="w-full h-137 max-[852px]:h-120 max-[620px]:h-100 max-[570px]:h-80 max-[400px]:h-70 rounded-3xl"
+            />
 
             <div
               onClick={(e) => {
-                if (!isAuthenticated()) {
-                  nav("/auth");
-                  return;
-                }
+                if (!isAuthenticated()) return handleNotAuthorized();
                 Togglefavorite(
                   e,
                   course.courseId,
@@ -418,8 +434,34 @@ const ProductDetail = () => {
             {loaded && course?.title}
           </div>
 
-          <div className="w-full max-[400px]:text-[12px] dark:text-gray-300">{loaded && course?.describe}</div>
+          <div
+            className="
+    w-full max-[400px]:text-[12px] dark:text-gray-300
 
+    [&_h1]:text-4xl [&_h1]:font-bold [&_h1]:my-4
+    [&_h2]:text-3xl [&_h2]:font-bold [&_h2]:my-3
+    [&_h3]:text-2xl [&_h3]:font-semibold [&_h3]:my-2
+
+    [&_p]:my-3 [&_p]:leading-8
+
+    [&_ul]:list-disc [&_ul]:pr-6 [&_ul]:my-3
+    [&_ol]:list-decimal [&_ol]:pr-6 [&_ol]:my-3
+    [&_li]:my-2
+
+    [&_img]:max-w-full [&_img]:rounded-xl
+
+    [&_.text-small]:text-sm
+    [&_.text-big]:text-2xl
+    [&_.text-huge]:text-4xl
+
+    [&_.pen-green]:bg-green-300
+    [&_.pen-red]:bg-red-300
+    [&_.pen-yellow]:bg-yellow-300
+  "
+            dangerouslySetInnerHTML={{
+              __html: loaded ? course?.describe || "" : "",
+            }}
+          />
           <div className="flex justify-between flex-wrap">
             <div className="flex gap-3 my-5 justify-between items-center w-full flex-wrap">
               <div className="flex items-center gap-3">
@@ -492,9 +534,35 @@ const ProductDetail = () => {
                 <div className="w-full mt-4 px-4 font-bold text-[20px] color-[#263238] dark:text-white">
                   {loaded && course.miniDescribe}
                 </div>
-                <div className="w-full px-4 my-3 text-[16px] max-[400px]:text-[12px] color-[#455A64] dark:text-gray-300">
-                  {loaded && course.describe}
-                </div>
+
+                <div
+                  className="
+    w-full max-[400px]:text-[12px] dark:text-gray-300
+
+    [&_h1]:text-4xl [&_h1]:font-bold [&_h1]:my-4
+    [&_h2]:text-3xl [&_h2]:font-bold [&_h2]:my-3
+    [&_h3]:text-2xl [&_h3]:font-semibold [&_h3]:my-2
+
+    [&_p]:my-3 [&_p]:leading-8
+
+    [&_ul]:list-disc [&_ul]:pr-6 [&_ul]:my-3
+    [&_ol]:list-decimal [&_ol]:pr-6 [&_ol]:my-3
+    [&_li]:my-2
+
+    [&_img]:max-w-full [&_img]:rounded-xl
+
+    [&_.text-small]:text-sm
+    [&_.text-big]:text-2xl
+    [&_.text-huge]:text-4xl
+
+    [&_.pen-green]:bg-green-300
+    [&_.pen-red]:bg-red-300
+    [&_.pen-yellow]:bg-yellow-300
+  "
+                  dangerouslySetInnerHTML={{
+                    __html: loaded ? course?.describe || "" : "",
+                  }}
+                />
               </div>
 
               <div className={`${online === 2 ? "flex flex-col" : "hidden"}`}>
@@ -591,8 +659,8 @@ const ProductDetail = () => {
                               handleLike(el.id);
                             }}
                             className={`flex items-center gap-1 bg-white px-3 py-1.5 rounded-full border border-[#ECEFF1] transition-colors ${el.isPending
-                              ? "opacity-50 cursor-not-allowed"
-                              : "cursor-pointer hover:bg-green-50"
+                                ? "opacity-50 cursor-not-allowed"
+                                : "cursor-pointer hover:bg-green-50"
                               }`}
                           >
                             <img src={likeCat} alt="" className="w-4 h-4" />
@@ -610,8 +678,8 @@ const ProductDetail = () => {
                               handleDissLike(el.id);
                             }}
                             className={`flex items-center gap-1 bg-white px-3 py-1.5 rounded-full border border-[#ECEFF1] transition-colors ${el.isPending
-                              ? "opacity-50 cursor-not-allowed"
-                              : "cursor-pointer hover:bg-red-50"
+                                ? "opacity-50 cursor-not-allowed"
+                                : "cursor-pointer hover:bg-red-50"
                               }`}
                           >
                             <span className="text-[12px]">👎</span>
@@ -629,8 +697,8 @@ const ProductDetail = () => {
                               handleToggleReplyBox(el.id);
                             }}
                             className={`flex items-center gap-1 transition-opacity ${el.isPending
-                              ? "opacity-50 cursor-not-allowed"
-                              : "cursor-pointer hover:opacity-70"
+                                ? "opacity-50 cursor-not-allowed"
+                                : "cursor-pointer hover:opacity-70"
                               }`}
                           >
                             <img src={message} alt="" className="w-4 h-4" />
@@ -754,7 +822,9 @@ const ProductDetail = () => {
                 <div className="w-[90%] bg-[#2196F3] dark:bg-[#1f8be4] h-[56px] rounded-[12px] mx-auto my-2"></div>
               </div>
             </div> */}
-              <div className={`${online == 1 ? " flex flex-col py-2 w-[100%] " : "hidden"}`}>
+              <div
+                className={`${online == 1 ? " flex flex-col py-2 w-[100%] " : "hidden"}`}
+              >
                 <PishNamayeshInFaslHa />
                 <PishNamayeshInFaslHa />
                 <PishNamayeshInFaslHa />
@@ -863,10 +933,10 @@ const ProductDetail = () => {
         </div> */}
           <div
             onClick={() => {
-              nav(`/teacherDetail/${course.teacherId}`)
+              nav(`/teacherDetail/${course.teacherId}`);
             }}
-
-            className="p-6 flex gap-2 items-center cursor-pointer w-full my-8 rounded-[24px] shadow-[0px_10px_1px_rgba(221,_221,_221,_1),_0_10px_20px_rgba(204,_204,_204,_1)] dark:shadow-[0px_10px_1px_rgba(0,0,0,0.35),_0px_10px_20px_rgba(0,0,0,0.6)] dark:bg-[#242424]">
+            className="p-6 flex gap-2 items-center cursor-pointer w-full my-8 rounded-[24px] shadow-[0px_10px_1px_rgba(221,_221,_221,_1),_0_10px_20px_rgba(204,_204,_204,_1)] dark:shadow-[0px_10px_1px_rgba(0,0,0,0.35),_0px_10px_20px_rgba(0,0,0,0.6)] dark:bg-[#242424]"
+          >
             <div className="w-[64px] rounded-[12px] overflow-hidden">
               <img className="w-full" src={teacherpic} />
             </div>
@@ -891,7 +961,6 @@ const ProductDetail = () => {
         <div className="overflow-hidden py-8 dark:bg-[#242424]">
           {similarLoaded && <DoreHayeMoshabeh courses={similarCourses} />}
         </div>
-
       </div>
       <div className="overflow-hidden">
         <Footer />

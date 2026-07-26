@@ -33,12 +33,16 @@ import {
 } from "../../../core/Interceptor/Services/BlogDetailsServices/post";
 import Hearts from "../../../icons/Hearts";
 import { Heart, ThumbsDown } from "lucide-react";
+import ClipLoader from "react-spinners/ClipLoader";
+
+const MIN_LOADER_MS = 4000;
 
 const Blogdetail = () => {
   const [visibleCount, setVisibleCount] = useState(3);
   const [userInfo, setUserInfo] = useState({});
   const [BlogDetails, setBlogDetails] = useState(null);
   const [isLoadingDetail, setIsLoadingDetail] = useState(false);
+  const [detailTimedOut, setDetailTimedOut] = useState(false);
   const [BlogComment, setBlogComment] = useState([]);
   const [isLoadingComment, setisLoadingComment] = useState(false);
   const [newsLikeCount, setNewsLikeCount] = useState(0);
@@ -75,18 +79,22 @@ const Blogdetail = () => {
 
   const fetchDetail = async (Id) => {
     setIsLoadingDetail(true);
+
     try {
-      const response = await NewsBlogDetail({ Id: Id });
-      const newsItem = response.data?.news?.find((item) => item.id === Id);
-      setBlogDetails(newsItem || null);
-      setNewsLikeCount(newsItem?.currentLikeCount || 0);
+      const response = await NewsBlogDetail(Id);
+
+      console.log(response.data);
+
+      setBlogDetails(response.data.detailsNewsDto);
+      setBlogComment(response.data.commentDtos || []);
+      setNewsLikeCount(response.data.detailsNewsDto.currentLikeCount || 0);
     } catch (error) {
       console.error(error);
+      setBlogDetails(null);
     } finally {
       setIsLoadingDetail(false);
     }
   };
-
   const fetchBlogComment = async (newsId) => {
     setisLoadingComment(true);
     try {
@@ -222,7 +230,13 @@ const Blogdetail = () => {
 
   const handleSubmitReply = async (commentId, values, { resetForm }) => {
     try {
-      await addReplyComment(id, commentId, values.title, values.describe, userInfo.id);
+      await addReplyComment(
+        id,
+        commentId,
+        values.title,
+        values.describe,
+        userInfo.id,
+      );
       const newReply = {
         id: Date.now().toString(),
         title: values.title,
@@ -254,6 +268,17 @@ const Blogdetail = () => {
     fetchBlogComment(id);
   }, [id]);
 
+  useEffect(() => {
+    setDetailTimedOut(false);
+    const timer = setTimeout(() => {
+      setDetailTimedOut(true);
+    }, MIN_LOADER_MS);
+    return () => clearTimeout(timer);
+  }, [id]);
+
+  const showLoader = !BlogDetails && (isLoadingDetail || !detailTimedOut);
+  const showNoData = !BlogDetails && !isLoadingDetail && detailTimedOut;
+
   return (
     <>
       <div className="w-full max-w-400 pt-8 flex justify-center items-center m-auto">
@@ -263,29 +288,150 @@ const Blogdetail = () => {
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-20 pt-8 max-w-screen-2xl mx-auto">
         <Outlet />
 
-        {!isLoadingDetail && BlogDetails ? (
+        {showLoader ? (
+          <div className="w-full flex justify-center items-center py-20">
+            <ClipLoader
+              className="border-2 border-custom-gray-1! dark:border-white-400! border-b-transparent! dark:border-b-transparent!"
+              size={50}
+            />
+          </div>
+        ) : BlogDetails ? (
           <>
             <div className="flex flex-col md:flex-row gap-8 mt-8 items-start justify-center">
               <div className="relative w-full md:w-1/2">
                 <img
-                  src={photo2}
+                  src={BlogDetails.currentImageAddress || photo2}
                   alt=""
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = photo2;
+                  }}
                   className="w-full h-auto rounded-2xl object-cover"
                 />
-                <div className="absolute flex items-center rounded-3xl right-4 top-4 bg-white py-2 px-3 gap-1">
+                {/* <div className="absolute flex items-center rounded-3xl right-4 top-4 bg-white py-2 px-3 gap-1">
                   <div className="w-6 select-none">
                     <Hearts />
                   </div>
                   <div className="text-khoshRed">12</div>
-                </div>
+                </div> */}
               </div>
               <div className="flex flex-col gap-4 w-full md:w-1/2">
                 <h2 className="text-2xl sm:text-3xl xl:text-[32px] font-bold dark:text-white-400">
                   {BlogDetails.title}
                 </h2>
-                <p className="text-base text-gray-600 dark:text-white-300">
-                  {BlogDetails.describe}
-                </p>
+                <div
+                  className="
+    editor-content
+    text-gray-700
+    dark:text-gray-200
+    leading-8
+
+    [&_h1]:text-4xl
+    [&_h1]:font-bold
+    [&_h1]:mt-8
+    [&_h1]:mb-4
+
+    [&_h2]:text-3xl
+    [&_h2]:font-bold
+    [&_h2]:mt-7
+    [&_h2]:mb-3
+
+    [&_h3]:text-2xl
+    [&_h3]:font-bold
+    [&_h3]:mt-6
+    [&_h3]:mb-3
+
+    [&_h4]:text-xl
+    [&_h4]:font-semibold
+    [&_h4]:mt-5
+    [&_h4]:mb-2
+
+    [&_h5]:text-lg
+    [&_h5]:font-semibold
+
+    [&_h6]:text-base
+    [&_h6]:font-semibold
+
+    [&_p]:my-4
+    [&_p]:leading-8
+
+    [&_strong]:font-bold
+    [&_em]:italic
+    [&_mark]:bg-yellow-200
+
+    [&_a]:text-blue-600
+    [&_a]:underline
+    [&_a:hover]:text-blue-800
+
+    [&_ul]:list-disc
+    [&_ul]:pr-7
+    [&_ul]:my-4
+
+    [&_ol]:list-decimal
+    [&_ol]:pr-7
+    [&_ol]:my-4
+
+    [&_li]:mb-2
+    [&_li]:leading-8
+
+    [&_blockquote]:border-r-4
+    [&_blockquote]:border-blue-500
+    [&_blockquote]:bg-gray-50
+    dark:[&_blockquote]:bg-custom-gray-6
+    [&_blockquote]:pr-4
+    [&_blockquote]:py-3
+    [&_blockquote]:italic
+    [&_blockquote]:rounded-lg
+    [&_blockquote]:my-6
+
+    [&_pre]:bg-gray-900
+    [&_pre]:text-white
+    [&_pre]:rounded-xl
+    [&_pre]:p-4
+    [&_pre]:overflow-x-auto
+    [&_pre]:my-5
+
+    [&_code]:bg-gray-100
+    dark:[&_code]:bg-custom-gray-6
+    [&_code]:px-1.5
+    [&_code]:py-0.5
+    [&_code]:rounded
+
+    [&_table]:w-full
+    [&_table]:border-collapse
+    [&_table]:my-6
+
+    [&_th]:border
+    [&_th]:p-3
+    [&_th]:bg-gray-100
+    dark:[&_th]:bg-custom-gray-6
+    [&_th]:font-bold
+
+    [&_td]:border
+    [&_td]:p-3
+
+    [&_img]:rounded-xl
+    [&_img]:w-full
+    [&_img]:my-6
+
+    [&_hr]:my-8
+    [&_hr]:border-gray-300
+
+    [&_.cdx-warning]:bg-yellow-50
+    [&_.cdx-warning]:border
+    [&_.cdx-warning]:border-yellow-300
+    [&_.cdx-warning]:rounded-xl
+    [&_.cdx-warning]:p-4
+
+    [&_.cdx-checklist]:my-4
+    [&_.cdx-checklist__item]:flex
+    [&_.cdx-checklist__item]:gap-2
+    [&_.cdx-checklist__item]:mb-2
+  "
+                  dangerouslySetInnerHTML={{
+                    __html: BlogDetails.describe || "",
+                  }}
+                />
                 <div className="flex justify-between items-center flex-wrap gap-4 mt-2">
                   <div className="flex gap-4 flex-wrap">
                     <div className="flex items-center gap-1">
@@ -317,7 +463,7 @@ const Blogdetail = () => {
             <div className="flex justify-center mt-10">
               <div className="w-full max-w-4xl flex flex-col gap-6">
                 <h1 className="text-BigText text-2xl font-bold dark:text-white-400">
-                  چگونه اموزش ببینیم ؟
+                  چگونه اموزش ببینیم ؟filteredCourseLevel
                 </h1>
                 <p className="text-Text text-[16px] leading-8 dark:text-white-300">
                   فرض کنید شما در حال خواندن یک کتاب هستید، در صفحه 30 یک چیزی
@@ -384,12 +530,12 @@ const Blogdetail = () => {
                     className={`flex items-center gap-1.5 rounded-[50px] px-4 py-2 transition-colors duration-200 ${newsLikeStatus === "like" ? "bg-green-100 text-green-600" : "bg-[#eceff1] text-gray-600"}`}
                   >
                     <Heart
-                      className={`w-5 h-5 transition-colors ${
-                        BlogDetails.currentUserIsLike
-                          ? "text-red-500 fill-red-500"
-                          : "text-gray-400 fill-none"
+                      className={`w-5 h-5 transition-all duration-200 ${
+                        newsLikeStatus === "like"
+                          ? "fill-red-500 text-red-500"
+                          : "fill-transparent text-gray-400"
                       }`}
-                    />{" "}
+                    />
                     <span>{newsLikeCount}</span>
                   </button>
                 </div>
@@ -412,7 +558,7 @@ const Blogdetail = () => {
                       type="text"
                       name="title"
                       placeholder="عنوان دیدگاه"
-                      className="w-full rounded-[10px] border-2 border-[#cfd8dc] p-3 outline-none dark:bg-custom-gray-6"
+                      className="w-full rounded-[10px] border-2 border-white-700 p-3 outline-none text-custom-gray-1 dark:text-white-400 dark:bg-custom-gray-6"
                     />
 
                     <ErrorMessage
@@ -424,7 +570,7 @@ const Blogdetail = () => {
                       as="textarea"
                       name="describe"
                       placeholder="متن کامنت"
-                      className="w-full h-25 text-[16px] rounded-[10px] resize-none dark:bg-custom-gray-6 outline-0 border-2 border-[#cfd8dc] text-gray-400 p-3"
+                      className="w-full h-25 text-[16px] rounded-[10px] resize-none dark:bg-custom-gray-6 outline-0 border-2 border-white-700 text-gray-400 p-3"
                     />
                     <ErrorMessage
                       name="describe"
@@ -496,7 +642,13 @@ const Blogdetail = () => {
                               <span className="text-custom-red-1 text-[16px]">
                                 {comment.likeCount || 0}
                               </span>
-                              <img src={hart} alt="" className="w-4 h-4" />
+                              <Heart
+                                className={`w-5 h-5 transition-all ${
+                                  comment.currentUserIsLike
+                                    ? "fill-red-500 text-red-500"
+                                    : "fill-transparent text-red-500"
+                                }`}
+                              />{" "}
                             </button>
                             <button
                               onClick={() =>
@@ -508,7 +660,13 @@ const Blogdetail = () => {
                                 {comment.dissLikeCount || 0}
                               </span>
                               <span className="text-[14px]">
-                                <ThumbsDown className="w-4 h-4 text-red-500" />
+                                <ThumbsDown
+                                  className={`w-5 h-5 transition-all ${
+                                    comment.currentUserIsDissLike
+                                      ? "fill-red-500 text-red-500"
+                                      : "fill-transparent text-red-500"
+                                  }`}
+                                />{" "}
                               </span>
                             </button>
                             <button
@@ -631,9 +789,9 @@ const Blogdetail = () => {
               </div>
             </div>
           </>
-        ) : (
-          <p className="text-center mt-10">دیتایی برای نمایش وجود ندارد.</p>
-        )}
+        ) : showNoData ? (
+          <p className="text-center mt-10">دیتایی دریافت نشد.</p>
+        ) : null}
       </div>
       <div className="overflow-hidden">
         <Footer />

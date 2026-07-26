@@ -25,7 +25,7 @@ const AuthLayout = () => {
     if (code) {
       setAuthStatus("ForgetPassWord")
     }
-    console.log(authStatus)
+    // console.log(authStatus)
   }, [])
   const navigate = useNavigate();
   const handleNavigation = () => {
@@ -35,8 +35,12 @@ const AuthLayout = () => {
     <>
       <Header />
       <div className="w-full h-153.75 fixed flex justify-center z-200">
-        <div onClick={() => { handleNavigation() }} className="w-full h-full fixed top-0 bg-custom-black-2 backdrop-blur-sm z-220" />
-        <div className="fixed top-35 z-250 flex flex-col items-center rounded-3xl">
+        <div onClick={() => {
+          handleNavigation()
+          setStep(1)
+          setAuthStatus('login')
+        }} className="w-full h-full fixed top-0 bg-custom-black-2 backdrop-blur-sm z-220" />
+        <div className="max-[520px]:w-full fixed top-35 z-250 flex flex-col items-center rounded-3xl">
           <FormStatus
             Status={authStatus}
             setStatus={setAuthStatus}

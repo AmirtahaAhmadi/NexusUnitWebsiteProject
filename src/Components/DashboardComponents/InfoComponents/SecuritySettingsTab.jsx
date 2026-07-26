@@ -1,23 +1,50 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate, useOutletContext } from 'react-router-dom';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
-import toast from "react-hot-toast";import { postChangePassword } from '../../../core/Interceptor/Services/DashboardServices/post';
+import { toast } from "react-toastify";
+import { postChangePassword } from '../../../core/Interceptor/Services/DashboardServices/post';
 import { putEditSecurity } from '../../../core/Interceptor/Services/DashboardServices/put';
 import { Eye, EyeOff } from 'lucide-react';
 import AuthStepStore from '../../../StateManagement/AuthStepStore';
+import UserInfoRenderCountStore from '../../../StateManagement/UserInfoRenderCountStore';
+import { getUserProfileInfo } from '../../../core/Interceptor/Services/DashboardServices/get';
 
 const SecuritySettingsTab = () => {
   const { userInfo, setProfileInfoRender } = useOutletContext();
+  const { renderCount, setRenderCount } = UserInfoRenderCountStore();
+
+  const [isLoading, setIsLoading] = useState(false);
+  const [userInfo2, setUserInfo2] = useState([]);
+  const fetchUserInfo = async () => {
+    setIsLoading(true);
+    try {
+      const response = await getUserProfileInfo();
+      setUserInfo2(response.data)
+    } catch (error) {
+      console.error(error)
+    }
+    finally {
+      setIsLoading(false)
+    }
+  }
+  useEffect(() => {
+    const timeoutForUserInfo = setTimeout(() => {
+      fetchUserInfo();
+    }, 100)
+    return () => clearTimeout(timeoutForUserInfo)
+  }, [renderCount])
+
   const setStep = AuthStepStore((state) => state.setStep);
   const setTwoStepAuth = AuthStepStore((state) => state.setTwoStepAuth);
   const setPhoneOrGmail = AuthStepStore((state) => state.setPhoneOrGmail);
   const setPassword = AuthStepStore((state) => state.setPassword);
+
   const [twoStepAuthBtnChecked, setTwoStepAuthBtnChecked] = useState(false);
   const [currentPassInpVisibility, setCurrentPassInpVisibility] = useState(false);
   const [newPassInpVisibility, setNewPassInpVisibility] = useState(false);
   const [current2PassInpVisibility, setCurrent2PassInpVisibility] = useState(false);
-  // console.log(userInfo)
+  // console.log(userInfo2)
   const validationSchema1 = Yup.object({
     oldPassword: Yup.string().required("اینپوت رمز فعلی نمی تواند خالی باشد"),
     newPassword: Yup.string().required("اینپوت رمز جدید نمی تواند خالی باشد"),
@@ -48,7 +75,7 @@ const SecuritySettingsTab = () => {
               resetForm();
             }
             finally {
-              setProfileInfoRender(prev => prev + 1)
+              setRenderCount(prev => prev + 1)
             }
           }}
           validationSchema={validationSchema1}
@@ -91,30 +118,35 @@ const SecuritySettingsTab = () => {
             twoStepAuth: false,
           }}
           onSubmit={async (values, { resetForm }) => {
-            if (values.currentPassword != userInfo.password) {
+            if (values.currentPassword != userInfo2.password) {
               toast.error('رمز عبور اشتباه است')
               return;
             }
             try {
-              const response = await putEditSecurity(values.twoStepAuth, userInfo.gmail, userInfo.telegramLink);
+              const response = await putEditSecurity(values.twoStepAuth, userInfo2.gmail, userInfo2.telegramLink);
               // console.log(response)
               if (response.data.success === true) {
                 toast.success(response.data.message)
                 resetForm();
                 setStep(2);
                 setTwoStepAuth(true);
-                setPhoneOrGmail(userInfo.gmail)
-                setPassword(userInfo.password)
+                setPhoneOrGmail(userInfo2.gmail)
+                setPassword(userInfo2.password)
                 localStorage.removeItem('token')
                 navigateToAuth('/auth')
               }
             } catch (error) {
-              const message = error.response.data.message ?? 'متاسفانه مشکلی پیش آمده';
-              toast.error(message)
+              // const message = error.response.data.message ?? 'متاسفانه مشکلی پیش آمده';
+              if (!error.response.data.message) {
+                toast.error("عملیات با مشکل روبرو شد!")
+              } else {
+                toast.info(error.response.data.message)
+                toast.info(error.response.data.link)
+              }
               resetForm();
             }
             finally {
-              setProfileInfoRender(prev => prev + 1)
+              setRenderCount(prev => prev + 1)
             }
           }}
           validationSchema={validationSchema2}
