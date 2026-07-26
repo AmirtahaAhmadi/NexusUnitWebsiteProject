@@ -1,3 +1,4 @@
+import { toast } from "react-toastify";
 import { deleteProfileImage } from "../../core/Interceptor/Services/DashboardServices/delete";
 
 export const DeleteProfileImage = async (imageId) => {
@@ -6,6 +7,7 @@ export const DeleteProfileImage = async (imageId) => {
     console.log(response);
     if (response.data.success === true) {
       console.log(response.data.message);
+      toast.success("عکس با موفقیت حذف شد!");
     }
   } catch (error) {
     if (error.response) {

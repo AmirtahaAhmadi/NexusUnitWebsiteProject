@@ -1,3 +1,4 @@
+import { toast } from "react-toastify";
 import { postAddProfileImage } from "../../core/Interceptor/Services/DashboardServices/post";
 
 export const AddProfileImage = async (imageAddress) => {
@@ -6,6 +7,7 @@ export const AddProfileImage = async (imageAddress) => {
     console.log(response);
     if (response.data.success === true) {
       console.log(response.data.message);
+      toast.success("عکس پروفایل شما با موفقیت اضافه شد!");
     }
   } catch (error) {
     if (error.response) {

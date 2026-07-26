@@ -8,11 +8,15 @@ import { Plus, X } from 'lucide-react';
 import { ClipLoader } from 'react-spinners';
 import { postAddProfileImage } from '../../../../core/Interceptor/Services/DashboardServices/post';
 import axios from 'axios';
+import UserInfoRenderCountStore from '../../../../StateManagement/UserInfoRenderCountStore';
+import { toast } from 'react-toastify';
 
 const ProfileImageOption = ({ userInfo, setProfileImageOptOpenStatus, setProfileInfoRender }) => {
+  const { renderCount, setRenderCount } = UserInfoRenderCountStore();
+
   const [deleteCurrentImgVerificationStatus, setDeleteCurrentImgVerificationStatus] = useState(false);
   const [profileImages, setProfileImages] = useState([]);
-  const [selectedProfileImage, setSelectedProfileImage] = useState(userInfo.userImage.find(item => item.puctureAddress === userInfo.currentPictureAddress)?.id || null)
+  const [selectedProfileImage, setSelectedProfileImage] = useState(userInfo.userImage?.find(item => item.puctureAddress === userInfo.currentPictureAddress)?.id || null)
   const inpRef = useRef(null);
 
   const [createImgWithAIModalStatus, setCreateImgWithAIModalStatus] = useState(false);
@@ -42,7 +46,7 @@ const ProfileImageOption = ({ userInfo, setProfileImageOptOpenStatus, setProfile
     const imgFile = new File([blob], `${fileName}. ${ext}`, { type: blob.type });
     const res = await postAddProfileImage(imgFile);
     if (res.data.success === true) {
-      setProfileInfoRender(prev => prev + 1);
+      setRenderCount(prev => prev + 1);
       setCreateImgWithAIModalStatus(false);
       setImgPrompt('');
       setImageUrl(null);
@@ -67,7 +71,7 @@ const ProfileImageOption = ({ userInfo, setProfileImageOptOpenStatus, setProfile
                 <div className='w-full flex justify-between items-center'>
                   <button type='button' onClick={() => {
                     DeleteProfileImage(selectedProfileImage)
-                    setProfileInfoRender(prev => prev + 1)
+                    setRenderCount(prev => prev + 1)
                   }} className='w-20 h-11 text-[14px] text-white-100 font-medium bg-custom-blue-1 transition-all duration-100 cursor-pointer rounded-2xl hover:bg-custom-blue-2 hover:text-white-200'>حذف</button>
                   <button type='button' onClick={() => { setDeleteCurrentImgVerificationStatus(false) }} className='w-20 h-11 text-[14px] text-custom-gray-5 dark:text-white-300 font-medium border border-custom-gray-5 dark:border-white-300 transition-all duration-100 cursor-pointer rounded-2xl hover:bg-white-600 dark:hover:bg-custom-gray-1'>انصراف</button>
                 </div>
@@ -82,7 +86,7 @@ const ProfileImageOption = ({ userInfo, setProfileImageOptOpenStatus, setProfile
                 console.log(response.data);
                 if (response.data.success === true) {
                   console.log(response.data.message);
-                  setProfileInfoRender(prev => prev + 1)
+                  setRenderCount(prev => prev + 1)
                 }
               } catch (error) {
                 console.log("Error Data: ", error.response.data.message);
@@ -136,7 +140,7 @@ const ProfileImageOption = ({ userInfo, setProfileImageOptOpenStatus, setProfile
             <button type='button' onClick={() => {
               SelectProfileImage(selectedProfileImage)
               setProfileImageOptOpenStatus(false)
-              setProfileInfoRender(prev => prev + 1)
+              setRenderCount(prev => prev + 1)
             }} className='w-30 h-11 text-[15px] text-white-100 font-medium bg-custom-blue-1 transition-all duration-100 cursor-pointer rounded-2xl hover:bg-custom-blue-2 hover:text-white-200'>انتخاب عکس</button>
             <button type='button' onClick={() => { setProfileImageOptOpenStatus(false) }} className='w-30 h-11 text-[15px] text-custom-gray-5 dark:text-white-300 font-medium border border-custom-gray-5 dark:border-white-300 transition-all duration-100 cursor-pointer rounded-2xl hover:bg-white-200 dark:hover:bg-custom-gray-4'>انصراف</button>
           </div>
