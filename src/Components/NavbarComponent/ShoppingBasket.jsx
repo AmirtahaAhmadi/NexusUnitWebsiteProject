@@ -178,11 +178,11 @@ const ShoppingBasket = ({ view }) => {
                 ))}
             </div>
 
-            <div className="w-full flex justify-between  items-end ">
-              <div className="flex gap-1 justify-center p-2 mt-5">
+            <div dir="ltr" className="w-full flex justify-between  items-end ">
+              {/* <div className="flex gap-1 justify-center p-2 mt-5">
                 <div>قیمت کل: </div>
                 <div>{RCoursesCostsSum} تومان</div>
-              </div>
+              </div> */}
 
               <Link
                 to={"/dashboard/reserved-courses"}

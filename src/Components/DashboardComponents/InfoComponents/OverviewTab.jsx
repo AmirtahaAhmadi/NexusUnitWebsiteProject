@@ -5,6 +5,8 @@ import {
   getMyCoursesReserve,
   getNews,
 } from "../../../core/Interceptor/Services/DashboardPageServies/get";
+import coursePlaceImg from '/Images/CourseImg2.png';
+import newsPlaceImg from '/Images/CourseImg.png';
 
 const formatDate = (dateString) => {
   if (!dateString) return "";
@@ -135,7 +137,7 @@ const OverviewTab = ({ userInfo, setProfileInfoRender }) => {
           <div className="flex flex-col gap-1 px-3 py-2.5 border-b border-gray-100 dark:border-gray-700">
             <div className="flex items-center justify-between">
               <span className="text-[12px] sm:text-sm font-bold text-gray-700 dark:text-white">
-                آخرین دوره‌ها
+                دوره‌های من
               </span>
               <span className="text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 whitespace-nowrap">
                 {Math.min(myCourses.length, 5)} دوره
@@ -155,7 +157,7 @@ const OverviewTab = ({ userInfo, setProfileInfoRender }) => {
                 className="flex items-start gap-2.5 px-3 py-2.5 border-b border-gray-100 dark:border-gray-700 last:border-b-0 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
               >
                 <img
-                  src={item.tumbImageAddress}
+                  src={item.tumbImageAddress || coursePlaceImg}
                   alt=""
                   onError={(e) => {
                     e.currentTarget.onerror = null;
@@ -171,11 +173,10 @@ const OverviewTab = ({ userInfo, setProfileInfoRender }) => {
                   <div className="flex items-center flex-wrap gap-x-2 gap-y-1">
                     {item.paymentStatus && (
                       <span
-                        className={`text-[10px] px-1.5 py-0.5 rounded-full ${
-                          item.paymentStatus === "پرداخت نشده"
-                            ? "bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300"
-                            : "bg-green-50 text-green-700 dark:bg-green-900/30 dark:text-green-300"
-                        }`}
+                        className={`text-[10px] px-1.5 py-0.5 rounded-full ${item.paymentStatus === "پرداخت نشده"
+                          ? "bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300"
+                          : "bg-green-50 text-green-700 dark:bg-green-900/30 dark:text-green-300"
+                          }`}
                       >
                         {item.paymentStatus}
                       </span>
@@ -222,7 +223,7 @@ const OverviewTab = ({ userInfo, setProfileInfoRender }) => {
                 className="flex items-start gap-2.5 px-3 py-2.5 border-b border-gray-100 dark:border-gray-700 last:border-b-0 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
               >
                 <img
-                  src={item.currentImageAddressTumb || item.currentImageAddress}
+                  src={item.currentImageAddressTumb || item.currentImageAddress || newsPlaceImg}
                   alt=""
                   onError={(e) => {
                     e.currentTarget.onerror = null;

@@ -12,7 +12,8 @@ import {
 } from "../../core/Interceptor/Services/AuthPageServices/post";
 import { useEffect, useState } from "react";
 import moonIcon from "../../core/Icons/MoonIcon.svg";
-import sunImg from "../../assets/SunImg.png";
+// import sunImg from "../../assets/SunImg.png";
+import sunIcon from "../../core/Icons/SunIcon.svg";
 import useDarkMode from "../../Hooks/useDarkMode";
 import AddAccountStore from '../../StateManagement/AddAccountStore';
 import { postAddAccount } from "../../core/Interceptor/Services/MultiAccountServices/post";
@@ -99,9 +100,9 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                   className={`w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex justify-center items-center ${isDarkOn ? "bg-custom-gray-6 hover:bg-custom-gray-4" : "bg-white-100 hover:bg-white-600"} transition-all duration-100 cursor-pointer rounded-full`}
                 >
                   <img
-                    src={isDarkOn ? moonIcon : sunImg}
+                    src={isDarkOn ? moonIcon : sunIcon}
                     alt="themeIcon"
-                    className="w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4"
+                    className="w-6.75 dark:w-6 max-lg:w-6 dark:max-lg:w-5 max-sm:w-5 dark:max-sm:w-4 h-6.75 dark:h-6 max-lg:h-6 dark:max-lg:h-5 max-sm:h-5 dark:max-sm:h-4"
                   />
                 </div>
                 <img
@@ -130,9 +131,9 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                 className={`w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex justify-center items-center ${isDarkOn ? "bg-custom-gray-6 hover:bg-custom-gray-4" : "bg-white-100 hover:bg-white-600"} transition-all duration-100 cursor-pointer rounded-full`}
               >
                 <img
-                  src={isDarkOn ? moonIcon : sunImg}
+                  src={isDarkOn ? moonIcon : sunIcon}
                   alt="themeIcon"
-                  className="w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4"
+                  className="w-6.75 dark:w-6 max-lg:w-6 dark:max-lg:w-5 max-sm:w-5 dark:max-sm:w-4 h-6.75 dark:h-6 max-lg:h-6 dark:max-lg:h-5 max-sm:h-5 dark:max-sm:h-4"
                 />
               </div>
               <img
@@ -164,9 +165,9 @@ const SingUp = ({ setStatus, Step, setStep }) => {
                 className={`w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex justify-center items-center ${isDarkOn ? "bg-custom-gray-6 hover:bg-custom-gray-4" : "bg-white-100 hover:bg-white-600"} transition-all duration-100 cursor-pointer rounded-full`}
               >
                 <img
-                  src={isDarkOn ? moonIcon : sunImg}
+                  src={isDarkOn ? moonIcon : sunIcon}
                   alt="themeIcon"
-                  className="w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4"
+                  className="w-6.75 dark:w-6 max-lg:w-6 dark:max-lg:w-5 max-sm:w-5 dark:max-sm:w-4 h-6.75 dark:h-6 max-lg:h-6 dark:max-lg:h-5 max-sm:h-5 dark:max-sm:h-4"
                 />
               </div>
               <img

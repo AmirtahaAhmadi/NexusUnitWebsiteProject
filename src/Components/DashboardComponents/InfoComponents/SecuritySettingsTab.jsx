@@ -111,8 +111,12 @@ const SecuritySettingsTab = () => {
               }
             } catch (error) {
               // const message = error.response.data.message ?? 'متاسفانه مشکلی پیش آمده';
-              toast.error("عملیات با مشکل روبرو شد!")
-              console.log(error.response.data.message)
+              if (!error.response.data.message) {
+                toast.error("عملیات با مشکل روبرو شد!")
+              } else {
+                toast.info(error.response.data.message)
+                toast.info(error.response.data.link)
+              }
               resetForm();
             }
             finally {

@@ -7,7 +7,8 @@ import OtpInput from "react-otp-input";
 import OtpTimer from "./Timer";
 import { postLogin, postTwoStepAuth } from "../../core/Interceptor/Services/AuthPageServices/post";
 import moonIcon from "../../core/Icons/MoonIcon.svg";
-import sunImg from "../../assets/SunImg.png";
+// import sunImg from "../../assets/SunImg.png";
+import sunIcon from "../../core/Icons/SunIcon.svg";
 import useDarkMode from "../../Hooks/useDarkMode";
 import { toast } from "react-toastify";
 import { Eye, EyeOff } from "lucide-react";
@@ -111,9 +112,9 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                 className={`w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex justify-center items-center ${isDarkOn ? "bg-custom-gray-6 hover:bg-custom-gray-4" : "bg-white-100 hover:bg-white-600"} transition-all duration-100 cursor-pointer rounded-full`}
               >
                 <img
-                  src={isDarkOn ? moonIcon : sunImg}
+                  src={isDarkOn ? moonIcon : sunIcon}
                   alt="themeIcon"
-                  className="w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4"
+                  className="w-6.75 dark:w-6 max-lg:w-6 dark:max-lg:w-5 max-sm:w-5 dark:max-sm:w-4 h-6.75 dark:h-6 max-lg:h-6 dark:max-lg:h-5 max-sm:h-5 dark:max-sm:h-4"
                 />
               </div>
               <img
@@ -140,9 +141,9 @@ const Login = ({ setStatus, Step, setStep, twoStepAuth, setTwoStepAuth, phoneOrG
                 className={`w-12 max-lg:w-10 max-sm:w-8 h-12 max-lg:h-10 max-sm:h-8 flex justify-center items-center ${isDarkOn ? "bg-custom-gray-6 hover:bg-custom-gray-4" : "bg-white-100 hover:bg-white-600"} transition-all duration-100 cursor-pointer rounded-full`}
               >
                 <img
-                  src={isDarkOn ? moonIcon : sunImg}
+                  src={isDarkOn ? moonIcon : sunIcon}
                   alt="themeIcon"
-                  className="w-6 max-lg:w-5 max-sm:w-4 h-6 max-lg:h-5 max-sm:h-4"
+                  className="w-6.75 dark:w-6 max-lg:w-6 dark:max-lg:w-5 max-sm:w-5 dark:max-sm:w-4 h-6.75 dark:h-6 max-lg:h-6 dark:max-lg:h-5 max-sm:h-5 dark:max-sm:h-4"
                 />
               </div>
               <img
