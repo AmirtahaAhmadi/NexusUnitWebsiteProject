@@ -449,7 +449,7 @@ const TicketTab = () => {
   const [detailOpen, setDetailOpen] = useState(false);
   const searchDebounce = useRef(null);
   const [page, setPage] = useState(1);
-  const perPage = 6;
+  const perPage = 8;
 
   const totalCount = allTickets.length;
   const totalPages = Math.ceil(totalCount / perPage);
