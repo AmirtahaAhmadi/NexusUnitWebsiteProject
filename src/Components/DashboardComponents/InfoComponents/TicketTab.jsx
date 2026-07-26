@@ -47,6 +47,14 @@ const statusClasses = {
   green: "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300",
 };
 
+// Newest ticket first, regardless of the order the backend returns.
+const sortByNewestFirst = (list) =>
+  [...list].sort((a, b) => {
+    const timeA = a?.insetDate ? new Date(a.insetDate).getTime() : 0;
+    const timeB = b?.insetDate ? new Date(b.insetDate).getTime() : 0;
+    return timeB - timeA;
+  });
+
 const AddTicketModal = ({ open, onClose, onCreated }) => {
   const [suggestions, setSuggestions] = useState([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
@@ -442,7 +450,7 @@ const TicketTab = () => {
   const [detailOpen, setDetailOpen] = useState(false);
   const searchDebounce = useRef(null);
   const [page, setPage] = useState(1);
-  const perPage = 8;
+  const perPage = 6;
 
   const totalCount = allTickets.length;
   const totalPages = Math.ceil(totalCount / perPage);
@@ -461,6 +469,21 @@ const TicketTab = () => {
         perPage,
         query: query.trim(),
       });
+      console.log("RESULT", result);
+      console.log("DATA", result.data);
+      console.log("KEYS", Object.keys(result.data));
+
+      console.log("ITEMS", result.data.items);
+      console.log("DATA ARRAY", result.data.data);
+      console.log("TOTAL", result.data.totalCount);
+      console.log("COUNT", result.data.count);
+      console.log("========== GetMyTickets ==========");
+      console.log("Result:", result);
+      console.log("Result.data:", result?.data);
+      console.log("Items:", result?.data?.items);
+      console.log("Data:", result?.data?.data);
+      console.log("TotalCount:", result?.data?.totalCount);
+      console.log("==================================");
 
       const raw = result.data;
 
@@ -472,22 +495,27 @@ const TicketTab = () => {
             ? raw.data
             : [];
 
+      const sortedList = sortByNewestFirst(list);
+
+      console.log("Final List =>", sortedList);
+      console.table(sortedList);
+
       const serverTotal =
         (!Array.isArray(raw) &&
           (raw?.totalCount ?? raw?.total ?? raw?.count)) ||
         null;
 
-      if (serverTotal && list.length <= perPage) {
-        setAllTickets(new Array(serverTotal).fill(null)); 
-        setTickets(list);
+      if (serverTotal && sortedList.length <= perPage) {
+        setAllTickets(new Array(serverTotal).fill(null));
+        setTickets(sortedList);
         setPage(pageNumber);
       } else {
-        setAllTickets(list);
+        setAllTickets(sortedList);
         setPage(pageNumber);
-        applyPage(list, pageNumber);
+        applyPage(sortedList, pageNumber);
       }
     } catch (err) {
-      console.log(err);
+      console.error("Fetch Error:", err);
     } finally {
       setIsLoading(false);
     }
@@ -534,6 +562,13 @@ const TicketTab = () => {
     }, 500);
   };
 
+  const handleTicketCreated = async () => {
+    // A brand-new ticket should always land on page 1, so clear any
+    // active search/filter and go back to the first page to see it.
+    setSearch("");
+    await fetchTickets("", 1);
+  };
+
   const openDetail = (id) => {
     setSelectedId(id);
     setDetailOpen(true);
@@ -544,7 +579,7 @@ const TicketTab = () => {
       <AddTicketModal
         open={addOpen}
         onClose={() => setAddOpen(false)}
-        onCreated={() => fetchTickets(search, page)}
+        onCreated={handleTicketCreated}
       />
 
       <TicketDetailModal
