@@ -73,7 +73,7 @@ const OverviewTab = ({ userInfo, setProfileInfoRender }) => {
 
   return (
     <div className="flex flex-col gap-4 p-3 sm:p-6" dir="rtl">
-      <div className="flex gap-2 sm:gap-4">
+      <div className="flex gap-2 sm:gap-4 h-fit">
         <div className="flex flex-1 flex-col items-center justify-center gap-1 bg-white dark:bg-gray-800 rounded-2xl py-4 px-2 shadow-sm border border-gray-100 dark:border-gray-700">
           <span className="text-[11px] sm:text-sm text-gray-500 dark:text-gray-400 text-center">
             دوره‌های من

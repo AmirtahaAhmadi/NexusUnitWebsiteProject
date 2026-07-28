@@ -126,9 +126,7 @@ const Sessions = () => {
             key={sessionItem.sessionId}
             className="mb-6 rounded-xl border border-gray-300 dark:border-gray-700 p-4 bg-gray-50 dark:bg-gray-800"
           >
-            <div className="mb-3 flex gap-2 font-semibold text-gray-900 dark:text-gray-100 break-all">
-              {sessionItem.sessionDetail?.sessionTitle}
-            </div>
+          
 
             {sessionItem.homework.length > 0 ? (
               sessionItem.homework.map((item) => (
