@@ -56,7 +56,7 @@ const NewsAndjournal = () => {
           <Link to={`/blogDetail/${news[0].id}`}>
             <div className="w-[90%] mx-auto my-4 gap-4 cursor-pointer transition-all duration-150 hover:-translate-y-2">
               <div className="w-full mx-auto  rounded-3xl overflow-hidden  ">
-                <img className="w-full" src={news[0]?.currentImageAddress || teacher} />
+                <img className="w-full" src={teacher} />
               </div>
 
               <div className="flex   gap-2 items-center   my-2 ">
@@ -80,7 +80,7 @@ const NewsAndjournal = () => {
                 <div className="text-[20px] font-bold text-BigText dark:text-white-400">
                   {<div>{news[0]?.title}</div>}
                 </div>
-                <div className="text-custom-gray-4 dark:text-white-300 text-[14px] my-2">
+                <div className="h-30 overflow-hidden text-custom-gray-4 dark:text-white-300 text-[14px] my-2">
                   {<div>{news[0]?.describe}</div>}{" "}
                 </div>
               </div>
@@ -101,13 +101,13 @@ const NewsAndjournal = () => {
                   {index > 0 && (
                     <div className="w-[90%] mx-auto  md:flex  shrink-0  xl:mx-0   my-4 gap-4 cursor-pointer">
                       <div className="md:w-[300px]  w-[100%] h-fit shrink-0  rounded-[24px] overflow-hidden   ">
-                        <img className="w-[100%]" src={el.currentImageAddress || teacher} alt="newsImg" />
+                        <img className="w-[100%]" src={teacher} alt="newsImg" />
                       </div>
                       <div className="flex flex-col  overflow-hidden  justify-center">
                         <div className="text-[20px] font-bold text-BigText dark:text-white-400 max-w-[500] ">
                           {el.title}
                         </div>
-                        <div className="text-custom-gray-4 dark:text-white-300 text-[14px] my-2 max-w-[500]">
+                        <div className="h-30 overflow-hidden text-custom-gray-4 dark:text-white-300 text-[14px] my-2 max-w-[500]">
                           {el.describe}
                         </div>
 

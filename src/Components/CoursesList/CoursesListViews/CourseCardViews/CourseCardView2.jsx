@@ -61,7 +61,7 @@ const CourseCardView2 = ({
         >
           <div className="w-66 max-[1360px]:w-80 h-45 max-[1360px]:h-55 relative rounded-[20px]">
             <img
-              src={course.imageAddress || courseImg}
+              src={courseImg}
               alt="courseImg"
               className="w-full h-full cursor-pointer rounded-[20px]"
             />

@@ -20,6 +20,7 @@ const LocationInfoSection = ({ userInfo, setProfileInfoRender }) => {
   // const handleLocationChange = (a, b) => {
   //   setLocation({ ...location, a: b });
   // };
+
   useEffect(() => {
     const map = L.map(mapRef.current).setView([userInfo.latitude || 35.6892, userInfo.longitude || 51.389], 12);
     L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png').addTo(map);
@@ -50,6 +51,7 @@ const LocationInfoSection = ({ userInfo, setProfileInfoRender }) => {
     })
     return () => map.remove();
   }, [])
+
   const validationSchema2 = Yup.object({
     homeAdderess: Yup.string().required("اینپوت آدرس نمی تواند خالی باشد"),
   });

@@ -59,7 +59,7 @@ export const Card = ({
       >
         <div className="w-full h-45 max-md:h-60 max-sm:h-45 relative cursor-pointer rounded-[20px]">
           <img
-            src={course.imageAddress || courseImg}
+            src={courseImg}
             alt="courseImg"
             className="w-full h-full cursor-pointer rounded-[20px]"
           />

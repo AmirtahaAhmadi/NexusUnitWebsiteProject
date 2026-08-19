@@ -60,7 +60,7 @@ export function ListTabReserveAccepted({ search }) {
 
   const query = search?.trim().toLowerCase() || "";
 
-  const filteredFavorites = favorites.filter((el) =>
+  const filteredFavorites = favorites?.filter((el) =>
     el.courseName?.toLowerCase()?.includes(query)
   );
   const handleSendReserveToCourse = async(id)=>{
